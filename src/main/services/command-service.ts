@@ -105,6 +105,8 @@ interface Run {
   spoken: Spoken | null;
   /** A spoken yes or no answered its read-back: the reply is spoken too. */
   answeredAloud: boolean;
+  /** The worker took it. Until then nothing is saved of it, so there is nothing to go on from. */
+  taken: boolean;
   context: CommandContext;
   /** The command the worker read back, as its question named it. */
   readBackCommand: Command | null;
@@ -225,6 +227,7 @@ export class CommandService {
       entry,
       spoken,
       answeredAloud: false,
+      taken: false,
       context,
       readBackCommand: null,
       confirmed: null,
@@ -245,6 +248,8 @@ export class CommandService {
         known,
       };
       await this.options.call('harness:start', { runId, graph: 'command', input, targets });
+      const run = this.runs.get(runId);
+      if (run) run.taken = true;
     } catch {
       this.end(runId, { result: 'failed', reply: reply('reply.failed') }, null);
     }
@@ -374,10 +379,19 @@ export class CommandService {
     if (entry.inputKind === 'voice') this.speak(said);
   }
 
-  /** A restarted worker lost the run it was on: it goes on from its checkpoint. */
-  async workerStarted(): Promise<void> {
-    for (const { entry } of [...this.runs.values()]) {
-      if (entry.status !== 'running') continue;
+  /**
+   * The runs a worker took and hasn't ended. Read at the moment a new worker starts, these are the
+   * ones the last worker lost. A request typed while Alex starts isn't one: it is still on its way.
+   */
+  taken(): string[] {
+    return [...this.runs].filter(([, { taken }]) => taken).map(([runId]) => runId);
+  }
+
+  /** A restarted worker lost the run it was on (`taken`): it goes on from its checkpoint. */
+  async workerStarted(lost: readonly string[] = this.taken()): Promise<void> {
+    for (const runId of lost) {
+      const entry = this.runs.get(runId)?.entry;
+      if (entry?.status !== 'running') continue;
       try {
         const targets = await this.options.targets();
         await this.options.call('harness:resume', {

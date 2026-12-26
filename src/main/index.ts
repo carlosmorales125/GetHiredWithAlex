@@ -266,9 +266,11 @@ async function start(environment: Environment): Promise<void> {
     if (status.state !== 'running') attention.stop();
     if (status.state === 'running') {
       voiceSession?.workerStarted();
+      // Now, before the new worker takes any request.
+      const lost = commands?.taken();
       void runs
         .workerStarted()
-        .then(() => commands?.workerStarted())
+        .then(() => commands?.workerStarted(lost))
         .then(() => queue?.next());
     } else {
       runs.workerStopped();

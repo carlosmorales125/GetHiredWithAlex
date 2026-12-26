@@ -785,6 +785,28 @@ describe('the command service', () => {
     expect(calls).toContainEqual(['harness:resume', { runId, graph: 'command', targets: {} }]);
   });
 
+  it('leaves a request typed while the worker starts on its way, and never resumes it', async () => {
+    let take = () => {};
+    const slow = create({
+      call: ((method: string, input: Record<string, unknown>) => {
+        calls.push([method, input]);
+        return method === 'harness:start'
+          ? new Promise<void>((resolve) => (take = resolve))
+          : Promise.reject(new Error('Nothing is saved for this run'));
+      }) as CommandServiceOptions['call'],
+    });
+    const sent = slow.send('pause');
+    await vi.waitFor(() => expect(calls.at(-1)?.[0]).toBe('harness:start'));
+    const lost = slow.taken();
+    expect(lost).toEqual([]);
+    // The new worker takes it before the lost runs are gone through.
+    take();
+    await sent;
+    await slow.workerStarted(lost);
+    expect(calls.map(([method]) => method)).not.toContain('harness:resume');
+    expect(slow.history().at(-1)?.status).toBe('running');
+  });
+
   it('ignores events of runs it does not know', () => {
     hear('harness:done', {
       runId: '99999999-9999-4999-8999-999999999999',

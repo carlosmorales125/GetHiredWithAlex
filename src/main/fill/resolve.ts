@@ -215,6 +215,9 @@ const EU_NAME =
 const EU_COUNTRIES: ReadonlySet<string> = new Set(
   'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '),
 );
+/** On US forms: states and employers that hold a country's name, and the visas of one. */
+const NO_COUNTRY =
+  /(?<!\p{L})(?:new (?:jersey|mexico)|(?:bank|university) of \p{L}+|visas? (?:for|from) [^)?.;]*)(?!\p{L})/giu;
 const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'AS', 'MP']);
 
 /**
@@ -244,29 +247,25 @@ function authorizationFor(
   const named = all.filter(
     ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
   );
-  if (named.length === 1) return named[0];
-  const only = all.length === 1 && named.length === 0 ? all[0] : undefined;
-  const typed = only?.data.country.trim();
-  if (!only || !typed) return only;
+  const only = named.length === 0 && all.length === 1 ? all[0] : undefined;
+  const one = named.length === 1 ? named[0] : only;
+  const typed = one?.data.country.trim();
+  if (!one || !typed) return one;
   const [read = null, ...more] = namedPlaces(typed).countries;
   const saved = countryCodeOf(typed) ?? (more.length === 0 ? read : null);
+  const onUsForm = jobCountry === 'US';
+  const asked = [...namedPlaces(onUsForm ? written.replace(NO_COUNTRY, ' ') : written).countries];
   if (!saved) {
     // "EU" is leave to work in each of its countries. Any other text Alex can't read counts on US
     // forms, as before.
-    if (EU_NAME.test(typed)) return jobCountry && !EU_COUNTRIES.has(jobCountry) ? undefined : only;
-    return jobCountry === null || jobCountry === 'US' ? only : undefined;
+    if (!EU_NAME.test(typed)) return jobCountry === null || onUsForm ? one : undefined;
+    const countries = asked.length > 0 ? asked : jobCountry ? [jobCountry] : [];
+    return countries.every((code) => EU_COUNTRIES.has(code)) ? one : undefined;
   }
   // Leave to work in one country says nothing about another, whether the question names it or not.
-  const { countries, plain } = namedPlaces(written);
-  if (jobCountry === 'US' && saved === 'US') {
-    // "New Jersey", "Bank of India" and "TN visas for Canada or Mexico" name no other country to
-    // work in, and Georgia is the state.
-    const [one] = countries;
-    const abroad = countries.size === 1 && !plain.includes('§') && !US_PLACES.has(one!);
-    return abroad ? undefined : only;
-  }
-  if (countries.size > 0) return countries.size === 1 && countries.has(saved) ? only : undefined;
-  return jobCountry && jobCountry !== saved ? undefined : only;
+  if (asked.some((code) => code !== saved && !(onUsForm && US_PLACES.has(code)))) return undefined;
+  if (asked.length > 0 || named.length > 0) return one;
+  return jobCountry && jobCountry !== saved ? undefined : one;
 }
 
 /** Years: with one skill when the question names it, else counted from the jobs. */

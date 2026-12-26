@@ -2346,12 +2346,15 @@ const WHOLE_DATE =
 /** "Née à Abidjan le", "Born in Lagos on", "Nacida en Madrid el": born in a place, before the date. */
 const BORN_IN =
   /(?<![\p{L}\p{N}])(?:born in|née? (?:à|a|au|aux|en)|né\(e\) (?:à|a|au|aux|en)|nac(?:í|ió|id[oa]) en|nasc(?:i|eu|id[oa]) (?:em|no|na)|geboren in) ([\p{L}\p{M} .,'’()-]{2,60}?),?(?: (?:le|on|the|el|em|a|am|en|in))?$/iu;
-/** Only names of places, never a clause: "Company born in Austin, acquired on March 12, 2019". */
-const PLACE_NAMES =
-  /^\p{Lu}[\p{L}\p{M}.'’-]*(?:,? \(?(?:\p{Lu}[\p{L}\p{M}.'’-]*|de|du|des|la|le|les|sur|of|the|el|do|da)\)?){0,6}$/u;
+/** A clause after the place, or a thing that was born: "Company born in Austin, acquired on March 12". */
+const OTHER_CLAUSE =
+  /,\s*(?:(?:i|we|he|she|they|je|nous|il|elle|ils|yo|ich|wir|eu)\s|(?:\p{L}{2,}ed|\p{L}+ée?s?|mise?s?|ge(?:gr[üu]nd|start|kauf)\p{L}*|er[öo]ffnet|(?:fundad|adquirid|lanzad|lançad|graduad)[oa])(?!\p{L}))/iu;
+const THING_BEFORE =
+  /(?<!\p{L})(?:company|start-?up|project|brand|idea|projet|entreprise|soci[ée]t[ée]|marque|id[ée]e|association|firma|unternehmen|projekt|empresa|proyecto|projeto|marca)(?: \p{L}+)?(?: was| est| ist)?\s*$/iu;
 const isBornIn = (label: string) => {
-  const place = BORN_IN.exec(label)?.[1];
-  return place !== undefined && PLACE_NAMES.test(place);
+  const born = BORN_IN.exec(label);
+  if (!born) return false;
+  return !OTHER_CLAUSE.test(born[1]!) && !THING_BEFORE.test(label.slice(0, born.index));
 };
 /** The month and year of a birth, or its year, beginning a line or after a name: "Née en mars 1990". */
 const BORN_MONTH =

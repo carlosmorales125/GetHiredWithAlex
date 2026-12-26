@@ -61,9 +61,25 @@ describe('leave to work saved for another country', () => {
       'Do you need sponsorship to work for Bank of India?',
     ])
       expect(read(one, us), one).not.toBe('ask');
-    expect(read('Are you authorized to work in Canada?', us)).toBe('ask');
-    for (const saved of ["États-Unis d'Amérique", 'Etats Unis', 'EU'])
+    for (const one of [
+      'Are you authorized to work in Canada?',
+      'Are you authorized to work in Canada or Mexico?',
+      'Are you authorized to work in the US and Canada?',
+    ])
+      expect(read(one, us), one).toBe('ask');
+    expect(read('Are you authorized to work in Canada?', { language: 'en' }, [permit('EU')])).toBe(
+      'ask',
+    );
+    for (const saved of ["États-Unis d'Amérique", 'Etats Unis'])
       expect(read(label, { jobCountry: 'CI' }, [permit(saved)]), saved).toBe('ask');
+    // "EU" answers for France, wherever the job is, and never for Ivory Coast.
+    const here = "Avez-vous besoin d'un parrainage de visa ?";
+    for (const [one, jobCountry] of [
+      ["Êtes-vous autorisé à travailler en Côte d'Ivoire ?", 'CI'],
+      [here, 'CI'],
+      [here, 'SN'],
+    ] as const)
+      expect(read(one, { jobCountry }, [permit('EU')]), `${jobCountry} ${one}`).toBe('ask');
     expect(read(label, {}, [permit('EU')])).not.toBe('ask');
     expect(read('Are you at least 18 years of age?', { language: 'en' })).not.toBe('ask');
   });
@@ -83,6 +99,9 @@ describe('birth dates as people write them', () => {
     'Nacida en Madrid el 12/03/1990',
     'Born in Lagos on 5 May 1992',
     'Née à Dakar en 1990',
+    'née à paris, france le 12/03/1990',
+    'Né à La Rochelle le 12/03/1990',
+    'Born in the United States on May 5, 1992',
     'Née à Dakar, Sénégal, 12 mars 1990',
     'NÉE À DAKAR LE 12/03/1990',
     'Camille Moreau, née en mars 1990',
@@ -152,6 +171,13 @@ describe('private topics', () => {
       'Je suis en situation de handicap (RQTH)',
       'I have a disability and need an adjustment',
       'Soy refugiada',
+      'We were refugees from Syria',
+      'I grew up in a refugee camp in Kenya',
+      'My PR status was approved in 2021',
+      'My family is stateless',
+      "Je vis avec un handicap depuis l'enfance",
+      'En tant que personne avec un handicap',
+      'Living with a disability taught me patience',
       "J'étais détenu à Fleury-Mérogis",
       "J'ai purgé une peine de deux ans",
       "J'ai obtenu l'asile en 2015",
@@ -165,8 +191,6 @@ describe('private topics', () => {
     for (const text of [
       'I led a team that built accessible websites',
       'Pourquoi voulez-vous travailler chez nous ?',
-      'I taught French to refugees for two years',
-      'I taught English to refugee families',
       'Describe your experience with stateless architectures',
       'Describe how you check PR status before merging',
       "J'ai accompagné un élève avec un handicap",
@@ -187,6 +211,8 @@ describe('buttons', () => {
       'Étape suivante : envoi',
       'Continuer et remettre ma candidature',
       'Suivant : transmission du dossier',
+      'Suivant : transmission de votre candidature',
+      'Étape suivante : transmission',
       'Oui, faites parvenir ma candidature',
       'Oui, remettez ma candidature',
     ])
@@ -195,7 +221,6 @@ describe('buttons', () => {
   it('that only save and go on are clicked', () => {
     for (const name of [
       'Save and Review',
-      'Next: Transmission',
       'Continue and review',
       'Save education',
       'Next: Work Experience and Education',

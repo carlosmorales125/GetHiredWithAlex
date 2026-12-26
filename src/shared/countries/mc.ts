@@ -22,7 +22,10 @@ const MONACO_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     exact: { fr: ['Rang de priorité', 'Monégasque'] },
   },
   {
-    id: 'residence-permit',
+    // The bare words are also a prefecture's desk on a resume: the scan reads the number. An id of
+    // its own, since `joinLabels` would join it to the shared residence permit, which has no flag.
+    id: 'resident-status',
+    formOnly: true,
     labels: { fr: ['Carte de résident', 'Certificat de résidence'], en: ['Resident card'] },
   },
   {

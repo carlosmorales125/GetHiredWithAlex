@@ -4521,7 +4521,7 @@ test.describe('Mali', () => {
 });
 
 test.describe('Burkina Faso', () => {
-  test('fills the quartier and the région of 2025, asks the secteur, province and maiden name, and leaves the landline, the CNIB, CNSS, IFU and personal questions', async ({
+  test('fills the quartier and the région of 2025, asks the secteur, province, maiden name and landline, and leaves the CNIB, CNSS, IFU and personal questions', async ({
     launch,
   }) => {
     test.skip(findBrowser() === null, 'Needs Chrome or Edge');
@@ -4536,8 +4536,6 @@ test.describe('Burkina Faso', () => {
         'Date de naissance',
         'Situation matrimoniale',
         'Religion',
-        // "Domicile" is a quota claim on Pakistani forms, and left to the person on every form.
-        'Téléphone domicile',
         'Personne à contacter en cas de besoin',
       ],
       form: {

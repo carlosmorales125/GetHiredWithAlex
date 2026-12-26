@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-cameroon'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Looking for work in Cameroon can mean a form in French in the morning and one in English in the afternoon, and sometimes both languages in the same label. Those forms ask for your quartier and région, or your quarter and region, for your NIU and CNPS number, and now and then for the village your family comes from.

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-mali'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in a Malian application form was still up to you. Those forms can ask for your nom and prénoms, your quartier, cercle and région, your NINA, and often your situation matrimoniale or your nationality.

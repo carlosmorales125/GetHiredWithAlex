@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-dr-congo'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Kinshasa or Lubumbashi was still up to you. Those forms can ask for your post-nom, for an address with its avenue, quartier and commune, for the number of your carte d'électeur, and for your état civil or your province d'origine.

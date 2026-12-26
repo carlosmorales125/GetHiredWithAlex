@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-republic-of-the-congo'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Brazzaville or Pointe-Noire was still up to you. Those forms can ask for an address with its quartier and arrondissement, for your CNI or NIU, and for your situation matrimoniale or your ethnie.

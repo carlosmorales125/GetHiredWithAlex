@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-burkina-faso'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Burkina Faso was still up to you. Those forms can ask for your nom and prénoms, your secteur, province and région, your CNIB, and often your situation matrimoniale or somebody to contact "en cas de besoin".

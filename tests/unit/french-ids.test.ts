@@ -238,3 +238,15 @@ describe('long lines and repeated names', () => {
     expect(slow(lines, 1000).map((line) => line.slice(0, 60))).toEqual([]);
   }, 300_000);
 });
+
+describe("Monaco's residence card", () => {
+  it('goes from a resume by any of its names, with its number', () => {
+    for (const line of [
+      'Resident card: 123456',
+      'Resident card no. 123456',
+      'Certificat de résidence : 123456',
+      'Carte de résident : 123456',
+    ])
+      expect(removeForbidden(`Awa Koné\n${line}\nVentes`), line).not.toContain('123456');
+  });
+});

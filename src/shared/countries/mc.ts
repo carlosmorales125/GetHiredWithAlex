@@ -26,7 +26,11 @@ const MONACO_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     // its own, since `joinLabels` would join it to the shared residence permit, which has no flag.
     id: 'resident-status',
     formOnly: true,
-    labels: { fr: ['Carte de résident', 'Certificat de résidence'], en: ['Resident card'] },
+    labels: { fr: ['Carte de résident'] },
+  },
+  {
+    id: 'residence-permit',
+    labels: { fr: ['Certificat de résidence'], en: ['Resident card'] },
   },
   {
     // The Principality's own funds are also employers.

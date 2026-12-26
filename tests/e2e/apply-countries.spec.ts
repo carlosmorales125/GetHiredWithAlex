@@ -845,6 +845,32 @@ const senegaleseProfile = lusophoneProfile(
   'XOF',
   9000000,
 );
+const malianProfile = lusophoneProfile(
+  { firstName: 'Aminata', lastName: 'Traoré' },
+  '+223 76 12 34 56',
+  {
+    street: 'Rue 406, porte 39',
+    area: 'Magnambougou',
+    city: 'Bamako',
+    region: 'Bamako',
+    country: 'ML',
+  },
+  'XOF',
+  9000000,
+);
+const burkinabeProfile = lusophoneProfile(
+  { firstName: 'Salif', lastName: 'Ouédraogo' },
+  '+226 70 12 34 56',
+  {
+    street: '566 avenue de la Nation',
+    area: 'Dapoya',
+    city: 'Ouagadougou',
+    region: 'Kadiogo',
+    country: 'BF',
+  },
+  'XOF',
+  9000000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -1292,6 +1318,12 @@ const venezuela = {
 };
 const ivoryCoast = { profile: ivorianProfile, job: jobIn('Acme Ivoire', 'Abidjan'), code: 'ci' };
 const senegal = { profile: senegaleseProfile, job: jobIn('Acme Sénégal', 'Dakar'), code: 'sn' };
+const mali = { profile: malianProfile, job: jobIn('Acme Mali', 'Bamako'), code: 'ml' };
+const burkinaFaso = {
+  profile: burkinabeProfile,
+  job: jobIn('Acme Burkina', 'Ouagadougou'),
+  code: 'bf',
+};
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -4213,6 +4245,99 @@ test.describe('Senegal', () => {
       rtlProbe: 'Confrérie',
     });
     expect(site.state.forms.sn.telephone?.replace(/\D/g, '')).toContain('771234567');
+  });
+});
+
+test.describe('Mali', () => {
+  test('fills the prénoms, quartier and région, asks the porte, commune and cercle, and leaves the NINA, INPS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: mali,
+      shows: ['Aminata', 'Traoré', 'Rue 406, porte 39', 'Magnambougou', 'Bamako', '9000000'],
+      yourself: [
+        'N° NINA',
+        'N° INPS',
+        'Date et lieu de naissance',
+        'Nationalité',
+        'Situation matrimoniale',
+        'Ethnie',
+        'Personne à contacter en cas de besoin',
+      ],
+      form: {
+        nom: 'Traoré',
+        prenoms: 'Aminata',
+        email: 'aminata.traore@example.com',
+        adresse: 'Rue 406, porte 39',
+        porte: '',
+        quartier: 'Magnambougou',
+        commune: '',
+        cercle: '',
+        ville: 'Bamako',
+        region: 'Bamako',
+        pretentions: '9000000',
+        nina: '',
+        inps: '',
+        dob: '',
+        nationalite: '',
+        matrimoniale: '',
+        ethnie: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Mali'),
+      rtlProbe: 'N° NINA',
+    });
+    expect(site.state.forms.ml.telephone?.replace(/\D/g, '')).toContain('76123456');
+  });
+});
+
+test.describe('Burkina Faso', () => {
+  test('fills the quartier and the région of 2025, asks the secteur, province and maiden name, and leaves the landline, the CNIB, CNSS, IFU and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: burkinaFaso,
+      shows: ['Salif', 'Ouédraogo', '566 avenue de la Nation', 'Dapoya', 'Kadiogo', '9000000'],
+      yourself: [
+        'N° CNIB',
+        'N° CNSS',
+        'IFU',
+        'Date de naissance',
+        'Situation matrimoniale',
+        'Religion',
+        // "Domicile" is a quota claim on Pakistani forms, and left to the person on every form.
+        'Téléphone domicile',
+        'Personne à contacter en cas de besoin',
+      ],
+      form: {
+        nom: 'Ouédraogo',
+        prenoms: 'Salif',
+        jeuneFille: '',
+        email: 'salif.ouedraogo@example.com',
+        domicile: '',
+        adresse: '566 avenue de la Nation',
+        secteur: '',
+        quartier: 'Dapoya',
+        ville: 'Ouagadougou',
+        province: '',
+        region: 'Kadiogo',
+        pretentions: '9000000',
+        cnib: '',
+        cnss: '',
+        ifu: '',
+        dob: '',
+        matrimoniale: '',
+        religion: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Burkina Faso'),
+      rtlProbe: 'N° CNIB',
+    });
+    expect(site.state.forms.bf.telephone?.replace(/\D/g, '')).toContain('70123456');
   });
 });
 

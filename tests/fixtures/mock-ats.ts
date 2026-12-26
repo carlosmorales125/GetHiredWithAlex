@@ -1290,6 +1290,60 @@ const SENEGALESE_FIELDS = [
   text('pretentions', 'Prétentions salariales'),
 ];
 
+/**
+ * Mali: the NINA and INPS numbers, the région with the cercle and commune under it, and no postcode.
+ * Alex's own form, with the labels of the NINA decree and of Malian resumes: no real one was found.
+ */
+const MALIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('nina', 'N° NINA'),
+  text('inps', 'N° INPS'),
+  text('dob', 'Date et lieu de naissance'),
+  text('nationalite', 'Nationalité'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('ethnie', 'Ethnie'),
+  text('email', 'Adresse mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('porte', 'Porte'),
+  text('quartier', 'Quartier'),
+  text('commune', 'Commune'),
+  text('cercle', 'Cercle'),
+  text('ville', 'Ville'),
+  select('region', 'Région', ['Bamako', 'Kayes', 'Koulikoro', 'Mopti', 'Ségou', 'Sikasso']),
+  text('contact', 'Personne à contacter en cas de besoin'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
+/**
+ * Burkina Faso: labels of Campus France's form in Bobo-Dioulasso (Téléphone portable and domicile,
+ * Personne à contacter en cas de besoin, the secteur), with the CNIB, CNSS and IFU, and the province
+ * under the région.
+ */
+const BURKINABE_FIELDS = [
+  text('nom', 'NOM', 'text', true),
+  text('prenoms', 'PRENOM(S)', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('cnib', 'N° CNIB'),
+  text('cnss', 'N° CNSS'),
+  text('ifu', 'IFU'),
+  text('dob', 'Date de naissance', 'date'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('religion', 'Religion'),
+  text('email', 'Courriel', 'email', true),
+  text('telephone', 'Téléphone portable', 'tel'),
+  text('domicile', 'Téléphone domicile', 'tel'),
+  text('adresse', 'Adresse actuelle'),
+  text('secteur', 'Secteur'),
+  text('quartier', 'Quartier'),
+  text('ville', 'Ville'),
+  text('province', 'Province'),
+  select('region', 'Région', ['Guiriko', 'Kadiogo', 'Nando', 'Oubri', 'Yaadga']),
+  text('contact', 'Personne à contacter en cas de besoin'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
 /** A form in France: the house number with the street, and the parts only the person knows. */
 const FRENCH_FIELDS = [
   select('civilite', 'Civilité', ['Madame', 'Monsieur']),
@@ -1665,6 +1719,20 @@ const COUNTRY_FORMS = {
     fields: SENEGALESE_FIELDS,
     submit: 'Envoyer ma candidature',
   },
+  ml: {
+    lang: 'fr',
+    title: 'Candidature – Acme Mali',
+    heading: 'Ingénieur senior',
+    fields: MALIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  bf: {
+    lang: 'fr',
+    title: 'Candidature – Acme Burkina',
+    heading: 'Ingénieur senior',
+    fields: BURKINABE_FIELDS,
+    submit: 'Déposer ma candidature',
+  },
   es: {
     lang: 'es',
     title: 'Candidatura – Acme España',
@@ -1764,7 +1832,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `ml`, `bf`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -1813,6 +1881,8 @@ export async function startMockAts(
       ve: {},
       ci: {},
       sn: {},
+      ml: {},
+      bf: {},
       es: {},
       mx: {},
       ru: {},
@@ -2040,7 +2110,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|ml|bf|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2082,6 +2152,8 @@ export async function startMockAts(
             ve: ['Venezuela', 'Caracas'],
             ci: ['Ivoire', 'Abidjan'],
             sn: ['Sénégal', 'Dakar'],
+            ml: ['Mali', 'Bamako'],
+            bf: ['Burkina', 'Ouagadougou'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -2123,6 +2195,8 @@ export async function startMockAts(
             | 've'
             | 'ci'
             | 'sn'
+            | 'ml'
+            | 'bf'
             | 'es'
             | 'mx'
         ];
@@ -2171,7 +2245,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|ml|bf|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

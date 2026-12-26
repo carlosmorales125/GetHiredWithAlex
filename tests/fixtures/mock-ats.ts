@@ -1290,8 +1290,64 @@ const SENEGALESE_FIELDS = [
   text('pretentions', 'Prétentions salariales'),
 ];
 
+/** A form in France: the house number with the street, and the parts only the person knows. */
+const FRENCH_FIELDS = [
+  select('civilite', 'Civilité', ['Madame', 'Monsieur']),
+  text('nom', 'Nom', 'text', true),
+  text('nomNaissance', 'Nom de naissance (si différent)'),
+  text('prenom', 'Prénom', 'text', true),
+  text('email', 'Adresse mail', 'email', true),
+  text('portable', 'Téléphone portable', 'tel'),
+  text('fixe', 'Téléphone fixe', 'tel'),
+  fieldset('Adresse', [
+    text('voie', 'N° et nom de la rue'),
+    text('complement', "Complément d'adresse"),
+    text('codePostal', 'Code postal'),
+    text('ville', 'Ville'),
+    text('departement', 'Département'),
+  ]),
+  text('dob', 'Date de naissance', 'date'),
+  text('nationalite', 'Nationalité'),
+  text('nir', 'N° de sécurité sociale'),
+  select('rqth', "Bénéficiez-vous d'une RQTH ?", ['Oui', 'Non']),
+  text('actuel', 'Salaire actuel'),
+  text('salaire', 'Salaire brut annuel souhaité'),
+];
+/** A form in Monaco, with the social funds' matricule and the place in the order of hiring. */
+const MONEGASQUE_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('nomUsage', "Nom d'usage"),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('codePostal', 'Code postal'),
+  text('ville', 'Ville'),
+  select('pays', 'Pays', ['France', 'Italie', 'Monaco']),
+  text('lieu', 'Lieu de naissance'),
+  text('nationalite', 'Nationalité'),
+  text('matricule', 'Matricule CCSS / CAR'),
+  text('sejour', 'Carte de séjour'),
+  select('priorite', 'Rang de priorité', ['Monégasque', 'Résident', 'Commune limitrophe', 'Autre']),
+  text('salaire', 'Prétentions salariales'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
+  fr: {
+    lang: 'fr',
+    title: 'Candidature – Acme France',
+    heading: 'Ingénieur senior',
+    fields: FRENCH_FIELDS,
+    submit: 'Déposer ma candidature',
+  },
+  mc: {
+    lang: 'fr',
+    title: 'Candidature – Acme Monaco',
+    heading: 'Ingénieur senior',
+    fields: MONEGASQUE_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
   in: {
     lang: 'en',
     title: 'Apply – Acme India',
@@ -1708,7 +1764,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -1751,6 +1807,8 @@ export async function startMockAts(
       do: {},
       ec: {},
       uy: {},
+      fr: {},
+      mc: {},
       py: {},
       ve: {},
       ci: {},
@@ -1982,7 +2040,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2018,6 +2076,8 @@ export async function startMockAts(
             do: ['Dominicana', 'Santo Domingo'],
             ec: ['Ecuador', 'Quito'],
             uy: ['Uruguay', 'Montevideo'],
+            fr: ['France', 'Paris'],
+            mc: ['Monaco', 'Monaco'],
             py: ['Paraguay', 'Asunción, Paraguay'],
             ve: ['Venezuela', 'Caracas'],
             ci: ['Ivoire', 'Abidjan'],
@@ -2057,6 +2117,8 @@ export async function startMockAts(
             | 'do'
             | 'ec'
             | 'uy'
+            | 'fr'
+            | 'mc'
             | 'py'
             | 've'
             | 'ci'
@@ -2109,7 +2171,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

@@ -1006,8 +1006,9 @@ describe('names and pay', () => {
       const [first, last] = code === 'CA' ? ['Geneviève', 'Tremblay'] : ['Wideline', 'Pierre'];
       expect(fill('Nom', on)).toBe(last);
       expect(fill('Nom et prénom', on)).toBe(`${last} ${first}`);
-      expect(fill("Nom d'usage", on)).not.toBe('ask');
       for (const label of [
+        // It may differ from the name Your details keep.
+        "Nom d'usage",
         'Nom de naissance',
         'Nom de jeune fille',
         "Nom de l'employeur",
@@ -1188,7 +1189,7 @@ describe('the job country', () => {
       ['Novi Sad, NS', null],
       ['Novi Sad, NS, Serbia', 'RS'],
       ['Canada Square, London', null],
-      ['Avenue du Canada, Rennes', null],
+      ['Avenue du Canada, Rennes', 'FR'],
     ] as const)
       expect(at(place), place).toBe(country);
   });
@@ -1227,7 +1228,7 @@ describe('the job country', () => {
       ['Centre', null],
       ['Little Haiti, Miami', null],
       ['Little Haiti, Miami, FL', 'US'],
-      ["Rue d'Haïti, Paris", null],
+      ["Rue d'Haïti, Paris", 'FR'],
     ] as const)
       expect(at(place), place).toBe(country);
     expect(at('', { url: 'https://acme.ht/1' })).toBe('HT');

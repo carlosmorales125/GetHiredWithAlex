@@ -14,6 +14,7 @@ import {
   sectionNamesSomeoneElse,
   YES_NO,
 } from './field-labels';
+import { asksFrenchDocumentKind, asksFrenchDocumentNumber } from './french';
 import { mayPlace, resolveField, type FormField, type Placement } from './resolve';
 import { labelLanguage, yourselfReason } from './yourself';
 
@@ -190,10 +191,12 @@ const formFieldOf = (field: PageField): FormField => ({
 });
 
 /** "Tipo de documento", "Tipo de identificación": the kind of an ID, whose number comes next. */
-const asksDocumentKind = (label: string) => /\btipo (?:de )?(?:doc|identificaci)/iu.test(label);
+const asksDocumentKind = (label: string) =>
+  /\btipo (?:de )?(?:doc|identificaci)/iu.test(label) || asksFrenchDocumentKind(label);
 /** "Número de documento", "Nº de identificación": an ID's number by its name. */
 const asksDocumentNumber = (label: string) =>
-  /(?:n[úu]mero|nro\.?|n\.?[º°]) (?:de |del )?(?:doc|identificaci)/iu.test(label);
+  /(?:n[úu]mero|nro\.?|n\.?[º°]) (?:de |del )?(?:doc|identificaci)/iu.test(label) ||
+  asksFrenchDocumentNumber(label);
 
 /**
  * Plans what to do on a page, in plain code: fill what Your details, saved answers and the user's

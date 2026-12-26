@@ -1240,6 +1240,41 @@ const dominicanRepublic = {
   code: 'do',
 };
 const ecuador = { profile: ecuadorianProfile, job: jobIn('Acme Ecuador', 'Quito'), code: 'ec' };
+const france = {
+  profile: lusophoneProfile(
+    { firstName: 'Camille', lastName: 'Moreau' },
+    '+33 6 12 34 56 78',
+    {
+      street: 'rue de Rivoli',
+      number: '12 bis',
+      unit: 'Bâtiment B, 3e étage',
+      city: 'Paris',
+      postalCode: '75004',
+      country: 'FR',
+    },
+    'EUR',
+    48000,
+  ),
+  job: jobIn('Acme France', 'Paris'),
+  code: 'fr',
+};
+const monaco = {
+  profile: lusophoneProfile(
+    { firstName: 'Hugo', lastName: 'Rossi' },
+    '+377 6 12 34 56 78',
+    {
+      street: "avenue de l'Hermitage",
+      number: '1',
+      city: 'Monaco',
+      postalCode: '98000',
+      country: 'MC',
+    },
+    'EUR',
+    54000,
+  ),
+  job: jobIn('Acme Monaco', 'Monaco'),
+  code: 'mc',
+};
 const uruguay = {
   profile: uruguayanProfile,
   job: jobIn('Acme Uruguay', 'Montevideo'),
@@ -4178,5 +4213,85 @@ test.describe('Senegal', () => {
       rtlProbe: 'Confrérie',
     });
     expect(site.state.forms.sn.telephone?.replace(/\D/g, '')).toContain('771234567');
+  });
+});
+
+test.describe('France', () => {
+  test('fills the number with the street and the complement, asks the birth name, landline and département, and leaves the NIR and RQTH', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: france,
+      shows: ['Camille', 'Moreau', '12 bis rue de Rivoli', 'Bâtiment B', '75004', 'Paris', '48000'],
+      yourself: [
+        'Civilité',
+        'Date de naissance',
+        'Nationalité',
+        'N° de sécurité sociale',
+        "Bénéficiez-vous d'une RQTH ?",
+      ],
+      form: {
+        nom: 'Moreau',
+        nomNaissance: '',
+        prenom: 'Camille',
+        email: 'camille.moreau@example.com',
+        fixe: '',
+        voie: '12 bis rue de Rivoli',
+        complement: 'Bâtiment B, 3e étage',
+        codePostal: '75004',
+        ville: 'Paris',
+        departement: '',
+        dob: '',
+        nationalite: '',
+        nir: '',
+        rqth: '',
+        actuel: '',
+        salaire: '48000',
+      },
+      note: GERMAN_NOTE('France'),
+      rtlProbe: 'N° de sécurité sociale',
+    });
+    expect(site.state.forms.fr.portable?.replace(/\D/g, '')).toContain('612345678');
+  });
+});
+
+test.describe('Monaco', () => {
+  test("fills a French form with the number before the street, asks the nom d'usage, and leaves the matricule and the rang de priorité", async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: monaco,
+      shows: ['Hugo', 'Rossi', "1 avenue de l'Hermitage", '98000', 'Monaco', '54000'],
+      yourself: [
+        'Lieu de naissance',
+        'Nationalité',
+        'Matricule CCSS / CAR',
+        'Carte de séjour',
+        'Rang de priorité',
+      ],
+      form: {
+        nom: 'Rossi',
+        nomUsage: '',
+        prenoms: 'Hugo',
+        email: 'hugo.rossi@example.com',
+        adresse: "1 avenue de l'Hermitage",
+        codePostal: '98000',
+        ville: 'Monaco',
+        pays: 'Monaco',
+        lieu: '',
+        nationalite: '',
+        matricule: '',
+        sejour: '',
+        priorite: '',
+        salaire: '54000',
+      },
+      note: null,
+      rtlProbe: 'Matricule CCSS / CAR',
+    });
+    expect(site.state.forms.mc.telephone?.replace(/\D/g, '')).toContain('612345678');
   });
 });

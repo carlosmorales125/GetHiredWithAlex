@@ -1182,3 +1182,52 @@ describe('jobCountryOf, Canada and Haiti', () => {
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
   });
 });
+
+describe('jobCountryOf, France and Monaco', () => {
+  it('reads their cities, and leaves shared names and codes to the place beside them', () => {
+    const cases: [string, string | null][] = [
+      ['Paris', 'FR'],
+      ['Paris, TX', 'US'],
+      ['Paris, Ontario', 'CA'],
+      ['Lyon, FR', 'FR'],
+      ['Nice (06)', 'FR'],
+      ['Nice office', null],
+      ['Orleans, MA', 'US'],
+      ['Brest', null],
+      ['Bayonne', null],
+      ['Lille, Belgium', 'BE'],
+      ['Saint-Denis', null],
+      ['Saint-Denis, La Réunion', 'RE'],
+      ['Fort-de-France, Martinique', 'MQ'],
+      ['Bulle, FR', 'CH'],
+      ['Cassino (FR)', null],
+      ['Grande-Bretagne', null],
+      ['Monaco', 'MC'],
+      ['Macerata, MC', 'IT'],
+      ['Cancún, MC', 'MX'],
+      ['Remote (MC)', null],
+      ['Monaco di Baviera', 'DE'],
+      ['Rue de Monaco, Bruxelles', 'BE'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+    expect(of('Remote', 'https://careers.acme.fr/1')).toBe('FR');
+    expect(of('Remote', 'https://careers.acme.mc/1')).toBe('MC');
+  });
+});
+
+describe('jobCountryOf, French names in North America', () => {
+  it('leaves them to the state or province', () => {
+    const cases: [string, string | null][] = [
+      ['Texas - Paris', 'US'],
+      ['Maine - Calais', 'US'],
+      ['Kentucky - Versailles', 'US'],
+      ['Paris, TX', 'US'],
+      ['Saint-Malo, Québec', 'CA'],
+      ['Avignon, QC', 'CA'],
+      ['Paris, Ontario', 'CA'],
+      ['Paris', 'FR'],
+      ['Cannes, FR', 'FR'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});

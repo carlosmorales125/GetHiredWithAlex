@@ -98,9 +98,9 @@ export const SN_PACK: CountryPack = {
   nameReading: false,
   address: { splitNumber: false, registered: false },
   usEqualOpportunity: false,
-  // The photo: three commercial guides call it usual or still frequent. The date of birth: two list
-  // it, one says to leave it out, so no reliable source: 'avoid'.
-  resume: { photo: 'common', dateOfBirth: 'avoid', pageSize: 'A4' },
+  // The photo: three commercial guides call it required, expected or still frequent. The date of birth
+  // or age: two of them expect it, one says to leave it out.
+  resume: { photo: 'common', dateOfBirth: 'common', pageSize: 'A4' },
   sources: [
     {
       url: 'https://www.vie-publique.sn/docs/56984d14-34a4-459e-8820-dbca07d9393c/JO-7931-du-17-septembre-2026.pdf',
@@ -185,7 +185,8 @@ export const SN_PACK: CountryPack = {
     {
       url: 'https://africarrieres.com/senegal/fr/guide/pratique/rediger-cv',
       read: '2026-12-26',
-      covers: 'Resumes: a photo and personal details are usual (a commercial guide)',
+      covers:
+        'Resumes: a photo is required in most sectors, and the age, marital status and children are usual (a commercial guide)',
     },
     {
       url: 'https://kolonell.com/fr/blog/cv-deux-pages-postuler-dakar-structure-copier-retire',

@@ -1995,6 +1995,7 @@ export const NAME_WORDS: readonly string[] = [
   'nom',
   'noms',
   'prénom',
+  'prénoms',
   'vorname',
   'nachname',
   'naam',

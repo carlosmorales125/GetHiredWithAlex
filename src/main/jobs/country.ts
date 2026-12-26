@@ -1167,10 +1167,9 @@ const CITIES: Record<CountryCode, string[]> = {
     'Quepos',
     'Turrialba',
   ],
-  // Ivory Coast and Senegal. Saint-Louis, Matam, Touba and "San Pedro" without its
-  // accent are AMBIGUOUS_PLACES. Left out:
-  // Man and Divo (words), Plateau (also Montréal's and a state of Nigeria) and Koumassi (Ghana's Kumasi
-  // in French). Senegal's régions come from the address data (`FORM_OVERRIDES.SN`).
+  // Ivory Coast and Senegal. Saint-Louis, Matam, Touba and "San Pedro" without its accent are
+  // AMBIGUOUS_PLACES. Left out: Man and Divo (words), Plateau (also Montréal's, and a state of Nigeria)
+  // and Koumassi (Ghana's Kumasi in French). Senegal's régions come from `FORM_OVERRIDES.SN`.
   CI: [
     'Abidjan',
     'Yamoussoukro',

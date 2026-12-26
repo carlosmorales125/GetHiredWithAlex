@@ -81,17 +81,8 @@ describe('the packs', () => {
       expect(pack.verified).toBe(false);
       expect(pack.sources.length).toBeGreaterThanOrEqual(10);
       expect(resumeConventions(code)).toEqual({ note: true, spots: [] });
+      expect(pack.resume).toEqual({ photo: 'common', dateOfBirth: 'common', pageSize: 'A4' });
     }
-    expect(packFor('CI')!.resume).toEqual({
-      photo: 'common',
-      dateOfBirth: 'common',
-      pageSize: 'A4',
-    });
-    expect(packFor('SN')!.resume).toEqual({
-      photo: 'common',
-      dateOfBirth: 'avoid',
-      pageSize: 'A4',
-    });
   });
 
   it('hold every shared French question once, with labels in each form language', () => {
@@ -313,6 +304,32 @@ describe('names, phones and pay', () => {
       expect(fill(label, profileOf('SN')), label).toBe('Diop');
   });
 
+  it("leaves a family member's prénoms to the person, wherever the job is", () => {
+    for (const country of ['CI', 'SN', null])
+      for (const language of ['fr', 'en'] as const)
+        for (const label of [
+          'Prénoms du conjoint',
+          'Prénoms de la conjointe',
+          'Prénoms des enfants',
+          "Prénoms de l'enfant",
+          "Prénoms de l'épouse",
+          "Prénoms de l'époux",
+          'Prénoms du père',
+          'Prénoms de la mère',
+          'Prénoms du tuteur',
+          'Nom et prénoms du conjoint',
+        ])
+          for (const written of [
+            label,
+            label.normalize('NFD').replace(/\p{M}/gu, ''),
+            label.toUpperCase(),
+          ])
+            expect(
+              fill(written, { ...profileOf('CI', country), language }),
+              `${country} ${language} ${written}`,
+            ).toBe('yourself');
+  });
+
   it('never fills the name for another name', () => {
     for (const code of CODES)
       for (const label of [
@@ -373,6 +390,21 @@ describe('names, phones and pay', () => {
         expect(fill(label, on), label).toBe('ask');
         expect(mayPlace(label, 'fr', code), label).toBe(false);
       }
+    }
+  });
+
+  it('reads a French form for a job posted in English the same way', () => {
+    for (const code of CODES) {
+      const on = { ...profileOf(code), language: 'en' as const };
+      expect(fill('Prénoms', on)).toBe(code === 'CI' ? 'Aya Marie' : 'Awa Ndèye');
+      expect(fill('Nom et prénoms', on)).toBe(
+        code === 'CI' ? 'Kouassi Aya Marie' : 'Diop Awa Ndèye',
+      );
+      expect(fill('Quartier', on)).toBe(code === 'CI' ? 'Riviera 2' : 'Fann');
+      expect(fill('Prétentions salariales', on)).toBe('750000');
+      for (const label of ['Commune', 'Département', 'Nom de jeune fille', 'Salaire actuel'])
+        expect(fill(label, on), label).toBe('ask');
+      expect(fill('Situation matrimoniale', on)).toBe('yourself');
     }
   });
 

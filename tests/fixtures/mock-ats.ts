@@ -1162,6 +1162,53 @@ const VENEZUELAN_FIELDS = [
   text('aspira', 'Sueldo al que aspira'),
 ];
 
+/**
+ * Ivory Coast: the labels of a school's form in Abidjan (Type and Numéro de pièce d'identité,
+ * Situation matrimoniale, the pay now), with the commune beside the quartier.
+ */
+const IVORIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  select('typePiece', "Type de pièce d'identité", ['CNI', 'Passeport', 'Permis de conduire']),
+  text('piece', "Numéro de pièce d'identité"),
+  text('cnps', 'N° CNPS'),
+  text('dob', 'Date de naissance', 'date'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Divorcé(e)']),
+  text('ethnie', 'Ethnie'),
+  text('email', 'Adresse mail', 'email', true),
+  text('telephone', 'Téléphone portable', 'tel'),
+  fieldset('Lieu de résidence', [
+    text('adresse', 'Adresse géographique'),
+    text('quartier', 'Quartier'),
+    select('commune', 'Commune', ['Abobo', 'Cocody', 'Marcory', 'Yopougon']),
+    text('ville', 'Ville'),
+  ]),
+  text('actuel', 'Salaire actuel (net mensuel)'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
+/** Senegal: the labels of a school's form in Dakar, with the région and département apart. */
+const SENEGALESE_FIELDS = [
+  text('nomPrenoms', 'Nom et prénoms', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('cni', 'N° CNI'),
+  text('ipres', 'N° sécurité sociale/IPRES'),
+  text('dob', 'Date de naissance', 'date'),
+  text('lieu', 'Lieu de naissance'),
+  text('nationalite', 'Nationalité(s)'),
+  select('famille', 'Situation de famille', ['Célibataire', 'Marié(e)', 'Autre']),
+  text('confrerie', 'Confrérie'),
+  text('email', 'Courriel', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse actuelle'),
+  text('quartier', 'Quartier'),
+  text('codePostal', 'Code postal'),
+  text('ville', 'Ville'),
+  text('departement', 'Département'),
+  select('region', 'Région', ['Dakar', 'Kaolack', 'Saint-Louis', 'Thiès', 'Ziguinchor']),
+  text('pretentions', 'Prétentions salariales'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -1446,6 +1493,20 @@ const COUNTRY_FORMS = {
     fields: VENEZUELAN_FIELDS,
     submit: 'Enviar postulación',
   },
+  ci: {
+    lang: 'fr',
+    title: 'Candidature – Acme Ivoire',
+    heading: 'Ingénieur senior',
+    fields: IVORIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  sn: {
+    lang: 'fr',
+    title: 'Candidature – Acme Sénégal',
+    heading: 'Ingénieur senior',
+    fields: SENEGALESE_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
   es: {
     lang: 'es',
     title: 'Candidatura – Acme España',
@@ -1545,7 +1606,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -1587,6 +1648,8 @@ export async function startMockAts(
       uy: {},
       py: {},
       ve: {},
+      ci: {},
+      sn: {},
       es: {},
       mx: {},
       ru: {},
@@ -1811,10 +1874,10 @@ export async function startMockAts(
           ),
         );
       }
-      // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
+      // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -1849,6 +1912,8 @@ export async function startMockAts(
             uy: ['Uruguay', 'Montevideo'],
             py: ['Paraguay', 'Asunción, Paraguay'],
             ve: ['Venezuela', 'Caracas'],
+            ci: ['Ivoire', 'Abidjan'],
+            sn: ['Sénégal', 'Dakar'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -1883,6 +1948,8 @@ export async function startMockAts(
             | 'uy'
             | 'py'
             | 've'
+            | 'ci'
+            | 'sn'
             | 'es'
             | 'mx'
         ];
@@ -1931,7 +1998,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

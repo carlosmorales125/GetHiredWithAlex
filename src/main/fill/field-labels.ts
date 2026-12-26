@@ -386,12 +386,13 @@ const es: Labels = plainToo({
 });
 
 const fr: Labels = {
-  firstName: ['prénom'],
+  // "Prénoms": West African forms ask for every given name. Forms in capitals leave out the accent.
+  firstName: ['prénom', 'prénoms', 'prenom', 'prenoms'],
   lastName: ['nom de famille', 'nom'],
   middleName: ['deuxième prénom', 'second prénom'],
   fullName: ['nom complet', 'prénom et nom'],
   preferredName: ["nom d'usage", 'prénom usuel'],
-  email: ['e-mail', 'courriel', 'adresse e-mail', 'adresse électronique', 'email'],
+  email: ['e-mail', 'courriel', 'adresse e-mail', 'adresse mail', 'adresse électronique', 'email'],
   phone: ['téléphone', 'numéro de téléphone', 'portable', 'mobile'],
   street: ['adresse', 'rue', 'adresse postale', 'rue et numéro', 'rue et n°', 'rue et no'],
   // The house number apart from the street, as Swiss forms ask it ("Rue", "N°").
@@ -419,7 +420,7 @@ const fr: Labels = {
   relocate: ['déménager', 'relocalisation', 'mobilité géographique'],
   startDate: ['date de début', 'date de disponibilité', 'disponibilité'],
   noticePeriod: ['préavis', 'délai de préavis', 'période de préavis'],
-  salary: ['salaire', 'prétentions salariales', 'rémunération'],
+  salary: ['salaire', 'prétentions salariales', 'prétention salariale', 'rémunération'],
   heardAbout: ['comment avez-vous connu', 'comment avez-vous entendu parler'],
   gender: ['genre', 'sexe'],
   ethnicity: ['origine ethnique', 'race'],
@@ -1994,6 +1995,7 @@ export const NAME_WORDS: readonly string[] = [
   'nom',
   'noms',
   'prénom',
+  'prénoms',
   'vorname',
   'nachname',
   'naam',

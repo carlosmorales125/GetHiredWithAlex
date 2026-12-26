@@ -53,6 +53,11 @@ const SHORT_FORMS: Record<string, CountryCode> = {
   'timor leste': 'TL',
   'rep dominicana': 'DO',
   'rep dom': 'DO',
+  // "Côte d’Ivoire" in every name list has the curly apostrophe, and none has the English name.
+  'ivory coast': 'CI',
+  "côte d'ivoire": 'CI',
+  "cote d'ivoire": 'CI',
+  'cote d’ivoire': 'CI',
 };
 
 const simplify = (text: string) =>

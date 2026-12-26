@@ -105,6 +105,33 @@ const PARAGUAY_ASKED = [
   /^(?=.*(?<![\p{L}\p{N}])(?:distrito|municipio)(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])departamento(?![\p{L}\p{N}])/u,
 ];
 
+/** French words as whole words of a normalized label. */
+const french = (words: string) =>
+  new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${words})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
+
+/**
+ * The same on French forms in Ivory Coast and Senegal, for other French-speaking African countries to
+ * share. Your details keep the quartier, the city and, in Senegal, the région:
+ * - The commune, which in Abidjan and Dakar is a part of the city ("Cocody"), and what else is asked
+ *   with it ("Commune / Quartier", "Code postal/Commune"); "Ville / Commune" is the city.
+ * - The other divisions: district, département (also a company's), arrondissement, sous-préfecture and
+ *   village.
+ * - "Lieu de résidence", which is a list of communes on a form in Abidjan and a town elsewhere.
+ * - The PO box, which is what a postal address is there ("06 B.P. 37 ABIDJAN 06").
+ * - "Adresse à Dakar" (a second address), and where the person comes from ("Région d'origine").
+ * - Past and present pay in the plural, which no word list reads.
+ */
+const FRENCH_AFRICA_ASKED = [
+  /^(?!.*(?<![\p{L}\p{N}])ville(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])communes?(?![\p{L}\p{N}])/u,
+  french('districts?|d[ée]partements?|arrondissements?|sous-pr[ée]fectures?|villages?'),
+  french("lieu (?:de r[ée]sidence|d'habitation|de domicile)"),
+  french('bo[îi]te postale|b ?p|adresse postale'),
+  french('adresse [àa]'),
+  french("(?:r[ée]gion|ville|pays|quartier) d'origine"),
+  // "Salaires actuels", "Vos derniers salaires".
+  french('salaires'),
+];
+
 /**
  * What a country's forms ask that Your details don't keep: asked, never filled with another part, and
  * never placed by a model.
@@ -113,9 +140,10 @@ const PARAGUAY_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
- * - Both: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
+ * - Nicaragua and Panama: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
+  CI: FRENCH_AFRICA_ASKED,
   EC: [
     /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
     /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
@@ -135,6 +163,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
     COMARCA,
   ],
   PY: PARAGUAY_ASKED,
+  SN: FRENCH_AFRICA_ASKED,
   SV: [RURAL_ASKED.SV!],
   VE: VENEZUELA_ASKED,
 };
@@ -144,6 +173,61 @@ export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): b
   jobCountry !== null &&
   Object.hasOwn(UNKEPT, jobCountry) &&
   UNKEPT[jobCountry]!.some((pattern) => pattern.test(normalizeLabel(label)));
+
+/** The French-speaking African countries whose forms are read by `frenchAfricaKey`. */
+export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['CI', 'SN']);
+
+const OTHER_PLACE = french(
+  "(?:ville|quartier|r[ée]gion|pays) (?:souhait[ée]e?|d'affectation|du poste|de travail|de d[ée]livrance)",
+);
+/**
+ * Labels that hold a word of a field Alex fills but ask for something else, by the field:
+ * - The name at birth or by marriage ("Nom de jeune fille", "Nom marital", "Nom d'usage"), and the
+ *   name of a thing ("Nom de la structure", "Nom du poste"), unless it is the applicant's.
+ * - A landline, a work or second phone, and a mobile money account.
+ * - A state of mind or of things ("état d'esprit"): neither country has states.
+ * - Another town than the home's ("Ville souhaitée").
+ */
+const FRENCH_OTHER_NAME = new RegExp(
+  `${french("noms? (?:marital|d'[ée]pouse|d'[ée]poux)").source}|(?<![\\p{L}\\p{N}])noms? (?:du |des |de la |de l'|de |d')(?!(?:la |l')?(?:famille|candidat|postulant|demandeur|int[ée]ress[ée]))`,
+  'u',
+);
+const FRENCH_OTHER: Partial<Record<FieldKey, RegExp>> = {
+  firstName: FRENCH_OTHER_NAME,
+  lastName: FRENCH_OTHER_NAME,
+  fullName: FRENCH_OTHER_NAME,
+  preferredName: FRENCH_OTHER_NAME,
+  region: new RegExp(`${french('[ée]tat').source}|${OTHER_PLACE.source}`, 'u'),
+  city: OTHER_PLACE,
+  area: OTHER_PLACE,
+  country: OTHER_PLACE,
+};
+const FRENCH_OTHER_PHONE = french(
+  'autre|second|secondaire|deuxi[èe]me|alternatif|2|money|compte|indicatif',
+);
+const FRENCH_LANDLINE = french('fixe|domicile|bureau|professionnel');
+const FRENCH_MOBILE = french('portable|mobile|cellulaire');
+
+/** French words for pay, for the pay the person wants, and for the pay they have or had. */
+const FRENCH_PAY = french('salaires?|r[ée]mun[ée]rations?|traitement|solde');
+const FRENCH_PAY_WANTED = /pr[ée]tention|souhait|attendu|d[ée]sir|demand|esp[ée]r|exig|voulu/u;
+const FRENCH_PAY_HAD = /actuel|pr[ée]c[ée]dent|derni[èe]r|per[çc]u|ancien/u;
+
+/**
+ * The field a French label asks for in Ivory Coast or Senegal, or null when it only holds the
+ * field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
+ * of the current job, and Your details hold the pay the person wants.
+ */
+function frenchAfricaKey(key: FieldKey | null, text: string): FieldKey | null {
+  if (key === null || FRENCH_OTHER[key]?.test(text)) return null;
+  if (key === 'phone') {
+    if (FRENCH_OTHER_PHONE.test(text)) return null;
+    return FRENCH_LANDLINE.test(text) && !FRENCH_MOBILE.test(text) ? null : key;
+  }
+  if (key === 'salary' && FRENCH_PAY_HAD.test(text)) return null;
+  if (key === 'salary' && FRENCH_PAY.test(text)) return FRENCH_PAY_WANTED.test(text) ? key : null;
+  return key;
+}
 
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */
 export const namesDistrito = (label: string): boolean =>
@@ -186,6 +270,8 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
+  if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry))
+    return frenchAfricaKey(key, normalizeLabel(label));
   if ((jobCountry === 'SV' || jobCountry === 'HN') && namesDistrito(label))
     return distritoKey(label, jobCountry);
   if (jobCountry === 'PY' && (key === 'area' || key === 'region' || key === 'city')) {

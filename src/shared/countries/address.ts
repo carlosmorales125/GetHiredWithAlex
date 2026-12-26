@@ -62,6 +62,30 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   AR: { z: '\\d{4}|[A-HJ-NP-Z]\\d{4}[A-Z]{3}' },
   // Chile: forms ask for the comuna apart ("Comuna"), which the bundled layout leaves out.
   CL: { f: '%N%n%O%n%A%n%D%n%Z %C%n%S', a: 'commune', s: 'region' },
+  // Ivory Coast: forms ask the quartier, which the bundled layout leaves out. No postcode is listed.
+  CI: { f: '%N%n%O%n%A%n%D%n%C', a: 'neighborhood' },
+  // Senegal: forms ask the quartier and the région, which the bundled layout leaves out.
+  SN: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: [
+      ['Dakar'],
+      ['Diourbel'],
+      ['Fatick'],
+      ['Kaffrine'],
+      ['Kaolack'],
+      ['Kédougou'],
+      ['Kolda'],
+      ['Louga'],
+      ['Matam'],
+      ['Saint-Louis'],
+      ['Sédhiou'],
+      ['Tambacounda'],
+      ['Thiès'],
+      ['Ziguinchor'],
+    ],
+  },
   // Colombia's area is the barrio, and its city (municipio) is always written.
   CO: { a: 'neighborhood', r: 'ACS' },
   // Bolivia has no postal codes in use (UPU) and Google's data no layout: forms ask the zona, the

@@ -1167,6 +1167,64 @@ const CITIES: Record<CountryCode, string[]> = {
     'Quepos',
     'Turrialba',
   ],
+  // Ivory Coast and Senegal. Saint-Louis, Matam, Touba and "San Pedro" without its accent are
+  // AMBIGUOUS_PLACES. Left out: Man and Divo (words), Plateau (also Montréal's, and a state of Nigeria)
+  // and Koumassi (Ghana's Kumasi in French). Senegal's régions come from `FORM_OVERRIDES.SN`.
+  CI: [
+    'Abidjan',
+    'Yamoussoukro',
+    'Bouaké',
+    'Bouake',
+    'Daloa',
+    'Korhogo',
+    'Gagnoa',
+    'Abengourou',
+    'Bondoukou',
+    'Odienné',
+    'Odienne',
+    'Séguéla',
+    'Duékoué',
+    'Duekoue',
+    'Bouaflé',
+    'Agboville',
+    'Adzopé',
+    'Aboisso',
+    'Dabou',
+    'Soubré',
+    'Ferkessédougou',
+    'Ferkessedougou',
+    'Grand-Bassam',
+    'Bingerville',
+    'Anyama',
+    'Abobo',
+    'Adjamé',
+    'Attécoubé',
+    'Cocody',
+    'Marcory',
+    'Port-Bouët',
+    'Port-Bouet',
+    'San-Pédro',
+    'Treichville',
+    'Yopougon',
+  ],
+  SN: [
+    'Pikine',
+    'Guédiawaye',
+    'Guediawaye',
+    'Rufisque',
+    'Diamniadio',
+    'Thies',
+    'Mbour',
+    "M'bour",
+    'Tivaouane',
+    'Mbacké',
+    'Saly Portudal',
+    'Richard-Toll',
+    'Kedougou',
+    'Sedhiou',
+    'Les Almadies',
+    'Ouakam',
+  ],
   // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
   // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
   // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
@@ -1706,6 +1764,8 @@ const PLACES: Record<CountryCode, string[]> = {
   ],
   // "León, GT" is Guanajuato's, not Guatemala's.
   MX: ['León', 'Leon', 'Salamanca', 'Silao', 'San Miguel de Allende', 'Dolores Hidalgo'],
+  CI: ['San-Pédro', 'San Pedro', 'Touba', 'Koumassi', 'Plateau', 'Divo'],
+  SN: ['Saint-Louis', 'Touba', 'Matam', 'Plateau'],
   // "SV" is Savona's code too, and "HN" Hanoi's.
   SV: [
     'San Salvador',
@@ -1828,7 +1888,8 @@ function fromTownAndRegion(location: string): CountryCode | null {
 }
 
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
-const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['NI', 'PA']);
+// "CI" is also continuous integration, the Channel Islands and Carbonia-Iglesias, and "SN" Saxony.
+const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['CI', 'NI', 'PA', 'SN']);
 
 /** "Panama City" with no other sign: Florida's as often as Panama's. "Panama City Beach" is Florida's. */
 const PANAMA_CITY = /(?<![\p{L}\p{N}])panama city(?: beach)?(?![\p{L}\p{N}])/giu;
@@ -1886,7 +1947,7 @@ const NOT_ECUADOR = /(^| )(london|gqeberha|port elizabeth|mthatha|makhanda)( |$)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa])(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire)(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -1960,6 +2021,11 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   luque: ['PY'],
   // Also a town in Brazil's Paraná.
   'alto paraná': ['PY', 'BR'],
+  // Senegal's and Ivory Coast's, on their own sites.
+  touba: ['SN', 'CI'],
+  'saint louis': ['SN'],
+  matam: ['SN'],
+  'san pedro': ['CI'],
   barcelona: ['VE'],
   trujillo: ['PE', 'VE'],
   'ciudad bolívar': ['VE'],
@@ -2134,6 +2200,11 @@ const AMBIGUOUS_PLACES = new Set(
     'distrito capital',
     // Brazil's, and what Mexico City and Caracas were called.
     'distrito federal',
+    // Senegal's Saint-Louis (also Alsace's, Réunion's and Missouri's), Matam (a commune of Conakry
+    // too) and Touba (a town of Ivory Coast too).
+    'saint-louis',
+    'matam',
+    'touba',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -2496,7 +2567,9 @@ function fromHost(url: string): CountryCode | null {
  * work-mode words ("Remote", "Hybrid"), goes on to the site's country domain, the language of its
  * form, and last the user's own country.
  */
-export function jobCountryOf(input: JobCountryInput): CountryCode | null {
+export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
+  // "Remote - CI/CD": continuous integration and delivery, neither Ivory Coast nor the Congo.
+  const input = { ...posting, location: posting.location.replace(/\bCI ?\/ ?CD\b/gi, ' ') };
   const text = normalize(input.location);
   if (NOT_MAINLAND.test(text)) return null;
   // Only a US state after a comma ("Odessa, TX", "Odessa, Texas") overrides: the US town.

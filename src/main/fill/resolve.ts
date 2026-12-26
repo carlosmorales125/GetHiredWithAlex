@@ -43,6 +43,7 @@ import {
   asksComuna,
   asksUnkeptPart,
   asksZona,
+  FRENCH_SPEAKING_AFRICA,
   countryKey,
   namesComuna,
   namesDistrito,
@@ -296,6 +297,9 @@ const givenNames = (person: PersonalData<'person'> | undefined) =>
     .filter(Boolean)
     .join(' ');
 
+/** The French "Prénoms", every given name; "Prénom" is the first. */
+const FRENCH_GIVEN_NAMES = /(?:^|[^\p{L}])pr[ée]noms(?:[^\p{L}]|$)/u;
+
 /** A name in Latin letters only: "Wang Xiaoming", "Anne-Marie O'Neil". */
 const LATIN_NAME = /^[\p{Script=Latin}\p{M} .'’-]+$/u;
 
@@ -336,10 +340,11 @@ function lookUp(
     asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
   switch (key) {
     case 'firstName':
-      // "Nombres" and "Nombre(s)" ask for every given name.
+      // "Nombres" and "Nombre(s)", and the French "Prénoms", ask for every given name.
       return text(
         nameIn(
-          language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)
+          (language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)) ||
+            (language === 'fr' && FRENCH_GIVEN_NAMES.test(label))
             ? givenNames(person?.data)
             : person?.data.firstName,
         ),
@@ -381,7 +386,10 @@ function lookUp(
         nameIn(
           orderedName(
             // "Nombre y apellidos", "Apellidos y nombres": the middle name is one of the given ones.
-            parts && language === 'es' ? givenNames(person?.data) : first,
+            // So is it in the French "Nom et prénoms".
+            parts && (language === 'es' || (language === 'fr' && FRENCH_GIVEN_NAMES.test(label)))
+              ? givenNames(person?.data)
+              : first,
             last,
             parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
             language,
@@ -505,7 +513,8 @@ function lookUp(
       // Your details hold the pay the person wants, never what they earn now.
       if (asksPayNow(label, language)) return null;
       // "Salario mensual" from a yearly amount would be twelve times off: asked.
-      if (availability && !payPeriodFits(label, language, availability.data)) return null;
+      if (availability && !payPeriodFits(label, language, availability.data, profile.jobCountry))
+        return null;
       const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
       return amount === null || amount === undefined ? null : text(String(amount), availability);
     }
@@ -621,20 +630,29 @@ export function asksPayNow(label: string, language: FormLanguage): boolean {
   return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
 }
 
-/** Spanish words for the period of a pay field: monthly, as most of Latin America pays, or yearly. */
+/**
+ * Words for the period of a pay field, monthly or yearly: in Spanish, as most of Latin America pays
+ * by the month, and in French for a job in a French-speaking African country.
+ */
 const MONTHLY = ['mensual', 'mensuales', 'al mes', 'por mes'];
 const YEARLY = ['anual', 'anuales', 'al año', 'por año'];
+const MONTHLY_FR = ['mensuel', 'mensuelle', 'mensuels', 'mensuelles', 'par mois', '/mois'];
+const YEARLY_FR = ['annuel', 'annuelle', 'annuels', 'annuelles', 'par an', '/an'];
 
-/** Whether the pay in Your details is for the period a Spanish pay field names, if it names one. */
+/** Whether the pay in Your details is for the period such a pay field names, if it names one. */
 function payPeriodFits(
   label: string,
   language: FormLanguage,
   { salaryAmount, salaryPeriod }: PersonalData<'availability'>,
+  jobCountry: CountryCode | null,
 ): boolean {
-  if (language !== 'es') return true;
+  const african =
+    language === 'fr' && jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry);
+  if (language !== 'es' && !african) return true;
   const asks = (words: readonly string[]) => words.some((word) => holds(label, word));
   const period = salaryAmount === null ? 'hour' : salaryPeriod;
-  return !(asks(MONTHLY) && period !== 'month') && !(asks(YEARLY) && period !== 'year');
+  const [monthly, yearly] = african ? [MONTHLY_FR, YEARLY_FR] : [MONTHLY, YEARLY];
+  return !(asks(monthly) && period !== 'month') && !(asks(yearly) && period !== 'year');
 }
 
 /** How demographic options are worded, in the order to check them: declining first. */

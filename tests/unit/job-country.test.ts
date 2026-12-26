@@ -1102,6 +1102,25 @@ describe('jobCountryOf, Paraguay and Venezuela', () => {
   });
 });
 
+describe('jobCountryOf, Ivory Coast and Senegal', () => {
+  it.each<[string, string | null]>([
+    ["Abidjan, Côte d'Ivoire", 'CI'],
+    ['Bouaké', 'CI'],
+    ['Ivory Coast', 'CI'],
+    ['Dakar', 'SN'],
+    ['Thiès, Sénégal', 'SN'],
+    ['Saint-Louis, SN', 'SN'],
+    ['CI', null],
+    ['CI/CD', null],
+    ['Remote, CI', null],
+    ['Zwickau, SN', null],
+    ['Touba', null],
+    ['Saint-Louis', null],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Ecuador and Uruguay', () => {
   it('reads their cities, and leaves shared names to the place beside them', () => {
     const cases: [string, string | null][] = [

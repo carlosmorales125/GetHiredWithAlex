@@ -43,9 +43,14 @@ type Use = 'fill' | 'place' | 'keep' | 'draft';
  * - "Citizenship status" and "Residency status" (`residency-status`), as Singapore's (`KEEPING`);
  * - convictions: US forms ask about them all the time, and an answer the person chose to save there
  *   is still used again. On Canadian and Haitian forms, and where the job's country is unknown, the
- *   question is left to them.
+ *   question is left to them;
+ * - the village or region a person's family comes from in Cameroon (`cameroon-origin`), the name at
+ *   birth and the person to contact in Cameroon and Gabon: "Village" is a part of an address in India.
  */
 const ORDINARY_ELSEWHERE = new Set([
+  'cameroon-origin',
+  'maiden-name',
+  'person-to-contact',
   'mother-tongue',
   'residency-status',
   'record-of-offences',

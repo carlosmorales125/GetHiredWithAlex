@@ -50,9 +50,11 @@ export const asksZona = (label: string, jobCountry: CountryCode | null): boolean
 /**
  * The neighbourhood by the word one country uses for it, as the whole label: Bolivia's "Zona" and
  * the Dominican Republic's and Venezuela's "Sector", elsewhere a sales region or a line of business,
- * Paraguay's "Barrio / Compañía", and Panama's "Barriada", elsewhere a shanty town.
+ * Paraguay's "Barrio / Compañía", and Panama's "Barriada", elsewhere a shanty town. In Cameroon's
+ * English "Quarter" is the quartier, elsewhere three months.
  */
 const NEIGHBOURHOOD: Readonly<Record<CountryCode, RegExp>> = {
+  CM: /^(?:quarter|neighbou?rhood|quartier)(?: ?(?:or|ou|\/|-) ?(?:quarter|neighbou?rhood|quartier))?(?: (?:of residence|de r[ée]sidence|where you live))?$/u,
   BO: /^zona(?: ?(?:o|\/|y) ?(?:barrio|villa))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
   DO: /^sector(?: ?(?:o|\/|y) ?(?:barrio|urbanización|urbanizacion|paraje))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
   // The barrio, or in the country the compañía, which alone is a company.
@@ -111,7 +113,7 @@ const french = (words: string) =>
   new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${words})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
 
 /**
- * The same on French forms in Ivory Coast and Senegal, for other French-speaking African countries to
+ * The same on French forms in Ivory Coast, Senegal, Cameroon and Gabon, for other French-speaking African countries to
  * share. Your details keep the quartier, the city and, in Senegal, the région:
  * - The commune, which in Abidjan and Dakar is a part of the city ("Cocody"), and what else is asked
  *   with it ("Commune / Quartier", "Code postal/Commune"); "Ville / Commune" is the city.
@@ -131,6 +133,41 @@ const FRENCH_AFRICA_ASKED = [
   french("(?:r[ée]gion|ville|pays|quartier) d'origine"),
   // "Salaires actuels", "Vos derniers salaires".
   french('salaires'),
+];
+
+/**
+ * The canton, a part of a département in Gabon and a chiefdom in Cameroon, elsewhere read as
+ * Switzerland's, the region.
+ */
+const CANTON_ASKED = french('cantons?');
+
+/**
+ * The same on Cameroonian forms in English: the division (département) and sub-division, the council,
+ * the place of residence, the PO box and the postal address, a second or fixed phone, the name at
+ * birth or by marriage, and pay that doesn't say it is the pay wanted.
+ */
+const CAMEROON_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  CANTON_ASKED,
+  french('(?:sub[ -]?)?divisions?|councils?'),
+  french('place of (?:residence|abode)'),
+  /^(?:current )?residence$/u,
+  french('p ?o box|post(?:al)? box|(?:postal|mailing|permanent) address|domicile permanent'),
+  french('(?:maiden|married|birth) name|name at birth|surname at birth'),
+  /^(?!.*(?<!\p{L})(?:mobile|cell|cellular)(?!\p{L})).*(?<!\p{L})(?:landline|fixed|home|office|work|business) (?:line|tele\s?phone|phone|tel|number)(?!\p{L})/u,
+  french('(?:other|second|secondary|alternat(?:e|ive)) (?:tele)?phone(?: number)?|whatsapp'),
+  /^(?!.*(?:expect|desired|wanted|requir)).*(?<!\p{L})(?:salary|salaries|remuneration|pay|wages?|compensation)(?!\p{L})/u,
+];
+
+/**
+ * The same in Gabon, where the province is the level Your details keep: a "Région" that names no
+ * province may be another place, such as a health region.
+ */
+const GABON_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  CANTON_ASKED,
+  /^(?!.*(?<!\p{L})provinces?(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  french('domicile permanent'),
 ];
 
 /**
@@ -235,6 +272,7 @@ const FRANCE_ASKED = [
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   CI: FRENCH_AFRICA_ASKED,
+  CM: CAMEROON_ASKED,
   CA: [ADMINISTRATIVE_REGION, FRENCH_OTHER_NAME, FRENCH_DEPARTMENT],
   EC: [
     /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
@@ -242,6 +280,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
     CONVENCIONAL,
   ],
   FR: FRANCE_ASKED,
+  GA: GABON_ASKED,
   HN: [RURAL_ASKED.HN!],
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   MC: FRANCE_ASKED,
@@ -270,7 +309,7 @@ export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): b
   UNKEPT[jobCountry]!.some((pattern) => pattern.test(normalizeLabel(label)));
 
 /** The French-speaking African countries whose forms are read by `frenchAfricaKey`. */
-export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['CI', 'SN']);
+export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['CI', 'CM', 'GA', 'SN']);
 
 const OTHER_PLACE = french(
   "(?:ville|quartier|r[ée]gion|pays) (?:souhait[ée]e?|d'affectation|du poste|de travail|de d[ée]livrance)",
@@ -309,7 +348,7 @@ const FRENCH_PAY_WANTED = /pr[ée]tention|souhait|attendu|d[ée]sir|demand|esp[�
 const FRENCH_PAY_HAD = /actuel|pr[ée]c[ée]dent|derni[èe]r|per[çc]u|ancien/u;
 
 /**
- * The field a French label asks for in Ivory Coast or Senegal, or null when it only holds the
+ * The field a French label asks for in Ivory Coast, Senegal, Cameroon or Gabon, or null when it only holds the
  * field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
  * of the current job, and Your details hold the pay the person wants.
  */
@@ -365,8 +404,11 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
-  if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry))
+  if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
+    if (jobCountry === 'CM' && key === null && NEIGHBOURHOOD.CM!.test(normalizeLabel(label)))
+      return 'area';
     return frenchAfricaKey(key, normalizeLabel(label));
+  }
   if (
     (key === 'authorized' || (key === 'sponsorship' && WITHOUT.test(normalizeLabel(label)))) &&
     asksWorkCondition(label, jobCountry)

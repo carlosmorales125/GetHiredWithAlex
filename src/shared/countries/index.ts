@@ -12,6 +12,7 @@ import { BY_PACK } from './by';
 import { CH_PACK } from './ch';
 import { CI_PACK } from './ci';
 import { CL_PACK } from './cl';
+import { CM_PACK } from './cm';
 import { CN_PACK } from './cn';
 import { CO_PACK } from './co';
 import { CR_PACK } from './cr';
@@ -22,6 +23,7 @@ import { EC_PACK } from './ec';
 import { EG_PACK } from './eg';
 import { ES_PACK } from './es';
 import { FR_PACK } from './fr';
+import { GA_PACK } from './ga';
 import { GQ_PACK } from './gq';
 import { GT_PACK } from './gt';
 import { GW_PACK } from './gw';
@@ -70,6 +72,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   CH: countryPackSchema.parse(CH_PACK),
   CI: countryPackSchema.parse(CI_PACK),
   CL: countryPackSchema.parse(CL_PACK),
+  CM: countryPackSchema.parse(CM_PACK),
   CN: countryPackSchema.parse(CN_PACK),
   CO: countryPackSchema.parse(CO_PACK),
   CR: countryPackSchema.parse(CR_PACK),
@@ -80,6 +83,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   EG: countryPackSchema.parse(EG_PACK),
   ES: countryPackSchema.parse(ES_PACK),
   FR: countryPackSchema.parse(FR_PACK),
+  GA: countryPackSchema.parse(GA_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
   GT: countryPackSchema.parse(GT_PACK),
   GW: countryPackSchema.parse(GW_PACK),

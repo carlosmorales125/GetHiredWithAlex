@@ -1227,6 +1227,68 @@ const CITIES: Record<CountryCode, string[]> = {
     'Les Almadies',
     'Ouakam',
   ],
+  // Cameroon and Gabon. Left to PLACES, since they are words or other countries' places too: Limbé
+  // (Haiti), Limbe (Malawi), Guider, Banyo and Moanda (the DR Congo). Bali and Mora are left out.
+  // Cameroon's régions aren't read as places by themselves (`REGIONS_ONLY_WITH_COUNTRY`).
+  CM: [
+    'Douala',
+    'Yaoundé',
+    'Yaounde',
+    'Garoua',
+    'Bamenda',
+    'Bafoussam',
+    'Maroua',
+    'Nkongsamba',
+    'Ngaoundéré',
+    'Ngaoundere',
+    'Bertoua',
+    'Loum',
+    'Kumba',
+    'Edéa',
+    'Edea',
+    'Kumbo',
+    'Foumban',
+    'Foumbot',
+    'Mbouda',
+    'Dschang',
+    'Ebolowa',
+    'Kousséri',
+    'Kousseri',
+    'Meiganga',
+    'Yagoua',
+    'Mbalmayo',
+    'Bafang',
+    'Bafia',
+    'Kribi',
+    'Buea',
+    'Buéa',
+    'Sangmélima',
+    'Sangmelima',
+    'Bangangté',
+    'Bangangte',
+    'Batouri',
+    'Adamaoua',
+    'Extrême-Nord',
+  ],
+  GA: [
+    'Libreville',
+    'Port-Gentil',
+    'Franceville',
+    'Oyem',
+    'Mouila',
+    'Lambaréné',
+    'Lambarene',
+    'Tchibanga',
+    'Koulamoutou',
+    'Makokou',
+    'Bitam',
+    'Mounana',
+    'Ntoum',
+    'Lastourville',
+    'Okondja',
+    'Owendo',
+    'Akanda',
+  ],
   // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
   // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
   // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
@@ -1852,7 +1914,9 @@ const WORLD_TLDS = new Set([
   'sh',
   'gg',
   'to',
-  // Equatorial Guinea's and São Tomé's, sold as vanity domains.
+  // Equatorial Guinea's and São Tomé's, sold as vanity domains, and Gabon's, given away to anyone
+  // for ten years, until 2023.
+  'ga',
   'gq',
   'st',
 ]);
@@ -1988,6 +2052,22 @@ const PLACES: Record<CountryCode, string[]> = {
   MX: ['León', 'Leon', 'Salamanca', 'Silao', 'San Miguel de Allende', 'Dolores Hidalgo'],
   CI: ['San-Pédro', 'San Pedro', 'Touba', 'Koumassi', 'Plateau', 'Divo'],
   SN: ['Saint-Louis', 'Touba', 'Matam', 'Plateau'],
+  CM: [
+    'Limbé',
+    'Limbe',
+    'Tiko',
+    'Guider',
+    'Banyo',
+    'Wum',
+    'Adamawa',
+    'Far North',
+    'Littoral',
+    'Nord-Ouest',
+    'North West',
+    'Sud-Ouest',
+    'South West',
+  ],
+  GA: ['Moanda', 'Gamba', 'Estuaire', 'Nyanga'],
   // "SV" is Savona's code too, and "HN" Hanoi's.
   SV: [
     'San Salvador',
@@ -2112,7 +2192,14 @@ function fromTownAndRegion(location: string): CountryCode | null {
 
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
 // "CI" is also continuous integration, the Channel Islands and Carbonia-Iglesias, and "SN" Saxony.
-const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['CI', 'MC', 'NI', 'PA', 'SN']);
+// "CM" is Campeche, centimetres and a content manager, and "GA" Georgia in the US.
+const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['CI', 'CM', 'GA', 'MC', 'NI', 'PA', 'SN']);
+
+/**
+ * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
+ * and "Adamawa", a state of Nigeria): read as places only before the country's code (`PLACES`).
+ */
+const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['CM']);
 
 /** "Panama City" with no other sign: Florida's as often as Panama's. "Panama City Beach" is Florida's. */
 const PANAMA_CITY = /(?<![\p{L}\p{N}])panama city(?: beach)?(?![\p{L}\p{N}])/giu;
@@ -2174,7 +2261,7 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|monaco)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|monaco|cameroun|cameroon|gabon)(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -2432,6 +2519,9 @@ const AMBIGUOUS_PLACES = new Set(
     'saint-louis',
     'matam',
     'touba',
+    // Provinces of Gabon that are also an ordinary French word and a township of Cape Town.
+    'estuaire',
+    'nyanga',
     // Départements of Haiti that are only points of the compass, or a beach of Grenada.
     'centre',
     'nord',
@@ -2527,6 +2617,7 @@ function regionLookup(): Lookup {
     if (city) (listed.get(key) ?? listed.set(key, new Set()).get(key)!).add(country);
   };
   for (const country of ADDRESS_COUNTRIES) {
+    if (REGIONS_ONLY_WITH_COUNTRY.has(country)) continue;
     for (const { names } of addressLayout(country).regions) {
       for (const name of names) add(name, country);
     }

@@ -11,6 +11,7 @@ import {
   addressLayout,
   provinceNames,
   regionIn,
+  regionOption,
 } from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
@@ -172,7 +173,14 @@ type YesNo = 'yes' | 'no';
 /** What Your details say for a field, before it is fitted to the field's choices. */
 type Found =
   /** `others`: other names of the same place, for a list that has one of them instead. */
-  | { kind: 'text'; value: string; source: FillSource; others?: readonly string[] }
+  | {
+      kind: 'text';
+      value: string;
+      source: FillSource;
+      others?: readonly string[];
+      /** How to find the value in a list, where the usual matching would take another place. */
+      option?: (options: readonly string[]) => string | null;
+    }
   | { kind: 'yesno'; value: YesNo; source: FillSource }
   | {
       kind: 'eeo';
@@ -529,6 +537,10 @@ function lookUp(
       if (!address) return null;
       const country = countryCodeOf(address.data.country) ?? '';
       const found = text(regionIn(country, address.data.region, language), address);
+      // "Extrême-Nord" is never the option "Nord".
+      const saved = address.data.region;
+      if (found?.kind === 'text' && regionOption(country, saved, []) !== undefined)
+        return { ...found, option: (options) => regionOption(country, saved, options) ?? null };
       const others = provinceNames(country, address.data.region);
       return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
     }
@@ -852,7 +864,9 @@ function fit(
     return fill(YES_NO[language][found.value][0]!);
   }
   if (choices) {
-    const option = matchingOption(found.value, choices) ?? sameOption(found.others, choices);
+    const option = found.option
+      ? found.option(choices)
+      : (matchingOption(found.value, choices) ?? sameOption(found.others, choices));
     return option ? fill(option) : noOption;
   }
   if (field.type === 'number' && !/^\d+(?:\.\d+)?$/.test(found.value)) return noOption;

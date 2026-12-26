@@ -59,6 +59,90 @@ export const CANADIAN_PROVINCES = [
 ] as const satisfies readonly (readonly string[])[];
 
 /**
+ * Cameroon's ten régions: the French name, the English one, then other ways to write it. Both
+ * languages are official, and forms list either (fr.wikipedia "Régions du Cameroun" and the civic
+ * service's form, read 2026-12-26).
+ */
+const CAMEROONIAN_REGIONS: readonly (readonly [string, string, ...string[]])[] = [
+  ['Adamaoua', 'Adamawa'],
+  ['Centre', 'Centre', 'Center'],
+  ['Est', 'East'],
+  ['Extrême-Nord', 'Far North', 'Extreme North'],
+  ['Littoral', 'Littoral'],
+  ['Nord', 'North'],
+  ['Nord-Ouest', 'North West', 'Northwest'],
+  ['Ouest', 'West'],
+  ['Sud', 'South'],
+  ['Sud-Ouest', 'South West', 'Southwest'],
+];
+/** Gabon's nine provinces (fr.wikipedia "Provinces du Gabon", read 2026-12-26). */
+const GABONESE_PROVINCES: readonly (readonly string[])[] = [
+  ['Estuaire'],
+  ['Haut-Ogooué'],
+  ['Moyen-Ogooué'],
+  ['Ngounié'],
+  ['Nyanga'],
+  ['Ogooué-Ivindo'],
+  ['Ogooué-Lolo'],
+  ['Ogooué-Maritime'],
+  ['Woleu-Ntem'],
+];
+const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
+  CM: CAMEROONIAN_REGIONS,
+  GA: GABONESE_PROVINCES,
+};
+
+/** "Région du Nord-Ouest", "NORTH-WEST REGION" and "north west" as one: no accents or hyphens. */
+const foldRegion = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[-\s]+/g, ' ')
+    .trim()
+    .replace(/^(?:region|province) (?:de l['’]|du |de la |de )?/, '')
+    .replace(/ (?:region|province)$/, '');
+
+/**
+ * The names of a saved région of Cameroon or province of Gabon, or null when it isn't one. Their
+ * names hold each other ("Nord", "Extrême-Nord", "Nord-Ouest"), so a list's option counts only when
+ * it is one of them whole (`regionOption`), never when it only holds or shares a word.
+ */
+function centralAfricanRegion(country: string, region: string): readonly string[] | null {
+  if (!Object.hasOwn(CENTRAL_AFRICAN_REGIONS, country)) return null;
+  const saved = foldRegion(region);
+  return (
+    CENTRAL_AFRICAN_REGIONS[country]!.find((names) =>
+      names.some((name) => foldRegion(name) === saved),
+    ) ?? null
+  );
+}
+
+/**
+ * The one option that names a saved région of Cameroon or province of Gabon ("North West" or
+ * "Nord-Ouest / North West" for "Nord-Ouest"), null when none does or several do. Undefined for any
+ * other country, whose options are matched as usual.
+ */
+export function regionOption(
+  country: string,
+  region: string,
+  options: readonly string[],
+): string | null | undefined {
+  if (!Object.hasOwn(CENTRAL_AFRICAN_REGIONS, country)) return undefined;
+  const wanted = new Set(
+    (centralAfricanRegion(country, region) ?? [region]).map((name) => foldRegion(name)),
+  );
+  const found = options.filter((option) => {
+    const names = option
+      .split(/[/(),;|]/)
+      .map(foldRegion)
+      .filter(Boolean);
+    return names.length > 0 && names.every((name) => wanted.has(name));
+  });
+  return found.length === 1 ? found[0]! : null;
+}
+
+/**
  * Every name of a saved Canadian province or territory, code included, for a form's list that has
  * another of them ("QC", "Quebec", "Québec"); none when it isn't one.
  */
@@ -115,6 +199,22 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   CL: { f: '%N%n%O%n%A%n%D%n%Z %C%n%S', a: 'commune', s: 'region' },
   // Ivory Coast: forms ask the quartier, which the bundled layout leaves out. No postcode is listed.
   CI: { f: '%N%n%O%n%A%n%D%n%C', a: 'neighborhood' },
+  // Cameroon and Gabon: no postcodes and no bundled layout; forms ask the quartier, and the région
+  // or the province.
+  CM: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: CAMEROONIAN_REGIONS.map((names) => [...new Set(names)]),
+  },
+  GA: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'province',
+    r: 'AC',
+    k: GABONESE_PROVINCES.map((names) => [...names]),
+  },
   // Senegal: forms ask the quartier and the région, which the bundled layout leaves out.
   SN: {
     f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
@@ -531,14 +631,19 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 
 /**
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
- * bundled data holds it in another language (Belarus, Kazakhstan), and a Canadian province's
- * French name on a French form; otherwise as saved.
+ * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
+ * name on a French form, and a Cameroonian région's French or English name; otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
   if (country === 'CA') {
     const [code, english, french = english] = provinceNames(country, region);
     if (!english || !french || region.trim().toUpperCase() === code) return region;
     return language === 'fr' ? french : language === 'en' ? english : region;
+  }
+  if (country === 'CM') {
+    const names = centralAfricanRegion(country, region);
+    if (!names) return region;
+    return language === 'fr' ? names[0]! : language === 'en' ? names[1]! : region;
   }
   if (language !== 'ru') return region;
   const names = Object.hasOwn(RUSSIAN_REGIONS, country) ? RUSSIAN_REGIONS[country]! : {};

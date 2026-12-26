@@ -128,3 +128,27 @@ export const FRENCH_AFRICAN_QUESTIONS: CountryPack['sensitiveQuestions'] = joinL
     { id: 'criminal-record', labels: { fr: ['Extrait de casier'] } },
   ],
 );
+
+/**
+ * More questions of Cameroonian and Gabonese forms, which other countries' forms word for something
+ * ordinary, so they count only on forms of the country (`onlyOn`), and an answer kept from a form
+ * elsewhere is still used there (`ORDINARY_ELSEWHERE` in `fill/yourself.ts`). The name at birth
+ * ("Nom de jeune fille") tells the marriage; "Personne à contacter" is somebody else.
+ */
+export const FRENCH_CENTRAL_AFRICAN_QUESTIONS: CountryPack['sensitiveQuestions'] = [
+  {
+    id: 'maiden-name',
+    onlyOn: 'country',
+    formOnly: true,
+    labels: { fr: ['Nom de jeune fille', "Nom d'épouse", 'Nom marital'], en: ['Maiden name'] },
+  },
+  {
+    id: 'person-to-contact',
+    onlyOn: 'country',
+    formOnly: true,
+    labels: {
+      fr: ['Personne à contacter', 'Personne à prévenir', 'Personnes à contacter'],
+      en: ['Person to contact', 'Next of kin'],
+    },
+  },
+];

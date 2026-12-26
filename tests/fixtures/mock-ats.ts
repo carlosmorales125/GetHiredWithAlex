@@ -1290,6 +1290,82 @@ const SENEGALESE_FIELDS = [
   text('pretentions', 'Prétentions salariales'),
 ];
 
+/**
+ * Cameroon, in English: the labels of the civic service's form (Region, Division), with the quarter
+ * and the questions about where the family comes from.
+ */
+const CAMEROONIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First name', 'text', true),
+  text('maiden', 'Maiden name'),
+  text('nid', 'National ID card number'),
+  text('niu', 'NIU (Unique Identifier Number)'),
+  text('cnps', 'CNPS number'),
+  text('dob', 'Date of birth', 'date'),
+  select('marital', 'Marital status', ['Single', 'Married', 'Widowed']),
+  text('origin', 'Region of origin'),
+  text('tribe', 'Tribe'),
+  text('email', 'Email address', 'email', true),
+  text('phone', 'Phone number', 'tel'),
+  fieldset('Residence', [
+    text('address', 'Residential address'),
+    text('quarter', 'Quarter / Neighbourhood'),
+    text('town', 'Town'),
+    text('subdivision', 'Sub-division'),
+    text('division', 'Division'),
+    select('region', 'Region', ['Centre', 'Far North', 'Littoral', 'North West', 'South West']),
+  ]),
+  text('current', 'Current salary'),
+  text('expected', 'Expected salary (FCFA)'),
+];
+
+/** Cameroon, in French, with some of the civic service's labels in both languages. */
+const CAMEROONIAN_FRENCH_FIELDS = [
+  text('noms', 'Noms (Names)', 'text', true),
+  text('prenoms', 'Prénoms (First names)', 'text', true),
+  text('cni', "N° de la Carte Nationale d'Identité"),
+  text('niu', 'NIU'),
+  text('cnps', 'Matricule CNPS'),
+  text('dob', 'Date de naissance (Date of birth)', 'date'),
+  text('lieu', 'Lieu de naissance (Place of birth)'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('origine', "Région d'origine"),
+  text('village', 'Village'),
+  text('email', 'E-mail (email)', 'email', true),
+  text('telephone', 'Contact téléphonique (phone contact)', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('ville', 'Ville'),
+  text('departement', 'Département (Division)'),
+  select('region', 'Région (Region)', ['Extrême-Nord', 'Littoral', 'Nord', 'Nord-Ouest', 'Ouest']),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
+/** Gabon, in French: the province apart from the département and the commune. */
+const GABONESE_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('nip', 'Numéro NIP'),
+  text('cnss', 'N° CNSS'),
+  text('cnamgs', 'N° CNAMGS'),
+  text('dob', 'Date de naissance', 'date'),
+  text('nationalite', 'Nationalité'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Divorcé(e)']),
+  text('ethnie', 'Ethnie'),
+  text('contact', 'Personne à contacter'),
+  text('email', 'Adresse mail', 'email', true),
+  text('telephone', 'Téléphone portable', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('ville', 'Ville'),
+  text('commune', 'Commune'),
+  text('departement', 'Département'),
+  select('province', 'Province', ['Estuaire', 'Haut-Ogooué', 'Ogooué-Maritime', 'Woleu-Ntem']),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
 /** A form in France: the house number with the street, and the parts only the person knows. */
 const FRENCH_FIELDS = [
   select('civilite', 'Civilité', ['Madame', 'Monsieur']),
@@ -1665,6 +1741,27 @@ const COUNTRY_FORMS = {
     fields: SENEGALESE_FIELDS,
     submit: 'Envoyer ma candidature',
   },
+  cm: {
+    lang: 'en',
+    title: 'Application – Acme Cameroon',
+    heading: 'Senior Engineer',
+    fields: CAMEROONIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  cmfr: {
+    lang: 'fr',
+    title: 'Candidature – Acme Cameroun',
+    heading: 'Ingénieur senior',
+    fields: CAMEROONIAN_FRENCH_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  ga: {
+    lang: 'fr',
+    title: 'Candidature – Acme Gabon',
+    heading: 'Ingénieur senior',
+    fields: GABONESE_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
   es: {
     lang: 'es',
     title: 'Candidatura – Acme España',
@@ -1764,7 +1861,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -1813,6 +1910,9 @@ export async function startMockAts(
       ve: {},
       ci: {},
       sn: {},
+      cm: {},
+      cmfr: {},
+      ga: {},
       es: {},
       mx: {},
       ru: {},
@@ -2040,7 +2140,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2082,6 +2182,9 @@ export async function startMockAts(
             ve: ['Venezuela', 'Caracas'],
             ci: ['Ivoire', 'Abidjan'],
             sn: ['Sénégal', 'Dakar'],
+            cm: ['Cameroon', 'Bamenda'],
+            cmfr: ['Cameroun', 'Douala'],
+            ga: ['Gabon', 'Libreville'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -2123,6 +2226,9 @@ export async function startMockAts(
             | 've'
             | 'ci'
             | 'sn'
+            | 'cm'
+            | 'cmfr'
+            | 'ga'
             | 'es'
             | 'mx'
         ];
@@ -2171,7 +2277,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

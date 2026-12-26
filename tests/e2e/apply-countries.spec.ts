@@ -845,6 +845,46 @@ const senegaleseProfile = lusophoneProfile(
   'XOF',
   9000000,
 );
+/** The région is kept by its French name, so an English list shows whether it is found there. */
+const cameroonianProfile = lusophoneProfile(
+  { firstName: 'Brenda', lastName: 'Tabi' },
+  '+237 6 71 23 45 67',
+  {
+    street: 'Commercial Avenue',
+    area: 'Nkwen',
+    city: 'Bamenda',
+    region: 'Nord-Ouest',
+    country: 'CM',
+  },
+  'XAF',
+  6000000,
+);
+const francophoneCameroonianProfile = lusophoneProfile(
+  { firstName: 'Serge', lastName: 'Mbarga' },
+  '+237 6 99 12 34 56',
+  {
+    street: 'Rue Njo-Njo',
+    area: 'Bonapriso',
+    city: 'Douala',
+    region: 'Littoral',
+    country: 'CM',
+  },
+  'XAF',
+  6000000,
+);
+const gaboneseProfile = lusophoneProfile(
+  { firstName: 'Paul', lastName: 'Ndong' },
+  '+241 77 28 01 50',
+  {
+    street: 'Boulevard Triomphal',
+    area: 'Louis',
+    city: 'Libreville',
+    region: 'Estuaire',
+    country: 'GA',
+  },
+  'XAF',
+  7200000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -1292,6 +1332,17 @@ const venezuela = {
 };
 const ivoryCoast = { profile: ivorianProfile, job: jobIn('Acme Ivoire', 'Abidjan'), code: 'ci' };
 const senegal = { profile: senegaleseProfile, job: jobIn('Acme Sénégal', 'Dakar'), code: 'sn' };
+const cameroon = {
+  profile: cameroonianProfile,
+  job: jobIn('Acme Cameroon', 'Bamenda'),
+  code: 'cm',
+};
+const francophoneCameroon = {
+  profile: francophoneCameroonianProfile,
+  job: jobIn('Acme Cameroun', 'Douala'),
+  code: 'cmfr',
+};
+const gabon = { profile: gaboneseProfile, job: jobIn('Acme Gabon', 'Libreville'), code: 'ga' };
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -4213,6 +4264,145 @@ test.describe('Senegal', () => {
       rtlProbe: 'Confrérie',
     });
     expect(site.state.forms.sn.telephone?.replace(/\D/g, '')).toContain('771234567');
+  });
+});
+
+test.describe('Cameroon', () => {
+  test('fills an English form with the quarter and the region by its English name, asks the division and the pay now, and leaves the ID, NIU, CNPS and origin', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: cameroon,
+      shows: ['Brenda', 'Tabi', 'Commercial Avenue', 'Nkwen', 'Bamenda', 'North West', '6000000'],
+      yourself: [
+        'Maiden name',
+        'National ID card number',
+        'NIU (Unique Identifier Number)',
+        'CNPS number',
+        'Date of birth',
+        'Marital status',
+        'Region of origin',
+        'Tribe',
+      ],
+      form: {
+        surname: 'Tabi',
+        firstName: 'Brenda',
+        email: 'brenda.tabi@example.com',
+        address: 'Commercial Avenue',
+        quarter: 'Nkwen',
+        town: 'Bamenda',
+        region: 'North West',
+        expected: '6000000',
+        subdivision: '',
+        division: '',
+        current: '',
+        maiden: '',
+        nid: '',
+        niu: '',
+        cnps: '',
+        dob: '',
+        marital: '',
+        origin: '',
+        tribe: '',
+      },
+      note: GERMAN_NOTE('Cameroon'),
+      rtlProbe: 'Region of origin',
+    });
+    expect(site.state.forms.cm.phone?.replace(/\D/g, '')).toContain('671234567');
+  });
+
+  test('fills a French form for a job posted in English, and leaves the village and région d’origine', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: francophoneCameroon,
+      shows: ['Serge', 'Mbarga', 'Rue Njo-Njo', 'Bonapriso', 'Douala', 'Littoral', '6000000'],
+      yourself: [
+        "N° de la Carte Nationale d'Identité",
+        'NIU',
+        'Matricule CNPS',
+        'Date de naissance (Date of birth)',
+        'Lieu de naissance (Place of birth)',
+        'Situation matrimoniale',
+        "Région d'origine",
+        'Village',
+      ],
+      form: {
+        noms: 'Mbarga',
+        prenoms: 'Serge',
+        email: 'serge.mbarga@example.com',
+        adresse: 'Rue Njo-Njo',
+        quartier: 'Bonapriso',
+        ville: 'Douala',
+        departement: '',
+        region: 'Littoral',
+        pretentions: '6000000',
+        cni: '',
+        niu: '',
+        cnps: '',
+        dob: '',
+        lieu: '',
+        matrimoniale: '',
+        origine: '',
+        village: '',
+      },
+      note: GERMAN_NOTE('Cameroon'),
+      rtlProbe: 'Matricule CNPS',
+    });
+    expect(site.state.forms.cmfr.telephone?.replace(/\D/g, '')).toContain('699123456');
+  });
+});
+
+test.describe('Gabon', () => {
+  test('fills the quartier, ville and province, asks the commune and département, and leaves the NIP, CNSS, CNAMGS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: gabon,
+      shows: ['Paul', 'Ndong', 'Boulevard Triomphal', 'Louis', 'Libreville', 'Estuaire', '7200000'],
+      yourself: [
+        'Nom de jeune fille',
+        'Numéro NIP',
+        'N° CNSS',
+        'N° CNAMGS',
+        'Date de naissance',
+        'Nationalité',
+        'Situation matrimoniale',
+        'Ethnie',
+        'Personne à contacter',
+      ],
+      form: {
+        nom: 'Ndong',
+        prenoms: 'Paul',
+        email: 'paul.ndong@example.com',
+        adresse: 'Boulevard Triomphal',
+        quartier: 'Louis',
+        ville: 'Libreville',
+        commune: '',
+        departement: '',
+        province: 'Estuaire',
+        actuel: '',
+        pretentions: '7200000',
+        jeuneFille: '',
+        nip: '',
+        cnss: '',
+        cnamgs: '',
+        dob: '',
+        nationalite: '',
+        matrimoniale: '',
+        ethnie: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Gabon'),
+      rtlProbe: 'N° CNAMGS',
+    });
+    expect(site.state.forms.ga.telephone?.replace(/\D/g, '')).toContain('77280150');
   });
 });
 

@@ -39,6 +39,7 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
+import { FRENCH_MONTHLY, FRENCH_NOW_OR_BEFORE, FRENCH_YEARLY } from './french';
 import {
   asksComuna,
   asksUnkeptPart,
@@ -336,10 +337,11 @@ function lookUp(
     asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
   switch (key) {
     case 'firstName':
-      // "Nombres" and "Nombre(s)" ask for every given name.
+      // "Nombres", "Nombre(s)" and "Prénoms" ask for every given name.
       return text(
         nameIn(
-          language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)
+          (language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)) ||
+            (language === 'fr' && /(?:^|\s)pr[ée]noms(?:\s|$)/u.test(label))
             ? givenNames(person?.data)
             : person?.data.firstName,
         ),
@@ -380,8 +382,12 @@ function lookUp(
       return text(
         nameIn(
           orderedName(
-            // "Nombre y apellidos", "Apellidos y nombres": the middle name is one of the given ones.
-            parts && language === 'es' ? givenNames(person?.data) : first,
+            // "Nombre y apellidos", "Nom et prénoms": the middle name is one of the given ones.
+            parts &&
+              (language === 'es' ||
+                (language === 'fr' && /(?:^|\s)pr[ée]noms(?:\s|$)/u.test(label)))
+              ? givenNames(person?.data)
+              : first,
             last,
             parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
             language,
@@ -548,7 +554,7 @@ const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
     'historial',
     'ganas',
   ],
-  fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
+  fr: FRENCH_NOW_OR_BEFORE,
   de: [
     'aktuell',
     'aktuelles',
@@ -621,20 +627,26 @@ export function asksPayNow(label: string, language: FormLanguage): boolean {
   return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
 }
 
-/** Spanish words for the period of a pay field: monthly, as most of Latin America pays, or yearly. */
-const MONTHLY = ['mensual', 'mensuales', 'al mes', 'por mes'];
-const YEARLY = ['anual', 'anuales', 'al año', 'por año'];
+/** Words for the period of a pay field, monthly or yearly, in the languages whose countries use both. */
+const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonly string[]>>> = {
+  es: {
+    month: ['mensual', 'mensuales', 'al mes', 'por mes'],
+    year: ['anual', 'anuales', 'al año', 'por año'],
+  },
+  fr: { month: FRENCH_MONTHLY, year: FRENCH_YEARLY },
+};
 
-/** Whether the pay in Your details is for the period a Spanish pay field names, if it names one. */
+/** Whether the pay in Your details is for the period a pay field names, if it names one. */
 function payPeriodFits(
   label: string,
   language: FormLanguage,
   { salaryAmount, salaryPeriod }: PersonalData<'availability'>,
 ): boolean {
-  if (language !== 'es') return true;
+  const periods = PAY_PERIODS[language];
+  if (!periods) return true;
   const asks = (words: readonly string[]) => words.some((word) => holds(label, word));
   const period = salaryAmount === null ? 'hour' : salaryPeriod;
-  return !(asks(MONTHLY) && period !== 'month') && !(asks(YEARLY) && period !== 'year');
+  return !(asks(periods.month) && period !== 'month') && !(asks(periods.year) && period !== 'year');
 }
 
 /** How demographic options are worded, in the order to check them: declining first. */
@@ -968,7 +980,7 @@ function bareNameKey(
  * - One surname of two ("Primer apellido", "Apellido materno", or "Apellido" beside "Segundo
  *   apellido"). Your details keep the family name whole and Alex never guesses where to split it: a
  *   family name of one word is the first surname, anything longer is asked, and the second always is.
- * - A bare "Número" that may be an ID document's (`documentNumber`), or is no text field.
+ * - A bare "Número" or "Numéro" that may be an ID document's (`documentNumber`), or is no text field.
  */
 function splitKey(
   key: FieldKey | null,
@@ -984,7 +996,7 @@ function splitKey(
     const last = ofKind(items, 'person')[0]?.data.lastName.trim() ?? '';
     return key === 'lastName' && one === 'first' && /^\p{L}+$/u.test(last) ? key : null;
   }
-  if (key === 'streetNumber' && /^(?:n[úu]mero|n o|no|nro|n[úu]m)$/u.test(label))
+  if (key === 'streetNumber' && /^(?:n[úu]mero|num[ée]ro|n o|no|n|nro|n[úu]m)$/u.test(label))
     return page?.documentNumber || field.type === 'checkbox' || field.type === 'radio' ? null : key;
   return key;
 }

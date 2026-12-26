@@ -20,6 +20,7 @@ import { DO_PACK } from './do';
 import { EC_PACK } from './ec';
 import { EG_PACK } from './eg';
 import { ES_PACK } from './es';
+import { FR_PACK } from './fr';
 import { GQ_PACK } from './gq';
 import { GT_PACK } from './gt';
 import { GW_PACK } from './gw';
@@ -31,6 +32,7 @@ import { KG_PACK } from './kg';
 import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
+import { MC_PACK } from './mc';
 import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
 import { NI_PACK } from './ni';
@@ -72,6 +74,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   EC: countryPackSchema.parse(EC_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ES: countryPackSchema.parse(ES_PACK),
+  FR: countryPackSchema.parse(FR_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
   GT: countryPackSchema.parse(GT_PACK),
   GW: countryPackSchema.parse(GW_PACK),
@@ -83,6 +86,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   KZ: countryPackSchema.parse(KZ_PACK),
   LI: countryPackSchema.parse(LI_PACK),
   LU: countryPackSchema.parse(LU_PACK),
+  MC: countryPackSchema.parse(MC_PACK),
   MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
   NI: countryPackSchema.parse(NI_PACK),

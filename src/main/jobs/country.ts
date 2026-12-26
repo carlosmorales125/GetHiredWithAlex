@@ -671,6 +671,8 @@ const CITIES: Record<CountryCode, string[]> = {
   // Bare "Hanover" is left out on purpose (Hanover, NH and PA). "Freiburg" is Germany's: a Swiss
   // site's own use of it for Fribourg is in SHARED_NAMES. Bare "Luxembourg" is the country.
   DE: [
+    // Munich in Italian.
+    'Monaco di Baviera',
     'Berlin',
     'Hamburg',
     'Bremen',
@@ -1239,6 +1241,155 @@ const CITIES: Record<CountryCode, string[]> = {
     'Intibuca',
     'Islas de la Bahia',
   ],
+  // France and Monaco. Left out, since other places have the names too: Brest (Belarus), "Orleans"
+  // without its accent (New Orleans), Valence, Vienne, Laval (Québec), Saint-Denis (La Réunion's
+  // too), Saint-Pierre, Moselle, Fontvieille (Monaco's quarter and a village of Provence). "Nice",
+  // "Tours" and "Pau" count only as the whole location (WHOLE_LOCATION_ONLY) or beside France or a
+  // place of it. The overseas departments are countries of their own in the address data.
+  FR: [
+    'Paris',
+    'Marseille',
+    'Lyon',
+    'Toulouse',
+    'Nice',
+    'Nantes',
+    'Montpellier',
+    'Strasbourg',
+    'Bordeaux',
+    'Lille',
+    'Rennes',
+    'Reims',
+    'Toulon',
+    'Saint-Étienne',
+    'Saint-Etienne',
+    'Le Havre',
+    'Grenoble',
+    'Dijon',
+    'Angers',
+    'Nîmes',
+    'Nimes',
+    'Villeurbanne',
+    'Clermont-Ferrand',
+    'Le Mans',
+    'Aix-en-Provence',
+    'Tours',
+    'Limoges',
+    'Amiens',
+    'Perpignan',
+    'Metz',
+    'Besançon',
+    'Besancon',
+    'Orléans',
+    'Rouen',
+    'Mulhouse',
+    'Caen',
+    'Nancy',
+    'Roubaix',
+    'Tourcoing',
+    'Avignon',
+    'Poitiers',
+    'Nanterre',
+    'Versailles',
+    'Courbevoie',
+    'La Défense',
+    'La Defense',
+    'Boulogne-Billancourt',
+    'Issy-les-Moulineaux',
+    'Levallois-Perret',
+    'Neuilly-sur-Seine',
+    'Puteaux',
+    'Créteil',
+    'Creteil',
+    'Montreuil',
+    'Montrouge',
+    'Rueil-Malmaison',
+    'Vélizy-Villacoublay',
+    'Évry-Courcouronnes',
+    'Roissy-en-France',
+    'Orly',
+    'Palaiseau',
+    'Sophia Antipolis',
+    'Antibes',
+    'Cannes',
+    'Grasse',
+    'Menton',
+    'Annecy',
+    'Chambéry',
+    'Chambery',
+    'Bayonne',
+    'Biarritz',
+    'Pau',
+    'La Rochelle',
+    'Niort',
+    'Quimper',
+    'Lorient',
+    'Vannes',
+    'Saint-Nazaire',
+    'Saint-Malo',
+    'Cholet',
+    'Troyes',
+    'Colmar',
+    'Belfort',
+    'Béziers',
+    'Beziers',
+    'Arles',
+    'Calais',
+    'Dunkerque',
+    'Ajaccio',
+    'Bastia',
+    'Bourges',
+    'Chartres',
+    'Beauvais',
+    'Compiègne',
+    'Blagnac',
+    'Tarbes',
+    'Albi',
+    'Île-de-France',
+    'Ile-de-France',
+    'Région parisienne',
+    'Auvergne-Rhône-Alpes',
+    'Auvergne-Rhone-Alpes',
+    "Provence-Alpes-Côte d'Azur",
+    'Provence-Alpes-Côte d’Azur',
+    'PACA',
+    'Occitanie',
+    'Nouvelle-Aquitaine',
+    'Hauts-de-France',
+    'Grand Est',
+    'Bretagne',
+    'Brittany',
+    'Normandie',
+    'Normandy',
+    'Pays de la Loire',
+    'Centre-Val de Loire',
+    'Bourgogne-Franche-Comté',
+    'Corse',
+    'Corsica',
+    'Hauts-de-Seine',
+    'Seine-Saint-Denis',
+    'Val-de-Marne',
+    "Val-d'Oise",
+    'Yvelines',
+    'Essonne',
+    'Seine-et-Marne',
+    'Haute-Garonne',
+    'Bouches-du-Rhône',
+    'Loire-Atlantique',
+    'Ille-et-Vilaine',
+    'Alpes-Maritimes',
+    'Bas-Rhin',
+    'Haut-Rhin',
+    'Gironde',
+    'Isère',
+    'Haute-Savoie',
+    'Finistère',
+    'Morbihan',
+    'Maine-et-Loire',
+    'Pas-de-Calais',
+    'Hérault',
+    'Seine-Maritime',
+  ],
+  MC: ['Monaco', 'Monaco-Ville', 'Monte-Carlo', 'Monte Carlo', 'Larvotto'],
   // Spain and Mexico. Names they share with each other or with other countries ("Valencia",
   // "Guadalajara", "León", "Mérida", "Córdoba") are AMBIGUOUS_PLACES; the site tells some apart
   // (SHARED_NAMES).
@@ -1828,7 +1979,7 @@ function fromTownAndRegion(location: string): CountryCode | null {
 }
 
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
-const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['NI', 'PA']);
+const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['NI', 'PA', 'MC']);
 
 /** "Panama City" with no other sign: Florida's as often as Panama's. "Panama City Beach" is Florida's. */
 const PANAMA_CITY = /(?<![\p{L}\p{N}])panama city(?: beach)?(?![\p{L}\p{N}])/giu;
@@ -1884,9 +2035,13 @@ const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
 /** South Africa's Eastern Cape and London's postcodes, whose "EC" isn't Ecuador's. */
 const NOT_ECUADOR = /(^| )(london|gqeberha|port elizabeth|mthatha|makhanda)( |$)/;
 
+/** Towns of the canton of Fribourg and of the province of Frosinone, whose code "FR" is France's too. */
+const FRIBOURG = /(^| )(fribourg|freiburg|bulle|morat|murten|villars sur glâne|romont)( |$)/;
+const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)( |$)/;
+
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa])(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|monaco)(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -1973,7 +2128,7 @@ const LUXEMBOURG_PROVINCE =
   /(?:\b(?:province|provincie)\b.*\bluxemb(?:ourg|urg)\b|\bluxemb(?:ourg|urg)\b.*\b(?:province|provincie)\b)/;
 
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
-const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira']);
+const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira', 'nice', 'tours', 'pau']);
 
 /**
  * Names several places share, which give no country on their own: they count only through their
@@ -2446,17 +2601,20 @@ const LONGER_NAME: Readonly<Record<string, ReadonlySet<string>>> = {
 
 /**
  * Words before a city's name that make it another place's: "El Salvador" and "San Salvador" aren't
- * Brazil's Salvador.
+ * Brazil's Salvador, nor "Grande-Bretagne" France's Bretagne.
  */
 const LONGER_BEFORE: Readonly<Record<string, ReadonlySet<string>>> = {
   salvador: new Set(['el', 'san']),
+  // Great Britain in French.
+  bretagne: new Set(['grande']),
 };
 
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
 function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
   const all = parts(location);
-  const lone = all.length === 1;
+  // "Nice (06)", "Tours - 37": the number of a French département is no other place.
+  const lone = all.filter(({ text }) => !/^\d{1,5}[AB]?$/.test(text)).length === 1;
   for (const { text } of all.toReversed()) {
     const part = text.replace(NAMED_AFTER, ' ');
     const words = normalize(part).split(' ');
@@ -2571,6 +2729,12 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     if (nowhere || before.some((text) => codeOf(text) === code || isPlaceOf(text, code)))
       return code;
     return fromRegion(before.join(', '));
+  }
+  // "Cassino (FR)", "Bulle, FR": Frosinone's code and the canton of Fribourg's too.
+  if (named.length > 1 && code === 'FR') {
+    const before = named.slice(0, -1).map(({ text }) => text);
+    if (before.some((text) => FRIBOURG.test(normalize(text)) || isPlaceOf(text, 'CH'))) return 'CH';
+    if (before.some((text) => FROSINONE.test(normalize(text)))) return null;
   }
   // "Mestre (VE)", "Venezia, VE - Hybrid": Venice's code too, so Venezuela only the same way.
   const located = named.filter(({ text }) => normalize(text).replace(WORK_MODE, ' ').trim() !== '');

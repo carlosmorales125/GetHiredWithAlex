@@ -1,5 +1,11 @@
 import { asciiDigits } from '@shared/digits';
 import type { FormLanguage } from '@shared/languages';
+import {
+  asksAnotherInFrench,
+  asksFrenchMobility,
+  asksOtherFrenchName,
+  namesFrenchThing,
+} from './french';
 
 /** The facts a form field can ask for that Your details answer directly. */
 export const FIELD_KEYS = [
@@ -207,6 +213,15 @@ const plainToo = (labels: Labels): Labels =>
     ]),
   ) as unknown as Labels;
 
+/** French labels without any of their accents too ("Prenom", "Societe actuelle", "Role"). */
+const unaccentedToo = (labels: Labels): Labels =>
+  Object.fromEntries(
+    Object.entries(labels).map(([key, list]) => [
+      key,
+      [...new Set([...list, ...list.map((one) => one.normalize('NFD').replace(/\p{M}/gu, ''))])],
+    ]),
+  ) as unknown as Labels;
+
 /**
  * Spanish, as forms in Spain and Latin America word it. Not here on purpose, because each means
  * different things, so it is asked or read by the job's country (`resolve.ts`): "Departamento" (a
@@ -385,27 +400,91 @@ const es: Labels = plainToo({
   veteran: ['veterano'],
 });
 
-const fr: Labels = {
-  firstName: ['prénom'],
-  lastName: ['nom de famille', 'nom'],
-  middleName: ['deuxième prénom', 'second prénom'],
+const fr: Labels = unaccentedToo({
+  firstName: ['prénom', 'prénoms'],
+  lastName: ['nom de famille', 'nom', 'noms'],
+  middleName: ['deuxième prénom', 'second prénom', 'autres prénoms'],
   fullName: ['nom complet', 'prénom et nom'],
-  preferredName: ["nom d'usage", 'prénom usuel'],
-  email: ['e-mail', 'courriel', 'adresse e-mail', 'adresse électronique', 'email'],
-  phone: ['téléphone', 'numéro de téléphone', 'portable', 'mobile'],
-  street: ['adresse', 'rue', 'adresse postale', 'rue et numéro', 'rue et n°', 'rue et no'],
+  // Not "nom d'usage", a family name that may differ from the one Your details keep (`french.ts`).
+  preferredName: ['prénom usuel'],
+  email: [
+    'e-mail',
+    'courriel',
+    'adresse e-mail',
+    'adresse électronique',
+    'email',
+    'adresse email',
+    'adresse mail',
+    'adresse courriel',
+    'adresse de messagerie',
+    'courrier électronique',
+  ],
+  phone: [
+    'téléphone',
+    'numéro de téléphone',
+    'portable',
+    'mobile',
+    'numéro de portable',
+    'numéro de mobile',
+    'téléphone portable',
+    'téléphone mobile',
+    'numéro de tél',
+    'n° de tél',
+    'tél portable',
+    'tél mobile',
+  ],
+  street: [
+    'adresse',
+    'rue',
+    'adresse postale',
+    'rue et numéro',
+    'rue et n°',
+    'rue et no',
+    'nom de la rue',
+    'nom de rue',
+    'nom de la voie',
+    'nom de voie',
+    'numéro et voie',
+    'n° et voie',
+    'numéro et nom de voie',
+    'numéro et nom de la voie',
+    'numéro et nom de rue',
+    'numéro et nom de la rue',
+    'n° et nom de la rue',
+    'n° et nom de rue',
+    'adresse ligne 1',
+    "ligne d'adresse 1",
+  ],
   // The house number apart from the street, as Swiss forms ask it ("Rue", "N°").
-  streetNumber: ['numéro de rue', 'numéro de maison'],
-  // A Belgian box number ("Rue de la Loi 16 bte 2", bpost), as its own field.
-  unit: ['numéro de boîte'],
+  streetNumber: [
+    'numéro de rue',
+    'numéro de maison',
+    'numéro de voie',
+    'numéro de la voie',
+    'n° de voie',
+    'n° de rue',
+  ],
+  // A Belgian box number ("Rue de la Loi 16 bte 2", bpost), as its own field, and the line for the
+  // flat, floor and building on French forms.
+  unit: [
+    'numéro de boîte',
+    "complément d'adresse",
+    'complément adresse',
+    "complément de l'adresse",
+    "numéro d'appartement",
+    "n° d'appartement",
+    'adresse ligne 2',
+    "ligne d'adresse 2",
+    'adresse 2',
+  ],
   // Swiss French: "Localité" is the town, "NPA" the postal code, "Canton" the region.
   city: ['ville', 'localité', 'commune'],
   area: ['quartier', 'lieu-dit', 'arrondissement'],
   region: ['région', 'province', 'état', 'département', 'canton'],
   postalCode: ['code postal', 'npa', 'npa localité'],
-  country: ['pays'],
+  country: ['pays', 'pays/région', 'pays / région', 'pays ou région'],
   linkedin: ['linkedin', 'profil linkedin'],
-  github: ['github'],
+  github: ['github', 'adresse github'],
   website: ['site web', 'site internet', 'portfolio'],
   currentCompany: ['entreprise actuelle', 'employeur actuel', 'société actuelle'],
   currentTitle: ['poste actuel', 'fonction actuelle'],
@@ -413,19 +492,44 @@ const fr: Labels = {
   school: ['établissement', 'école', 'université'],
   degree: ['diplôme'],
   fieldOfStudy: ["domaine d'études", 'spécialité', 'filière'],
-  authorized: ['autorisé à travailler', 'autorisation de travail', 'permis de travail'],
+  authorized: [
+    'autorisé à travailler',
+    'autorisée à travailler',
+    'autorisé e à travailler',
+    'autorisation de travail',
+    'permis de travail',
+  ],
   sponsorship: ['parrainage', 'sponsorisation', 'parrainage de visa'],
   atLeast18: ['18 ans', 'majeur'],
   relocate: ['déménager', 'relocalisation', 'mobilité géographique'],
-  startDate: ['date de début', 'date de disponibilité', 'disponibilité'],
+  startDate: [
+    'date de début',
+    'date de disponibilité',
+    'disponibilité',
+    'disponible à partir de',
+    'disponible à partir du',
+    'disponible à compter du',
+  ],
   noticePeriod: ['préavis', 'délai de préavis', 'période de préavis'],
-  salary: ['salaire', 'prétentions salariales', 'rémunération'],
-  heardAbout: ['comment avez-vous connu', 'comment avez-vous entendu parler'],
+  salary: [
+    'salaire',
+    'prétentions salariales',
+    'prétention salariale',
+    'rémunération',
+    'prétentions financières',
+  ],
+  heardAbout: [
+    'comment avez-vous connu',
+    'comment avez-vous entendu parler',
+    'comment nous avez-vous connu',
+    'comment nous avez-vous connus',
+    'comment avez-vous découvert',
+  ],
   gender: ['genre', 'sexe'],
   ethnicity: ['origine ethnique', 'race'],
   disability: ['handicap', 'situation de handicap'],
   veteran: ['ancien combattant', 'vétéran'],
-};
+});
 
 const de: Labels = {
   firstName: ['vorname'],
@@ -1432,7 +1536,17 @@ const WHOLE_LABELS: Partial<Record<FormLanguage, Partial<Record<FieldKey, readon
   de: { streetNumber: ['nr'] },
   // "N°", "No" or "Numéro" alone beside "Rue" is the house number; "Boîte" (bte) alone is a
   // Belgian box number (bpost), while "Boîte postale" is a PO box.
-  fr: { streetNumber: ['n°', 'no', 'nº', 'numéro', 'numero'], unit: ['boîte', 'bte'] },
+  // "Tél." and "Mail" alone: "tel" is also "such", and "mail" the message. "Voie" is the street, and
+  // "voie professionnelle" isn't.
+  fr: {
+    streetNumber: ['n°', 'no', 'nº', 'numéro', 'numero'],
+    unit: ['boîte', 'bte', 'appartement', 'appt', 'appartement / étage'],
+    street: ['voie', 'libellé de la voie'],
+    phone: ['tél', 'tel', 'n° tél', 'n° tel'],
+    email: ['mail', 'votre mail', 'mél', 'mel'],
+    postalCode: ['cp'],
+    salary: ['prétentions', 'pretentions'],
+  },
   // "Nr." or "Nummer" alone beside "Straat" is the house number; "Bus" alone is the box number.
   nl: { streetNumber: ['nr', 'nummer', 'huisnr'], unit: ['bus'] },
   // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
@@ -2766,7 +2880,7 @@ export const MODEL_KEYS = [...OWN_KEYS].filter(
 /** Whether a label asks for a thing's name, such as "Building Name": never the person's. */
 export function namesThing(label: string): boolean {
   const text = normalizeLabel(label);
-  return THING_NAME.test(text) || SPANISH_THING_NAME.test(text);
+  return THING_NAME.test(text) || SPANISH_THING_NAME.test(text) || namesFrenchThing(text);
 }
 
 /** A Spanish word pattern, whole words, with or without accents. */
@@ -2872,6 +2986,11 @@ export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey
   const key = nameKeyOrOther(label, language);
   const text = normalizeLabel(label);
   if (key && asksAnother(key, text, language)) return null;
+  if (key && language === 'fr') {
+    if (NAME_KEYS.has(key) && asksOtherFrenchName(text)) return null;
+    if (asksAnotherInFrench(key, text)) return null;
+  }
+  if (key === 'phone' && language === 'en' && asksFrenchMobility(text)) return null;
   // "Nombre de usuario" isn't the person's name. Only here: for the guards it stays a name.
   if (key && NAME_KEYS.has(key) && SPANISH_THING_NAME.test(text)) return null;
   // "Company name", "Reference email", "Spouse's phone": never the person's own.

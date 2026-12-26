@@ -106,6 +106,28 @@ const PARAGUAY_ASKED = [
 ];
 
 /**
+ * What French and Monegasque forms ask of an address and a phone that Your details don't keep there:
+ * - the département, région, arrondissement, quarter and lieu-dit ("Ville ou région" too; "Pays/Région"
+ *   is the country), which no French address holds;
+ * - the CEDEX and the PO box, for business mail;
+ * - the kind of street, the phone's country code, and the building, staircase or floor alone, kept together in the complement;
+ * - several parts in one field ("Code postal et ville", "Adresse (rue, code postal, ville)");
+ * - a landline or work phone, unless a mobile will do too.
+ */
+const FRANCE_ASKED = [
+  /^(?!.*(?<![\p{L}\p{N}])pays(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:d[ée]partements?|r[ée]gions?|provinces?|[ée]tat|cantons?)(?![\p{L}\p{N}])/u,
+  /^(?!.*compl[ée]ment).*(?<![\p{L}\p{N}])(?:arrondissement|quartier|lieu-dit|lieu dit)(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}])(?:cedex|bo[îi]te postale|bp)(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}])(?:type|nature) (?:de |de la )?(?:voie|rue)(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}])indicatif(?![\p{L}\p{N}])/u,
+  /^(?:num[ée]ro (?:de |du |d')?|n (?:de |du |d')?)?(?:b[âa]timent|b[âa]t|immeuble|r[ée]sidence|escalier|esc|[ée]tage|porte|entr[ée]e)$/u,
+  /(?<![\p{L}\p{N}])(?:code postal|cp).*(?<![\p{L}\p{N}])(?:ville|commune)(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}])(?:ville|commune).*(?<![\p{L}\p{N}])(?:code postal|cp)(?![\p{L}\p{N}])/u,
+  /^(?!.*(?:portable|mobile|personnel|principal)).*(?<![\p{L}\p{N}])(?:t[ée]l[ée]phone|t[ée]l|num[ée]ro).*(?<![\p{L}\p{N}])(?:fixe|professionnel|pro|bureau|domicile|secondaire|autre|second|2)(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}])(?:autre|second|deuxi[èe]me) (?:num[ée]ro|t[ée]l[ée]phone|portable|mobile)(?![\p{L}\p{N}])/u,
+];
+
+/**
  * What a country's forms ask that Your details don't keep: asked, never filled with another part, and
  * never placed by a model.
  * - Ecuador: the cantón and the parroquia (parts of the province and of the cantón; "Ciudad / Cantón"
@@ -121,7 +143,9 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
     /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
     CONVENCIONAL,
   ],
+  FR: FRANCE_ASKED,
   HN: [RURAL_ASKED.HN!],
+  MC: FRANCE_ASKED,
   NI: [
     /(?<![\p{L}\p{N}])(?:distritos?|districts?)(?![\p{L}\p{N}])/u,
     /(?<![\p{L}\p{N}])(?:municipio.*departamento|departamento.*municipio)(?![\p{L}\p{N}])/u,

@@ -46,6 +46,8 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'MY',
   'ZA',
   'LU',
+  // UPU: "1 AVENUE DE L HERMITAGE".
+  'MC',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

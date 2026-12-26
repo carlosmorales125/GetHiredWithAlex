@@ -1205,7 +1205,7 @@ const VE_CEDULA_SPACED = /(?:^|[,;|(])\s*[VE] \d{1,2}\.\d{3}\.\d{3}\s*(?=$|[,;|)
 /** Without dots it is also the number of an invoice, a licence or a part. */
 const VE_CEDULA_PLAIN = /(?<![\p{L}\p{N}]|\p{L}-)[VE]\.?\s?-\s?\d{7,8}(?![\p{L}\p{N}]|[.-]\d)/gu;
 const NOT_A_CEDULA =
-  /(?:invoice|credential|credencial|cert|grant|p\/n|placa|plate|award|factura|bill|order|orden|pedido|licen[cs]e|licencia|licen[çc]a|certificat\p{L}*|part|parte|pieza|model|modelo|serial|serie|ticket|visa|patent|patente|case|caso|ref|referencia|reference|project|proyecto|contract|contrato|policy|p[óo]liza|tracking|item|sku)[^\p{L}\d]{0,4}(?:n[úu]mero|number|nro|n\.?[º°o]?|id|code)?[^\p{L}\d]{0,4}$/iu;
+  /(?<![\p{L}\p{N}])(?:invoice|credential|credencial|cert|grant|p\/n|placa|plate|award|factura|bill|order|orden|pedido|licen[cs]e|licencia|licen[çc]a|certificat\p{L}*|part|parte|pieza|model|modelo|serial|serie|ticket|visa|patent|patente|case|caso|ref|referencia|reference|project|proyecto|contract|contrato|policy|p[óo]liza|tracking|item|sku)[^\p{L}\d|]{0,4}(?:n[úu]mero|number|nro|n\.?[º°o]?|id|code)?[^\p{L}\d|]{0,4}$/iu;
 const holdsVenezuelanCedula = (value: string) =>
   VE_CEDULA.test(value) ||
   VE_CEDULA_SPACED.test(value) ||
@@ -1236,7 +1236,7 @@ const HN_DNI =
   /(?<![\p{L}\p{N}+]|\d[ .-])(?:0[1-9]|1[0-8])\d{2}-(?:19|20)\d{2}-\d{5}(?![\p{L}\p{N}]|[ .-]\d)/gu;
 /** Courts, ethics boards and tenders number their files the same way. */
 const CASE_NUMBER =
-  /(?:expediente|exp|causa|caso|case|irb|protocolo?|proyecto|project|grant|award|iso|resoluci[óo]n|acuerdo|contrato|contract|licitaci[óo]n|factura|invoice|docket|file|ref|oficio)(?: \p{L}{4,12})?[^\p{L}\d]{0,4}(?:n[úu]mero|number|nro|n\.?[º°o]?)?[^\p{L}\d]{0,4}$/iu;
+  /(?<![\p{L}\p{N}])(?:expediente|exp|causa|caso|case|irb|protocolo?|proyecto|project|grant|award|iso|resoluci[óo]n|acuerdo|contrato|contract|licitaci[óo]n|factura|invoice|docket|file|ref|oficio)(?: \p{L}{4,12})?[^\p{L}\d|]{0,4}(?:n[úu]mero|number|nro|n\.?[º°o]?)?[^\p{L}\d|]{0,4}$/iu;
 const holdsHonduranDni = (value: string) =>
   [...value.matchAll(HN_DNI)].some(
     ({ index }) => !CASE_NUMBER.test(value.slice(Math.max(0, index - 40), index)),
@@ -1266,21 +1266,27 @@ const holdsNicaraguanId = (value: string) =>
  * itself with three digits or more at the end. Not one that ends in a year.
  */
 const PA_LETTERS =
-  /(?<![\p{L}\p{N}]|\p{N}[.-])(?:(?:1[0-3]|[1-9])-?)?(?:PE|N|E|NT|PI|AV)-\d{1,4}-(?!(?:19|20)\d{2}(?!\d))\d{2,6}(?![\p{L}\p{N}]|[.-]\d)/u;
+  /(?<![\p{L}\p{N}]|\p{N}[.-])(?:(?:1[0-3]|[1-9])-?)?(?:PE|N|E|NT|PI|AV)-\d{1,4}-(?!(?:19|20)\d{2}(?!\d))\d{2,6}(?![\p{L}\p{N}]|[.-]\d)/gu;
 const PA_NAME =
   /(?<![\p{L}\p{N}])(?:c[ée]d(?:ula|\.)?|c\.?\s?i\.?\s?p\.?|r\.?u\.?c\.?|d\.?v\.?|n\.?i?\.?t\.?|c\.\s?i\.|(?<!&)ID(?=[: ])|documento|identidad|identificaci[óo]n|licencia de conducir)(?![\p{L}\p{N}])/iu;
 /** Where "N-32-650" is a house in Quito. */
 const STREET = /(?<!\p{L})(?:av|avda|avenida|calle|quito|pasaje|sector)(?!\p{L})/iu;
 const holdsPanamanianId = (value: string) => {
-  const found = PA_LETTERS.exec(value)?.[0];
-  if (found === undefined || (found.startsWith('N-') && STREET.test(value))) return false;
-  return (
-    PA_NAME.test(value) ||
-    // By itself between commas or in a cell, as in a resume's header.
-    (/\d{3}$/.test(found) &&
-      !found.startsWith('N-') &&
-      value.split(/[,;|]/).some((part) => part.trim() === found))
-  );
+  const named = PA_NAME.test(value);
+  return [...value.matchAll(PA_LETTERS)].some(({ 0: found, index }) => {
+    const before = value.slice(Math.max(0, index - 40), index);
+    // Its own name, or its street, is in the same cell or between the same commas.
+    const own = before.slice(Math.max(...[...',;|'].map((sign) => before.lastIndexOf(sign))) + 1);
+    if (PA_NAME.test(own)) return true;
+    if (found.startsWith('N-') && STREET.test(value)) return false;
+    return (
+      named ||
+      // By itself between commas or in a cell, as in a resume's header.
+      (/\d{3}$/.test(found) &&
+        !found.startsWith('N-') &&
+        value.split(/[,;|]/).some((part) => part.trim() === found))
+    );
+  });
 };
 
 function idReader(line: string): (id: IdName, place: NamePlace) => boolean {

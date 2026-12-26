@@ -435,3 +435,17 @@ ISO 1702-2015-00001
 ## pa-catch
 Céd: E-8-102017
 Ced E-8-102017
+
+## hn-catch
+El Paraiso | 0801-1990-12345
+El Paraiso Honduras 0801-1990-12345
+Expediente | 0801-1990-12345
+
+## ve-catch
+Acosta Escobert V-16852195
+Referencia | V-16852195
+
+## pa-catch
+Calle 50 | Cédula N-19-473
+Calle N-32-650 | Cédula PE-5-687
+Calle 50, Cédula N-19-473

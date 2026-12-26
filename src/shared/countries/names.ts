@@ -153,3 +153,15 @@ export function countryCodeOf(text: string): CountryCode | null {
   if (Object.hasOwn(SHORT_FORMS, key)) return SHORT_FORMS[key] ?? null;
   return allNames().get(key) ?? null;
 }
+
+/** The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. */
+export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
+  'BF',
+  'CD',
+  'CG',
+  'CI',
+  'CM',
+  'GA',
+  'ML',
+  'SN',
+]);

@@ -1,7 +1,7 @@
 import { formLanguageOf, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { ADDRESS_COUNTRIES, addressLayout, CANADIAN_PROVINCES } from '@shared/countries/address';
 import { COUNTRY_PACKS } from '@shared/countries';
-import { countryCodeOf } from '@shared/countries/names';
+import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import type { CountryCode } from '@shared/countries/schema';
 import { LANGUAGE_COUNTRIES } from '@shared/countries/targets';
 
@@ -3179,10 +3179,14 @@ const withoutCommunes = (location: string): string =>
  * Congo" is a street.
  */
 const saysCongo = (location: string): boolean =>
-  parts(location).some(({ text }) => {
-    const part = normalize(text);
-    return /(?:^|(?<! (?:du|del|do|de|van|of|the)) )congo$/u.test(part) && codeOf(part) === null;
-  });
+  // The country comes last: "Mbanza Congo, Angola", "Calle Congo, Madrid" and "Congo, Paraíba" name others.
+  parts(location)
+    .filter(({ text }) => normalize(text).replace(WORK_MODE, ' ').trim() !== '')
+    .slice(-1)
+    .some(({ text }) => {
+      const part = normalize(text);
+      return /(?:^|(?<! (?:du|del|do|de|van|of|the)) )congo$/u.test(part) && codeOf(part) === null;
+    });
 
 /**
  * A country found for a location, unless the location speaks against it: it says "Congo" and the place
@@ -3218,7 +3222,20 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
         .map((location) => placeOf({ location, url: '', formLanguage: '', home: null }))
         .filter((code) => code !== null),
     );
-    if (codes.size > 1 && !codes.has('US')) return null;
+    // "Atlanta, GA / Libreville": the code is Georgia's.
+    if (codes.size > 1 && (!codes.has('US') || codes.has('GA'))) return null;
+  }
+  // "Kinshasa and Brazzaville", "Libreville, Gabon or Douala".
+  const joined = input.location.split(/ (?:and|or|et|ou|&) /i);
+  if (joined.length > 1) {
+    const codes = joined.map((location) =>
+      placeOf({ location, url: '', formLanguage: '', home: null }),
+    );
+    if (
+      new Set(codes).size > 1 &&
+      codes.every((code) => code !== null && FRENCH_SPEAKING_AFRICA.has(code))
+    )
+      return null;
   }
   // Only a US state after a comma ("Odessa, TX", "Odessa, Texas") overrides: the US town.
   if (DISPUTED.test(text)) return fromStateCode(input.location) ?? fromStateName(input.location);

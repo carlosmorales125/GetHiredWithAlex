@@ -16,7 +16,7 @@ import {
 } from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
-import { countryCodeOf } from '@shared/countries/names';
+import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { namedPlaces } from './named-countries';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
@@ -249,9 +249,12 @@ function authorizationFor(
   written: string,
 ) {
   const all = ofKind(items, 'authorization');
-  if (jobCountry === 'CA' || jobCountry === 'HT') {
-    const { countries, elsewhere } = namedPlaces(written);
-    if (elsewhere || countries.size > 1) return undefined;
+  if (jobCountry === 'CA' || jobCountry === 'HT' || FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '')) {
+    const read = namedPlaces(written);
+    // "Congo" alone is the job's own country where the job is in one of the two.
+    const own = read.eitherCongo && CONGOS.has(jobCountry!);
+    const countries = own ? new Set([...read.countries, jobCountry!]) : read.countries;
+    if ((own ? read.besidesCongo : read.elsewhere) || countries.size > 1) return undefined;
     const [wanted = jobCountry] = countries;
     const there = all.filter(({ data }) => countryCodeOf(data.country) === wanted);
     if (there.length > 0) return there.length === 1 ? there[0] : undefined;
@@ -614,10 +617,16 @@ function lookUp(
       if (asksPayNow(label, language)) return null;
       // "Salario mensual" from a yearly amount would be twelve times off: asked.
       if (availability && !payPeriodFits(label, language, availability.data)) return null;
+      if (
+        availability &&
+        FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
+        !anyPayPeriodFits(written, availability.data)
+      )
+        return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
       if (
-        CONGOS.has(profile.jobCountry ?? '') &&
+        FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
         asksOtherCurrency(written, availability?.data.salaryCurrency ?? '')
       )
         return null;
@@ -767,6 +776,23 @@ function payPeriodFits(
   const asks = (words: readonly string[]) => words.some((word) => holds(label, word));
   const period = salaryAmount === null ? 'hour' : salaryPeriod;
   return !(asks(periods.month) && period !== 'month') && !(asks(periods.year) && period !== 'year');
+}
+
+/**
+ * The same on forms in French-speaking Africa, in French or English whatever language the page is
+ * read in: pay there is most often per month, and "journalier" is per day.
+ */
+function anyPayPeriodFits(
+  written: string,
+  { salaryAmount, salaryPeriod }: PersonalData<'availability'>,
+): boolean {
+  const asked = [
+    ['month', /mensuel|par mois|\/ ?mois|monthly|(?:per|a|\/) ?month/iu],
+    ['year', /annuel|par an(?!\p{L})|\/ ?an(?!\p{L})|annual|yearly|(?:per|a|\/) ?(?:year|annum)/iu],
+    ['day', /journalier|par jour|\/ ?jour|daily|(?:per|a|\/) ?day(?!\p{L})/iu],
+  ] as const;
+  const saved = salaryAmount === null ? 'hour' : salaryPeriod;
+  return asked.every(([period, words]) => !words.test(written) || period === saved);
 }
 
 /** How demographic options are worded, in the order to check them: declining first. */

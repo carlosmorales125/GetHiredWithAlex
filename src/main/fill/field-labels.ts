@@ -2414,6 +2414,8 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   "recruiter's",
   'recommender',
   'contact person',
+  'guarantor',
+  "guarantor's",
   // Spanish
   'empresa',
   'compañía',
@@ -2999,8 +3001,11 @@ export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey
   return key && OWN_KEYS.has(key) && namesOtherParty(text) ? null : key;
 }
 
-/** "Maiden name", "Name at birth": a name Your details don't keep. */
-const OTHER_ENGLISH_NAME = /(?<!\p{L})(?:maiden|married name|birth name|name at birth)(?!\p{L})/u;
+/**
+ * "Maiden name", "Your birth name", "Name at birth": a name Your details don't keep. Not "Full name
+ * (including maiden name)", which asks for the person's own.
+ */
+const OTHER_ENGLISH_NAME = /^(?:[^ ]+ )?(?:maiden|married name|birth name|name at birth)(?!\p{L})/u;
 
 /**
  * Whether a label asks for a detail of someone to reach in an emergency: a word for an emergency,

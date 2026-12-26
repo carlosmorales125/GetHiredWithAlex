@@ -10,6 +10,8 @@ export interface NamedPlaces {
   elsewhere: boolean;
   /** It says "Congo" and not which one, the Democratic Republic or the Republic (`elsewhere` too). */
   eitherCongo: boolean;
+  /** Whether it names a place Alex can't read as one country besides "Congo". */
+  besidesCongo: boolean;
   /** The question without its place ("are you entitled to work"), when nothing is `elsewhere`. */
   plain: string;
 }
@@ -24,6 +26,10 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'etats unis': 'US',
   'royaume uni': 'GB',
   haiti: 'HT',
+  zaire: 'CD',
+  zaïre: 'CD',
+  kinshasa: 'CD',
+  brazzaville: 'CG',
 };
 /** "Congo" with nothing that says which of the two, in the languages forms are read in. */
 const CONGO = /^(?:congo|kongo|конго|الكونغو|कांगो|刚果)$/u;
@@ -34,7 +40,7 @@ const LONGEST_NAME = 6;
 const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');
 const ELSEWHERE = word(
   'eu|e u|ue|u e|eea|eee|europe|european|europ[ée]enne?|schengen|(?:north|south|latin|central) america|' +
-    'am[ée]rique|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
+    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|zone franc|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
     '(?:any|an)?other|autres?|any country|tout pays',
 );
 /** "The US", never the pronoun in "tell us". In capitals ("in the US") it is found in the raw label. */
@@ -85,16 +91,15 @@ export function namedPlaces(label: string): NamedPlaces {
     at += taken || 1;
   }
   const eitherCongo = out.some((one) => CONGO.test(one));
-  const plain = out
-    .join(' ')
-    .replace(IN_NAMED, '')
-    .replace(IN_GENERAL, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const plainOf = (all: readonly string[]) =>
+    all.join(' ').replace(IN_NAMED, '').replace(IN_GENERAL, '').replace(/\s+/g, ' ').trim();
+  const plain = plainOf(out);
+  const besides = plainOf(out.map((one) => (CONGO.test(one) ? '§' : one)));
   return {
     countries,
     elsewhere: eitherCongo || ELSEWHERE.test(text) || WORK_IN.test(plain),
     eitherCongo,
+    besidesCongo: ELSEWHERE.test(text) || WORK_IN.test(besides),
     plain,
   };
 }

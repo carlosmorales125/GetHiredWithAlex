@@ -36,14 +36,14 @@ export const asksOtherFrenchName = (text: string): boolean =>
   OTHER_NAME.test(text) || namesFrenchThing(text);
 
 const OF_ANOTHER =
-  '(?:du|de la|de votre|de ton) (?:personne|parrain|marraine|recruteu(?:r|se)|r[ée]f[ée]rente?|r[ée]f[ée]rence|manage(?:r|use)|responsable|coll[èe]gue|sup[ée]rieure?|tut(?:eur|rice))';
+  "(?:du|de la|de votre|de ton|d'une?|de l') ?(?:personne|garante?|caution|parrain|marraine|recruteu(?:r|se)|r[ée]f[ée]rente?|r[ée]f[ée]rence|manage(?:r|use)|responsable|coll[èe]gue|sup[ée]rieure?|tut(?:eur|rice))";
 const OF_JOB =
   "natale?s?|souhait[ée]e?s?|d[ée]sir[ée]e?s?|pr[ée]f[ée]r[ée]e?s?|recherch[ée]e?s?|(?:du|de) (?:poste|travail|stage|mission)|de l'(?:emploi|entreprise|employeur|offre)";
 
 /** What a label holding a field's word asks for instead, which is asked. */
 const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   // "Adresse IP", "Adresse du site"; "Adresse de votre e-mail" has no label of its own.
-  street: words('ip|mac|url|web|site|e-mails?|emails?|mails?|courriels?|github'),
+  street: words('ip|mac|url|web|site|e-mails?|emails?|mails?|courriels?|github|' + OF_ANOTHER),
   // "Êtes-vous mobile ?", "Avez-vous un ordinateur portable ?", "Développement mobile", and the
   // country's code or kind of phone.
   phone: words(
@@ -69,6 +69,8 @@ const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   region: words(
     "natale?s?|souhait[ée]e?s?|[ée]tat (?:d'|(?:de|du|des) (?!r[ée]sidence)|actuel)[^ ]*|en province|en r[ée]gion|r[ée]gion parisienne",
   ),
+  // "Date d'établissement de la CNIB": when a document was issued.
+  school: words("(?:date|lieu|pays) d'[ée]tablissement"),
   degree: words(
     "(?:date|ann[ée]e|lieu|pays|mention|copie|num[ée]ro) (?:d'|de |du |des |de votre )?(?:obtention|dipl[ôo]mes?)|copie",
   ),

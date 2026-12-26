@@ -92,6 +92,47 @@ export const FRENCH_AFRICAN_ID_FIELDS: CountryPack['idFields'] = [
       en: ['IBAN', 'Bank account', 'Bank details', 'Account number', 'Mobile money account'],
     },
   },
+  {
+    // The operators' names as a whole label ask for the account; on a resume they are employers.
+    id: 'mobile-money-account',
+    formOnly: true,
+    labels: {
+      fr: [
+        'Numéro MoMo',
+        'Compte MoMo',
+        'Compte MTN MoMo',
+        'Compte Moov Money',
+        'Numéro Moov Money',
+        'Compte Wave',
+        'Numéro Wave',
+        'Compte M-Pesa',
+        'Numéro M-Pesa',
+      ],
+      en: ['MoMo number', 'MoMo account', 'M-Pesa number', 'Mobile money number'],
+    },
+    exact: {
+      fr: [
+        'Orange Money',
+        'Airtel Money',
+        'Moov Money',
+        'MTN MoMo',
+        'MTN Mobile Money',
+        'Mobile Money',
+        'M-Pesa',
+        'MoMo',
+      ],
+      en: [
+        'Orange Money',
+        'Airtel Money',
+        'Moov Money',
+        'MTN MoMo',
+        'MTN Mobile Money',
+        'Mobile Money',
+        'M-Pesa',
+        'MoMo',
+      ],
+    },
+  },
 ];
 
 /**

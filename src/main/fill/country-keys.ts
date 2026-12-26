@@ -1,4 +1,5 @@
 import type { CountryCode } from '@shared/countries';
+import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { CONGOS, namesPostNom } from './congo';
 import { normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
@@ -211,7 +212,7 @@ const CAMEROON_ASKED = [
 const GABON_ASKED = [
   ...FRENCH_AFRICA_ASKED,
   CANTON_ASKED,
-  /^(?!.*(?<!\p{L})provinces?(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  /^(?!.*(?<!\p{L})(?:provinces?|pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
   french('domicile permanent'),
 ];
 
@@ -390,18 +391,6 @@ export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): b
   );
 }
 
-/** The French-speaking African countries whose forms are read by `frenchAfricaKey`. */
-export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
-  'BF',
-  'CD',
-  'CG',
-  'CI',
-  'CM',
-  'GA',
-  'ML',
-  'SN',
-]);
-
 const OTHER_PLACE = french(
   "(?:ville|quartier|r[ée]gion|pays) (?:souhait[ée]e?|d'affectation|du poste|de travail|de d[ée]livrance)",
 );
@@ -456,24 +445,25 @@ function frenchAfricaKey(key: FieldKey | null, text: string): FieldKey | null {
 
 /** A label's words for each part of an address, in French and English. */
 const PLACE_WORDS: Partial<Record<FieldKey, RegExp>> = {
-  street: french('adresses?|address|rue|street'),
+  street: french('adresses?|address|rue|street|avenue|voie|house'),
   area: french('quartiers?|quarters?|neighbou?rhood'),
-  city: french('villes?|towns?|cit(?:y|ies)|communes?'),
-  region: french('r[ée]gions?|provinces?'),
+  city: french('villes?|towns?|cit(?:y|ies)|communes?|localit[ée]s?'),
+  region: french('r[ée]gions?|states?|provinces?|d[ée]partements?'),
   country: french('pays|country'),
 };
 /** Words that leave it the place where the person lives now. */
 const HOME_WORDS = new RegExp(
   french(
-    "r[ée]sidence|r[ée]sidentielle|residential|domicile|habitation|home|o[ùu]|where|you|vous|habitez|r[ée]sidez|vivez|live|reside|living|actuel(?:le)?s?|current|present|compl[èe]te|complete|full|exacte|exact|personnel(?:le)?|personal|g[ée]ographique|physique|physical|votre|your|nom|name|num[ée]ro|number|line|ligne|1|n|et|and|ou|or|de|du|des|la|le|the|of|d'(?:habitation)?|l'",
+    "obligatoire|requise?|required|mandatory|facultati(?:f|ve)|optionnel(?:le)?|optional|quel(?:le)?s?|est|dans|what|which|is|in|do|principale?|main|r[ée]sidence|r[ée]sidentielle|residential|domicile|habitation|territoires?|home|o[ùu]|where|you|vous|habitez|r[ée]sidez|vivez|live|reside|living|actuel(?:le)?s?|current|present|compl[èe]te|complete|full|exacte|exact|personnel(?:le)?|personal|g[ée]ographique|physique|physical|votre|your|nom|name|num[ée]ro|number|line|ligne|1|n|et|and|ou|or|de|du|des|la|le|the|of|d'(?:habitation)?|l'",
   ).source,
   'gu',
 );
 
 const HOME = french('home');
+const PAYS_REGION = /^(?:pays|country) ?(?:\/|ou|or) ?(?:r[ée]gion)$/u;
 
 /**
- * Whether a label of a form in Ivory Coast, Senegal, Cameroon or Gabon asks for one part of where the person lives and
+ * Whether a label of a form in French-speaking Africa asks for one part of where the person lives and
  * nothing else. "Région natale", "Originaire de (région)", "Province souhaitée", "Town of work" and
  * "Adresse du garant" hold the word but ask for another place, and "Ville et quartier" for two
  * parts: any word not known to mean the home makes it no such label, so it is asked.
@@ -483,6 +473,8 @@ function asksHomePlace(key: FieldKey, text: string): boolean {
   // "Home town", "Home region": where the family comes from as often as where one lives.
   if (key !== 'street' && HOME.test(text)) return false;
   const named = Object.values(PLACE_WORDS).filter((words) => words.test(text));
+  // "Pays/Région" is a list of countries.
+  if (key === 'country' && PAYS_REGION.test(text)) return true;
   if (named.length !== 1) return false;
   const rest = text
     .replace(new RegExp(named[0]!.source, 'gu'), ' ')
@@ -491,7 +483,16 @@ function asksHomePlace(key: FieldKey, text: string): boolean {
   return rest === '';
 }
 /** The countries whose place fields are read so. */
-const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set(['CI', 'CM', 'GA', 'SN']);
+const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
+  'BF',
+  'CD',
+  'CG',
+  'CI',
+  'CM',
+  'GA',
+  'ML',
+  'SN',
+]);
 
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */
 export const namesDistrito = (label: string): boolean =>

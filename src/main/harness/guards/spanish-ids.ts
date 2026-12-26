@@ -1051,7 +1051,8 @@ const PHONE_SPANS = letOffs(
   '(?<![\\p{L}\\p{N}])\\+\\(?\\d(?:[ ()./-]{0,3}\\d){9,12}(?!\\d)',
   `${PHONE_WORD}[\\s:.#]*\\(?(?:[6-9](?:[ ().-]{0,2}\\d){8}|[2-9](?:[ ().-]{0,2}\\d){9})(?!\\d)`,
 );
-const FRENCH_SPANS = [...letOffs(FRENCH_PHONE), new RegExp(`(?=(?<found>${FRENCH_COUNT}))`, 'gu')];
+const FRENCH_PHONE_SPANS = letOffs(FRENCH_PHONE);
+const FRENCH_COUNT_SPANS = [new RegExp(`(?=(?<found>${FRENCH_COUNT}))`, 'gu')];
 /** Digits of an email address or a link, and a count of things. */
 const TEXT_SPANS = letOffs(
   EMAIL.source,
@@ -1320,7 +1321,8 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
   };
   const dates = spansOf(DATE_SPANS);
   const phones = spansOf(PHONE_SPANS);
-  const french = spansOf(FRENCH_SPANS);
+  const frenchPhones = spansOf(FRENCH_PHONE_SPANS);
+  const frenchCounts = spansOf(FRENCH_COUNT_SPANS);
   const texts = spansOf(TEXT_SPANS);
   const money = spansOf(MONEY_SPANS);
   const places = new Map<IdName, [number, number][]>();
@@ -1336,6 +1338,10 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
     }
     return found.some(([start, stop]) => stop >= from - 200 && start <= end + 200);
   };
+  /** Right after the name, with at most a colon between: "CNI 677 12 34 56" is a card, "CNI, 677 12 34 56" a phone. */
+  const isRightAfter = (id: IdName, start: number) =>
+    isNamedNear(id, start, start) &&
+    places.get(id)!.some(([, stop]) => stop < start && /^ ?:? ?$/.test(line.slice(stop, start)));
   return (id, place) =>
     numbers.some(({ digits, code, short, whole, lone, from, start, end }) => {
       if (short !== id.short) return false;
@@ -1344,7 +1350,8 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
       if (
         id.strict &&
         !code &&
-        (isIn(french) ||
+        ((isIn(frenchPhones) && !(place === 'line' && isRightAfter(id, start))) ||
+          isIn(frenchCounts) ||
           isIn(money) ||
           (place !== 'line' && (isIn(phones) || namesOtherNumber(line.slice(0, start)))))
       )

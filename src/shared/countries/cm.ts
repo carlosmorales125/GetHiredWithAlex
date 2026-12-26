@@ -60,6 +60,13 @@ const CAMEROONIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     labels: { en: ['Certificate of non-conviction', 'Non-conviction certificate'] },
   },
   {
+    // As "Service militaire" on forms in French.
+    id: 'military-service',
+    onlyOn: 'country',
+    formOnly: true,
+    labels: { en: ['Military service'] },
+  },
+  {
     // Tells the group too: the data protection bill named the linguistic origin. An application
     // form of an office in Yaoundé asks it. The languages a person works in are asked.
     id: 'mother-tongue',

@@ -67,10 +67,14 @@ export const CD_PACK: CountryPack = {
           "N° carte d'électeur",
           "Numéro d'électeur",
           "N° d'électeur",
+          'N° électeur',
+          'Numéro électeur',
+          'N° carte électeur',
+          'Numéro de carte électeur',
         ],
-        en: ['Voter card number', 'Voter ID number'],
+        en: ['Voter card number', 'Voter ID number', "Voter's card number"],
       },
-      exact: { fr: ["Carte d'électeur"], en: ['Voter card'] },
+      exact: { fr: ["Carte d'électeur", 'Carte électeur'], en: ['Voter card', "Voter's card"] },
     },
     {
       id: 'nin',
@@ -132,9 +136,13 @@ export const CD_PACK: CountryPack = {
       formOnly: true,
       onlyOn: 'country-or-unknown',
       labels: {},
-      exact: { fr: ['CNSS', 'INSS', 'INPP', 'ONEM'], en: ['CNSS', 'INSS', 'INPP', 'ONEM'] },
+      exact: {
+        fr: ['CNSS', 'INSS', 'INPP', 'ONEM', 'NN', 'N° national', 'Numéro national'],
+        en: ['CNSS', 'INSS', 'INPP', 'ONEM', 'NN', 'National number'],
+      },
     },
     {
+      // On forms only: "N° impôt 2042" is a tax form.
       id: 'nif',
       labels: {
         fr: [...numberOf('NIF'), 'Numéro impôt', "Numéro d'impôt", 'N° impôt', "N° d'impôt"],

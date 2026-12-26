@@ -48,8 +48,13 @@ export function congoOption(country: CountryCode, options: readonly string[]): s
 
 /** Money as forms there write it: prices and pay are in dollars or in the country's own francs. */
 const CURRENCIES: readonly (readonly [words: RegExp, codes: readonly string[]])[] = [
-  [/(?<![\p{L}\p{N}])(?:fc|cdf|francs? congolais)(?![\p{L}\p{N}])/u, ['CDF']],
-  [/(?<![\p{L}\p{N}])(?:f ?cfa|xaf|cfa)(?![\p{L}\p{N}])/u, ['XAF', 'XOF']],
+  [
+    /(?<![\p{L}\p{N}])(?:f\.? ?c\.?|cdf|francs? congolais|congolese francs?)(?![\p{L}\p{N}])/u,
+    ['CDF'],
+  ],
+  [/(?<![\p{L}\p{N}])(?:f\.? ?c\.? ?f\.? ?a\.?|xaf|xof|cfa)(?![\p{L}\p{N}])/u, ['XAF', 'XOF']],
+  // Francs of one country or the other.
+  [/(?<![\p{L}\p{N}])francs?(?! ?(?:cfa|congolais))(?![\p{L}\p{N}])/u, ['CDF', 'XAF', 'XOF']],
   [/\$|(?<![\p{L}\p{N}])(?:usd|dollars?)(?![\p{L}\p{N}])/u, ['USD']],
   [/€|(?<![\p{L}\p{N}])(?:eur|euros?)(?![\p{L}\p{N}])/u, ['EUR']],
 ];

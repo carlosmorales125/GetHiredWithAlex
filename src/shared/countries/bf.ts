@@ -75,13 +75,10 @@ export const BF_PACK: CountryPack = {
       },
       exact: {
         fr: [
-          'CNIB',
-          'CIB-AES',
           "Carte d'identité burkinabè",
           "Carte nationale d'identité burkinabè",
           "Carte d'identité biométrique",
         ],
-        en: ['CNIB'],
       },
     },
     {
@@ -106,14 +103,23 @@ export const BF_PACK: CountryPack = {
     },
     {
       // Bare, only on Burkinabè forms: "CNSS, 2019-2021" on a resume is a job, and a "unique
-      // identifier" elsewhere may be a user name.
+      // identifier" elsewhere may be a user name, the CNIB Canada's charity for blind people and an IFU a
+      // medical device's instructions for use.
       id: 'bare-names',
       onlyOn: 'country',
       formOnly: true,
       labels: {},
       exact: {
-        fr: ['CNSS', 'Identifiant unique', "Numéro d'identifiant unique", 'N° identifiant unique'],
-        en: ['CNSS', 'Unique identifier'],
+        fr: [
+          'CNSS',
+          'CNIB',
+          'CIB-AES',
+          'IFU',
+          'Identifiant unique',
+          "Numéro d'identifiant unique",
+          'N° identifiant unique',
+        ],
+        en: ['CNSS', 'CNIB', 'CIB-AES', 'IFU', 'Unique identifier'],
       },
     },
     {
@@ -122,7 +128,6 @@ export const BF_PACK: CountryPack = {
         fr: [...numberOf('IFU'), 'Identifiant financier unique'],
         en: ['IFU number'],
       },
-      exact: { fr: ['IFU'], en: ['IFU'] },
     },
   ],
   sensitiveQuestions: joinLabels(FRENCH_AFRICAN_QUESTIONS, BURKINABE_FORM_QUESTIONS),

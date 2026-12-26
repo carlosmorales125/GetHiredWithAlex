@@ -1,3 +1,4 @@
+import { isPrivateTopic, namesConvictions } from '../personal/private-topics';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { FormLanguage } from '@shared/languages';
 import {
@@ -88,7 +89,7 @@ const TARGET_GROUP =
 /** What asks about the person, so that the label is no longer only of others. */
 const OF_SELF = new RegExp(
   "(?<!\\p{L})(?:(?:are|were) you|you(?:'re| are| belong| identify| consider| have an?(?! (?:experience|background)))|yourself|whether you|identif|member of|as an?(?!\\p{L})|i(?:'m| am)|" +
-    '[êe]tes[- ]vous|vous [êe]tes|je suis|(?:identifiez|consid[ée]rez|appartenez)|en tant que|besoin|membres? d|' +
+    '(?:faites|fais|faire|fait)[- ](?:vous )?partie|part of|appartenance|[- ]vous(?!\\p{L})|[êe]tes[- ]vous|vous [êe]tes|je suis|(?:identifiez|consid[ée]rez|appartenez|appartiens)|en tant que|besoin|membres? d|' +
     'numbers?|num[ée]ros?|accounts?|comptes?|' +
     `(?:your|votre|vos) (?!(?:\\p{L}+ )?(?:${WORK_NOUNS})(?!\\p{L})))`,
   'iu',
@@ -114,26 +115,6 @@ const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
 
 /** The entries on convictions of the countries whose forms leave them to the person. */
 const RECORD_IDS = new Set(['record-of-offences', 'police-record']);
-/**
- * Convictions and arrests, in the languages of Alex's forms (written by hand, not checked by native
- * speakers). Convictions as beliefs ("your convictions") don't count.
- */
-const CONVICTIONS = new RegExp(
-  '(?<!\\p{L})(?:' +
-    [
-      'convicted|(?:criminal|felony|prior|previous|past|any) convictions?|convictions? for|criminal (?:offen[cs]es?|records?|charges?|history|background)|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)',
-      'condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|d[ée]clar[ée]e?(?:\\(e\\))? coupables?|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
-      'condenad\\p{L}*|arrestad\\p{L}*|antecedentes|delitos?|detenid[oa]|detid[oa]',
-      'vorbestraft|vorstrafen?|verurteilt|verhaftet|straftat(?:en)?|veroordeeld|strafblad|gearresteerd',
-      'dihukum|dipidana|terpidana|kết án|tiền án|bị bắt',
-      'судим\\p{L}*|осужд\\p{L}*|арестов\\p{L}*',
-    ].join('|') +
-    ')(?!\\p{L})|(?:إ|ا)دان|(?:أ|ا)دين|(?:إ|ا)عتقال|سوابق|سزا یافتہ|گرفتار|दोषी|गिरफ्तार|आपराधिक|अटक झाली|দোষী|গ্রেপ্তার|దోషి|అరెస్ట|有罪|前科|逮捕|犯罪|定罪|刑事|被捕',
-  'iu',
-);
-
-/** Whether a text asks about or tells of the person's convictions or arrests. */
-export const namesConvictions = (text: string): boolean => CONVICTIONS.test(text.normalize('NFC'));
 
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
@@ -452,7 +433,7 @@ export function isSensitiveLabel(
 export const isNeverDrafted = (question: string): boolean =>
   isSensitiveLabel(question, undefined, 'draft') ||
   asksPermitStatus(question) ||
-  namesConvictions(question);
+  isPrivateTopic(question);
 
 let familyWords: { name: string[]; family: string[] } | null = null;
 

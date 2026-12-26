@@ -7,11 +7,11 @@ import {
   isFormOfAddress,
   isNeverDrafted,
   isSensitiveLabel,
-  namesConvictions,
   namesReservation,
 } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
+import { isPrivateTopic } from './private-topics';
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 const is = <K extends PersonalKind>(item: PersonalItem, kind: K): item is Of<K> =>
@@ -68,8 +68,8 @@ function detailOf(item: PersonalItem): string | null {
     if (
       knownField(question) ||
       isNeverDrafted(question) ||
-      // What the person was convicted of, told in answer to another question.
-      namesConvictions(answer) ||
+      // Told in answer to another question.
+      isPrivateTopic(answer) ||
       isNeverKept(question, answer) ||
       namesReservation(question, answer)
     )

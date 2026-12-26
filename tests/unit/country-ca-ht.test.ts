@@ -748,6 +748,17 @@ describe('what is kept, reused and drafted, whatever the form', () => {
     }
   });
 
+  it('reads a question to the person about a target group as theirs', () => {
+    for (const label of [
+      "Faites-vous partie d'un des groupes visés par le programme ?",
+      'Appartenance à un groupe visé par le programme',
+      'Appartenez-vous à un groupe désigné par le programme ?',
+    ]) {
+      expect(draftRefusal(label), label).toBe('forbidden');
+      expect(mayKeep(label, 'Oui'), label).toBe(false);
+    }
+  });
+
   it('still keeps and drafts what the same words mean elsewhere', () => {
     for (const label of [
       'Why do you want to work at Ancestry?',

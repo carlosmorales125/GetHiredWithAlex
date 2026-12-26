@@ -42,7 +42,7 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi lần nào cũng điền? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất, và cũng là những thông tin dễ bị điền sai nhất mà bạn không để ý:
 
-- **Số giấy tờ tùy thân và ngày sinh không bao giờ được lưu.** Alex chưa bao giờ lưu số giấy tờ tùy thân do nhà nước cấp hay ngày sinh, và điều đó không thay đổi với Ấn Độ. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex không bao giờ điền chúng thay bạn.
+- **Số giấy tờ tùy thân và ngày sinh không bao giờ được lưu.** Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp hay ngày sinh, và điều đó không thay đổi với Ấn Độ. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex không bao giờ điền chúng thay bạn.
 - **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi đang hỏi diện ưu tiên hoặc đẳng cấp, tôn giáo của bạn, hay tên cha mẹ, người giám hộ hoặc vợ/chồng, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn nháp câu trả lời.
 - **Câu trả lời về cơ hội việc làm bình đẳng của Hoa Kỳ chỉ dùng cho biểu mẫu Hoa Kỳ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự khai báo tự nguyện của Hoa Kỳ, Alex chỉ dùng chúng trên biểu mẫu cho những công việc mà Alex xác định là ở Hoa Kỳ: dựa vào địa điểm trong tin tuyển dụng, hoặc, khi tin tuyển dụng không nêu địa điểm, dựa vào trang web, ngôn ngữ của biểu mẫu hoặc quốc gia của chính bạn. Khi Alex không xác định được công việc ở đâu, Alex coi như công việc đó không ở Hoa Kỳ. Câu hỏi Giới tính trên biểu mẫu Ấn Độ luôn do bạn tự trả lời.
 

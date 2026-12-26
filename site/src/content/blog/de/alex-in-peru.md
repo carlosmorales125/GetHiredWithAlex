@@ -42,7 +42,7 @@ Das peruanische Recht ist hier auf Ihrer Seite. Die [Ley 26772](https://faolex.f
 
 Fragt ein Formular nach einem dieser Punkte, lässt Alex das Feld leer und führt es unter **„Füllen Sie diese Felder vor dem Absenden selbst aus“** auf, mit der Bezeichnung aus dem Formular. Diese Antworten tippen Sie selbst im Browserfenster ein.
 
-Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten hat Alex noch nie gespeichert. Die acht Ziffern eines DNI sehen aus wie viele andere Zahlen, deshalb erkennt Alex ihn an seiner Bezeichnung: „DNI 45678912“ wird nie gespeichert, während dieselben Ziffern allein wie jede andere Zahl aussehen. Der RUC einer Person, in dem der DNI steckt, wird auch ohne Bezeichnung an seiner Prüfziffer erkannt.
+Alex ist darauf ausgelegt, Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten nie zu speichern. Die acht Ziffern eines DNI sehen aus wie viele andere Zahlen, deshalb erkennt Alex ihn an seiner Bezeichnung: „DNI 45678912“ wird nie gespeichert, während dieselben Ziffern allein wie jede andere Zahl aussehen. Der RUC einer Person, in dem der DNI steckt, wird auch ohne Bezeichnung an seiner Prüfziffer erkannt.
 
 Die Angaben, die Alex speichert, bleiben auf Ihrem Computer, in einer verschlüsselten Datenbank, sofern Ihr System das unterstützt. KI-Modelle sehen Platzhalter statt Ihrer Kontaktdaten und Adresse. Die Seite [Datenschutz von Grund auf](/privacy-by-design) erklärt, wie das funktioniert.
 

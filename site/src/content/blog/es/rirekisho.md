@@ -46,7 +46,7 @@ Una línea que Alex no puede fechar, porque el currículum no da un año que se 
 El rirekisho tiene algunas casillas que Alex deja vacías a propósito, cada una con su etiqueta para que sepas dónde escribir:
 
 - **La foto.** La casilla conserva las instrucciones del ministerio: de 36 a 40 mm de alto y de 24 a 30 mm de ancho, del pecho hacia arriba. Añade tu foto en el archivo de Word o pega una impresa.
-- **Tu fecha de nacimiento y tu edad.** Alex nunca ha guardado fechas de nacimiento, así que la línea queda en blanco: 年 月 日生（満 歳）.
+- **Tu fecha de nacimiento y tu edad.** Creamos Alex para que no guarde nunca fechas de nacimiento, así que la línea queda en blanco: 年 月 日生（満 歳）.
 - **Género.** En el formulario del ministerio es opcional y puede dejarse en blanco. Alex lo deja vacío aunque alguna vez hayas guardado una respuesta a una pregunta de igualdad de oportunidades de EE. UU.; esas respuestas solo se usan en formularios de EE. UU.
 - **Otra dirección de contacto (連絡先),** que, según el formulario, solo se rellena si quieres que te contacten en un lugar distinto de tu dirección actual.
 - **Tus preferencias (本人希望記入欄),** como sueldo, puesto, horario o lugar de trabajo. Eso te toca escribirlo a ti, o dejarlo como mejor te parezca.

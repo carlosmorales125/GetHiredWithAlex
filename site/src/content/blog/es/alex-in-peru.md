@@ -42,7 +42,7 @@ Aquí la ley peruana está de tu lado. La [Ley 26772](https://faolex.fao.org/doc
 
 Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo añade a **«Rellena estos campos tú antes de enviar»**, con la etiqueta del propio formulario. Esas respuestas las escribes tú, en la ventana del navegador.
 
-Alex nunca ha guardado números de documentos oficiales, datos de pago ni fechas de nacimiento. Las ocho cifras de un DNI se parecen a muchos otros números, así que Alex lo reconoce por su nombre: «DNI 45678912» no se guarda nunca, mientras que las mismas cifras solas parecen un número cualquiera. El RUC de una persona, que contiene el DNI, se reconoce por sí solo gracias a su dígito de control.
+Creamos Alex para que no guarde nunca números de documentos oficiales, datos de pago ni fechas de nacimiento. Las ocho cifras de un DNI se parecen a muchos otros números, así que Alex lo reconoce por su nombre: «DNI 45678912» no se guarda nunca, mientras que las mismas cifras solas parecen un número cualquiera. El RUC de una persona, que contiene el DNI, se reconoce por sí solo gracias a su dígito de control.
 
 Los datos que Alex sí guarda se quedan en tu computadora, en una base de datos cifrada si tu sistema lo permite. Los modelos de IA ven marcadores en lugar de tus datos de contacto y tu dirección. La [página de privacidad por diseño](/privacy-by-design) explica cómo funciona.
 

@@ -46,7 +46,7 @@ Une ligne qu’Alex ne peut pas dater, parce que le CV ne donne aucune année li
 Le rirekisho comporte quelques cases qu’Alex laisse vides exprès, chacune toujours étiquetée pour que vous sachiez où écrire :
 
 - **La photo.** La case garde les consignes du ministère : 36 à 40 mm de haut et 24 à 30 mm de large, à partir de la poitrine. Ajoutez votre photo dans le fichier Word, ou collez-en une imprimée.
-- **Votre date de naissance et votre âge.** Alex n’a jamais conservé de dates de naissance, donc la ligne reste vide : 年 月 日生（満 歳）.
+- **Votre date de naissance et votre âge.** Nous avons conçu Alex pour ne jamais conserver de dates de naissance, donc la ligne reste vide : 年 月 日生（満 歳）.
 - **Le genre.** Sur le formulaire du ministère, il est facultatif et peut rester vide. Alex le laisse vide même si vous avez un jour enregistré une réponse à une question américaine sur l’égalité des chances ; ces réponses ne servent que sur des formulaires américains.
 - **Une autre adresse de contact (連絡先),** que le formulaire demande de remplir seulement si vous souhaitez qu’on vous contacte ailleurs qu’à votre adresse actuelle.
 - **Vos souhaits (本人希望記入欄),** comme le salaire, le poste, les horaires ou le lieu de travail. C’est à vous de les écrire, ou de laisser la case comme bon vous semble.

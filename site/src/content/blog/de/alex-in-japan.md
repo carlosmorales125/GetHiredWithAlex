@@ -42,7 +42,7 @@ Wenn ein Formular danach fragt, lässt Alex das Feld leer und führt es unter **
 
 Warum sie nicht einmal speichern und jedes Mal ausfüllen? Weil genau diese Angaben am wenigsten in falsche Hände geraten sollten und am leichtesten unbemerkt falsch eingetragen werden:
 
-- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Alex speichert keine amtlichen Ausweisnummern und keine Geburtsdaten und hat das nie getan; daran ändert sich für Japan nichts. Was Alex nie speichert, kann aus den Daten von Alex nicht abfließen, und Alex füllt diese Angaben nie für Sie aus.
+- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente und Geburtsdaten nie zu speichern; daran ändert sich für Japan nichts. Was Alex nie speichert, kann aus den Daten von Alex nicht abfließen, und Alex füllt diese Angaben nie für Sie aus.
 - **Antworten auf sensible Fragen werden ebenfalls nie gespeichert.** Wenn Alex erkennt, dass eine Frage nach Ihrem eingetragenen Stammsitz, Ihrer Familie, Ihrer Religion oder einer anderen dieser Angaben fragt, speichert Alex Ihre Antwort nie und lässt nie ein KI-Modell eine Antwort entwerfen.
 - **Antworten zur Chancengleichheit in den USA bleiben bei US-Formularen.** Wenn Sie Antworten auf die freiwilligen Fragen zur Selbstauskunft in den USA gespeichert haben, verwendet Alex sie nur in Formularen für Jobs, die Alex in den USA verortet. Die Frage 性別 (Geschlecht) in einem japanischen Formular beantworten immer Sie.
 

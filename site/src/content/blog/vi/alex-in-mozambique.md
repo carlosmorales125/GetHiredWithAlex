@@ -49,7 +49,7 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Tại sao không lưu lại rồi lần nào cũng tự điền? Vì đây là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ tùy thân, thông tin ngân hàng và ngày sinh không bao giờ được lưu.** Alex chưa bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh, và với Mozambique cũng vậy. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex cũng không bao giờ điền thay bạn những ô như vậy.
+- **Số giấy tờ tùy thân, thông tin ngân hàng và ngày sinh không bao giờ được lưu.** Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh, và với Mozambique cũng vậy. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex cũng không bao giờ điền thay bạn những ô như vậy.
 - **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về quốc tịch, tình trạng hôn nhân, tôn giáo hoặc điều tương tự, câu trả lời của bạn không bao giờ được lưu, và không mô hình AI nào được nhờ soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự khai tự nguyện của Mỹ, Alex chỉ dùng chúng trên biểu mẫu của những công việc ở Hoa Kỳ. Câu hỏi về giới tính hay nguồn gốc dân tộc trên biểu mẫu Mozambique luôn do bạn tự trả lời.
 

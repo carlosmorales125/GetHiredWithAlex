@@ -42,7 +42,7 @@ Dalam hal ini hukum Peru berpihak kepada Anda. [Undang-Undang 26772](https://fao
 
 Jika formulir menanyakan salah satu hal ini, Alex membiarkan kolomnya kosong dan memasukkannya ke daftar **“Isi sendiri kolom-kolom ini sebelum mengirim”**, dengan label asli dari formulir. Jawaban itu Anda ketik sendiri di jendela browser.
 
-Alex tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir, dari dulu sampai sekarang. Delapan angka DNI tampak seperti banyak nomor lain, jadi Alex mengenalinya dari namanya: “DNI 45678912” tidak pernah disimpan, sedangkan angka yang sama tanpa nama tampak seperti angka lainnya. RUC perorangan, yang memuat nomor DNI, dikenali tanpa perlu nama, dari digit pemeriksanya.
+Alex dirancang agar tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir. Delapan angka DNI tampak seperti banyak nomor lain, jadi Alex mengenalinya dari namanya: “DNI 45678912” tidak pernah disimpan, sedangkan angka yang sama tanpa nama tampak seperti angka lainnya. RUC perorangan, yang memuat nomor DNI, dikenali tanpa perlu nama, dari digit pemeriksanya.
 
 Data yang memang disimpan Alex tetap berada di komputer Anda, dalam basis data terenkripsi jika sistem Anda mendukungnya, dan model AI melihat penanda, bukan kontak dan alamat Anda. [Halaman privasi sejak rancangan](/privacy-by-design) menjelaskan cara kerjanya.
 

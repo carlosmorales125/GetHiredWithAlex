@@ -48,7 +48,7 @@ Alex doesn't answer these for you:
 
 We found little law to point to. The Labour Law (Lei n.º 4/2012) gives all workers, men and women, equal opportunity and treatment in access to employment, as [FAOLEX's summary](https://faolex.fao.org/en/documents/LEX-FAOC197403/law-on-labour-no-4-2012-tls-2012) reads it; we couldn't reach the law's own text, and we found no data protection law. So the list above rests on Alex's own rule for every country.
 
-When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the field's own label from the form, such as "N.º do BI" or "Cartão eleitoral". You type those answers yourself, in the browser window, before you click the send button. Alex has never kept government ID numbers, payment details or dates of birth, never saves answers to these sensitive questions, and never asks an AI model to draft one. US equal-opportunity answers stay on US forms.
+When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the field's own label from the form, such as "N.º do BI" or "Cartão eleitoral". You type those answers yourself, in the browser window, before you click the send button. Alex is built never to keep government ID numbers, payment details or dates of birth, never saves answers to these sensitive questions, and never asks an AI model to draft one. US equal-opportunity answers stay on US forms.
 
 The details Alex does keep stay on your computer, in an encrypted database where your system supports it, and AI models see placeholders instead of your contact details and address. The [privacy by design page](/privacy-by-design) explains how this works.
 

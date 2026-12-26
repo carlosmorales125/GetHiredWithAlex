@@ -50,7 +50,7 @@ Quando um formulário pergunta qualquer uma dessas coisas, o Alex deixa o campo 
 
 Por que não salvar uma vez e preencher sempre? Porque são exatamente os dados que você menos gostaria de ver vazados, e os mais fáceis de errar sem perceber:
 
-- **Números de documentos e datas de nascimento nunca são guardados.** O Alex nunca guardou números de documentos oficiais nem datas de nascimento, e isso não mudou para a China. O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca os preenche por você.
+- **Números de documentos e datas de nascimento nunca são guardados.** Criamos Alex para nunca guardar números de documentos oficiais nem datas de nascimento, e isso não mudou para a China. O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca os preenche por você.
 - **Respostas a perguntas sensíveis também nunca são guardadas.** Quando o Alex reconhece que uma pergunta pede sua etnia, sua filiação política, o lugar de origem da sua família ou outro desses dados, o Alex nunca guarda sua resposta nem pede a um modelo de IA que escreva uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se você salvou respostas às perguntas voluntárias de autoidentificação dos EUA, o Alex só as usa em formulários de vagas que localiza nos Estados Unidos. A pergunta sobre 民族 ou gênero de um formulário chinês é sempre você quem responde.
 

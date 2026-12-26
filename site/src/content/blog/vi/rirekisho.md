@@ -46,7 +46,7 @@ Một dòng mà Alex không thể ghi ngày, vì CV không có năm nào Alex đ
 Rirekisho có một vài ô Alex cố ý để trống, mỗi ô vẫn có nhãn để bạn biết chỗ cần viết:
 
 - **Ảnh.** Ô này giữ hướng dẫn của Bộ: cao 36 đến 40 mm, rộng 24 đến 30 mm, từ ngực trở lên. Hãy thêm ảnh của bạn trong tệp Word, hoặc dán một tấm ảnh đã in lên.
-- **Ngày sinh và tuổi của bạn.** Alex chưa bao giờ lưu ngày sinh, nên dòng này để trống: 年 月 日生（満 歳）.
+- **Ngày sinh và tuổi của bạn.** Alex được xây dựng để không bao giờ lưu ngày sinh, nên dòng này để trống: 年 月 日生（満 歳）.
 - **Giới tính.** Trên mẫu của Bộ, mục này là tùy chọn và có thể để trống. Alex để trống ngay cả khi bạn từng lưu câu trả lời cho một câu hỏi về cơ hội việc làm bình đẳng của Hoa Kỳ; những câu trả lời đó chỉ được dùng trên biểu mẫu Hoa Kỳ.
 - **Địa chỉ liên lạc khác (連絡先),** mà mẫu ghi là chỉ điền nếu bạn muốn được liên lạc ở nơi khác ngoài địa chỉ hiện tại.
 - **Nguyện vọng của bạn (本人希望記入欄),** chẳng hạn lương, vị trí, giờ làm hoặc nơi làm việc. Phần đó do bạn viết, hoặc để lại tùy bạn thấy phù hợp.

@@ -47,7 +47,7 @@ Wenn ein Formular etwas davon fragt, lässt Alex das Feld leer und führt es unt
 
 Warum sie nicht einfach einmal speichern und jedes Mal ausfüllen? Weil genau diese Angaben die sind, die Sie am wenigsten in fremden Händen sehen möchten, und die, bei denen sich am leichtesten unbemerkt ein Fehler einschleicht:
 
-- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Alex hat noch nie Ausweisnummern oder Geburtsdaten gespeichert, und daran ändert sich auch für Pakistan nichts. Was Alex nie speichert, kann aus den Daten von Alex nicht abfließen, und Alex füllt es auch nie für Sie aus.
+- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente und Geburtsdaten nie zu speichern, und daran ändert sich auch für Pakistan nichts. Was Alex nie speichert, kann aus den Daten von Alex nicht abfließen, und Alex füllt es auch nie für Sie aus.
 - **Antworten auf sensible Fragen werden ebenfalls nie gespeichert.** Wenn Alex eine Frage nach dem Namen Ihres Vaters, Ihrem Domicile, Ihrer Religion oder einer anderen dieser Angaben erkennt, speichert Alex Ihre Antwort nie und bittet nie ein KI-Modell, eine zu entwerfen.
 - **US-Antworten zur Chancengleichheit bleiben bei US-Formularen.** Wenn Sie Antworten auf die freiwilligen Selbstauskunftsfragen der USA gespeichert haben, verwendet Alex sie nur in Formularen für Jobs, die Alex in den Vereinigten Staaten verortet. Die Frage nach dem Geschlecht in einem pakistanischen Formular beantworten immer Sie selbst.
 

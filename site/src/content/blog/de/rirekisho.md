@@ -46,7 +46,7 @@ Eine Zeile, die Alex nicht datieren kann, weil der Lebenslauf kein lesbares Jahr
 Das Rirekisho hat einige Felder, die Alex absichtlich leer lässt, jedes weiterhin beschriftet, damit Sie wissen, wo Sie schreiben sollen:
 
 - **Das Foto.** Das Feld behält die Hinweise des Ministeriums: 36 bis 40 mm hoch und 24 bis 30 mm breit, ab der Brust aufwärts. Fügen Sie Ihr Foto in der Word-Datei ein oder kleben Sie ein ausgedrucktes auf.
-- **Ihr Geburtsdatum und Alter.** Alex hat nie Geburtsdaten gespeichert, daher bleibt die Zeile leer: 年 月 日生（満 歳）.
+- **Ihr Geburtsdatum und Alter.** Alex ist darauf ausgelegt, Geburtsdaten nie zu speichern, daher bleibt die Zeile leer: 年 月 日生（満 歳）.
 - **Geschlecht.** Auf dem Formular des Ministeriums ist die Angabe optional und darf leer bleiben. Alex lässt sie leer, selbst wenn Sie einmal eine Antwort auf eine US-Frage zur Chancengleichheit gespeichert haben; diese Antworten werden nur auf US-Formularen verwendet.
 - **Eine weitere Kontaktadresse (連絡先),** die laut Formular nur auszufüllen ist, wenn Sie anderswo als unter Ihrer aktuellen Adresse erreichbar sein möchten.
 - **Ihre Wünsche (本人希望記入欄),** etwa zu Gehalt, Position, Arbeitszeiten oder Arbeitsort. Das schreiben Sie selbst oder lassen es, wie Sie es für richtig halten.

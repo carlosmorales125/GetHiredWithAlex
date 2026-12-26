@@ -47,7 +47,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations que vous voudriez le moins voir fuiter, et celles où une erreur se glisse le plus facilement sans que vous le remarquiez :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Alex n’a jamais conservé de numéros d’identité officiels ni de dates de naissance, et cela ne change pas pour le Bangladesh. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
+- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles ni de dates de naissance, et cela ne change pas pour le Bangladesh. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
 - **Les réponses aux questions sensibles ne sont jamais conservées non plus.** Quand Alex reconnaît qu’une question demande le nom de votre père, votre district d’origine, votre religion ou une autre de ces informations, Alex n’enregistre jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions américaines d’auto-identification volontaire, Alex ne les utilise que sur les formulaires d’offres qu’Alex situe aux États-Unis. La question sur le genre d’un formulaire du Bangladesh, c’est toujours vous qui y répondez.
 

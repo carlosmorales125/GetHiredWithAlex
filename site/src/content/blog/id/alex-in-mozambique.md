@@ -49,7 +49,7 @@ Kalau formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencant
 
 Kenapa tidak disimpan supaya bisa diisi otomatis setiap kali? Sebab inilah data yang paling merugikan Anda bila bocor:
 
-- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex tidak pernah menyimpan nomor dokumen resmi, data pembayaran, atau tanggal lahir, dan Mozambik bukan pengecualian. Yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex juga tidak pernah mengisinya atas nama Anda.
+- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir, dan Mozambik bukan pengecualian. Yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex juga tidak pernah mengisinya atas nama Anda.
 - **Jawaban atas pertanyaan sensitif pun tidak pernah disimpan.** Bila Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang kewarganegaraan, estado civil, agama, atau hal sejenis, jawaban Anda tidak disimpan, dan tidak ada model AI yang diminta menyusun draf jawabannya.
 - **Jawaban kesetaraan kesempatan AS hanya untuk formulir AS.** Jawaban yang pernah Anda simpan untuk pertanyaan identifikasi diri sukarela AS hanya Alex pakai di formulir lowongan yang berada di Amerika Serikat. Pertanyaan formulir Mozambik tentang gender atau asal etnis Anda selalu menjadi bagian Anda untuk dijawab.
 

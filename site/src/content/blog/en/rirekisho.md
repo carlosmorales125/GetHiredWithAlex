@@ -43,7 +43,7 @@ A line Alex can't date, because the resume gives no year it can read, goes at th
 The rirekisho has a few boxes Alex leaves empty on purpose, each still labeled so you know where to write:
 
 - **The photo.** The box keeps the ministry's instructions: 36 to 40 mm tall and 24 to 30 mm wide, from the chest up. Add your photo in the Word file, or glue a printed one on.
-- **Your date of birth and age.** Alex has never kept dates of birth, so the line stays blank: 年 月 日生（満 歳）.
+- **Your date of birth and age.** Alex is built never to keep dates of birth, so the line stays blank: 年 月 日生（満 歳）.
 - **Gender.** On the ministry's form it is optional and may be left blank. Alex leaves it empty even if you once saved an answer to a US equal-opportunity question; those answers are only ever used on US forms.
 - **Another contact address (連絡先),** which the form says to fill in only if you want to be reached somewhere other than your current address.
 - **Your requests (本人希望記入欄),** such as pay, role, hours or place of work. That is yours to write, or to leave as you see fit.

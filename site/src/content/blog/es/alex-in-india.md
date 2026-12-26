@@ -42,7 +42,7 @@ Cuando un formulario pregunta cualquiera de estas cosas, Alex deja el campo vac�
 
 ¿Por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías ver filtrados, y los más fáciles de poner mal sin que te des cuenta:
 
-- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Alex nunca ha guardado números de identificación oficiales ni fechas de nacimiento, y eso no cambia con India. Lo que Alex nunca guarda no puede filtrarse desde los datos de Alex, y Alex nunca los rellena por ti.
+- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Creamos Alex para que no guarde nunca números de documentos oficiales ni fechas de nacimiento, y eso no cambia con India. Lo que Alex nunca guarda no puede filtrarse desde los datos de Alex, y Alex nunca los rellena por ti.
 - **Las respuestas a preguntas delicadas tampoco se guardan.** Cuando Alex reconoce que una pregunta pide tu categoría de reserva o casta, tu religión, o el nombre de tu padre, madre, tutor o cónyuge, nunca guarda tu respuesta y nunca pide a un modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de Estados Unidos se quedan en formularios de Estados Unidos.** Si guardaste respuestas a las preguntas voluntarias de autoidentificación de Estados Unidos, Alex las usa solo en formularios de empleos que sitúa en Estados Unidos: por la ubicación de la oferta o, cuando la oferta no indica un lugar, por el sitio, el idioma del formulario o tu propio país. Cuando Alex no puede saber dónde está un empleo, considera que no está en Estados Unidos. La pregunta de género de un formulario indio siempre la respondes tú.
 

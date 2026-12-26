@@ -46,7 +46,7 @@ Uma linha que o Alex não consegue datar, porque o currículo não traz um ano l
 O rirekisho tem alguns campos que o Alex deixa vazios de propósito, cada um ainda com o seu rótulo para você saber onde escrever:
 
 - **A foto.** O campo mantém as instruções do ministério: de 36 a 40 mm de altura e de 24 a 30 mm de largura, do peito para cima. Adicione a sua foto no arquivo do Word ou cole uma impressa.
-- **Sua data de nascimento e idade.** O Alex nunca guardou datas de nascimento, então a linha fica em branco: 年 月 日生（満 歳）.
+- **Sua data de nascimento e idade.** Criamos Alex para nunca guardar datas de nascimento, então a linha fica em branco: 年 月 日生（満 歳）.
 - **Gênero.** No formulário do ministério ele é opcional e pode ficar em branco. O Alex deixa esse campo vazio mesmo que você já tenha salvado uma resposta a uma pergunta de igualdade de oportunidades dos EUA; essas respostas só são usadas em formulários dos EUA.
 - **Outro endereço de contato (連絡先),** que, segundo o formulário, só deve ser preenchido se você quiser receber contato em outro lugar que não o seu endereço atual.
 - **Seus pedidos (本人希望記入欄),** como salário, cargo, horário ou local de trabalho. Isso é você quem escreve, ou deixa como achar melhor.

@@ -40,7 +40,7 @@ La loi colombienne traite beaucoup de ces données avec précaution. La [Ley 158
 
 Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et l’ajoute à la liste **« Remplissez ces champs vous-même avant d’envoyer »**, avec l’intitulé du formulaire lui-même. Vous saisissez ces réponses vous-même, dans la fenêtre du navigateur.
 
-Alex n’a jamais conservé de numéros de pièces officielles, de données de paiement ni de dates de naissance. Nous n’avons trouvé de source pour aucun chiffre de contrôle de la cédula, et ses dix chiffres ressemblent à un numéro de téléphone ; Alex la reconnaît donc à son nom : « CC 1.023.456.789 » n’est jamais conservé, tandis que les mêmes chiffres seuls ressemblent à n’importe quel autre numéro. Un NIT écrit avec son chiffre de contrôle après un tiret est reconnu sans son nom.
+Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles, de données de paiement ni de dates de naissance. Nous n’avons trouvé de source pour aucun chiffre de contrôle de la cédula, et ses dix chiffres ressemblent à un numéro de téléphone ; Alex la reconnaît donc à son nom : « CC 1.023.456.789 » n’est jamais conservé, tandis que les mêmes chiffres seuls ressemblent à n’importe quel autre numéro. Un NIT écrit avec son chiffre de contrôle après un tiret est reconnu sans son nom.
 
 Les informations qu’Alex conserve restent sur votre ordinateur, dans une base de données chiffrée quand votre système le permet. Les modèles d’IA voient des marqueurs à la place de vos coordonnées et de votre adresse. La [page Confidentialité dès la conception](/privacy-by-design) explique ce fonctionnement.
 

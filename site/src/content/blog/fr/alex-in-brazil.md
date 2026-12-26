@@ -46,7 +46,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations dont vous voudriez le moins qu’elles fuitent, et celles qu’il est le plus facile de mal remplir sans s’en apercevoir :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais enregistrés.** Alex n’a jamais conservé de numéros d’identité officiels ni de dates de naissance, et cela ne change pas pour le Brésil. Ce qu’Alex ne conserve jamais ne peut pas fuiter depuis les données d’Alex, et Alex ne le remplit jamais à votre place.
+- **Les numéros d’identité et les dates de naissance ne sont jamais enregistrés.** Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles ni de dates de naissance, et cela ne change pas pour le Brésil. Ce qu’Alex ne conserve jamais ne peut pas fuiter depuis les données d’Alex, et Alex ne le remplit jamais à votre place.
 - **Les réponses aux questions sensibles ne sont pas enregistrées non plus.** Quand Alex reconnaît une question qui porte sur votre cor/raça, votre nome social, le nom de votre mère ou un autre de ces sujets, Alex n’enregistre jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions américaines d’auto-identification volontaire, Alex ne les utilise que sur les formulaires d’offres qu’Alex situe aux États-Unis. La question cor/raça ou gênero d’un formulaire brésilien, c’est toujours à vous d’y répondre.
 

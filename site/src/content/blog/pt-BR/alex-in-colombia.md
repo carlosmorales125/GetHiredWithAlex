@@ -40,7 +40,7 @@ A lei colombiana trata muitos desses dados com cuidado. A [Ley 1581 de 2012](htt
 
 Quando um formulário pergunta qualquer um desses itens, Alex deixa o campo vazio e põe esse campo na lista **"Preencha estes campos por conta própria antes de enviar"**, com o rótulo do próprio formulário. Você digita essas respostas na janela do navegador.
 
-Alex nunca guardou números de documentos oficiais, dados de pagamento nem datas de nascimento. Não encontramos fonte de nenhum dígito verificador para a cédula, e os dez dígitos dela parecem um número de telefone, então Alex a reconhece pelo nome: "CC 1.023.456.789" nunca é guardado, enquanto os mesmos dígitos sozinhos parecem um número qualquer. Um NIT escrito com o dígito verificador depois de um hífen é reconhecido por si só.
+Criamos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Não encontramos fonte de nenhum dígito verificador para a cédula, e os dez dígitos dela parecem um número de telefone, então Alex a reconhece pelo nome: "CC 1.023.456.789" nunca é guardado, enquanto os mesmos dígitos sozinhos parecem um número qualquer. Um NIT escrito com o dígito verificador depois de um hífen é reconhecido por si só.
 
 Os dados que Alex guarda ficam no seu computador, em um banco de dados criptografado quando o sistema permite. Os modelos de IA veem marcadores no lugar dos seus contatos e do seu endereço. A [página de privacidade desde a concepção](/privacy-by-design) explica como isso funciona.
 

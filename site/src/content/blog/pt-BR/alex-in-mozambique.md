@@ -49,7 +49,7 @@ Quando um formulário pergunta qualquer um desses itens, Alex deixa o campo vazi
 
 Por que não salvar essas respostas e preenchê-las sempre? Porque são exatamente os dados que você menos gostaria de ver vazados:
 
-- **Números de documentos, dados bancários e datas de nascimento nunca são salvos.** Alex nunca guardou números de documentos oficiais, dados de pagamento nem datas de nascimento, e em Moçambique isso não muda. O que Alex nunca guarda não tem como vazar dos dados de Alex, e Alex também nunca preenche esses campos por você.
+- **Números de documentos, dados bancários e datas de nascimento nunca são salvos.** Criamos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento, e em Moçambique isso não muda. O que Alex nunca guarda não tem como vazar dos dados de Alex, e Alex também nunca preenche esses campos por você.
 - **Respostas a perguntas sensíveis também nunca são salvas.** Quando Alex reconhece que uma pergunta pede sua nacionalidade, seu estado civil, sua religião ou outro desses dados, a resposta não é salva, e nenhum modelo de IA é chamado para redigir uma.
 - **Respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se você salvou respostas às perguntas voluntárias de autoidentificação dos EUA, Alex só as usa em formulários de vagas localizadas nos Estados Unidos. Num formulário moçambicano, a pergunta sobre seu gênero ou sua origem étnica é sempre você quem responde.
 

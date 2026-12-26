@@ -42,7 +42,7 @@ Ici, la loi péruvienne est de votre côté. La [Ley 26772](https://faolex.fao.o
 
 Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et l’ajoute à la liste **« Remplissez ces champs vous-même avant d’envoyer »**, avec l’intitulé du formulaire lui-même. Vous saisissez ces réponses vous-même, dans la fenêtre du navigateur.
 
-Alex n’a jamais conservé de numéros de pièces officielles, de données de paiement ni de dates de naissance. Les huit chiffres d’un DNI ressemblent à beaucoup d’autres numéros ; Alex le reconnaît donc à son nom : « DNI 45678912 » n’est jamais conservé, tandis que les mêmes chiffres seuls ressemblent à n’importe quel autre numéro. Le RUC d’une personne, qui contient le DNI, est reconnu sans son nom, grâce à son chiffre de contrôle.
+Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles, de données de paiement ni de dates de naissance. Les huit chiffres d’un DNI ressemblent à beaucoup d’autres numéros ; Alex le reconnaît donc à son nom : « DNI 45678912 » n’est jamais conservé, tandis que les mêmes chiffres seuls ressemblent à n’importe quel autre numéro. Le RUC d’une personne, qui contient le DNI, est reconnu sans son nom, grâce à son chiffre de contrôle.
 
 Les informations qu’Alex conserve restent sur votre ordinateur, dans une base de données chiffrée quand votre système le permet. Les modèles d’IA voient des marqueurs à la place de vos coordonnées et de votre adresse. La [page Confidentialité dès la conception](/privacy-by-design) explique ce fonctionnement.
 

@@ -43,7 +43,7 @@ When a form asks any of these, Alex leaves the field empty and lists it under **
 
 Why not just save them once and fill them every time? Because they are exactly the details you would least want leaked, and the ones that are easiest to get wrong without you noticing:
 
-- **ID numbers and dates of birth are never stored.** Alex has never kept government ID numbers or dates of birth, and that hasn't changed for Bangladesh. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
+- **ID numbers and dates of birth are never stored.** Alex is built never to keep government ID numbers or dates of birth, and that hasn't changed for Bangladesh. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
 - **Answers to sensitive questions are never stored either.** When Alex recognizes a question as asking for your father's name, your home district, your religion or another of these, it never saves your answer and never asks an AI model to draft one.
 - **US equal-opportunity answers stay on US forms.** If you saved answers to US voluntary self-identification questions, Alex uses them only on forms for jobs it places in the United States. A Bangladeshi form's gender question is always yours to answer.
 

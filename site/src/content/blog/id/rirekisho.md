@@ -46,7 +46,7 @@ Baris yang tidak bisa Alex beri tanggal, karena CV tidak mencantumkan tahun yang
 Rirekisho punya beberapa kotak yang sengaja Alex biarkan kosong, masing-masing tetap berlabel agar Anda tahu di mana harus menulis:
 
 - **Foto.** Kotaknya tetap memuat petunjuk kementerian: tinggi 36 sampai 40 mm dan lebar 24 sampai 30 mm, dari dada ke atas. Tambahkan foto Anda di file Word, atau tempelkan foto cetak.
-- **Tanggal lahir dan usia Anda.** Alex tidak pernah menyimpan tanggal lahir, jadi baris ini tetap kosong: 年 月 日生（満 歳）.
+- **Tanggal lahir dan usia Anda.** Alex dirancang agar tidak pernah menyimpan tanggal lahir, jadi baris ini tetap kosong: 年 月 日生（満 歳）.
 - **Jenis kelamin.** Di formulir kementerian, kotak ini opsional dan boleh dibiarkan kosong. Alex membiarkannya kosong meskipun Anda pernah menyimpan jawaban untuk pertanyaan kesetaraan kesempatan kerja AS; jawaban itu hanya dipakai di formulir AS.
 - **Alamat kontak lain (連絡先),** yang menurut formulir hanya diisi jika Anda ingin dihubungi di tempat selain alamat Anda saat ini.
 - **Permintaan Anda (本人希望記入欄),** seperti gaji, posisi, jam kerja, atau tempat kerja. Bagian itu untuk Anda tulis, atau Anda biarkan sesuai pertimbangan Anda.

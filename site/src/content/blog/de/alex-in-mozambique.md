@@ -49,7 +49,7 @@ Stellt ein Formular eine dieser Fragen, lässt Alex das Feld leer und setzt es a
 
 Warum speichert Alex sie nicht und setzt sie jedes Mal ein? Weil Sie gerade diese Angaben am wenigsten in fremden Händen sehen wollen:
 
-- **Ausweisnummern, Bankdaten und Geburtsdaten werden nie gespeichert.** Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten hat Alex noch nie gespeichert, und auch für Mosambik bleibt es dabei. Was Alex nie speichert, kann aus den Daten von Alex nicht nach außen gelangen, und Alex trägt es auch nie für Sie ein.
+- **Ausweisnummern, Bankdaten und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten nie zu speichern, und auch für Mosambik bleibt es dabei. Was Alex nie speichert, kann aus den Daten von Alex nicht nach außen gelangen, und Alex trägt es auch nie für Sie ein.
 - **Antworten auf sensible Fragen speichert Alex ebenfalls nie.** Erkennt Alex, dass eine Frage nach Ihrer Staatsangehörigkeit, Ihrem Familienstand, Ihrer Religion oder einem anderen dieser Punkte fragt, wird Ihre Antwort nicht gespeichert, und kein KI-Modell soll einen Entwurf dafür schreiben.
 - **US-Antworten zur Chancengleichheit bleiben auf US-Formularen.** Gespeicherte Antworten auf die freiwilligen US-Fragen zur Selbstauskunft setzt Alex nur auf Formularen für Stellen in den USA ein. Fragt ein mosambikanisches Formular nach Ihrem Geschlecht oder Ihrer ethnischen Herkunft, antworten immer Sie.
 

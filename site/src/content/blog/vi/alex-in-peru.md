@@ -42,7 +42,7 @@ Bản phát hành này thay đổi điều đó. Alex điền những gì thông
 
 Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trống ô đó và đưa vào danh sách **«Hãy tự điền các mục này trước khi gửi»**, kèm nhãn gốc của ô trên biểu mẫu. Bạn tự gõ các câu trả lời này trong cửa sổ trình duyệt.
 
-Alex chưa bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh. Tám chữ số của DNI trông giống nhiều con số khác, nên Alex nhận ra số này nhờ tên: «DNI 45678912» không bao giờ được lưu, còn cũng những chữ số đó đứng một mình thì trông như mọi con số khác. RUC của một cá nhân, vốn chứa số DNI, thì Alex tự nhận ra được nhờ chữ số kiểm tra.
+Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh. Tám chữ số của DNI trông giống nhiều con số khác, nên Alex nhận ra số này nhờ tên: «DNI 45678912» không bao giờ được lưu, còn cũng những chữ số đó đứng một mình thì trông như mọi con số khác. RUC của một cá nhân, vốn chứa số DNI, thì Alex tự nhận ra được nhờ chữ số kiểm tra.
 
 Những thông tin Alex lưu đều nằm trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa nếu hệ thống của bạn hỗ trợ, và mô hình AI chỉ thấy các ký hiệu giữ chỗ thay cho thông tin liên hệ và địa chỉ của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách làm này.
 

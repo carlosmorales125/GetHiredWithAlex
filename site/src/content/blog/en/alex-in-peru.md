@@ -38,7 +38,7 @@ Peruvian law is on your side here. [Ley 26772](https://faolex.fao.org/docs/pdf/p
 
 When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the form's own label. You type those answers yourself, in the browser window.
 
-Alex has never kept government ID numbers, payment details or dates of birth. The eight digits of a DNI look like many other numbers, so Alex recognizes one by its name: "DNI 45678912" is never kept, while the same digits alone look like any other number. A person's RUC, which holds the DNI, is recognized on its own by its check digit.
+Alex is built never to keep government ID numbers, payment details or dates of birth. The eight digits of a DNI look like many other numbers, so Alex recognizes one by its name: "DNI 45678912" is never kept, while the same digits alone look like any other number. A person's RUC, which holds the DNI, is recognized on its own by its check digit.
 
 The details Alex does keep stay on your computer, in an encrypted database where your system supports it. AI models see placeholders instead of your contact details and address. The [privacy by design page](/privacy-by-design) explains how this works.
 

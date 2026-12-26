@@ -49,7 +49,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les garder pour les remplir à chaque fois ? Parce que ce sont les informations que vous voudriez le moins voir fuiter :
 
-- **Les numéros d’identité, les coordonnées bancaires et les dates de naissance ne sont jamais enregistrés.** Alex n’a jamais gardé de numéros de pièces officielles, de données de paiement ni de dates de naissance, et il en va de même pour le Mozambique. Ce qu’Alex ne garde jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
+- **Les numéros d’identité, les coordonnées bancaires et les dates de naissance ne sont jamais enregistrés.** Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles, de données de paiement ni de dates de naissance, et il en va de même pour le Mozambique. Ce qu’Alex ne garde jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
 - **Les réponses aux questions sensibles ne sont pas enregistrées non plus.** Quand Alex reconnaît une question sur votre nationalité, votre situation familiale, votre religion ou un autre de ces sujets, votre réponse n’est jamais enregistrée, et aucun modèle d’IA n’est chargé d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions américaines d’auto-identification volontaire, Alex ne s’en sert que sur les formulaires d’offres situées aux États-Unis. Sur un formulaire mozambicain, la question sur votre genre ou votre origine ethnique vous revient toujours.
 

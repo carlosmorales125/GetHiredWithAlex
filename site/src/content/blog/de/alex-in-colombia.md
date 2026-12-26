@@ -40,7 +40,7 @@ Das kolumbianische Recht behandelt viele dieser Daten mit Vorsicht. Die [Ley 158
 
 Fragt ein Formular nach einem dieser Punkte, lässt Alex das Feld leer und führt es unter **„Füllen Sie diese Felder vor dem Absenden selbst aus“** auf, mit der Bezeichnung aus dem Formular. Diese Antworten tippen Sie selbst im Browserfenster ein.
 
-Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten hat Alex noch nie gespeichert. Für eine Prüfziffer der Cédula haben wir keine Quelle gefunden, und ihre zehn Ziffern sehen aus wie eine Telefonnummer. Deshalb erkennt Alex sie an ihrer Bezeichnung: „CC 1.023.456.789“ wird nie gespeichert, während dieselben Ziffern allein wie jede andere Zahl aussehen. Ein NIT, der mit seiner Prüfziffer hinter einem Bindestrich geschrieben ist, wird auch ohne Bezeichnung erkannt.
+Alex ist darauf ausgelegt, Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten nie zu speichern. Für eine Prüfziffer der Cédula haben wir keine Quelle gefunden, und ihre zehn Ziffern sehen aus wie eine Telefonnummer. Deshalb erkennt Alex sie an ihrer Bezeichnung: „CC 1.023.456.789“ wird nie gespeichert, während dieselben Ziffern allein wie jede andere Zahl aussehen. Ein NIT, der mit seiner Prüfziffer hinter einem Bindestrich geschrieben ist, wird auch ohne Bezeichnung erkannt.
 
 Die Angaben, die Alex speichert, bleiben auf Ihrem Computer, in einer verschlüsselten Datenbank, sofern Ihr System das unterstützt. KI-Modelle sehen Platzhalter statt Ihrer Kontaktdaten und Adresse. Die Seite [Datenschutz von Grund auf](/privacy-by-design) erklärt, wie das funktioniert.
 

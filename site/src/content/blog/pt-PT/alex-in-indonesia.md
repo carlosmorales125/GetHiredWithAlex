@@ -45,7 +45,7 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados, e os mais fáceis de errar sem dar por isso:
 
-- **Os números de identificação e as datas de nascimento nunca são guardados.** Alex nunca guarda números de identificação oficiais nem datas de nascimento, e isso não mudou com a Indonésia. O que Alex nunca guarda não pode ser divulgado a partir dos dados de Alex, e Alex nunca os preenche por si.
+- **Os números de identificação e as datas de nascimento nunca são guardados.** Criámos Alex para nunca guardar números de documentos oficiais nem datas de nascimento, e isso não mudou com a Indonésia. O que Alex nunca guarda não pode ser divulgado a partir dos dados de Alex, e Alex nunca os preenche por si.
 - **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece que uma pergunta pede a sua religião, o nome da sua mãe, a sua altura ou outro destes pontos, Alex nunca guarda a sua resposta e nunca pede a um modelo de IA que redija uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se guardou respostas às perguntas voluntárias de autoidentificação dos EUA, Alex só as usa em formulários de empregos que situa nos Estados Unidos. A pergunta de género de um formulário indonésio é sempre sua para responder.
 

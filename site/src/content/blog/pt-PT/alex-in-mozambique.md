@@ -49,7 +49,7 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las e preenchê-las sempre? Porque são precisamente os dados que menos gostaria de ver divulgados:
 
-- **Números de identificação, dados bancários e datas de nascimento nunca são guardados.** Alex nunca guardou números de documentos oficiais, dados de pagamento nem datas de nascimento, e isso mantém-se em Moçambique. O que Alex nunca guarda não pode vazar dos dados de Alex, e Alex também nunca preenche esses campos por si.
+- **Números de identificação, dados bancários e datas de nascimento nunca são guardados.** Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento, e isso mantém-se em Moçambique. O que Alex nunca guarda não pode vazar dos dados de Alex, e Alex também nunca preenche esses campos por si.
 - **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece que uma pergunta pede a nacionalidade, o estado civil, a religião ou outro destes dados, nunca guarda a resposta nem pede a um modelo de IA que a redija.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se guardou respostas às perguntas voluntárias de autoidentificação dos EUA, Alex só as usa em formulários de vagas situadas nos Estados Unidos. Num formulário moçambicano, a pergunta sobre o género ou a origem étnica é sempre sua para responder.
 

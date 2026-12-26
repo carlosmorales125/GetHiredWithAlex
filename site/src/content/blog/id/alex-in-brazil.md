@@ -46,7 +46,7 @@ Jika formulir menanyakan salah satu hal ini, Alex membiarkan kolomnya kosong dan
 
 Mengapa tidak disimpan sekali saja lalu diisi setiap kali? Karena justru data inilah yang paling tidak ingin Anda bocorkan, dan yang paling mudah salah tanpa Anda sadari:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex tidak pernah menyimpan nomor identitas resmi pemerintah atau tanggal lahir, dan hal itu tidak berubah untuk Brasil. Apa yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
+- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi atau tanggal lahir, dan hal itu tidak berubah untuk Brasil. Apa yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
 - **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Jika Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang cor/raça, nome social, nama ibu Anda, atau hal lain semacam itu, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat drafnya.
 - **Jawaban kesempatan kerja setara AS hanya dipakai di formulir AS.** Jika Anda menyimpan jawaban untuk pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya di formulir untuk pekerjaan yang ditempatkan Alex di Amerika Serikat. Pertanyaan cor/raça atau gênero (jenis kelamin) di formulir Brasil selalu Anda jawab sendiri.
 

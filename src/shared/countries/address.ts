@@ -87,9 +87,54 @@ const GABONESE_PROVINCES: readonly (readonly string[])[] = [
   ['Ogooué-Maritime'],
   ['Woleu-Ntem'],
 ];
+/**
+ * Guinea's ten régions since the decree of 20 August 2026, Conakry's special zone among them
+ * (en.wikipedia "Regions of Guinea", read 2026-12-27). Siguiri and Beyla are new: they were in Kankan and
+ * N'Zérékoré.
+ */
+const GUINEAN_REGIONS: readonly (readonly string[])[] = [
+  ['Beyla'],
+  ['Boké'],
+  ['Conakry', 'Zone spéciale de Conakry', 'Gouvernorat de Conakry', 'Ville de Conakry'],
+  ['Faranah'],
+  ['Kankan'],
+  ['Kindia'],
+  ['Labé'],
+  ['Mamou'],
+  ["N'Zérékoré", 'N’Zérékoré', 'Nzérékoré', 'N Zérékoré'],
+  ['Siguiri'],
+];
+/**
+ * The Central African Republic's twenty préfectures since December 2020, Bangui among them
+ * (en.wikipedia "Prefectures of the Central African Republic", read 2026-12-27).
+ */
+const CENTRAL_AFRICAN_PREFECTURES: readonly (readonly string[])[] = [
+  ['Bamingui-Bangoran'],
+  ['Bangui', 'Ville de Bangui'],
+  ['Basse-Kotto'],
+  ['Haut-Mbomou'],
+  ['Haute-Kotto'],
+  ['Kémo'],
+  ['Lim-Pendé'],
+  ['Lobaye'],
+  ['Mambéré'],
+  ['Mambéré-Kadéï'],
+  ['Mbomou'],
+  ['Nana-Grébizi'],
+  ['Nana-Mambéré'],
+  ["Ombella-M'Poko", 'Ombella-M’Poko', 'Ombella-Mpoko', 'Ombella M Poko'],
+  ['Ouaka'],
+  ['Ouham'],
+  ['Ouham-Fafa'],
+  ['Ouham-Pendé'],
+  ['Sangha-Mbaéré'],
+  ['Vakaga'],
+];
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
+  GN: GUINEAN_REGIONS,
+  CF: CENTRAL_AFRICAN_PREFECTURES,
 };
 
 /** "Région du Nord-Ouest", "NORTH-WEST REGION" and "north west" as one: no accents or hyphens. */
@@ -100,11 +145,15 @@ const foldRegion = (text: string) =>
     .toLowerCase()
     .replace(/[-\s]+/g, ' ')
     .trim()
-    .replace(/^(?:region|province) (?:de l['’]|du |de la |de )?/, '')
-    .replace(/ (?:region|province)$/, '');
+    .replace(
+      /^(?:region administrative|region|province|prefecture) (?:de l['’]|du |de la |de )?/,
+      '',
+    )
+    .replace(/ (?:region|province|prefecture)$/, '');
 
 /**
- * The names of a saved région of Cameroon or province of Gabon, or null when it isn't one. Their
+ * The names of a saved région of Cameroon or Guinea, province of Gabon or préfecture of the Central
+ * African Republic, or null when it isn't one. Their
  * names hold each other ("Nord", "Extrême-Nord", "Nord-Ouest"), so a list's option counts only when
  * it is one of them whole (`regionOption`), never when it only holds or shares a word.
  */
@@ -119,7 +168,7 @@ function centralAfricanRegion(country: string, region: string): readonly string[
 }
 
 /**
- * The one option that names a saved région of Cameroon or province of Gabon ("North West" or
+ * The one option that names such a saved région, province or préfecture ("North West" or
  * "Nord-Ouest / North West" for "Nord-Ouest"), null when none does or several do. Undefined for any
  * other country, whose options are matched as usual.
  */
@@ -214,6 +263,22 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'province',
     r: 'AC',
     k: GABONESE_PROVINCES.map((names) => [...names]),
+  },
+  // Guinea: forms ask the quartier and the région; the three-digit postcode goes with a PO box (UPU).
+  GN: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    z: '\\d{3}',
+    k: GUINEAN_REGIONS.map((names) => [...names]),
+  },
+  // The Central African Republic: no postcode and no bundled layout; the quartier and the préfecture.
+  CF: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'prefecture',
+    r: 'AC',
+    k: CENTRAL_AFRICAN_PREFECTURES.map((names) => [...names]),
   },
   // Senegal: forms ask the quartier and the région, which the bundled layout leaves out.
   SN: {

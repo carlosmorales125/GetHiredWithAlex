@@ -1475,6 +1475,71 @@ const TOGOLESE_FIELDS = [
 ];
 
 /**
+ * Guinea: no real application form was found. The levels of the address are those of the law on
+ * identification (Région, Préfecture, Sous-préfecture, Commune, Quartier, Secteur), with the NPI and the
+ * CNSS number, and a list of countries that holds three Guineas.
+ */
+const GUINEAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('npi', 'N° NPI'),
+  text('cnss', 'N° CNSS'),
+  text('dob', 'Date et lieu de naissance'),
+  text('nationalite', 'Nationalité'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('ethnie', 'Ethnie'),
+  text('email', 'Adresse mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('commune', 'Commune'),
+  text('ville', 'Ville'),
+  text('prefecture', 'Préfecture'),
+  select('region', 'Région', ['Boké', 'Conakry', 'Kankan', 'Kindia', 'Labé', 'Nzérékoré']),
+  select('pays', 'Pays de résidence', [
+    'Guinée équatoriale',
+    'Guinée-Bissau',
+    'Guinée',
+    'Mali',
+    'Sénégal',
+  ]),
+  text('contact', "Personne à contacter en cas d'urgence"),
+  text('pretentions', 'Prétentions salariales (GNF)'),
+];
+
+/**
+ * The Central African Republic: labels of the European mission's application form in Bangui (Prénom, Nom,
+ * N° de CNI ou passeport, Genre, Autre(s) nationalité(s), Téléphone n°1 and n°2, Adresse électronique),
+ * with the quartier, the arrondissement and the préfecture apart.
+ */
+const CENTRAL_AFRICAN_FIELDS = [
+  text('prenom', 'Prénom', 'text', true),
+  text('nom', 'Nom', 'text', true),
+  text('dob', 'Date de naissance', 'date'),
+  text('paysNaissance', 'Pays de naissance'),
+  text('cni', 'N° de CNI ou passeport'),
+  text('cnss', 'N° CNSS'),
+  select('genre', 'Genre', ['Femme', 'Homme']),
+  text('nationalite', 'Nationalité'),
+  text('nationalites', 'Autre(s) nationalité(s)'),
+  text('email', 'Adresse électronique', 'email', true),
+  text('telephone', 'Téléphone n°1', 'tel'),
+  text('telephone2', 'Téléphone n°2', 'tel'),
+  text('quartier', 'Quartier'),
+  text('arrondissement', 'Arrondissement'),
+  text('ville', 'Ville'),
+  select('prefecture', 'Préfecture', [
+    'Bangui',
+    'Lobaye',
+    "Ombella-M'Poko",
+    'Ouham',
+    'Ouham-Pendé',
+  ]),
+  select('pays', 'Pays', ['Cameroun', 'Centrafrique', 'Congo', 'Tchad']),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
+/**
  * The Democratic Republic of the Congo: no real application form was found. The address is the ONEM's
  * yearly form's (Province, Ville, Commune, Quartier, Avenue, n°), the names and the origin the voter
  * card's.
@@ -1961,6 +2026,20 @@ const COUNTRY_FORMS = {
     fields: TOGOLESE_FIELDS,
     submit: 'Soumettre ma candidature',
   },
+  gn: {
+    lang: 'fr',
+    title: 'Candidature – Acme Guinée',
+    heading: 'Ingénieur senior',
+    fields: GUINEAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  cf: {
+    lang: 'fr',
+    title: 'Candidature – Acme Bangui',
+    heading: 'Ingénieur senior',
+    fields: CENTRAL_AFRICAN_FIELDS,
+    submit: 'Déposer ma candidature',
+  },
   cd: {
     lang: 'fr',
     title: 'Candidature – Acme Kinshasa',
@@ -2074,7 +2153,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `gn`, `cf`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -2130,6 +2209,8 @@ export async function startMockAts(
       bf: {},
       bj: {},
       tg: {},
+      gn: {},
+      cf: {},
       cd: {},
       cg: {},
       es: {},
@@ -2359,7 +2440,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|gn|cf|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2408,6 +2489,8 @@ export async function startMockAts(
             bf: ['Burkina', 'Ouagadougou'],
             bj: ['Bénin', 'Cotonou'],
             tg: ['Togo', 'Lomé'],
+            gn: ['Guinée', 'Conakry, Guinée'],
+            cf: ['Bangui', 'Bangui, RCA'],
             cd: ['Kinshasa', 'Kinshasa, RDC'],
             cg: ['Brazzaville', 'Brazzaville, Congo'],
             es: ['España', 'Madrid'],
@@ -2458,6 +2541,8 @@ export async function startMockAts(
             | 'bf'
             | 'bj'
             | 'tg'
+            | 'gn'
+            | 'cf'
             | 'cd'
             | 'cg'
             | 'es'
@@ -2508,7 +2593,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|gn|cf|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

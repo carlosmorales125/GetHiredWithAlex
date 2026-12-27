@@ -19,6 +19,7 @@ import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { namedPlaces } from './named-countries';
+import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
@@ -284,6 +285,8 @@ function authorizationFor(
   const saved = countryCodeOf(typed) ?? (more.length === 0 ? read : null);
   const onUsForm = jobCountry === 'US';
   const asked = [...namedPlaces(onUsForm ? written.replace(NO_COUNTRY, ' ') : written).countries];
+  // "Guinea" on a form in Malabo or Bissau may be short for the country there.
+  if (asked.includes('GN') && mayMeanAnotherGuinea(jobCountry)) return undefined;
   if (!saved) {
     // "EU" is leave to work in each of its countries. Any other text Alex can't read counts on US
     // forms, as before.
@@ -575,6 +578,8 @@ function lookUp(
         text(countryText(address?.data.country, language), address) ??
         (registeredOnly ? null : text(countryText(person?.data.country, language), person));
       const code = found?.kind === 'text' ? countryCodeOf(found.value) : null;
+      if (found?.kind === 'text' && code && FOUND_BY_NAME.has(code))
+        return { ...found, option: (options) => namedOption(code, options, profile.jobCountry) };
       return found?.kind === 'text' && code && CONGOS.has(code) ? { ...found, congo: code } : found;
     }
     case 'linkedin': {
@@ -631,7 +636,11 @@ function lookUp(
       if (IN_THOUSANDS.test(written)) return null;
       if (
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
-        asksOtherCurrency(written, availability?.data.salaryCurrency ?? '')
+        asksOtherCurrency(
+          written,
+          availability?.data.salaryCurrency ?? '',
+          profile.jobCountry ?? null,
+        )
       )
         return null;
       const hourly = PER_HOUR.test(written) && !PER_LONGER.test(written);

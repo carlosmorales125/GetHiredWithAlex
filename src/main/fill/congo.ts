@@ -46,25 +46,49 @@ export function congoOption(country: CountryCode, options: readonly string[]): s
   return other && bare.length === 1 ? bare[0]![0] : null;
 }
 
+const FRANCS =
+  /(?<![\p{L}\p{N}])(?<!guinean )francs?(?! ?(?:cfa|congolais|guin[ée]en))(?![\p{L}\p{N}])/u;
+
+/**
+ * The money of Guinea and the Central African Republic, which a pay label there means when it names
+ * none or says only "francs". Guinea's franc isn't the CFA franc: a CFA one is worth about fifteen.
+ */
+const OWN_MONEY: Readonly<Record<CountryCode, readonly string[]>> = {
+  GN: ['GNF'],
+  CF: ['XAF', 'XOF'],
+};
+
 /** Money as forms there write it: prices and pay are in dollars or in the country's own francs. */
 const CURRENCIES: readonly (readonly [words: RegExp, codes: readonly string[]])[] = [
+  [
+    /(?<![\p{L}\p{N}])(?:gnf|f\.? ?g\.?|francs? guin[ée]ens?|guinean francs?)(?![\p{L}\p{N}])/u,
+    ['GNF'],
+  ],
   [
     /(?<![\p{L}\p{N}])(?:f\.? ?c\.?|cdf|francs? congolais|congolese francs?)(?![\p{L}\p{N}])/u,
     ['CDF'],
   ],
   [/(?<![\p{L}\p{N}])(?:f\.? ?c\.? ?f\.? ?a\.?|xaf|xof|cfa)(?![\p{L}\p{N}])/u, ['XAF', 'XOF']],
   // Francs of one country or the other.
-  [/(?<![\p{L}\p{N}])francs?(?! ?(?:cfa|congolais))(?![\p{L}\p{N}])/u, ['CDF', 'XAF', 'XOF']],
+  [FRANCS, ['CDF', 'XAF', 'XOF']],
   [/\$|(?<![\p{L}\p{N}])(?:usd|dollars?)(?![\p{L}\p{N}])/u, ['USD']],
   [/€|(?<![\p{L}\p{N}])(?:eur|euros?)(?![\p{L}\p{N}])/u, ['EUR']],
 ];
 
 /**
  * Whether a pay label names a currency and not the saved one ("Prétentions salariales en FC" with pay
- * saved in dollars), or several: the saved number would be thousands of times off.
+ * saved in dollars), or several: the saved number would be thousands of times off. In a country of
+ * `OWN_MONEY` a label that names none asks for the country's own.
  */
-export function asksOtherCurrency(label: string, saved: string): boolean {
+export function asksOtherCurrency(
+  label: string,
+  saved: string,
+  jobCountry: CountryCode | null = null,
+): boolean {
   const text = label.normalize('NFKC').toLowerCase();
   const named = CURRENCIES.filter(([words]) => words.test(text));
+  const own = jobCountry !== null && Object.hasOwn(OWN_MONEY, jobCountry) && OWN_MONEY[jobCountry]!;
+  if (own && saved.trim() && (named.length === 0 || (named.length === 1 && FRANCS.test(text))))
+    return !own.includes(saved.trim().toUpperCase());
   return named.length > 0 && !(named.length === 1 && named[0]![1].includes(saved.toUpperCase()));
 }

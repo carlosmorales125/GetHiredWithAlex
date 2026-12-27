@@ -1181,6 +1181,32 @@ describe('jobCountryOf, Benin and Togo', () => {
   });
 });
 
+describe('jobCountryOf, Guinea and the Central African Republic', () => {
+  it.each<[string, string | null]>([
+    ['Conakry, Guinée', 'GN'],
+    ['Labé', 'GN'],
+    ['Mali, Guinée', 'GN'],
+    ['Guinée', 'GN'],
+    ['Guinée-Bissau', 'GW'],
+    ['Guinée Bissau', 'GW'],
+    ['Guinée équatoriale', 'GQ'],
+    ['Malabo, Guinea', 'GQ'],
+    ['Papua New Guinea', 'PG'],
+    ['Papua', 'ID'],
+    ['Conakry, Guinée-Bissau', null],
+    ['Golfe de Guinée', null],
+    ['Bangui', 'CF'],
+    ['Bimbo, RCA', 'CF'],
+    ['Centrafrique', 'CF'],
+    ['Bangui, Ilocos Norte', 'PH'],
+    ['GN', null],
+    ['Remote, CF', null],
+    ['RCA', null],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, the two Congos', () => {
   it.each<[string, string | null]>([
     ['Kinshasa', 'CD'],

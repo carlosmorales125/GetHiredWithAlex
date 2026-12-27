@@ -937,6 +937,32 @@ const togoleseProfile = lusophoneProfile(
   'XOF',
   7500000,
 );
+const guineanProfile = lusophoneProfile(
+  { firstName: 'Fatoumata', lastName: 'Diallo' },
+  '+224 621 23 45 67',
+  {
+    street: 'Rue KA 007',
+    area: 'Boulbinet',
+    city: 'Conakry',
+    region: 'Conakry',
+    country: 'GN',
+  },
+  'GNF',
+  96000000,
+);
+const centralAfricanProfile = lusophoneProfile(
+  { firstName: 'Grâce', lastName: 'Yakité' },
+  '+236 72 12 34 56',
+  {
+    street: 'Avenue Boganda',
+    area: 'Lakouanga',
+    city: 'Bangui',
+    region: 'Bangui',
+    country: 'CF',
+  },
+  'XAF',
+  5400000,
+);
 const kinshasaProfile = lusophoneProfile(
   { firstName: 'Grace', lastName: 'Ilunga' },
   '+243 81 234 5678',
@@ -1440,6 +1466,16 @@ const burkinaFaso = {
 };
 const benin = { profile: benineseProfile, job: jobIn('Acme Bénin', 'Cotonou'), code: 'bj' };
 const togo = { profile: togoleseProfile, job: jobIn('Acme Togo', 'Lomé'), code: 'tg' };
+const guinea = {
+  profile: guineanProfile,
+  job: jobIn('Acme Guinée', 'Conakry, Guinée'),
+  code: 'gn',
+};
+const centralAfricanRepublic = {
+  profile: centralAfricanProfile,
+  job: jobIn('Acme Bangui', 'Bangui, RCA'),
+  code: 'cf',
+};
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -4685,6 +4721,95 @@ test.describe('Togo', () => {
       rtlProbe: 'N° Assurance',
     });
     expect(site.state.forms.tg.telephone?.replace(/\D/g, '')).toContain('90123456');
+  });
+});
+
+test.describe('Guinea', () => {
+  test('chooses Guinea and not the other Guineas, fills the quartier and région, asks the commune and préfecture, and leaves the NPI, CNSS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: guinea,
+      shows: ['Fatoumata', 'Diallo', 'Rue KA 007', 'Boulbinet', 'Conakry', 'Guinée', '96000000'],
+      yourself: [
+        'N° NPI',
+        'N° CNSS',
+        'Date et lieu de naissance',
+        'Nationalité',
+        'Situation matrimoniale',
+        'Ethnie',
+        "Personne à contacter en cas d'urgence",
+      ],
+      form: {
+        nom: 'Diallo',
+        prenoms: 'Fatoumata',
+        email: 'fatoumata.diallo@example.com',
+        adresse: 'Rue KA 007',
+        quartier: 'Boulbinet',
+        commune: '',
+        ville: 'Conakry',
+        prefecture: '',
+        region: 'Conakry',
+        pays: 'Guinée',
+        pretentions: '96000000',
+        npi: '',
+        cnss: '',
+        dob: '',
+        nationalite: '',
+        matrimoniale: '',
+        ethnie: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Guinea'),
+      rtlProbe: 'N° NPI',
+    });
+    expect(site.state.forms.gn.telephone?.replace(/\D/g, '')).toContain('621234567');
+  });
+});
+
+test.describe('Central African Republic', () => {
+  test('fills the quartier, préfecture and "Centrafrique", asks the arrondissement and second phone, and leaves the CNI, CNSS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: centralAfricanRepublic,
+      shows: ['Grâce', 'Yakité', 'Lakouanga', 'Bangui', 'Centrafrique', '5400000'],
+      yourself: [
+        'Date de naissance',
+        'Pays de naissance',
+        'N° de CNI ou passeport',
+        'N° CNSS',
+        'Genre',
+        'Nationalité',
+        'Autre(s) nationalité(s)',
+      ],
+      form: {
+        nom: 'Yakité',
+        prenom: 'Grâce',
+        email: 'grace.yakite@example.com',
+        telephone2: '',
+        quartier: 'Lakouanga',
+        arrondissement: '',
+        ville: 'Bangui',
+        prefecture: 'Bangui',
+        pays: 'Centrafrique',
+        pretentions: '5400000',
+        dob: '',
+        paysNaissance: '',
+        cni: '',
+        cnss: '',
+        genre: '',
+        nationalite: '',
+        nationalites: '',
+      },
+      note: GERMAN_NOTE('Central African Republic'),
+      rtlProbe: 'N° CNSS',
+    });
+    expect(site.state.forms.cf.telephone?.replace(/\D/g, '')).toContain('72123456');
   });
 });
 

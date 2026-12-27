@@ -125,15 +125,8 @@ export const BI_PACK: CountryPack = {
       },
     },
     {
-      id: 'health-cover',
-      labels: {
-        fr: [...numberOf('MFP'), 'Matricule MFP'],
-        en: ['MFP number'],
-      },
-    },
-    {
-      // Bare, only on Burundian forms: "INSS, 2019-2021" on a resume is a job, and Lumicash and EcoCash
-      // are employers.
+      // Only on Burundian forms: "INSS, 2019-2021" on a resume is a job, Lumicash and EcoCash are
+      // employers, and an "MFP" is also a printer.
       id: 'bare-names',
       onlyOn: 'country',
       formOnly: true,
@@ -143,12 +136,14 @@ export const BI_PACK: CountryPack = {
           'Numéro Lumicash',
           'Compte EcoCash',
           'Numéro EcoCash',
+          ...numberOf('MFP'),
+          'Matricule MFP',
           'Numéro de mutuelle',
           'N° de mutuelle',
           "Numéro d'identité",
           "N° d'identité",
         ],
-        en: ['Lumicash number', 'EcoCash number', 'National ID', 'ID card'],
+        en: ['MFP number', 'Lumicash number', 'EcoCash number', 'National ID', 'ID card'],
       },
       exact: {
         fr: ['INSS', 'MFP', 'Lumicash', 'EcoCash', 'Karangamuntu'],

@@ -23,7 +23,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your first names, all of them.** "First Names" and "Forenames" get every given name you saved, and "First Name" only the first. "Surname at Birth" and "Former Names" are left to you, never filled with the name you go by.
 
-**The pay you want, in rupees.** "Expected Salary" gets the pay you want from Your details, if you saved it in Seychelles rupees. If a form wants another currency, the amount per year and you saved it per month, or thousands, Alex asks. "Current Salary", "Gross Salary/Year" and "Salary" alone are always asked, since they can mean what you earn now.
+**The pay you want, in rupees.** "Expected Salary" gets the pay you want from Your details, if you saved it in Seychelles rupees. If a form wants another currency, an amount in thousands, or a yearly amount when you saved a monthly one, Alex asks. "Current Salary", "Gross Salary/Year" and "Salary" alone are always asked, since they can mean what you earn now.
 
 **Your right to work.** "Do you have the legal right to work in Seychelles?" is answered only if you saved your answer for Seychelles itself. A question about another country, or about a group of countries such as COMESA or SADC, is asked.
 

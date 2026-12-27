@@ -17,7 +17,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your details, with Burundi as home.** In Settings, or during the first setup, you can pick Burundi as your home country. Alex then asks your address the way it is written there: avenue, quartier, town and province. There is no postcode to fill in, because [Burundi doesn't use them](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/bdiEn.pdf).
 
-**The five provinces there are now.** Burundi went from eighteen provinces to [five in 2025](https://unstats.un.org/unsd/ungegn/sessions/4th_session_2025/documents/GEGN.2_2025_40_CRP40P_item4b.pdf): Buhumuza, Bujumbura, Burunga, Butanyerera and Gitega. You pick one of the five. Some forms may still list the old ones. Gitega was a smaller province then, so when a list holds the old names, Alex asks you to pick instead of guessing.
+**The five provinces there are now.** Burundi went from eighteen provinces to [five in 2025](https://unstats.un.org/unsd/ungegn/sessions/4th_session_2025/documents/GEGN.2_2025_40_CRP40P_item4b.pdf): Buhumuza, Bujumbura, Burunga, Butanyerera and Gitega. You pick one of the five. Some forms may still list the old ones. Gitega was a smaller province before 2025, so when a list holds the old names, Alex asks you to pick instead of guessing.
 
 **Alex knows when a job is in Burundi.** Alex works out a job's country from the posting's location, such as "Bujumbura", "Gitega" or "Ngozi", and from sites whose address ends in `.bi`. "BI" alone isn't enough, since it also stands for business intelligence. Neither is "Nyanza" with nothing beside it, because Rwanda has a Nyanza too.
 

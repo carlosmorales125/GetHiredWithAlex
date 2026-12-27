@@ -22,6 +22,7 @@ import {
   FRENCH_ID_NAMES,
   FRENCH_PHONE,
   holdsFrenchId,
+  NAMED_NUMBER,
   withoutUsProvider,
 } from './french-ids';
 
@@ -338,7 +339,7 @@ const holdsCui = (value: string) =>
  */
 type Shape = Pick<RegExp, 'test'>;
 export type IdNaming = {
-  /** Also an employer or a public number: a phone right beside it is a phone. */
+  /** Also an employer or a public number: a phone right beside it is a phone, unless `NAMED_NUMBER` comes before. */
   besidePhones?: true;
   name: string;
   flags: 'gu' | 'giu';
@@ -1200,6 +1201,8 @@ const CALLED = new RegExp(
   `(?:${PHONE_WORD}[\\s:.#+(]*(?:\\d{1,4}[ .-])?|\\(\\d{2,4}\\)[ .-]?)$`,
   'iu',
 );
+/** The same without the bare area code: "NNI (2020) 12345678901" is a card and its year. */
+const CALLED_BY_WORD = new RegExp(`${PHONE_WORD}[\\s:.#+(]*(?:\\d{1,4}[ .-])?$`, 'iu');
 /** "1-404-555-0142", as long as a DIMEX. */
 const US_PHONE = /^1([ .-])\d{3}\1\d{3}\1\d{4}$/;
 /**
@@ -1355,9 +1358,15 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
       if (short !== id.short) return false;
       const isIn = (reach: number[]) => reach[start]! >= end;
       if (isIn(dates)) return false;
-      if (id.besidePhones && !code && (isIn(phones) || isIn(frenchPhones))) return false;
+      if (
+        id.besidePhones &&
+        !code &&
+        (isIn(phones) || isIn(frenchPhones)) &&
+        !NAMED_NUMBER.test(line.slice(Math.max(0, start - 40), start))
+      )
+        return false;
       // "INAM, Tél. 0171 2345678"
-      if (id.strict && !code && CALLED.test(line.slice(Math.max(0, start - 30), start)))
+      if (id.strict && !code && CALLED_BY_WORD.test(line.slice(Math.max(0, start - 30), start)))
         return false;
       if (
         id.strict &&

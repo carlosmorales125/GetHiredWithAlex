@@ -55,6 +55,12 @@ const SIN = /^(?!\d{3}0{6}$)\d{9}$/;
  * Luhn's check digit after the prefix 80840 (the CMS's rule). Benin's NPI has no published length.
  */
 const isUsProvider = (digits: string) => /^[12]\d{9}$/.test(digits) && luhn(`80840${digits}`);
+/**
+ * Benin's NPI and CIP with a colon or a number word: what follows is that number, though it may look
+ * like a phone ("NPI : 01 23 45 67 89", "N° CIP 0123456789").
+ */
+export const NAMED_NUMBER =
+  /(?<![\p{L}\p{N}])(?:(?:num[ée]ro|n\.?\s?[°ºo]\.?) ?(?:de |du )?(?:NPI|CIP) ?:? ?|(?:NPI|CIP)(?: ?\([A-Z]{2,8}\))? ?(?:: ?|(?:num[ée]ro|n\.?\s?[°ºo]\.?) ?:? ?))$/iu;
 /** A US provider's valid NPI with its name is public: taken out, so that no phone beside it is read as the ID. */
 const US_PROVIDER =
   /(?<![\p{L}\p{N}])NPI(?: ?(?:[Nn]umber|[Nn]o\.?|#))? ?[:#]? ?([12]\d{9})(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])([12]\d{9}) ?\(NPI\)/gu;

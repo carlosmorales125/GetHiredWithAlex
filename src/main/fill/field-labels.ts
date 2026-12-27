@@ -3065,10 +3065,22 @@ const SPANISH_THING_NAME = new RegExp(
   'u',
 );
 
+/** "E-mail address", "E mail address", "Adresse e-mail", "E-Mail-Adresse": the email, in any language. */
+const EMAIL_ADDRESS = new RegExp(
+  `(?<![${WORD}])(?:e[- ]?mails?[- ](?:address(?:es)?|adresse|adres)|adresse (?:e[- ]?mail))(?![${WORD}])`,
+  'u',
+);
+/** "Web address", "IP address": no place where anyone lives. */
+const MACHINE_ADDRESS = new RegExp(`(?<![${WORD}])(?:web|ip|mac) address(?:es)?(?![${WORD}])`, 'u');
+
 function nameKeyOrOther(label: string, language: FormLanguage): FieldKey | null {
   const text = normalizeLabel(label);
   if (!text) return null;
   const key = nameKeyOrOtherOf(text, language);
+  if (key === 'street') {
+    if (EMAIL_ADDRESS.test(text)) return 'email';
+    if (MACHINE_ADDRESS.test(text)) return null;
+  }
   // "Building Name", "Name of the estate": a thing's name, never the person's.
   if (key && NAME_KEYS.has(key) && THING_NAME.test(text)) return null;
   return key;

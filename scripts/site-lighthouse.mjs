@@ -3,7 +3,8 @@
 //
 // On a shared CI machine (`CI` set) performance only warns: its slow, busy CPU scores the same pages
 // about 0.1 lower than a real computer, so performance is held to 95 when run locally. Accessibility
-// is held to 95 everywhere. A Lighthouse run that crashes is tried once more.
+// is held to 95 everywhere. A Lighthouse run that crashes (Chrome's NO_NAVSTART on CI)
+// gives no score, so it is tried again, up to four times in all.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,6 +26,7 @@ const PAGES = [
   '/blog/tailor-resume/',
 ];
 const MINIMUM = 0.95;
+const TRIES = 4;
 const PERFORMANCE_WARNS = Boolean(process.env.CI);
 
 const server = spawn('npx', ['tsx', 'tests/site/server.ts'], {
@@ -69,7 +71,10 @@ try {
           { stdio: ['ignore', 'ignore', 'inherit'] },
         );
       let result = lighthouse();
-      if (result.status !== 0) result = lighthouse();
+      for (let again = 0; again < TRIES - 1 && result.status !== 0; again++) {
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        result = lighthouse();
+      }
       if (result.status !== 0) {
         failures.push(`${scheme} ${page}: Lighthouse failed`);
         continue;

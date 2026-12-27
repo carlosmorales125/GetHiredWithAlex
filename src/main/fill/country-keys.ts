@@ -2,6 +2,7 @@ import type { CountryCode } from '@shared/countries';
 import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormKey, readsArabicWhole } from './arabic';
 import { CONGOS, namesPostNom } from './congo';
+import { asksUnkeptInEnglish, englishKey } from './english';
 import { normalizeLabel, type FieldKey } from './field-labels';
 import {
   asksGivenNames,
@@ -580,6 +581,7 @@ export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): b
   // Labels in Arabic in Chad, Djibouti and the Comoros are read whole or asked, never placed by a
   // model. Before the table below, so that a country needs no row in it for that.
   if (readsArabicWhole(label, jobCountry)) return countryKey(null, label, jobCountry) === null;
+  if (asksUnkeptInEnglish(label, jobCountry)) return true;
   if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
   const text = normalizeLabel(label);
   if (jobCountry === 'KM' && HOME_ISLAND.test(text)) return false;
@@ -750,6 +752,8 @@ export function countryKey(
     return null;
   if (readsArabicWhole(label, jobCountry))
     return arabicFormKey(label, jobCountry, (french, half) => countryKey(french, half, jobCountry));
+  const inEnglish = englishKey(key, label, jobCountry);
+  if (inEnglish !== undefined) return inEnglish;
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (
     (jobCountry === 'CD' || jobCountry === 'BI') &&

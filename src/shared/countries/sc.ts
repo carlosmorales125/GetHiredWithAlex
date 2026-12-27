@@ -1,4 +1,4 @@
-import { ISLAND_FORM_QUESTIONS } from './en-islands';
+import { ISLAND_FORM_QUESTIONS } from './en-questions';
 import { joinLabels } from './es-questions';
 import { FRENCH_AFRICAN_ID_FIELDS, FRENCH_AFRICAN_QUESTIONS } from './fr-africa';
 import type { CountryPack } from './schema';

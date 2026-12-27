@@ -1151,11 +1151,14 @@ describe('the job country', () => {
       'San Francisco, CA, Toronto, ON',
       'Remote - US or Canada',
       'Remote (US/Canada)',
-      'London',
       'Hamilton',
       'Laval',
     ])
       expect(at(place), place).toBeNull();
+    // London alone is England's, but on a Canadian site or in a Canadian posting it may be Ontario's.
+    expect(at('London')).toBe('GB');
+    expect(at('London', { url: 'https://jobs.acme.ca/1' })).toBeNull();
+    expect(at('London', { formLanguage: 'en-CA' })).toBeNull();
     // The site says which.
     expect(at('CA', { url: 'https://jobs.acme.ca/1' })).toBe('CA');
     expect(at('Remote - CA', { url: 'https://jobs.acme.ca/1' })).toBe('CA');
@@ -1188,7 +1191,7 @@ describe('the job country', () => {
       ['Quezon City, QC, Philippines', 'PH'],
       ['Novi Sad, NS', null],
       ['Novi Sad, NS, Serbia', 'RS'],
-      ['Canada Square, London', null],
+      ['Canada Square, London', 'GB'],
       ['Avenue du Canada, Rennes', 'FR'],
     ] as const)
       expect(at(place), place).toBe(country);

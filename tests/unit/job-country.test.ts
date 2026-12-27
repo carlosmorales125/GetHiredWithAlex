@@ -67,7 +67,7 @@ describe('jobCountryOf, fix round 1', () => {
     expect(of('Remote (AU)')).toBe('AU');
   });
   it('gives null for a place Alex cannot place, without falling back', () => {
-    expect(of('Hybrid - London', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+    expect(of('Hybrid - Aberdeen', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Smalltown', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Remote (EMEA)', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Remote - North America', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
@@ -711,7 +711,7 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
   });
   it('reads a city word followed or preceded by a street word as a street', () => {
     for (const place of [
-      'Essen Road, Dublin',
+      'Essen Road, Waterford',
       'Bern Street, Sydney',
       'Basel Street London',
       'Linz Ave',
@@ -1478,7 +1478,7 @@ describe('jobCountryOf, Canada and Haiti', () => {
       ['Ontario, California', 'US'],
       ['Vancouver, WA', 'US'],
       ['Toronto, ON or New York, NY', null],
-      ['London', null],
+      ['London', 'GB'],
       ['Port-au-Prince', 'HT'],
       ['Delmas, HT', 'HT'],
       ['Delmas', null],

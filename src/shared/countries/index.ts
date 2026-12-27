@@ -31,11 +31,13 @@ import { ES_PACK } from './es';
 import { FR_PACK } from './fr';
 import { GA_PACK } from './ga';
 import { GN_PACK } from './gn';
+import { GB_PACK } from './gb';
 import { GQ_PACK } from './gq';
 import { GT_PACK } from './gt';
 import { GW_PACK } from './gw';
 import { HN_PACK } from './hn';
 import { ID_PACK } from './id';
+import { IE_PACK } from './ie';
 import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
 import { KG_PACK } from './kg';
@@ -108,11 +110,13 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   FR: countryPackSchema.parse(FR_PACK),
   GA: countryPackSchema.parse(GA_PACK),
   GN: countryPackSchema.parse(GN_PACK),
+  GB: countryPackSchema.parse(GB_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
   GT: countryPackSchema.parse(GT_PACK),
   GW: countryPackSchema.parse(GW_PACK),
   HN: countryPackSchema.parse(HN_PACK),
   ID: countryPackSchema.parse(ID_PACK),
+  IE: countryPackSchema.parse(IE_PACK),
   IN: countryPackSchema.parse(IN_PACK),
   JP: countryPackSchema.parse(JP_PACK),
   KG: countryPackSchema.parse(KG_PACK),

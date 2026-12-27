@@ -36,6 +36,26 @@ const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) =>
 type Use = 'fill' | 'place' | 'keep' | 'draft';
 
 /**
+ * Words of British and Irish forms that are ordinary on others: a passport, "PPS", a tax code, a first
+ * language, bankruptcy, a veteran's own question on a US form.
+ */
+const BRITISH_AND_IRISH_WORDS = [
+  'community-background',
+  'british-names',
+  'irish-names',
+  'health-number',
+  'dbs-certificate',
+  'immigration-documents',
+  'irish-immigration-documents',
+  'care-experience',
+  'interview-scheme',
+  'first-language',
+  'irish-first-language',
+  'nine-grounds',
+  'barred-lists',
+  'vetting-disclosures',
+];
+/**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
  * there (`onlyOn`), these are ordinary on other forms, and refusing to keep an answer to them would
  * lose harmless ones. They are never drafted.
@@ -76,12 +96,16 @@ const ORDINARY_ELSEWHERE = new Set([
   'citizen',
   'home-island',
   ...ENGLISH_QUESTION_IDS,
+  // The United Kingdom's and Ireland's (`gb.ts`, `ie.ts`), and the words below.
+  'british-citizenship',
+  'irish-citizenship',
+  ...BRITISH_AND_IRISH_WORDS,
 ]);
 /**
  * Words that change nothing at all on other countries' forms, drafts included: US forms ask for
  * reasonable accommodation all the time, and a teacher writes about giving it.
  */
-const ONLY_THERE = new Set(['english-adjustments']);
+const ONLY_THERE = new Set(['english-adjustments', ...BRITISH_AND_IRISH_WORDS]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
  * youth", work at Ancestry or ONA, direct deposit payroll). They count unless the label clearly

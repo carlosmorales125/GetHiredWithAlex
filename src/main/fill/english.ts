@@ -38,11 +38,21 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   // The county isn't part of a British address, but Your details keep one, since forms ask for it.
   // "Region" is Yorkshire and the Humber, or where a job is.
   GB: { money: 'GBP', places: { county: 'region', region: 'asked' } },
-  IE: { money: 'EUR', places: { county: 'region', region: 'asked' } },
+  // Your details keep an Irish address's townland or locality as its area.
+  IE: {
+    money: 'EUR',
+    places: { county: 'region', region: 'asked', townland: 'area', locality: 'area' },
+  },
   // An Australian address has the suburb where others have the town.
   AU: { money: 'AUD', places: { suburb: 'city', region: 'asked' } },
   NZ: { money: 'NZD', places: { region: 'asked' } },
 };
+
+/** "Eircode" alone: an Irish postcode, which another country's isn't. */
+export const asksEircode = (label: string, jobCountry: CountryCode | null): boolean =>
+  readsEnglishForms(jobCountry) &&
+  /(?<!\p{L})eircode(?!\p{L})/iu.test(label) &&
+  !/post(?:al)? ?code/iu.test(label);
 
 const formsOf = (jobCountry: CountryCode | null): EnglishForms | null =>
   jobCountry !== null && Object.hasOwn(ENGLISH_FORMS, jobCountry)

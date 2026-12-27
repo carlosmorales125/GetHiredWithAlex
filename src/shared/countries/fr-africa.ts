@@ -162,7 +162,9 @@ export const FRENCH_AFRICAN_QUESTIONS: CountryPack['sensitiveQuestions'] = joinL
       // the "état physique".
       id: 'health',
       labels: { fr: ['Statut sérologique', 'Statut VIH', 'État physique'], en: ['HIV status'] },
+      exact: { fr: ['VIH', 'VIH/SIDA'], en: ['HIV', 'HIV/AIDS'] },
     },
+    { id: 'politics', labels: {}, exact: { fr: ['Syndicat'], en: ['Union'] } },
     // Both labour codes name the social origin.
     { id: 'social-class', labels: { fr: ['Origine sociale'], en: ['Social origin'] } },
     // A school's form in Dakar.

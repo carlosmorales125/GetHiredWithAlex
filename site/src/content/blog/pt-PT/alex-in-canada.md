@@ -42,7 +42,7 @@ As fontes canadianas são claras sobre boa parte disto. O [Código de Práticas 
 
 **As perguntas de equidade no emprego são diferentes: alguns empregadores têm uma razão para as fazer.** O [modelo de inquérito](https://www.canada.ca/en/employment-social-development/corporate/portfolio/labour/programs/employment-equity/tools-resources/workfore-survey-template.html) do governo federal pergunta por quatro grupos: mulheres, indígenas, pessoas com deficiência e membros de uma minoria visível. Não são os grupos dos formulários americanos, e o que partilha é uma decisão sua. Por isso, Alex nunca responde a estas perguntas num formulário canadiano, seja o que for que tenha guardado para os americanos. Alex faz o mesmo quando não consegue saber em que país é a vaga.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

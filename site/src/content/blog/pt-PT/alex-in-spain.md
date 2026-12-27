@@ -39,7 +39,7 @@ Alex não responde a isto por si, nem em espanhol nem em inglês:
 
 O [Estatuto dos Trabalhadores](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) espanhol proíbe a discriminação no acesso ao emprego por motivos como o estado civil, a idade, a origem, a religião, as ideias políticas, a orientação sexual, a filiação sindical, a deficiência e o sexo. A [Lei 15/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589) acrescenta que o empregador não pode fazer perguntas sobre a saúde de quem se candidata. O resto da lista é uma regra de Alex para todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa. Essas respostas são escritas por si, na janela do navegador.
 
 Alex nunca guarda os números de identificação que reconhece. Alex reconhece um DNI ou NIE pela [letra de controlo](https://es.wikipedia.org/wiki/N%C3%BAmero_de_identificaci%C3%B3n_fiscal), e qualquer um destes números quando o nome surge ao lado, como «NUSS» ou «Pasaporte». Se importar um currículo, Alex deixa essas linhas de fora.
 

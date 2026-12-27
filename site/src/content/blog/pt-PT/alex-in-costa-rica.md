@@ -44,7 +44,7 @@ Aqui, a lei costa-riquenha está do seu lado. O [Código de Trabajo](https://www
 
 A hoja de delincuencia é diferente: [a maioria dos empregadores pede-a](https://qcostarica.com/costa-rica-proposes-eliminating-criminal-record-after-sentence-served), segundo uma notícia. Se a entrega, e quando, é decisão sua, por isso Alex deixa-lhe também esse campo.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Uma cédula tem [nove algarismos e nenhum dígito de controlo](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Costa-Rica-TIN.pdf), por isso parece-se com muitos números de telefone e de encomenda. Alex reconhece-a pelo nome: «Cédula 1-1234-5678» nunca é guardado, enquanto os mesmos algarismos sozinhos parecem um número qualquer. Se o seu currículo mostrar a cédula sem nenhuma palavra ao lado, retire-a antes de importar o ficheiro. Um IBAN é reconhecido por si só pelos dígitos de controlo.
 

@@ -42,7 +42,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Aqui, a lei senegalesa está do seu lado. O [novo Código do Trabalho de setembro de 2026](https://www.vie-publique.sn/docs/56984d14-34a4-459e-8820-dbca07d9393c/JO-7931-du-17-septembre-2026.pdf) proíbe a discriminação na contratação por raça, idade, sexo, religião, confraria, opinião política, etnia, origem social, deficiência, gravidez, situação familiar ou saúde, entre outros motivos, e permite que quem se candidata leve o caso ao tribunal do trabalho. A [lei de proteção de dados de 2008](https://www.wipo.int/wipolex/edocs/lexdocs/laws/fr/sn/sn009fr.pdf) inclui entre os dados sensíveis as crenças, a saúde e quaisquer antecedentes criminais. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. O seu NIN diz mais sobre si do que parece: [contém o sexo, o serviço que registou o seu nascimento e o ano](https://www.osiris.sn/Decret-no-2005-787-du-6-septembre.html).
 

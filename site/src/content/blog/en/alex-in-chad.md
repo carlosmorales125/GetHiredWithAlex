@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-chad'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Chad has [two official languages, French and Arabic](https://mjp.univ-perp.fr/constit/td2023.htm), and a form there can come in either one, or with both in the same label: "Nom / اللقب". Alex could already write your CV and cover letter in both languages, but filling in the form was still up to you.

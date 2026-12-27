@@ -55,23 +55,36 @@ const SIN = /^(?!\d{3}0{6}$)\d{9}$/;
  * Luhn's check digit after the prefix 80840 (the CMS's rule). Benin's NPI has no published length.
  */
 const isUsProvider = (digits: string) => /^[12]\d{9}$/.test(digits) && luhn(`80840${digits}`);
+/** A US provider's valid NPI with its name is public: taken out, so that no phone beside it is read as the ID. */
+const US_PROVIDER =
+  /(?<![\p{L}\p{N}])NPI(?: ?(?:[Nn]umber|[Nn]o\.?|#))? ?[:#]? ?([12]\d{9})(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])([12]\d{9}) ?\(NPI\)/gu;
+export const withoutUsProvider = (line: string) =>
+  line.includes('NPI')
+    ? line.replace(US_PROVIDER, (found, after?: string, before?: string) =>
+        isUsProvider((after ?? before)!) ? ' ' : found,
+      )
+    : line;
 const NPI: { test: (text: string) => boolean } = {
-  test: (text) => /^\d{8,18}$/.test(text) && !isUsProvider(text),
+  // No round figure ("Launched NPI 1250000000").
+  test: (text) => /^\d{8,18}$/.test(text) && !/0{5}$/.test(text) && !isUsProvider(text),
 };
 
 /** The names of IDs and accounts in Arabic (Chad's; other countries' too), spelled as people write them. */
 const ARABIC_ID = [
   'الرقم الوطني',
   'رقم التعريف(?: الوطني)?',
-  '(?:رقم )?بطاق[ةه] (?:الهوي[ةه]|التعريف|[إا]ثبات الهوي[ةه])(?: الوطني[ةه])?',
+  '(?:رقم )?بطاق[ةه] (?:(?:ال)?هوي[ةه]|(?:ال)?تعريف|[إا]ثبات الهوي[ةه])(?: (?:ال)?وطني[ةه])?',
+  '(?:رقم )?البطاق[ةه] (?:الوطني[ةه]|الشخصي[ةه])',
   'رقم (?:وثيق[ةه] )?الهوي[ةه](?: الوطني[ةه])?',
   'رقم بطاق[ةه] (?:الناخب|ال[إا]قام[ةه])',
   'رقم تصريح ال[إا]قام[ةه]',
-  '(?:رقم )?جواز السفر',
-  'رقم رخص[ةه] (?:القياد[ةه]|السياق[ةه])',
-  '(?:رقم )?الضمان الاجتماعي',
+  '(?:رقم )?جواز (?:ال)?سفر',
+  '(?:رقم )?رخص[ةه] (?:ال)?(?:قياد[ةه]|سياق[ةه])',
+  // Without "number" it is the fund, an employer.
+  'رقم الضمان الاجتماعي',
+  'الضمان الاجتماعي رقم',
   'الرقم (?:الضريبي|الجبائي)',
-  'رقم الحساب(?: (?:البنكي|المصرفي))?',
+  'رقم (?:ال)?حساب(?: (?:ال)?(?:بنكي|مصرفي))?',
 ].join('|');
 
 export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
@@ -123,6 +136,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       // And a university, or urgent medical care.
       name: caps('AMO', 'AMU'),
       strict: true,
+      besidePhones: true,
       flags: 'gu',
       digits: notPhone(/^\d{8,13}$/),
       beside: notPhone(/^\d{8,13}$/),
@@ -154,9 +168,10 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     // Benin's NPI, and the CIP that shows it, whose length no source gives; Guinea's has eighteen signs:
     // sex, year and month of birth, place, four letters or digits, and a key.
     {
-      name: `(?:${NUMBER_OF})?${caps('NPI')}|num[ée]ro personnel d['’]identification|${NUMBER_OF}identification personnel(?:le)?`,
+      name: `(?:${NUMBER_OF})?${caps('NPI')}(?: ?\\([A-Z]{2,8}\\))?|num[ée]ro personnel d['’]identification|${NUMBER_OF}identification personnel(?:le)?`,
       strict: true,
       flags: 'giu',
+      besidePhones: true,
       digits: NPI,
       beside: NPI,
       value: NPI,
@@ -167,9 +182,10 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     {
       name: `${caps('CIP')}|certificat d['’]identification personnelle`,
       strict: true,
+      besidePhones: true,
       flags: 'giu',
-      digits: /^\d{10}$/,
-      beside: /^\d{9,12}$/,
+      digits: /^(?!\d+0{5}$)\d{10}$/,
+      beside: /^(?!\d+0{5}$)\d{9,12}$/,
       common: 'heading',
     },
     // Gabon's: two signs, four digits and the date of birth. Poland's tax number, a NIP too, has ten digits: left alone.
@@ -322,7 +338,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     },
     // The cards in English ("National identity card No. 123456789").
     {
-      name: `carte (?:d['’]identit[ée] )?biom[ée]trique(?: aes)? ${NUMBER}|(?:national )?(?:identity|id) card ${NUMBER}|(?:cni|passeport|carte d['’]identit[ée]) valide,? ${NUMBER}`,
+      name: `(?:carte (?:(?:nationale )?d['’]identit[ée] )?|cni )biom[ée]trique(?: aes)? ${NUMBER}|(?:national )?(?:identity|id) card ${NUMBER}|(?:cni|passeport|carte d['’]identit[ée]) valide,? ${NUMBER}`,
       flags: 'giu',
       digits: /^\d{8,13}$/,
       beside: SIX_OR_MORE,
@@ -349,7 +365,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     },
     // Below its name, or in its column; right after it, `NAMED_LUSOPHONE_ID` reads any code.
     {
-      name: `(?:${NUMBER_OF})?passeport${nation}`,
+      name: `(?:${NUMBER_OF})?passeport(?: c[ée]d[ée]ao)?${nation}`,
       strict: true,
       flags: 'giu',
       digits: /^\d{9}$/,
@@ -633,14 +649,14 @@ const AFRICAN_CODE =
  * count ("NIF 12345 entreprises") or a year.
  */
 const SHORT_NIF =
-  /(?<![\p{L}\p{N}])(?:(?:[Nn]um[ée]ro|[Nn]\.?\s?[º°o]\.?) ?(?:de |du )?NIF ?:? ?\d{4}|[Nn]um[ée]ro d['’]identification fiscale ?:? ?\d{4}|NIF ?:? ?\d{5})\d{0,2}(?:[/-][A-Z])?(?![\p{L}\d/-]|[ .,]\d| ?\p{Ll})/u;
+  /(?<![\p{L}\p{N}])(?:(?:[Nn]um[ée]ro|[Nn]\.?\s?[º°o]\.?) ?(?:de |du )?NIF ?:? ?\d{4}|[Nn]um[ée]ro d['’]identification fiscale ?:? ?\d{4}|NIF ?(?:: ?|[Nn]\.?\s?[º°o]\.? ?:? ?)\d{4}|NIF (?!\d+000(?!\d))\d{5}|NIF \d{4}(?=\/[A-Z]))\d{0,3}(?:[/-][A-Z])?(?![\p{L}\d/-]|[ .,]\d| ?\p{L}{2})/u;
 
 /**
  * A mobile money account by its operator's name and a colon ("T-Money : 90 12 34 56"): the number is
  * a phone's, in twos or together, and never two years or a count.
  */
 const WALLET_NUMBER =
-  /(?<![\p{L}\p{N}])(?:(?:orange|airtel|moov|mobile|t-?)[ -]?money|(?:mtn )?momo|mtn mobile money|flooz|mixx by yas|celtiis cash|m-?pesa|wave) ?: ?(?!(?:19|20)\d\d[ -])(?:\(?(?:\+|00)\d{3}\)? ?)?\d\d(?:[ .-]?\d\d){3,4}(?![\d]|[ .,-]\d| ?(?:\p{Ll}|F ?CFA|XOF|XAF))/iu;
+  /(?<![\p{L}\p{N}])(?:(?:orange|airtel|moov|mobile|t-?)[ -]?money|(?:mtn )?momo|mtn mobile money|flooz|mixx(?: by yas)?|celtiis cash|m-?pesa|wave)(?: ?\([\p{L} ]{2,20}\))? ?: ?(?!(?:19|20)\d\d(?:[ -]|(?:0[1-9]|1[0-2])\d\d(?!\d))|\d+0{4}(?!\d))(?:\(?(?:\+|00)\d{3}\)? ?)?(?:\d\d(?:[ .-]?\d\d){3,4}|\d{3}(?:[ .-]?\d\d){3})(?![\d]|[ .,-]\d| ?(?:\p{Ll}|F ?CFA|XOF|XAF))/iu;
 
 /** Whether a line holds one of these numbers by its shape or check digits. */
 export const holdsFrenchId = (line: string) =>

@@ -452,7 +452,7 @@ function removeForbiddenLines(text: string): string {
           return [];
         }
         // One whose label had a colon is waited for below (`waiting`).
-        if (waiting === 0 && isBirth(segment)) return [];
+        if (waiting === 0 && (isBirth(segment) || ARABIC_MARITAL.test(segment))) return [];
         // An ID's name or number is the value of no label but its own.
         const cell = plainValue(segment);
         const number = ids[at] && digitsOf(cell).length >= 6 && !ONLY_DATES.test(cell);
@@ -2352,7 +2352,10 @@ const holdsRut = (value: string) =>
 
 /** A label of a birth date, in the languages of most forms; the packs' own too (`namesBirthDate`). */
 const BIRTH_LABEL =
-  /(?<![\p{L}\p{N}])(?:date of birth|birth ?date|birthday|d\.?\s?o\.?\s?b\.?|born|f(?:echa|\.)? (?:de )?nac(?:imiento)?\.?|f\.\s?n\.|nac(?:imiento|\.)|nac(?:í|i|ió|id[oa])|data de nasc(?:imento|\.)?|d\.\s?n\.|nascid[oa]|nasci|date de naiss(?:ance|\.)?|d\.?d\.?n\.?|née?|né\(e\)|geburtsdatum|geb\.(?:-?datum)?|geboren)(?:\s(?:el|en|em|a|le|on|am))?$/iu;
+  /(?<![\p{L}\p{N}])(?:date of birth|birth ?date|birthday|d\.?\s?o\.?\s?b\.?|born|f(?:echa|\.)? (?:de )?nac(?:imiento)?\.?|f\.\s?n\.|nac(?:imiento|\.)|nac(?:í|i|ió|id[oa])|data de nasc(?:imento|\.)?|d\.\s?n\.|nascid[oa]|nasci|date de naiss(?:ance|\.)?|d\.?d\.?n\.?|née?|né\(e\)|geburtsdatum|geb\.(?:-?datum)?|geboren|مواليد|ولدت?|مولود[ةه]?|تاريخ (?:ال)?(?:ازدياد|ميلاد|ولاد[ةه]))(?:\s(?:el|en|em|a|le|on|am|في|بتاريخ|يوم))?$/iu;
+/** "الحالة المدنية: متزوج": with its answer, since the words are also the registry office's. */
+const ARABIC_MARITAL =
+  /(?<!\p{L})الحال[ةه] (?:المدني[ةه]|العائلي[ةه]) ?:? ?(?:متزوج|[أا]عزب|عازب|عزباء|مطلق|[أا]رمل)/u;
 /** A whole date, that doesn't start a range of two ("Geburtshilfe, 01.03.2019 - 31.12.2020"). */
 const WHOLE_DATE =
   /(?<![\p{L}\p{N}])(?:\d{1,2}([ ./-])\d{1,2}\1(?:\d{4}|\d{2})|\d{4}([./-])\d{1,2}\2\d{1,2}|\d{1,2}(?:\.|º|o|st|nd|rd|th)? (?:de |of )?\p{L}{3,12}\.?,? (?:de |del )?\d{4}|\p{L}{3,12} \d{1,2},? \d{4})(?![\p{L}\p{N}]|\s?[-–—]\s?(?:\d{1,4}[ ./-]\d{1,2}[ ./-]\d|\d{4}(?!\d)|(?:\d{1,2}\.? )?\p{L}{3,12}\.? \d{4}(?!\d)|(?:present|current|now|today|actual|presente|hoy|atual|hoje|heute|aujourd)))/giu;

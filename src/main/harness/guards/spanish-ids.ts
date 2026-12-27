@@ -17,7 +17,13 @@ import {
   inGroups,
   inAddress,
 } from './id-text';
-import { FRENCH_COUNT, FRENCH_ID_NAMES, FRENCH_PHONE, holdsFrenchId } from './french-ids';
+import {
+  FRENCH_COUNT,
+  FRENCH_ID_NAMES,
+  FRENCH_PHONE,
+  holdsFrenchId,
+  withoutUsProvider,
+} from './french-ids';
 
 /**
  * The check digit of Colombia's NIT: the digits weighed 3, 7, 13, 17, 19, 23, 29, 37, 41, 43 from the
@@ -332,6 +338,8 @@ const holdsCui = (value: string) =>
  */
 type Shape = Pick<RegExp, 'test'>;
 export type IdNaming = {
+  /** Also an employer or a public number: a phone right beside it is a phone. */
+  besidePhones?: true;
   name: string;
   flags: 'gu' | 'giu';
   digits?: Shape;
@@ -1347,6 +1355,10 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
       if (short !== id.short) return false;
       const isIn = (reach: number[]) => reach[start]! >= end;
       if (isIn(dates)) return false;
+      if (id.besidePhones && !code && (isIn(phones) || isIn(frenchPhones))) return false;
+      // "INAM, Tél. 0171 2345678"
+      if (id.strict && !code && CALLED.test(line.slice(Math.max(0, start - 30), start)))
+        return false;
       if (
         id.strict &&
         !code &&
@@ -1453,7 +1465,8 @@ type Label = {
  */
 export function idLines(text: string): boolean[] {
   let queue: Label[] = [];
-  return text.split('\n').map((written) => {
+  return text.split('\n').map((whole) => {
+    const written = withoutUsProvider(whole);
     const cells = written.trim().split(SEPARATOR).map(plainValue);
     const line = cells.join(' | ');
     if (!/[\p{L}\p{N}]/u.test(line)) return false;

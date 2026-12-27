@@ -41,7 +41,7 @@ Alex não responde a isto por si, nem em espanhol nem em inglês:
 
 A [Lei Federal do Trabalho](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf) do México diz que os empregadores não podem recusar trabalhadores por causa da origem, do género, da idade, da deficiência, da condição social, da saúde, da religião, das opiniões, das preferências sexuais ou do estado civil (artigo 133.º). A [lei federal contra a discriminação](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPED.pdf) acrescenta outros motivos, como a gravidez, a situação familiar e o registo criminal. A [lei de dados pessoais de março de 2025](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf) trata como sensíveis os dados sobre saúde, origem étnica, crenças, opiniões políticas e preferência sexual. O resto da lista é uma regra de Alex para todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa. Essas respostas são escritas por si, na janela do navegador.
 
 Alex nunca guarda os números de identificação que reconhece. Alex reconhece uma CURP, um RFC com a homoclave e uma clave de elector pelo formato, uma CLABE pelo dígito de controlo, e qualquer um destes números quando o nome surge ao lado. Um NSS de onze algarismos sem nada que o identifique parece-se com muitos outros números, por isso indique o nome se alguma vez escrever um ou, melhor ainda, não o escreva.
 

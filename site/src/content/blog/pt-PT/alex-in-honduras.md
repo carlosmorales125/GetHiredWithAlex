@@ -46,7 +46,7 @@ No entanto, as Honduras [não têm uma lei geral de proteção de dados](https:/
 
 Mesmo assim, podem perguntar-lhe. O La Prensa noticia que [as empresas pedem o RTN a quem se candidata a um emprego](https://www.laprensa.hn/honduras/rtn-honduras-requisitos-benficios-BWLP1440742), e a universidade nacional [pede cópias do DNI e do RTN](https://sedp.unah.edu.hn/dmsdocument/18676-122-1-unah-campus-cortes-auxiliar-de-higiene-pdf). O que responde é escolha sua, e Alex não a faz por si.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. O número do seu DNI [contém o seu departamento, o seu municipio e o ano do seu registo](https://www.tsc.gob.hn/web/leyes/LEY-RNP-CON-REFORMAS.pdf), por isso diz mais sobre si do que parece. Alex reconhece o DNI e o RTN pelo nome.
 

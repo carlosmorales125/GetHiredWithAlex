@@ -44,7 +44,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Aqui, a lei está do seu lado. O [novo Código do Trabalho de maio de 2026](https://faolex.fao.org/docs/pdf/bkf249186.pdf) proíbe a discriminação por raça, cor, sexo, religião, opinião política, deficiência, condição real ou presumida face ao VIH, gravidez, ascendência nacional ou origem social. A [lei de proteção de dados de 2021](https://www.assembleenationale.bf/storage/Loi/kDsWHXOTUCQFVESChh8BlBdiZnCrdTsOpXe1rzmH.pdf) inclui entre os dados sensíveis as origens, as crenças, a saúde e quaisquer processos judiciais. Uma [nova lei de proteção de dados](https://fr.allafrica.com/stories/202608040299.html) foi aprovada em agosto de 2026; ainda não encontrámos o texto. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Isto vale para a sua CNIB, que [continua válida até janeiro de 2031](https://burkina24.com/?p=425280), e para o novo cartão biométrico que a substitui.
 

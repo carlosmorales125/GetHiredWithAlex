@@ -40,7 +40,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Aqui, a lei dominicana está do seu lado. O [Código do Trabalho](https://transparencia.mt.gob.do/images/docs/publicaciones/codigo-de-trabajo.pdf) proíbe a discriminação por sexo, idade, raça, cor, ascendência nacional, origem social, opinião política, atividade sindical ou crença religiosa. A [Ley 172-13](https://drlawyer.com/espanol/leyes/ley-172-13-sobre-proteccion-de-datos-de-caracter-personal/) diz que ninguém pode ser obrigado a fornecer dados sensíveis, como a política, as crenças, a filiação sindical ou a saúde. E uma [resolução do Ministério do Trabalho](https://mt.gob.do/transparencia/wp-content/uploads/sites/2/2025/05/RESOLUCION_SOBRE_DISCRIMINACION_ASUNTO_DE_CREDITO_2015.pdf) considera discriminatório consultar o histórico de crédito de quem se candidata para decidir quem contratar. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Uma cédula escrita com os hífenes, como 001-1234567-8, é reconhecida em qualquer lugar. Onze algarismos seguidos também podem ser um número de telefone, por isso, sem os hífenes, Alex reconhece uma cédula pelo nome.
 

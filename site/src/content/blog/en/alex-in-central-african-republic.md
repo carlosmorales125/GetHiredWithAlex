@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-central-african-republic'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in the Central African Republic was still up to you. Those forms can ask for your nom and prénom, your quartier, arrondissement and préfecture, the number of your CNI or passport, and your nationality.

@@ -88,7 +88,10 @@ export const FRENCH_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   },
   {
     id: 'citizenship',
-    labels: { fr: ['Nationalité', 'Citoyenneté'], en: ['Nationality'] },
+    labels: {
+      fr: ['Nationalité', 'Nationalités', 'Citoyenneté'],
+      en: ['Nationality', 'Nationalities'],
+    },
     exact: { en: ['Citizenship'] },
   },
   {

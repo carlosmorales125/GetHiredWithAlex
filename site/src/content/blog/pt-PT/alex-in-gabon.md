@@ -42,7 +42,7 @@ Alex já preenche aquilo a que os seus dados respondem e devolve-lhe o resto de 
 
 Em grande parte desta lista, a lei gabonesa está do seu lado. O [Código do Trabalho de 2021, tal como o cita o relatório do próprio Estado às Nações Unidas](https://digitallibrary.un.org/record/4074157/files/CERD_C_GAB_10-FR.pdf), proíbe a discriminação nas ofertas de emprego, na seleção e na contratação por raça, cor, sexo, gravidez, religião, opinião política, filiação sindical, ascendência nacional, origem social ou saúde. A [lei de proteção de dados, com as alterações de 2023](https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf), inclui entre os dados sensíveis as origens, as crenças e a saúde. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. O seu NIP diz mais sobre si do que parece: [os últimos oito algarismos são a sua data de nascimento](https://www.id4africa.com/2019_event/presentations/InF16/1-Aime-Massamba-Gabon.pdf).
 

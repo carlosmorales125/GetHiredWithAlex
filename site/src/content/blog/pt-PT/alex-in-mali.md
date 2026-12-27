@@ -42,7 +42,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Aqui, a lei maliana está do seu lado. O [Código do Trabalho, com as alterações de 2017](https://sgg-mali.ml/JO/2017/mali-jo-2017-27.pdf), proíbe a discriminação por raça, cor, sexo, religião, opinião política, ascendência nacional, origem social, deficiência ou VIH. A [lei de proteção de dados de 2013](https://clinregs.niaid.nih.gov/sites/default/files/documents/mali/Mali-DPL_GoogleTranslation.pdf) (a ligação leva a uma tradução inglesa não oficial) inclui entre os dados sensíveis as crenças, a saúde e quaisquer processos judiciais. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. O seu NINA diz mais sobre si do que parece: [contém a sua nacionalidade, o seu sexo, o seu ano de nascimento e o seu local de nascimento](https://faolex.fao.org/docs/pdf/Mli176233.pdf).
 

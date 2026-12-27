@@ -44,7 +44,7 @@ Em muitos destes pontos, a lei uruguaia está do seu lado. A [Ley 16.045](https:
 
 Algumas perguntas existem por uma boa razão. A [Ley 19.691](https://www.impo.com.uy/bases/leyes/19691-2018) pede aos empregadores privados com 25 ou mais trabalhadores permanentes que contratem pessoas com deficiência, por isso um formulário pode perguntar se tem alguma. Responder ou não é decisão sua, e por isso Alex também deixa essa pergunta a seu cargo. O mesmo se aplica ao [carné de salud](https://www.gub.uy/tramites/carne-salud), o exame médico da aptidão para o trabalho: Alex não responde se o seu está válido.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 ## Como Alex reconhece uma cédula
 

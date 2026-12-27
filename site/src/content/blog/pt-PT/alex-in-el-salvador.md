@@ -48,7 +48,7 @@ Em grande parte disto, a lei salvadorenha está do seu lado. O Código de Trabaj
 
 Mesmo assim, podem perguntar-lhe. O próprio sítio de emprego do governo, por exemplo, [pede o número do DUI e a data de nascimento](https://www.elsalvador.com/?p=1280824) a quem se regista. O que responde é escolha sua, e Alex não a faz por si.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. O DUI [substituiu o NIT para os salvadorenhos](https://www.csj.gob.sv/wp-content/uploads/2022/03/09.03.2022-Indicaciones-relativas-a-la-homologacion-del-DUI-y-NIT-boletin-01.pdf), enquanto as empresas, os menores e os estrangeiros continuam a ter NIT. Um NIT antigo contém a sua data de nascimento, por isso Alex trata ambos da mesma forma e reconhece-os pelo nome.
 

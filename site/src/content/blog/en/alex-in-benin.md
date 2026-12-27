@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-benin'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Benin was still up to you. Those forms can ask for your nom and prénoms, your quartier, arrondissement, commune and département, your NPI or your IFU, and often your situation matrimoniale or somebody to contact "en cas de besoin".

@@ -44,7 +44,7 @@ A ordem de contratação é própria do Mónaco. Como explica a sociedade de adv
 
 A lei de proteção de dados do Mónaco, a [Lei 1.565, de 3 de dezembro de 2024](https://legimonaco.mc/tnc/loi/2024/12-03-1.565/), inclui entre os dados sensíveis a origem, a política, a religião, a filiação sindical, a saúde e a vida sexual. O resto da lista é uma regra de Alex, a mesma em todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

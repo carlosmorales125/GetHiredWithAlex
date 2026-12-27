@@ -42,7 +42,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Em vários destes pontos, a lei nicaraguense está do seu lado. A [Ley 648](https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/ley_648.pdf) diz que uma oferta de emprego não pode ter o sexo como critério e que não lhe podem pedir um teste de gravidez para obter um emprego. A [Ley 787](https://nicaragua.justia.com/nacionales/leyes/ley-de-proteccion-de-datos-personales-mar-29-2012/gdoc) considera dados sensíveis a origem étnica, a política, a religião, a filiação sindical, a saúde, a vida sexual, os antecedentes criminais e a informação financeira. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Há uma boa razão para ter cuidado com a cédula: [por lei](https://nicaragua.justia.com/nacionales/leyes/ley-de-identificacion-ciudadana-mar-5-1993/gdoc), o seu número contém o município onde nasceu e a sua data de nascimento.
 

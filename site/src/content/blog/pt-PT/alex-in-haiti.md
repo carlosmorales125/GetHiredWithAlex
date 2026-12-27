@@ -44,7 +44,7 @@ Alex lê formulários em francês e inglês, ainda não em crioulo haitiano. Num
 
 A [Constituição](https://www.constituteproject.org/constitution/Haiti_2012?lang=en) do Haiti garante aos trabalhadores igualdade de condições e de salário, sejam quais forem o sexo, as crenças, as opiniões e o estado civil. Mesmo assim, um [estudo do Banco Mundial](https://www.worldbank.org/content/dam/sites/wbl/documents/pilot/2024-nov-14/WBL24_2-0_Haiti.pdf) de 2024 não encontrou nenhuma regra haitiana contra a escolha entre candidaturas pelo estado civil, pelos filhos ou pela idade. Deixar estas perguntas a seu cargo é uma regra de Alex, a mesma em todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

@@ -45,7 +45,7 @@ A sua région de origem merece uma explicação. Nos concursos para a função p
 
 Os Camarões aprovaram uma lei sobre dados pessoais em dezembro de 2024. Não conseguimos ler o texto final. Um [artigo de imprensa sobre o projeto de lei](https://www.digitalbusiness.africa/?p=86769) diz que proíbe o tratamento de dados sobre as suas crenças, a sua saúde e a sua origem racial, étnica, linguística ou regional, entre outros. O [Código do Trabalho de 1992](https://faolex.fao.org/docs/pdf/cmr198304.pdf) só refere a filiação sindical como motivo que nenhum empregador pode usar. Por isso, a maior parte desta lista é uma regra de Alex, e não algo que o Código do Trabalho diga expressamente.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

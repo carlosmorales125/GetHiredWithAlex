@@ -2735,7 +2735,7 @@ const GUINEA_STREET =
  * Niger"): Nigeria, never the country of Niger.
  */
 const NIGER_STATE =
-  /(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])|(?<=(?<![\p{L}\p{N}])(?:minna|suleja|bida|kontagora|lapai|mokwa|new bussa|zungeru|wushishi|agaie|abuja) ?[,(/-] ?)niger(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])|(?<=(?<![\p{L}\p{N}])(?:minna|suleja|bida|kontagora|lapai|mokwa|new bussa|zungeru|wushishi|agaie|kagara|mariga|abuja|fct) ?[,(/-] ?)niger(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])niger(?= ?[,(/-] ?(?:minna|suleja|bida|kontagora|abuja|fct)(?![\p{L}\p{N}]))/giu;
 /** The river Niger and Lake Chad, which several countries share, and Mali's Office du Niger. */
 const NIGER_AND_CHAD_WATERS =
   /(?<![\p{L}\p{N}])(?:(?:(?:inland|inner) )?niger (?:river|basin|bend|valley)|(?:fleuve|(?:boucle|bassin|delta(?: int[ée]rieur)?|office|vall[ée]e|autorit[ée] du bassin) du) niger|(?:lake|lac) (?:chad|tchad))(?![\p{L}\p{N}])/giu;
@@ -3491,6 +3491,11 @@ const COMMUNES: readonly (readonly [city: RegExp, commune: RegExp])[] = [
     /(?<![\p{L}\p{N}])brazzaville(?![\p{L}\p{N}])/iu,
     /(?<![\p{L}\p{N}])plateau(?: des (?:15|quinze) ans| ville)?(?![\p{L}\p{N}])/giu,
   ],
+  // The business quarter of each.
+  [
+    /(?<![\p{L}\p{N}])(?:abidjan|cotonou|dakar|niamey)(?![\p{L}\p{N}])/iu,
+    /(?<![\p{L}\p{N}])(?:le )?plateau(?![\p{L}\p{N}])/giu,
+  ],
 ];
 const withoutCommunes = (location: string): string =>
   COMMUNES.reduce(
@@ -3609,7 +3614,8 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
     );
     if (
       new Set(codes).size > 1 &&
-      codes.every((code) => code !== null && FRENCH_SPEAKING_AFRICA.has(code))
+      codes.every((code) => code !== null) &&
+      codes.some((code) => FRENCH_SPEAKING_AFRICA.has(code))
     )
       return null;
   }

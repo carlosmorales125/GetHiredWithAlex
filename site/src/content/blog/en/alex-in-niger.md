@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-niger'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Niger was still up to you. Those forms can ask for your nom and prénoms, your département and région, your carte nationale d'identité, and often your situation matrimoniale or a certificat médical.

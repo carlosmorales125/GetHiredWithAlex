@@ -72,6 +72,8 @@ export function namedPlaces(label: string): NamedPlaces {
   // An all-capitals label says nothing by its capitals ("TELL US IF…").
   const raw = guineasApart(/\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label);
   const text = normalizeLabel(raw)
+    // A state and a region of Nigeria.
+    .replace(/(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])/gu, 'nigeria')
     .replace(/(?<![\p{L}\p{N}])([dl])'/gu, '$1 ')
     .replace(/\//g, ' / ')
     .replace(LOWERCASE_US, '$1usa')

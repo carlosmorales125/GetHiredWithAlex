@@ -50,12 +50,18 @@ const FRANCS =
   /(?<![\p{L}\p{N}])(?<!guinean )francs?(?! ?(?:cfa|congolais|guin[ée]en))(?![\p{L}\p{N}])/u;
 
 /**
- * The money of Guinea and the Central African Republic, which a pay label there means when it names
- * none or says only "francs". Guinea's franc isn't the CFA franc: a CFA one is worth about fifteen.
+ * The money of a country, which a pay label there means when it names none or says only "francs".
+ * Guinea's franc isn't the CFA franc: a CFA one is worth about fifteen. Not the Democratic Republic of
+ * the Congo, where pay is in dollars as often as in francs.
  */
 const OWN_MONEY: Readonly<Record<CountryCode, readonly string[]>> = {
   GN: ['GNF'],
-  CF: ['XAF', 'XOF'],
+  ...Object.fromEntries(
+    ['BF', 'BJ', 'CF', 'CG', 'CI', 'CM', 'GA', 'ML', 'NE', 'SN', 'TD', 'TG'].map((code) => [
+      code,
+      ['XAF', 'XOF'],
+    ]),
+  ),
 };
 
 /** Money as forms there write it: prices and pay are in dollars or in the country's own francs. */

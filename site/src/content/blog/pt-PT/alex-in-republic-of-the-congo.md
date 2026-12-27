@@ -42,7 +42,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 A [lei de proteção de dados de 2019](https://www.sgg.cg/JO/2019/congo-jo-2019-45.pdf) proíbe o tratamento de dados que revelem a origem étnica ou regional, a filiação, as opiniões, as crenças, o sindicato ou a saúde, com algumas exceções. A [Constituição](https://www.constituteproject.org/constitution/Congo_2015.pdf?lang=en) diz que ninguém pode ser favorecido ou prejudicado pela sua origem familiar ou étnica, condição social ou convicções. Na versão do Código do Trabalho que lemos, não encontrámos nenhum artigo sobre a forma como os empregadores escolhem entre candidatos, por isso deixar estas perguntas a seu cargo é uma regra de Alex, igual em todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

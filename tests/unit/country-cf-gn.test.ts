@@ -418,12 +418,15 @@ describe('names, phones and pay', () => {
       'Salaire',
       'Salaire actuel',
       'Prétentions salariales (par an)',
+      'Prétentions salariales (en millions de GNF)',
+      'Prétentions salariales (K GNF)',
     ])
       expect(fill(label, gn), label).toBe('ask');
     const cf = profileOf('CF');
     for (const label of ['Prétentions salariales', 'Prétentions salariales (FCFA)'])
       expect(fill(label, cf), label).toBe('450000');
-    expect(fill('Prétentions salariales (GNF)', cf)).toBe('ask');
+    for (const label of ['(GNF)', '(K FCFA)', 'en KFCFA', 'en milliers de FCFA'])
+      expect(fill(`Prétentions salariales ${label}`, cf), label).toBe('ask');
   });
 
   it('takes a label with no currency for the country’s own money', () => {
@@ -435,8 +438,13 @@ describe('names, phones and pay', () => {
       expect(asksOtherCurrency(label, 'XAF', 'CF'), label).toBe(false);
     }
     expect(asksOtherCurrency('Prétentions salariales en $', 'USD', 'GN')).toBe(false);
-    // The released countries as before.
-    expect(asksOtherCurrency('Prétentions salariales', 'EUR', 'CI')).toBe(false);
+    // Where pay is in CFA francs, no other money fills under a bare label; in the DR Congo dollars do.
+    for (const code of ['BF', 'BJ', 'CG', 'CI', 'CM', 'GA', 'ML', 'NE', 'SN', 'TD', 'TG']) {
+      for (const saved of ['EUR', 'USD', 'NGN', 'GNF'])
+        expect(asksOtherCurrency('Prétentions salariales', saved, code), code).toBe(true);
+      expect(asksOtherCurrency('Prétentions salariales', 'XOF', code), code).toBe(false);
+    }
+    expect(asksOtherCurrency('Prétentions salariales', 'USD', 'CD')).toBe(false);
     expect(asksOtherCurrency('Prétentions salariales (en francs)', 'XOF', 'SN')).toBe(false);
     expect(asksOtherCurrency('Prétentions salariales (en francs)', 'GNF', 'SN')).toBe(true);
   });

@@ -341,3 +341,15 @@ describe('the NPI, an ID in Benin and Guinea and a public number in the US', () 
 it('takes the ethnic origin out of a resume in Arabic', () => {
   expect(removeForbidden('الأصل العرقي: قرعان')).not.toContain('قرعان');
 });
+
+describe('personal questions of French-speaking Africa', () => {
+  it('takes the marital status in Arabic out of a resume, never the registry office', () => {
+    expect(removeForbidden('Awa\nالحالة المدنية: متزوج\nVentes')).toBe('Awa\nVentes');
+    expect(removeForbidden('مديرية الحالة المدنية، نجامينا')).toContain('المدنية');
+  });
+
+  it.each(['Nationalités', 'VIH', 'Syndicat'])('leaves "%s" to the person', (label) => {
+    for (const country of ['BJ', 'TG', 'NE', 'TD', 'GN', 'CF'])
+      expect(yourselfReason(label, 'fr', country), country).not.toBeNull();
+  });
+});

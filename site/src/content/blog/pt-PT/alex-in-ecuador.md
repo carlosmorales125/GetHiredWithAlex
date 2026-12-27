@@ -42,7 +42,7 @@ Estas perguntas aparecem mesmo. O [formulário de candidatura](https://www.jep.c
 
 Em algumas delas, a lei equatoriana está do seu lado. O [Código del Trabajo](https://faolex.fao.org/docs/pdf/ecu213857.pdf) (artigo 79.º) diz que a trabalho igual corresponde remuneração igual, sejam quais forem a idade, o sexo, a etnia, a religião, a política, a orientação sexual, a saúde ou a deficiência. Segundo a sociedade de advogados [NMS](https://nmslaw.com.ec/blog/2025/08/25/normativa-discriminacion-violencia-acoso-laboral-ecuador/), uma portaria de 2025 do ministério do trabalho diz que os empregadores privados não podem pedir aos candidatos testes de gravidez ou de VIH, informações sindicais nem fotografias. E a [lei de proteção de dados](https://procuraduria.utpl.edu.ec/sitios/documentos/NormativasPublicas/Ley%20de%20Org%C3%A1nica%20de%20Protecci%C3%B3n%20de%20Datos.pdf) conta a saúde, a etnia, a religião e a política entre os dados sensíveis. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 ## Como Alex reconhece uma cédula
 

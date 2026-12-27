@@ -40,7 +40,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Em vários destes pontos, a lei panamiana está do seu lado. A [Ley 11 de 2005](https://panama.justia.com/federales/leyes/11-de-2005-apr-27-2005/gdoc) proíbe a discriminação no trabalho por raça, nascimento, deficiência, classe social, sexo, religião ou ideias políticas, e proíbe as ofertas de emprego que exijam uma determinada idade. A [Ley 81 de 2019](https://www.superbancos.gob.pa/documentos/sac/leyes/ley_2019_645_3008.pdf) considera dados sensíveis a origem étnica, as crenças, a filiação sindical, a política, a saúde e a vida sexual. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

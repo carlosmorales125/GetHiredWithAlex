@@ -51,7 +51,7 @@ Nenhuma lei que lemos refere a AFP ou a Isapre. Mas o sistema de saúde em que e
 
 Talvez tenha lido sobre uma lei de proteção de dados mais recente, a [Ley 21.719](https://www.bcn.cl/leychile/navegar?idNorma=1209272). Segundo o próprio texto, as alterações entram em vigor a 15 de outubro de 2027, por isso nada aqui depende ainda dela.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa. Essas respostas são escritas por si, na janela do navegador.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite, e os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

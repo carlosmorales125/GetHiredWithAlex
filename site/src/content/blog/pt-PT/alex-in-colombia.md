@@ -38,7 +38,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 A lei colombiana trata muitos destes dados com cuidado. A [Ley 1581 de 2012](https://normograma.dian.gov.co/dian/compilacion/docs/ley_1581_2012.htm) considera sensíveis os dados sobre origem étnica, política, religião, filiação sindical, saúde e vida sexual, e o [Decreto 1377 de 2013](https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1377_2013.htm) diz que nada pode ficar condicionado ao fornecimento desses dados. A [Ley 2114 de 2021](https://normograma.mintic.gov.co/mintic/compilacion/docs/ley_2114_2021.htm) proíbe os testes de gravidez como requisito para um emprego e as perguntas de entrevista sobre planos de ter filhos. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Não encontrámos fonte para nenhum dígito de controlo da cédula, e os seus dez algarismos parecem um número de telefone, por isso Alex reconhece-a pelo nome: «CC 1.023.456.789» nunca é guardado, enquanto os mesmos algarismos sozinhos parecem um número qualquer. Um NIT escrito com o dígito de controlo depois de um hífen é reconhecido por si só.
 

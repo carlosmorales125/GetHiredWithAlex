@@ -44,7 +44,7 @@ Em grande parte disto, a lei guatemalteca está do seu lado. O [Código de Traba
 
 Mesmo assim, podem perguntar-lhe. O [formulário de candidatura da própria Corte de Constitucionalidad](https://cc.gob.gt/wp-content/uploads/2025/01/DRH-FOR-03-Solicitud-de-Empleo-v.4.pdf), o tribunal constitucional, por exemplo, pergunta pela etnia, pelo grupo sanguíneo e pela habitação de quem se candidata. O que responde é escolha sua, e Alex não a faz por si.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. O CUI do seu DPI [tem treze algarismos](https://www.renap.gob.gt/sites/default/files/boletines-publicaciones/inforenap_163_-_08042021_-_que_es_el_cui.pdf): oito, um dígito de controlo e quatro para o departamento e o municipio onde nasceu. Alex reconhece-o pelo nome («DPI 1234 56789 0101») e, na maioria dos casos, só pelos algarismos. Os números de NIT e do IGSS parecem-se com muitos outros números, por isso Alex reconhece-os pelo nome.
 

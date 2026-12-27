@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-togo'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Togo was still up to you. Those forms can ask for your nom and prénoms, your quartier, préfecture and région, your NIU or your CNSS number, and often your situation matrimoniale or a "personne à prévenir".

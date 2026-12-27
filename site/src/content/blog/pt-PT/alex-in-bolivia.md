@@ -40,7 +40,7 @@ Com esta versão, isso muda. Alex preenche aquilo a que os seus dados respondem 
 
 Aqui, a lei boliviana está do seu lado. A [Ley 045](https://www.bcb.gob.bo/webdocs/normativa/leyes/Ley045.pdf) considera discriminação qualquer distinção por sexo, idade, origem, cultura, religião, política, estado civil, saúde, deficiência ou gravidez, entre outros motivos, que retire a igualdade de direitos. A [Constituição](https://pdba.georgetown.edu/Constitutions/Bolivia/bolivia09.html) diz que as mulheres não podem ser discriminadas nem despedidas por causa do estado civil, da gravidez, da idade, da aparência ou do número de filhos. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Um C.I. é um número curto, sem nenhum dígito de controlo que tenhamos conseguido encontrar, por isso Alex reconhece-o pelo nome: «C.I. 4567890» não é guardado, enquanto os mesmos algarismos sozinhos parecem um número qualquer.
 

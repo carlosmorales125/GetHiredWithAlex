@@ -51,7 +51,7 @@ Na prática, um formulário em guarani é preenchido sobretudo por si.
 
 Em grande parte desta lista, a lei paraguaia está do seu lado. A [Constituição](https://pdba.georgetown.edu/Constitutions/Paraguay/para1992.html) não admite discriminação entre trabalhadores pela etnia, sexo, idade, religião, condição social ou preferências políticas ou sindicais. O [Código do Trabalho](https://www.dnit.gov.py/web/portal-institucional/w/n-ley-n-213-93) diz praticamente o mesmo. O resto da lista é uma regra de Alex.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas escreve-as na janela do navegador.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo do próprio formulário. Essas respostas são escritas por si, na janela do navegador.
 
 Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento. Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores em vez dos seus contactos e da sua morada. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.
 

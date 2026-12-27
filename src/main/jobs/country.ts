@@ -1,7 +1,7 @@
 import { formLanguageOf, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { ADDRESS_COUNTRIES, addressLayout, CANADIAN_PROVINCES } from '@shared/countries/address';
 import { COUNTRY_PACKS } from '@shared/countries';
-import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
+import { countryCodeOf, FRENCH_SPEAKING_AFRICA, guineasApart } from '@shared/countries/names';
 import type { CountryCode } from '@shared/countries/schema';
 import { LANGUAGE_COUNTRIES } from '@shared/countries/targets';
 
@@ -1425,6 +1425,76 @@ const CITIES: Record<CountryCode, string[]> = {
     'Hauts-Bassins',
     'Boucle du Mouhoun',
   ],
+  // Guinea and the Central African Republic, whose régions and préfectures come from `FORM_OVERRIDES`.
+  // Left out, since they are also words, names or other countries' places (`PLACES`): Mali, Matam, Fria,
+  // Pita, Lola, Boffa, Labe, Boke, Timbo; Bimbo, Carnot, Bria, Nola, Obo, Damara, Ippy.
+  GN: [
+    'Nzerekore',
+    "N'Zerekore",
+    'N’Zerekore',
+    'Kissidougou',
+    'Guéckédou',
+    'Gueckedou',
+    'Guékédou',
+    'Macenta',
+    'Kouroussa',
+    'Mandiana',
+    'Kérouané',
+    'Kerouane',
+    'Dinguiraye',
+    'Dabola',
+    'Dalaba',
+    'Télimélé',
+    'Telimele',
+    'Coyah',
+    'Dubréka',
+    'Dubreka',
+    'Forécariah',
+    'Forecariah',
+    'Gaoual',
+    'Koundara',
+    'Lélouma',
+    'Tougué',
+    'Koubia',
+    'Yomou',
+    'Kamsar',
+    'Sangarédi',
+    'Sangaredi',
+    'Simandou',
+    'Kaloum',
+    'Dixinn',
+    'Ratoma',
+    'Matoto',
+    'Lambanyi',
+    'Sonfonia',
+    'Gbessia',
+    'Tombolia',
+  ],
+  CF: [
+    'Berbérati',
+    'Berberati',
+    'Bambari',
+    'Bangassou',
+    'Bossangoa',
+    'Bozoum',
+    'Bouar',
+    'Kaga-Bandoro',
+    'Mbaïki',
+    'Mbaiki',
+    "M'Baïki",
+    'M’Baïki',
+    'Bégoua',
+    'Birao',
+    'Ndélé',
+    'Paoua',
+    'Batangafo',
+    'Bocaranga',
+    'Zemio',
+    'Mobaye',
+    'Alindao',
+    'Grimari',
+    'Sibut',
+  ],
   // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
   // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
   // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
@@ -2057,6 +2127,8 @@ const WORLD_TLDS = new Set([
   'st',
   // Mali's, given away to anyone for years; `.gouv.ml` is its government's (`fromHost`).
   'ml',
+  // The Central African Republic's, given away the same way; `.gouv.cf` is its government's.
+  'cf',
 ]);
 
 /** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
@@ -2143,6 +2215,12 @@ const REGION_CODES: Record<CountryCode, Set<string>> = {
   VE: new Set(['DC']),
 };
 
+/** Towns of the Central African Republic with other countries' names, a bread's or a person's. */
+const CENTRAL_AFRICAN_TOWNS = [
+  ...['Bimbo', 'Carnot', 'Bria', 'Nola', 'Obo', 'Damara', 'Ippy', 'Boali', 'Boda', 'Kabo', 'Bouca'],
+  ...['Baoro', 'Rafaï', 'Rafai', 'Bakouma', 'Markounda', 'Bangui'],
+];
+
 /**
  * Places of a country whose code is also another country's region (a US state's, or Guanajuato's "GT"),
  * which the address data doesn't list.
@@ -2224,6 +2302,12 @@ const PLACES: Record<CountryCode, string[]> = {
   ],
   CD: ['Équateur', 'Equateur', 'Tanganyika', 'Beni', 'Boma', 'Moanda', 'Masina', 'Lemba', 'Kivu'],
   CG: ['Oyo', 'Loango', 'Ewo', 'Pool', 'Cuvette', 'Plateaux', 'Sangha'],
+  // "Mali" is also a town of Guinea, and "Matam" a commune of Conakry.
+  GN: [
+    ...['Mali', 'Matam', 'Fria', 'Pita', 'Lola', 'Boffa', 'Labe', 'Boke', 'Timbo', 'Kassa'],
+    ...['Sanoyah', 'Manéah', 'Doko', 'Kouankan', 'Sinko'],
+  ],
+  CF: [...CENTRAL_AFRICAN_TOWNS, 'Kémo', 'Kemo'],
   // "SV" is Savona's code too, and "HN" Hanoi's.
   SV: [
     'San Salvador',
@@ -2332,6 +2416,11 @@ const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<st
     towns: new Set(['Oyo', 'Ewo', 'Loango'].map(normalize)),
     regions: new Set(['Cuvette', 'Cuvette-Ouest', 'Plateaux', 'Kouilou'].map(normalize)),
   },
+  // "RCA" alone is also a brand and an insurance, but not after a town.
+  CF: {
+    towns: new Set(CENTRAL_AFRICAN_TOWNS.map(normalize)),
+    regions: new Set(['RCA', 'R.C.A.'].map(normalize)),
+  },
   // Équateur is also Ecuador in French, which `placeOf` reads after this.
   CD: {
     towns: new Set(['Mbandaka', 'Basankusu', 'Bikoro', 'Kalemie', 'Moba'].map(normalize)),
@@ -2359,14 +2448,17 @@ function fromTownAndRegion(location: string): CountryCode | null {
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
 // "CI" is also continuous integration, the Channel Islands and Carbonia-Iglesias, and "SN" Saxony.
 // "CM" is Campeche, centimetres and a content manager, "GA" Georgia in the US, "ML"
-// machine learning, "BF" Black Friday, "CD" continuous delivery and "CG" Chhattisgarh.
+// machine learning, "BF" Black Friday, "CD" continuous delivery and "CG" Chhattisgarh. "CF" is Cardiff's
+// postcode and a chief's or a carbon fibre's letters, and "GN" a general notice's.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BF',
   'CD',
+  'CF',
   'CG',
   'CI',
   'CM',
   'GA',
+  'GN',
   'MC',
   'ML',
   'NI',
@@ -2440,7 +2532,11 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine)(?![\p{L}\p{N}])/giu;
+
+/** Streets named after Guinea in English ("Guinea Street, London"), and the bird and the animal. */
+const GUINEA_STREET =
+  /(?<![\p{L}\p{N}])guinea (?:street|st|road|rd|lane|ln|avenue|ave|drive|court|way|close|fowl|pigs?)(?![\p{L}\p{N}])/giu;
 
 /** Towns of Croatia and Serbia whose first word is "small": "Mali Lošinj", "Mali Iđoš", "Mali Zvornik". */
 const SMALL_TOWN = /(?<![\p{L}\p{N}])mali (?:lo[šs]inj|i[đd]o[šs]|zvornik)(?![\p{L}\p{N}])/giu;
@@ -3054,6 +3150,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(/\bsan salvador\b/gi, ' ')
     .replace(NAMED_AFTER, ' ')
     .replace(NAMED_AFTER_CANADA, ' ')
+    .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(PANAMA_CITY, ' ');
   for (const phrase of phrases(worded)) {
@@ -3097,6 +3194,8 @@ const LONGER_NAME: Readonly<Record<string, ReadonlySet<string>>> = {
   // Ecuador's Santo Domingo de los Tsáchilas, Costa Rica's Santo Domingo de Heredia.
   'santo domingo': new Set(['de']),
   praia: new Set(['da', 'de', 'do', 'das', 'dos']),
+  // Papua New Guinea isn't Indonesia's Papua.
+  papua: new Set(['new']),
   porto: new Set(
     'de do da rico seguro novo real belo feliz ferreira nacional franco acre cervo torres'.split(
       ' ',
@@ -3149,6 +3248,7 @@ function fromHost(url: string): CountryCode | null {
   if (host && /\.(?:com|gov|edu|org)\.co$/.test(host)) return 'CO';
   // ".ml" was given away worldwide, but only Mali's government uses ".gouv.ml".
   if (host && /(?:^|\.)gouv\.ml$/.test(host)) return 'ML';
+  if (host && /(?:^|\.)gouv\.cf$/.test(host)) return 'CF';
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -3199,6 +3299,53 @@ function besideCongo(location: string, found: CountryCode | null): CountryCode |
   return parts(location).some(({ text }) => fromRegion(text, true) === other) ? null : found;
 }
 
+/** Towns that tell which Guinea a location means, beside each country's own places. */
+const GUINEAN_TOWNS: readonly (readonly [CountryCode, RegExp])[] = [
+  ['GQ', /(?:^| )(?:malabo|bata|ebebiyin|ebebiyín|mongomo|evinayong|luba|bioko)(?: |$)/u],
+  ['GW', /(?:^| )(?:bissau|bafat[áa]|gab[úu]|cacheu|bolama|canchungo)(?: |$)/u],
+  ['PG', /(?:^| )(?:port moresby|lae|madang|goroka|mount hagen|wewak|rabaul|kokopo)(?: |$)/u],
+];
+const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG']);
+
+/**
+ * A country found for a location that is one of the four called Guinea, unless the location speaks
+ * against it. A town tells which one "Guinea" is ("Malabo, Guinea", "Bissau, Guiné"); two of the countries
+ * named, or a town of one beside another's name, are neither. "Guinea" with no other sign is what
+ * Spanish and Portuguese postings, and sites there, call their own Guinea too.
+ */
+function besideGuinea(input: JobCountryInput, found: CountryCode | null): CountryCode | null {
+  if (!found || !GUINEAS.has(found)) return found;
+  let text = normalize(input.location);
+  const named: CountryCode[] = [];
+  // The longer names first (`guineasApart` wrote them), so that "guinea" is only the bare one.
+  for (const [code, name] of [
+    ['GW', 'guinea bissau'],
+    ['GQ', 'equatorial guinea'],
+    ['PG', 'papua new guinea'],
+    ['GN', 'guinea'],
+  ] as const) {
+    const rest = text.replaceAll(name, ' ');
+    if (rest !== text) named.push(code);
+    text = rest;
+  }
+  if (named.length > 1) return null;
+  const towns = new Set(
+    GUINEAN_TOWNS.filter(([, pattern]) => pattern.test(text)).map(([code]) => code),
+  );
+  if (parts(input.location).some(({ text: part }) => fromRegion(part, true) === 'GN'))
+    towns.add('GN');
+  if (towns.size > 1) return null;
+  const [town = null] = towns;
+  // "Conakry, Guinée-Bissau": one of the two is wrong.
+  if (town && named.length > 0 && named[0] !== 'GN' && named[0] !== town) return null;
+  if (town) return town === found || found === 'GN' ? town : null;
+  if (found !== 'GN') return found;
+  const site = URL.parse(input.url)?.hostname.toLowerCase().split('.').at(-1) ?? '';
+  return /^(?:es|pt)(?:[-_]|$)/i.test(input.formLanguage) || /^(?:gw|gq|pg)$/.test(site)
+    ? null
+    : 'GN';
+}
+
 /**
  * The country a job is in, from the most to the least certain sign: its location (a region or
  * well-known city, a US state code after a comma, a country name or code). A location that names a
@@ -3210,7 +3357,7 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
   // "Remote - CI/CD": continuous integration and delivery, neither Ivory Coast nor the Congo.
   const input = {
     ...posting,
-    location: withoutCommunes(posting.location.replace(/\bCI ?\/ ?CD\b/gi, ' ')),
+    location: withoutCommunes(guineasApart(posting.location).replace(/\bCI ?\/ ?CD\b/gi, ' ')),
   };
   const text = normalize(input.location);
   if (NOT_MAINLAND.test(text)) return null;
@@ -3445,7 +3592,7 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     fromRegion(input.location) ??
     fromStateCode(input.location) ??
     fromCountryName(input.location);
-  if (placed) return besideCongo(input.location, placed);
+  if (placed) return besideGuinea(input, besideCongo(input.location, placed));
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;

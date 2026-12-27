@@ -59,6 +59,22 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   "cote d'ivoire": 'CI',
   'cote d’ivoire': 'CI',
   burkina: 'BF',
+  // Not "RCA" alone, also a brand and an insurance: only a question about leave to work reads it.
+  centrafrique: 'CF',
+  'république centrafricaine': 'CF',
+  'republique centrafricaine': 'CF',
+  'république centre-africaine': 'CF',
+  'republique centre-africaine': 'CF',
+  'rép centrafricaine': 'CF',
+  'rep centrafricaine': 'CF',
+  'centrafricaine république': 'CF',
+  'centrafricaine republique': 'CF',
+  'central african rep': 'CF',
+  'the central african republic': 'CF',
+  // As a list sorts them: "Centrafricaine (République)".
+  'centrafricaine (république)': 'CF',
+  'centrafricaine (republique)': 'CF',
+  'central african (republic)': 'CF',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.
@@ -117,6 +133,69 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
 const simplify = (text: string) =>
   text.normalize('NFKC').toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** What `guineasApart` writes for a Guinea that is no country: a gulf, or the island. */
+const NO_COUNTRY = 'elsewhere';
+
+/** The countries whose names hold "Guinea" too. */
+const OTHER_GUINEAS = { PG: 'Papua New Guinea', GQ: 'Equatorial Guinea', GW: 'Guinea-Bissau' };
+
+let guineas: RegExp | null = null;
+
+/**
+ * "Guinea" in Latin letters, in every language read there, alone or in another name: longest first,
+ * each kind a group. Names in other scripts come from the languages' own country names.
+ */
+function guineaNames(): RegExp {
+  if (guineas) return guineas;
+  const guinea = 'guin(?:ea|[ée]e?)';
+  const dash = '[\\s\\-\\u2010-\\u2015\\u2212]';
+  // "Guinée (équatoriale)", "Guinea, Equatorial", as lists sort them.
+  const gap = '[\\s,(\\-\\u2010-\\u2015\\u2212]{1,4}';
+  const shown = (code: string) =>
+    LANGUAGES.flatMap(({ code: language }) => {
+      let name: string | undefined;
+      try {
+        name = new Intl.DisplayNames(intlLocale(language), { type: 'region' }).of(code);
+      } catch {
+        return [];
+      }
+      if (!name || name === code) return [];
+      const words = name.normalize('NFC').split(/[\s\-\u2010-\u2015\u2212]+/u);
+      return [
+        words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(`${dash}{0,3}`),
+      ];
+    }).join('|');
+  const island = `(?:new|nouvelle|nueva|nova|nuova|nieuw|neu)${dash}{0,3}${guinea}`;
+  const equatorial = '(?:[äaeé]quatorial(?:e)?|ecuatorial|ekuatorial|equatoriaal|eq\\.?)';
+  guineas = new RegExp(
+    '(?<![\\p{L}\\p{M}\\p{N}])' +
+      '(?:(?:the )?r[ée]p(?:ublique|ublic|[úu]blica|ubblica|ublik|ubliek)?\\.? (?:de|of|da|di|van)(?: la| the)? )?(?:' +
+      `(?<PG>pap(?:ou|oe|u|ú)a(?:sie)?${gap}(?:la )?${island}|${shown('PG')})|` +
+      `(?<GQ>${equatorial}${dash}{0,3}${guinea}|${guinea}${gap}${equatorial}\\)?|${shown('GQ')})|` +
+      `(?<GW>${guinea}${gap}biss[aá]u\\)?|${shown('GW')})|` +
+      `(?<none>(?:gulf|golfe|golfo|golf) (?:of|de|da|di|von|van)(?: la| the)? ${guinea}|${island})|` +
+      `(?<GN>${guinea}(?:${dash}{0,3}\\(?conakry\\)?)?)` +
+      ')(?![\\p{L}\\p{M}\\p{N}])',
+    'giu',
+  );
+  return guineas;
+}
+
+/**
+ * A text with each country called Guinea by one name of its own, so that Guinea is never read inside
+ * Guinea-Bissau, Equatorial Guinea or Papua New Guinea, however they are written ("Guinée Bissau",
+ * "Guinea Ecuatorial", "Guinée (équatoriale)", "Papouasie Nouvelle Guinée"). The Gulf of Guinea and New
+ * Guinea are no country.
+ */
+export function guineasApart(text: string): string {
+  if (!/g[iu]+n|[\u0370-\uffff]/iu.test(text)) return text;
+  return text.normalize('NFC').replace(guineaNames(), (...all) => {
+    const found = all.at(-1) as Record<string, string | undefined>;
+    for (const [code, name] of Object.entries(OTHER_GUINEAS)) if (found[code]) return name;
+    return found.none ? NO_COUNTRY : 'Guinea';
+  });
+}
+
 let names: Map<string, CountryCode> | null = null;
 
 function allNames(): Map<string, CountryCode> {
@@ -151,17 +230,19 @@ export function countryCodeOf(text: string): CountryCode | null {
   if (/^[A-Z]{2}$/.test(upper) && ADDRESS_COUNTRIES.includes(upper)) return upper;
   // Page text can be "constructor" or "__proto__": only the table's own keys count.
   if (Object.hasOwn(SHORT_FORMS, key)) return SHORT_FORMS[key] ?? null;
-  return allNames().get(key) ?? null;
+  return allNames().get(key) ?? allNames().get(guineasApart(key).toLowerCase()) ?? null;
 }
 
 /** The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. */
 export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'BF',
   'CD',
+  'CF',
   'CG',
   'CI',
   'CM',
   'GA',
+  'GN',
   'ML',
   'SN',
 ]);

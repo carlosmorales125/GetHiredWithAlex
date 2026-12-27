@@ -49,6 +49,8 @@ type Use = 'fill' | 'place' | 'keep' | 'draft';
  */
 const ORDINARY_ELSEWHERE = new Set([
   'cameroon-origin',
+  // Guinea's NPI: "NPI number" on a US form is a nurse's or a doctor's.
+  'guinean-npi',
   'maiden-name',
   'person-to-contact',
   'mother-tongue',

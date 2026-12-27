@@ -241,6 +241,32 @@ const BURKINA_ASKED = [
 ];
 
 /**
+ * The same in Guinea, where the préfecture is below the région Your details keep, and a town is cut into
+ * communes, quartiers and secteurs. "Porte" and "Adresse en Guinée" as in Mali.
+ */
+const GUINEA_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  french('pr[ée]fectures?|provinces?|cantons?|secteurs?|sectors?'),
+  /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
+  french('adresse (?:au|en)|address in'),
+];
+
+/**
+ * The same in the Central African Republic, where the préfecture is what Your details keep
+ * (`PREFECTURE`): the région above it holds several.
+ */
+const CENTRAL_AFRICAN_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  /^(?!.*(?<!\p{L})(?:pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  french('provinces?|cantons?|secteurs?|sectors?'),
+  /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
+  french('adresse (?:au|en)|address in'),
+];
+/** The home's préfecture, as the whole label: "Préfecture d'affectation" is the job's. */
+const PREFECTURE =
+  /^(?:(?:votre|quelle est votre|your) )?pr[ée]fecture(?: (?:de (?:votre )?(?:r[ée]sidence|domicile)|o[ùu] vous (?:habitez|r[ée]sidez|vivez)|actuelle|of residence))?$/u;
+
+/**
  * A name in French that isn't the one the person goes by now ("Nom de naissance", "Nom de jeune
  * fille"), or of something else ("Nom du poste", "Nom d'utilisateur"): "Nom de famille" is their own.
  */
@@ -343,6 +369,7 @@ const FRANCE_ASKED = [
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   BF: BURKINA_ASKED,
+  CF: CENTRAL_AFRICAN_ASKED,
   CI: FRENCH_AFRICA_ASKED,
   CM: CAMEROON_ASKED,
   CA: [ADMINISTRATIVE_REGION, FRENCH_OTHER_NAME, FRENCH_DEPARTMENT],
@@ -356,6 +383,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   ],
   FR: FRANCE_ASKED,
   GA: GABON_ASKED,
+  GN: GUINEA_ASKED,
   HN: [RURAL_ASKED.HN!],
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   MC: FRANCE_ASKED,
@@ -487,10 +515,12 @@ function asksHomePlace(key: FieldKey, text: string): boolean {
 const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'BF',
   'CD',
+  'CF',
   'CG',
   'CI',
   'CM',
   'GA',
+  'GN',
   'ML',
   'SN',
 ]);
@@ -537,6 +567,7 @@ export function countryKey(
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
+  if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
     if (jobCountry === 'CM' && key === null && NEIGHBOURHOOD.CM!.test(normalizeLabel(label)))
       return 'area';

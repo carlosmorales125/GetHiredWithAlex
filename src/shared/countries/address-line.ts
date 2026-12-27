@@ -29,6 +29,11 @@ const CODES: Record<string, Part> = {
 };
 const FORMATS = snapshot as Record<string, { f?: string; l?: string }>;
 const GENERIC = '%A%n%C, %S %Z';
+/**
+ * Guinea: the bundled format puts the street between the postcode and the town, meant for a PO box
+ * ("001 BP 457 CONAKRY"). People write a street on its own ("Rue KA 007 - Boulbinet, Conakry").
+ */
+const OWN_FORMATS: Readonly<Record<CountryCode, string>> = { GN: '%A%n%D%n%Z %C' };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
 const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
@@ -145,7 +150,8 @@ function tokens(line: string): { before: string; part: Part | null }[] {
 export function addressLine(address: AddressParts, language?: string): string {
   const country = countryCodeOf(address.country) ?? '';
   const entry = Object.hasOwn(FORMATS, country) ? FORMATS[country]! : undefined;
-  const format = entry?.f ?? entry?.l ?? GENERIC;
+  const own = Object.hasOwn(OWN_FORMATS, country) ? OWN_FORMATS[country] : undefined;
+  const format = own ?? entry?.f ?? entry?.l ?? GENERIC;
   const joiner = NO_COMMAS.has(country) ? ' ' : ', ';
   const clean = (text: string) => text.trim();
   const streetLine = [streetAndNumber(address, language), clean(address.unit)]

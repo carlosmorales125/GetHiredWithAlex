@@ -1,5 +1,5 @@
 import { CANADIAN_PROVINCES } from '@shared/countries/address';
-import { countryCodeOf } from '@shared/countries/names';
+import { countryCodeOf, guineasApart } from '@shared/countries/names';
 import type { CountryCode } from '@shared/countries/schema';
 import { normalizeLabel } from './field-labels';
 
@@ -30,6 +30,11 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   zaïre: 'CD',
   kinshasa: 'CD',
   brazzaville: 'CG',
+  conakry: 'GN',
+  bangui: 'CF',
+  // In a question about leave to work it is the country, never the brand.
+  rca: 'CF',
+  'r c a': 'CF',
 };
 /** "Congo" with nothing that says which of the two, in the languages forms are read in. */
 const CONGO = /^(?:congo|kongo|конго|الكونغو|कांगो|刚果)$/u;
@@ -63,7 +68,7 @@ const WORK_IN =
  */
 export function namedPlaces(label: string): NamedPlaces {
   // An all-capitals label says nothing by its capitals ("TELL US IF…").
-  const raw = /\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label;
+  const raw = guineasApart(/\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label);
   const text = normalizeLabel(raw)
     .replace(/(?<![\p{L}\p{N}])([dl])'/gu, '$1 ')
     .replace(/\//g, ' / ')

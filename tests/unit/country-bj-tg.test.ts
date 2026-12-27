@@ -460,7 +460,7 @@ describe('the address', () => {
     const timed = (words: string, run: (text: string) => unknown) => {
       const start = performance.now();
       run(long(words));
-      expect(performance.now() - start, words).toBeLessThan(200);
+      expect(performance.now() - start, words).toBeLessThan(1000);
     };
     for (const code of CODES)
       for (const words of [

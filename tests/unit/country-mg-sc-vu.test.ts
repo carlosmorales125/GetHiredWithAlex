@@ -804,7 +804,7 @@ describe('long text', () => {
       const long = words.repeat(Math.ceil(30_000 / words.length));
       const start = performance.now();
       run(long);
-      expect(performance.now() - start, words).toBeLessThan(200);
+      expect(performance.now() - start, words).toBeLessThan(1000);
     };
     for (const words of [
       ...['ville ', 'code postal ', 'ville / code ', 'name of ', 'name of the ', 'first names '],

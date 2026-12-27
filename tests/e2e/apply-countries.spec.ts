@@ -965,6 +965,33 @@ const seychelloisProfile = lusophoneProfile(
   'SCR',
   216000,
 );
+const australianProfile = lusophoneProfile(
+  { firstName: 'Olivia', lastName: 'Nguyen' },
+  '+61 412 345 678',
+  {
+    street: '18 King Street',
+    unit: 'Unit 4',
+    city: 'Newtown',
+    region: 'NSW',
+    postalCode: '2042',
+    country: 'AU',
+  },
+  'AUD',
+  95000,
+);
+const newZealandProfile = lusophoneProfile(
+  { firstName: 'Aroha', lastName: 'Walker' },
+  '+64 21 123 4567',
+  {
+    street: '236 Majoribanks Street',
+    area: 'Mount Victoria',
+    city: 'Wellington',
+    postalCode: '6011',
+    country: 'NZ',
+  },
+  'NZD',
+  85000,
+);
 const vanuatuProfile = lusophoneProfile(
   { firstName: 'Leiwia', lastName: 'Kalsakau' },
   '+678 771 2345',
@@ -1583,6 +1610,16 @@ const madagascar = {
   profile: malagasyProfile,
   job: jobIn('Acme Madagascar', 'Antananarivo'),
   code: 'mg',
+};
+const australia = {
+  profile: australianProfile,
+  job: jobIn('Acme Australia', 'Parramatta NSW 2150'),
+  code: 'au',
+};
+const newZealand = {
+  profile: newZealandProfile,
+  job: jobIn('Acme Aotearoa', 'Christchurch, Canterbury'),
+  code: 'nz',
 };
 const seychelles = {
   profile: seychelloisProfile,
@@ -4904,6 +4941,107 @@ test.describe('Madagascar', () => {
       rtlProbe: 'N° CNaPS',
     });
     expect(site.state.forms.mg.telephone?.replace(/\D/g, '')).toContain('341234567');
+  });
+});
+
+test.describe('Australia', () => {
+  test('fills the unit with the street, the suburb and the state, asks pay with super and the referee, and leaves the TFN, super fund and origin', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: australia,
+      shows: ['Olivia', 'Nguyen', 'Unit 4, 18 King Street', 'Newtown', 'New South Wales', '95000'],
+      yourself: [
+        'Title',
+        'Previous names',
+        'Date of birth',
+        'Are you of Aboriginal and/or Torres Strait Islander origin?',
+        'Are you an Australian citizen?',
+        'Tax File Number (TFN)',
+        'Superannuation fund name',
+        'Working with Children Check number',
+      ],
+      form: {
+        givenNames: 'Olivia',
+        surname: 'Nguyen',
+        email: 'olivia.nguyen@example.com',
+        address: 'Unit 4, 18 King Street',
+        suburb: 'Newtown',
+        state: 'New South Wales',
+        postcode: '2042',
+        expected: '95000',
+        homePhone: '',
+        withSuper: '',
+        current: '',
+        referee: '',
+        refereePhone: '',
+        title: '',
+        previousNames: '',
+        dob: '',
+        firstNations: '',
+        citizen: '',
+        tfn: '',
+        superFund: '',
+        wwcc: '',
+      },
+      note: null,
+      rtlProbe: 'Superannuation fund name',
+    });
+    expect(site.state.forms.au.mobile?.replace(/\D/g, '')).toContain('412345678');
+  });
+});
+
+test.describe('New Zealand', () => {
+  test('fills labels in Māori and English, the suburb and the town, asks the region, and leaves the iwi, IRD number and convictions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: newZealand,
+      shows: ['Aroha', 'Walker', '236 Majoribanks Street', 'Mount Victoria', 'Wellington', '85000'],
+      yourself: [
+        'Title',
+        'Previous names',
+        'Date of Birth',
+        'Iwi',
+        'Ethnicity',
+        'Are you a New Zealand citizen?',
+        'IRD number',
+        "Driver's licence number",
+        'Have you ever had a criminal conviction?',
+        'Have you had an injury or medical condition caused by gradual process?',
+      ],
+      form: {
+        surname: 'Walker',
+        firstNames: 'Aroha',
+        email: 'aroha.walker@example.com',
+        address: '236 Majoribanks Street',
+        suburb: 'Mount Victoria',
+        town: 'Wellington',
+        postcode: '6011',
+        expected: '85000',
+        homePhone: '',
+        region: '',
+        current: '',
+        referee: '',
+        title: '',
+        previousNames: '',
+        dob: '',
+        iwi: '',
+        ethnicity: '',
+        citizen: '',
+        ird: '',
+        licence: '',
+        convictions: '',
+        medical: '',
+      },
+      note: null,
+      rtlProbe: 'IRD number',
+    });
+    expect(site.state.forms.nz.mobile?.replace(/\D/g, '')).toContain('211234567');
   });
 });
 

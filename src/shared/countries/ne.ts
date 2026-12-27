@@ -69,7 +69,10 @@ export const NE_PACK: CountryPack = {
         fr: [...numberOf('CIB-AES'), 'Numéro de la carte AES', 'N° de la carte AES'],
         en: ['AES card number'],
       },
-      exact: { fr: ["Carte d'identité nigérienne", "Carte d'identité biométrique"] },
+      exact: {
+        fr: ["Carte d'identité nigérienne", "Carte d'identité biométrique", 'CIB-AES'],
+        en: ['CIB-AES'],
+      },
     },
     {
       id: 'social-security-number',
@@ -87,27 +90,30 @@ export const NE_PACK: CountryPack = {
     {
       id: 'nif',
       labels: {
-        fr: [...numberOf('NIF'), "Numéro d'identification fiscale"],
+        fr: [...numberOf('NIF'), "Numéro d'identification fiscale", "N° d'identification fiscale"],
         en: ['NIF number', 'Tax identification number'],
       },
+      exact: { fr: ['NIF'], en: ['NIF'] },
     },
     {
-      // On Nigerien forms only: "CNSS" and "ANPE" are employers too, and the ANPE was also France's.
+      // The number of the ANPE's card; the ANPE is an employer too, so its bare name is below.
+      id: 'job-seeker-number',
+      labels: {
+        fr: [...numberOf('ANPE'), ...numberOf('carte ANPE'), 'Matricule ANPE'],
+        en: ['ANPE number'],
+      },
+      exact: { fr: ['Carte ANPE'] },
+    },
+    {
+      // On Nigerien forms only: "CNSS" and "ANPE" are employers too (the ANPE was also France's), and
+      // "Carte AES" may be an encryption card.
       id: 'bare-names',
       onlyOn: 'country',
       formOnly: true,
-      labels: {
-        fr: [
-          ...numberOf('ANPE'),
-          ...numberOf('carte ANPE'),
-          'Matricule ANPE',
-          "N° d'identification fiscale",
-        ],
-        en: ['ANPE number'],
-      },
+      labels: {},
       exact: {
-        fr: ['CNSS', 'NIF', 'ANPE', 'Carte ANPE', 'CIB-AES', 'Carte AES'],
-        en: ['CNSS', 'NIF', 'ANPE', 'CIB-AES'],
+        fr: ['CNSS', 'ANPE', 'Carte AES'],
+        en: ['CNSS', 'ANPE'],
       },
     },
   ],

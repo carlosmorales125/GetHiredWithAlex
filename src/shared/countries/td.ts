@@ -8,28 +8,36 @@ import {
 } from './fr-africa';
 import type { CountryPack } from './schema';
 
-/** An entry of Arabic labels, on Chadian forms only. */
 type Arabic = CountryPack['sensitiveQuestions'][number];
 /**
- * `labels` count anywhere in a label, `exact` only as the whole one. Each entry is on Chadian forms
- * only, so Egypt's (and any other country's) forms in Arabic fill as before.
+ * An entry of Arabic labels that can only ask for the person's own number, account or detail: they count
+ * on every country's forms, are never kept, and take their line out of a resume. `labels` count
+ * anywhere in a label, `exact` only as the whole one.
  */
-const arabic = (id: string, labels: string[], exact: string[] = []): Arabic => ({
+const everywhere = (id: string, labels: string[], exact: string[] = []): Arabic => ({
   id,
-  onlyOn: 'country',
-  formOnly: true,
   labels: labels.length > 0 ? { ar: labels } : {},
   ...(exact.length > 0 ? { exact: { ar: exact } } : {}),
+});
+/**
+ * The same for words that are ordinary in a resume or on another country's form: they count on Chadian
+ * forms only (an ID's also where the job's country is unknown), and never take a line out of a resume.
+ */
+const onlyInChad = (id: string, labels: string[], exact: string[] = []): Arabic => ({
+  ...everywhere(id, labels, exact),
+  onlyOn: 'country',
+  formOnly: true,
 });
 
 /**
  * Egypt's Arabic labels on Chadian forms: a birth date, religion, nationality or passport number is
  * asked in the same Modern Standard words. Only الرقم القومي and التجنيد are Egypt's own, and leaving
- * them to the person here too costs nothing.
+ * them to the person here too costs nothing. Egypt's own entries already count everywhere;
+ * `entry` says how the copies do.
  */
-const fromEgypt = (entries: CountryPack['sensitiveQuestions']): Arabic[] =>
+const fromEgypt = (entries: CountryPack['sensitiveQuestions'], entry: typeof everywhere) =>
   entries.map(({ id, labels, exact, words }) => ({
-    ...arabic(`arabic-${id}`, labels.ar ?? [], exact?.ar),
+    ...entry(`arabic-${id}`, labels.ar ?? [], exact?.ar),
     ...(words?.ar ? { words: { ar: words.ar } } : {}),
   }));
 
@@ -39,8 +47,8 @@ const fromEgypt = (entries: CountryPack['sensitiveQuestions']): Arabic[] =>
  * search result). None is Chadian alone: any Arabic-speaking country's forms may ask them so.
  */
 const ARABIC_ID_FIELDS: CountryPack['idFields'] = [
-  ...fromEgypt(EG_PACK.idFields),
-  arabic(
+  ...fromEgypt(EG_PACK.idFields, everywhere),
+  everywhere(
     'arabic-identity-number',
     [
       'الرقم الوطني',
@@ -48,62 +56,92 @@ const ARABIC_ID_FIELDS: CountryPack['idFields'] = [
       'رقم الهوية',
       'رقم بطاقة الهوية',
       'رقم بطاقة التعريف',
-      'بطاقة الهوية الوطنية',
-      'بطاقة التعريف الوطنية',
       'رقم بطاقة الناخب',
       'رقم وثيقة الهوية',
       'نوع وثيقة الهوية',
     ],
-    ['الهوية', 'الهوية الوطنية', 'بطاقة الهوية', 'بطاقة التعريف', 'وثيقة الهوية', 'جواز السفر'],
+    [
+      'بطاقة الهوية',
+      'بطاقة الهوية الوطنية',
+      'بطاقة التعريف',
+      'بطاقة التعريف الوطنية',
+      'وثيقة الهوية',
+      'جواز السفر',
+    ],
   ),
-  arabic('arabic-tax-number', [
+  // "الهوية" is also a brand's identity, "الهوية الوطنية" a subject of study, and a project may be about
+  // "بطاقة الهوية الوطنية".
+  onlyInChad(
+    'arabic-identity-words',
+    ['بطاقة الهوية الوطنية', 'بطاقة التعريف الوطنية'],
+    ['الهوية', 'الهوية الوطنية'],
+  ),
+  everywhere('arabic-tax-number', [
     'الرقم الضريبي',
     'الرقم الجبائي',
     'رقم التعريف الضريبي',
     'رقم التعريف الجبائي',
   ]),
-  arabic('arabic-social-security', ['رقم الضمان الاجتماعي', 'رقم الصندوق الوطني للضمان الاجتماعي']),
-  arabic(
+  everywhere('arabic-social-security', [
+    'رقم الضمان الاجتماعي',
+    'رقم الصندوق الوطني للضمان الاجتماعي',
+  ]),
+  everywhere(
     'arabic-bank-account',
+    ['رقم الحساب', 'رقم حساب موبايل موني', 'رقم البطاقة البنكية', 'رقم الآيبان'],
+    ['الآيبان', 'آيبان'],
+  ),
+  // The work of a bank clerk, an analyst ("تحليل البيانات المصرفية") or an e-wallet's developer, and
+  // Mobile Money is an employer.
+  onlyInChad(
+    'arabic-bank-words',
     [
-      'رقم الحساب',
       'الحساب البنكي',
       'الحساب المصرفي',
       'البيانات البنكية',
       'البيانات المصرفية',
-      'رقم البطاقة البنكية',
-      'رقم الآيبان',
       'محفظة إلكترونية',
       'حساب موبايل موني',
     ],
-    ['الآيبان', 'آيبان', 'موبايل موني'],
+    ['موبايل موني'],
   ),
-  arabic('arabic-residence-card', ['رقم بطاقة الإقامة', 'رقم تصريح الإقامة']),
+  everywhere('arabic-residence-card', ['رقم بطاقة الإقامة', 'رقم تصريح الإقامة']),
 ];
 
 /** The personal questions in Arabic: Egypt's, and more general words. */
 const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
-  ...fromEgypt(EG_PACK.sensitiveQuestions),
+  ...fromEgypt(EG_PACK.sensitiveQuestions, onlyInChad),
   // The constitution of 2023 (art. 15) and the Labour Code (art. 6 and 7) name origin and race.
-  arabic(
+  everywhere(
     'arabic-origin',
-    ['الأصل العرقي', 'الانتماء العرقي', 'الانتماء القبلي', 'المجموعة العرقية', 'الأصل القبلي'],
-    ['القبيلة', 'اسم القبيلة', 'العشيرة', 'الإثنية', 'العرق', 'الأصل', 'لون البشرة'],
+    ['الأصل العرقي', 'الانتماء العرقي', 'الانتماء القبلي', 'الأصل القبلي'],
+    ['القبيلة', 'اسم القبيلة', 'مسقط الرأس'],
   ),
-  arabic(
-    'arabic-home-region',
-    ['الولاية الأصلية', 'ولاية الأصل', 'المنطقة الأصلية', 'القرية الأصلية', 'بلد الأصل'],
-    ['مسقط الرأس'],
+  // "العرق" is also sweat, "الأصل" an original or an asset, "لون البشرة" a make-up artist's word, and
+  // the rest subjects of study or where goods come from.
+  onlyInChad(
+    'arabic-origin-words',
+    [
+      'المجموعة العرقية',
+      'الولاية الأصلية',
+      'ولاية الأصل',
+      'المنطقة الأصلية',
+      'القرية الأصلية',
+      'بلد الأصل',
+    ],
+    ['العشيرة', 'الإثنية', 'العرق', 'الأصل', 'لون البشرة'],
   ),
-  arabic('arabic-beliefs', [
+  everywhere('arabic-beliefs', [
     'الانتماء السياسي',
     'الانتماء الحزبي',
     'الانتماء النقابي',
-    'الآراء السياسية',
-    'المعتقدات الدينية',
     'المعتقد الديني',
   ]),
-  arabic(
+  // Subjects of study.
+  onlyInChad('arabic-beliefs-words', ['الآراء السياسية', 'المعتقدات الدينية']),
+  everywhere('arabic-blood-group', [], ['فصيلة الدم', 'زمرة الدم']),
+  // A nurse's, a laboratory's, a teacher's or an aid worker's everyday words.
+  onlyInChad(
     'arabic-health',
     [
       'الحالة الصحية',
@@ -118,7 +156,8 @@ const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     ],
     ['الإعاقة', 'الطول', 'الوزن', 'الصحة', 'هل أنت حامل'],
   ),
-  arabic('arabic-criminal-record', [
+  // Lawyers', courts' and human resources' words too.
+  onlyInChad('arabic-criminal-record', [
     'السوابق العدلية',
     'السوابق القضائية',
     'السوابق الجنائية',
@@ -127,7 +166,10 @@ const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     'صحيفة السوابق',
     'شهادة حسن السيرة',
   ]),
-  arabic(
+  everywhere('arabic-family-status', ['عدد الزوجات'], ['الوضع العائلي', 'الوضع الأسري']),
+  // "الحالة المدنية" is also the registry office, an employer; "عدد الأطفال" the size of a class; a social
+  // worker writes of "الوضع الأسري".
+  onlyInChad(
     'arabic-family',
     [
       'الوضع العائلي',
@@ -136,7 +178,6 @@ const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       'عدد الأطفال',
       'عدد الأبناء',
       'عدد الأولاد',
-      'عدد الزوجات',
       'عدد المعالين',
       'الأطفال المعالون',
       'اسم الزوج',
@@ -146,8 +187,9 @@ const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     ],
     ['متزوج', 'هل أنت متزوج'],
   ),
-  arabic('arabic-maiden-name', ['الاسم قبل الزواج', 'اسم العائلة قبل الزواج', 'لقب الزوج']),
-  arabic('arabic-person-to-contact', [
+  // As the French ones (`FRENCH_CENTRAL_AFRICAN_QUESTIONS`): asked on other countries' forms.
+  onlyInChad('arabic-maiden-name', ['الاسم قبل الزواج', 'اسم العائلة قبل الزواج', 'لقب الزوج']),
+  onlyInChad('arabic-person-to-contact', [
     'شخص للاتصال',
     'الشخص الذي يمكن الاتصال به',
     'الشخص الواجب الاتصال به',
@@ -155,10 +197,13 @@ const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     'في حالة الطوارئ',
     'عند الطوارئ',
   ]),
-  arabic('arabic-birth', ['سنة الميلاد', 'تاريخ ومكان الميلاد', 'تاريخ ومحل الميلاد'], ['المولد']),
-  arabic('arabic-age-range', ['الفئة العمرية'], ['كم عمرك']),
-  arabic('arabic-residence-permit', ['تصريح الإقامة', 'بطاقة الإقامة', 'رخصة الإقامة']),
-  arabic('arabic-photo', ['صورة شخصية', 'الصورة الشخصية'], ['الصورة', 'صورة']),
+  everywhere('arabic-birth', ['سنة الميلاد', 'تاريخ ومكان الميلاد', 'تاريخ ومحل الميلاد']),
+  // "المولد" is also a feast, and "الفئة العمرية" the age group a teacher works with.
+  onlyInChad('arabic-age-range', ['الفئة العمرية'], ['كم عمرك', 'المولد']),
+  everywhere('arabic-residence-permit', [], ['تصريح الإقامة', 'بطاقة الإقامة', 'رخصة الإقامة']),
+  // "استخراج تصريح الإقامة للموظفين" is human resources' work.
+  onlyInChad('arabic-residence-words', ['تصريح الإقامة', 'بطاقة الإقامة', 'رخصة الإقامة']),
+  onlyInChad('arabic-photo', ['صورة شخصية', 'الصورة الشخصية'], ['الصورة', 'صورة']),
 ];
 
 /** What Chadian forms may ask in French beyond `FRENCH_AFRICAN_QUESTIONS`. */
@@ -199,7 +244,7 @@ const CHADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * - The CNPS number (social security); the CNPS is an employer too, and other packs already hold it
  *   on every country's forms.
  * - The NIF (tax) and the ONAPE's job seeker number. That the last is left to the person is Alex's own
- *   call; the ONAPE is an employer too, so it counts on Chadian forms only.
+ *   call; the ONAPE is an employer too, so its bare name counts on Chadian forms only.
  *
  * Phones: +235 and eight digits; mobiles start with 6, 7 or 9, landlines with 22.
  *
@@ -244,27 +289,29 @@ export const TD_PACK: CountryPack = {
     {
       id: 'nif',
       labels: {
-        fr: [...numberOf('NIF'), "Numéro d'identification fiscale"],
+        fr: [...numberOf('NIF'), "Numéro d'identification fiscale", "N° d'identification fiscale"],
         en: ['NIF number', 'Tax identification number'],
       },
+      exact: { fr: ['NIF'], en: ['NIF'] },
+    },
+    {
+      // The number of the ONAPE's card; the ONAPE is an employer too, so its bare name is below.
+      id: 'job-seeker-number',
+      labels: {
+        fr: [...numberOf('ONAPE'), ...numberOf('carte ONAPE'), 'Matricule ONAPE'],
+        en: ['ONAPE number'],
+      },
+      exact: { fr: ['Carte ONAPE'] },
     },
     {
       // On Chadian forms only: the CNPS and the ONAPE are employers too.
       id: 'bare-names',
       onlyOn: 'country',
       formOnly: true,
-      labels: {
-        fr: [
-          ...numberOf('ONAPE'),
-          ...numberOf('carte ONAPE'),
-          'Matricule ONAPE',
-          "N° d'identification fiscale",
-        ],
-        en: ['ONAPE number'],
-      },
+      labels: {},
       exact: {
-        fr: ['CNPS', 'NIF', 'ONAPE', 'Carte ONAPE'],
-        en: ['CNPS', 'NIF', 'ONAPE'],
+        fr: ['CNPS', 'ONAPE'],
+        en: ['CNPS', 'ONAPE'],
       },
     },
     ...ARABIC_ID_FIELDS,

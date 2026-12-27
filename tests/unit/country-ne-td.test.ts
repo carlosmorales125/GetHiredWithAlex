@@ -26,7 +26,8 @@ import {
   labelLanguage,
   yourselfReason,
 } from '../../src/main/fill/yourself';
-import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
+import { checkFill } from '../../src/main/harness/guards/fill';
+import { removeForbidden } from '../../src/main/harness/guards/private-details';
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
@@ -171,13 +172,15 @@ describe('the packs', () => {
     expect(hit).toEqual([]);
   });
 
-  it('count every Arabic entry, and the names of employers, only on Chadian or Nigerien forms', () => {
-    for (const { id, onlyOn, formOnly } of [
-      ...packFor('TD')!.idFields,
-      ...packFor('TD')!.sensitiveQuestions,
-    ])
-      if (id.startsWith('arabic-'))
-        expect({ id, onlyOn, formOnly }).toEqual({ id, onlyOn: 'country', formOnly: true });
+  it('count names of employers and ordinary words only on Chadian or Nigerien forms', () => {
+    // One rule for both: what never takes a line out of a resume is no other country's label.
+    for (const code of CODES)
+      for (const { id, onlyOn, formOnly } of [
+        ...packFor(code)!.idFields,
+        ...packFor(code)!.sensitiveQuestions,
+      ])
+        if (id.startsWith('arabic-') || id === 'bare-names')
+          expect(onlyOn, id).toBe(formOnly ? 'country' : undefined);
     for (const label of ['ONAPE', 'ANPE'])
       for (const country of ['FR', 'CI', 'US'])
         expect(yourselfReason(label, 'fr', country), `${country} ${label}`).toBeNull();
@@ -742,8 +745,13 @@ describe('Chadian labels in French and Arabic', () => {
         if (found.kind !== 'fill') throw new Error(`${language} ${label}: ${found.kind}`);
         const check = (value: string) =>
           checkFill(
-            { field, value, source: found.source } as Fill,
-            { items: on.items, language, jobCountry: 'TD' } as Parameters<typeof checkFill>[1],
+            { field, value, source: found.source },
+            {
+              items: on.items,
+              answers: [],
+              language,
+              jobCountry: 'TD',
+            },
           );
         expect(check(found.value), `${language} ${label}`).toEqual({ ok: true });
         expect(check('Someone else').ok, label).toBe(false);
@@ -782,21 +790,28 @@ describe('released countries', () => {
       expect(yourselfReason(label, 'ar', 'EG'), label).toBe('id');
   });
 
-  it("don't leave Chad's own Arabic words to the person", () => {
-    // An ID number's own words count where the job's country is unknown too, as other countries' do.
-    for (const country of ['EG', 'US', 'FR'])
-      for (const { labels, exact, id } of [
-        ...packFor('TD')!.idFields,
-        ...packFor('TD')!.sensitiveQuestions,
-      ].filter((one) => one.id.startsWith('arabic-')))
-        for (const label of [...(labels.ar ?? []), ...(exact?.ar ?? [])]) {
-          const others = Object.fromEntries(
-            Object.entries(COUNTRY_PACKS).filter(([code]) => code !== 'TD'),
-          );
-          expect(yourselfReason(label, 'ar', country), `${id} ${label}`).toBe(
-            yourselfReason(label, 'ar', country, { packs: others }),
-          );
-        }
+  it('leave only what can be nothing but an ID or a personal detail to the person', () => {
+    const { idFields, sensitiveQuestions, ...rest } = packFor('TD')!;
+    const scoped = {
+      TD: {
+        ...rest,
+        idFields: idFields.filter(({ onlyOn }) => onlyOn),
+        sensitiveQuestions: sensitiveQuestions.filter(({ onlyOn }) => onlyOn),
+      },
+    };
+    const words = [...scoped.TD.idFields, ...scoped.TD.sensitiveQuestions]
+      .filter(({ id }) => id.startsWith('arabic-') && !id.includes('birth'))
+      .flatMap(({ labels, exact }) => [...(labels.ar ?? []), ...(exact?.ar ?? [])]);
+    expect(words).toContain('البيانات المصرفية');
+    for (const label of words) {
+      expect(isIdLabel(label, scoped, undefined, 'fill'), label).toBe(false);
+      for (const country of ['EG', 'US', 'FR'])
+        expect(yourselfReason(label, 'ar', country, { packs: scoped }), label).not.toBe('id');
+    }
+    // Refused on any form in Arabic, wherever the job is.
+    for (const country of ['EG', 'US', 'TD', null])
+      for (const label of ['الرقم الوطني', 'رقم التعريف الوطني', 'الرقم الضريبي', 'رقم الحساب'])
+        expect(yourselfReason(label, 'ar', country), `${country} ${label}`).toBe('id');
   });
 
   it('fill French forms as before', () => {
@@ -809,6 +824,63 @@ describe('released countries', () => {
     for (const country of ['CI', 'SN'])
       for (const label of ['Province', 'Concession', 'Lot'])
         expect(asksUnkeptPart(label, country), `${country} ${label}`).toBe(false);
+  });
+});
+
+describe('a resume', () => {
+  it('loses an ID, an account or a personal detail by its name, in any country', () => {
+    for (const name of [
+      'الرقم الوطني',
+      'رقم التعريف الوطني',
+      'رقم بطاقة التعريف',
+      'بطاقة الهوية',
+      'الرقم الضريبي',
+      'الرقم الجبائي',
+      'رقم الضمان الاجتماعي',
+      'رقم الحساب',
+      'الآيبان',
+      'N° ONAPE',
+      'N° ANPE',
+      'CIB-AES',
+      "N° d'identification fiscale",
+    ])
+      for (const line of [
+        `${name}: 1234567890`,
+        `${name} : ١٢٣٤٥٦٧٨٩٠`,
+        `${name}:\n1234567890`,
+        `${name}:\n١٢٣٤٥٦٧٨٩٠`,
+      ])
+        expect(removeForbidden(line).trim(), line).toBe('');
+    for (const line of [
+      'الأصل العرقي: قرعان',
+      'القبيلة: سارا',
+      'مسقط الرأس: موندو',
+      'الوضع العائلي: متزوج',
+      'فصيلة الدم: O+',
+      'الانتماء السياسي: مستقل',
+    ])
+      expect(removeForbidden(line).trim(), line).toBe('');
+  });
+
+  it('keeps ordinary lines with the same words', () => {
+    for (const line of [
+      'تحليل البيانات المصرفية: تقارير شهرية',
+      'فتح الحساب البنكي للعملاء: 300 عميل',
+      'تصميم الهوية البصرية: 12 علامة تجارية',
+      'الهوية الوطنية: رسالة ماجستير، 2015',
+      'مشروع بطاقة الهوية الوطنية: تسجيل 45000 شخص',
+      'تطوير محفظة إلكترونية: 3 تطبيقات',
+      'موبايل موني: وكيل مبيعات، 2019-2021',
+      'عدد الأطفال: 25 في القسم',
+      'الفئة العمرية: 6-12 سنة',
+      'الحالة المدنية: كاتب، بلدية أنجمينا، 2015-2018',
+      'استخراج تصريح الإقامة للموظفين: 40 ملفا',
+      'تحديد فصيلة الدم للمتبرعين: 300 عينة',
+      'متابعة الحالة الصحية للمرضى: 20 سريرا',
+      'CNPS : 2016-2020',
+      'ANPE : conseiller, 2015-2018',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
   });
 });
 

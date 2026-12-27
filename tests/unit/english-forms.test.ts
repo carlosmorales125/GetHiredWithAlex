@@ -244,7 +244,7 @@ describe('names, contact details and places on forms in English', () => {
       'Name of referee',
       'Line manager name',
       'Name of any relative employed by us',
-      'Former surname',
+      'Preferred location',
     ]) {
       expect(answer(label, country), label).toBe('ask');
       expect(mayPlace(label, 'en', country), label).toBe(false);

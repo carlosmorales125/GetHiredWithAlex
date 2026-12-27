@@ -131,6 +131,7 @@ const PLACES: Readonly<Record<string, Place>> = {
   district: 'asked',
   locality: 'asked',
   area: 'asked',
+  location: 'asked',
   townland: 'asked',
   municipality: 'asked',
   estate: 'asked',

@@ -36,6 +36,17 @@ const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) =>
 type Use = 'fill' | 'place' | 'keep' | 'draft';
 
 /**
+ * Words of Australian and New Zealand forms that are ordinary on others: an injury, "charges
+ * pending", a debt, a member number, a passport.
+ */
+const AUSTRALASIAN_WORDS = [
+  'injuries',
+  'court-outcomes',
+  'debts',
+  'australian-names',
+  'new-zealand-names',
+];
+/**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
  * there (`onlyOn`), these are ordinary on other forms, and refusing to keep an answer to them would
  * lose harmless ones. They are never drafted.
@@ -76,12 +87,20 @@ const ORDINARY_ELSEWHERE = new Set([
   'citizen',
   'home-island',
   ...ENGLISH_QUESTION_IDS,
+  // Australia's and New Zealand's (`au.ts`, `nz.ts`): an origin, a citizenship and a first language, and
+  // the words below.
+  'first-nations',
+  'iwi',
+  'cultural-diversity',
+  'australian-citizenship',
+  'new-zealand-citizenship',
+  ...AUSTRALASIAN_WORDS,
 ]);
 /**
  * Words that change nothing at all on other countries' forms, drafts included: US forms ask for
  * reasonable accommodation all the time, and a teacher writes about giving it.
  */
-const ONLY_THERE = new Set(['english-adjustments']);
+const ONLY_THERE = new Set(['english-adjustments', ...AUSTRALASIAN_WORDS]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
  * youth", work at Ancestry or ONA, direct deposit payroll). They count unless the label clearly

@@ -4,6 +4,7 @@ import { LANGUAGE_COUNTRIES } from './targets';
 import { AO_PACK } from './ao';
 import { AR_PACK } from './ar';
 import { AT_PACK } from './at';
+import { AU_PACK } from './au';
 import { BD_PACK } from './bd';
 import { BE_PACK } from './be';
 import { BF_PACK } from './bf';
@@ -49,6 +50,7 @@ import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
 import { NE_PACK } from './ne';
 import { NI_PACK } from './ni';
+import { NZ_PACK } from './nz';
 import { PA_PACK } from './pa';
 import { PE_PACK } from './pe';
 import { CA_PACK } from './ca';
@@ -81,6 +83,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   AO: countryPackSchema.parse(AO_PACK),
   AR: countryPackSchema.parse(AR_PACK),
   AT: countryPackSchema.parse(AT_PACK),
+  AU: countryPackSchema.parse(AU_PACK),
   BD: countryPackSchema.parse(BD_PACK),
   BE: countryPackSchema.parse(BE_PACK),
   BF: countryPackSchema.parse(BF_PACK),
@@ -126,6 +129,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   MZ: countryPackSchema.parse(MZ_PACK),
   NE: countryPackSchema.parse(NE_PACK),
   NI: countryPackSchema.parse(NI_PACK),
+  NZ: countryPackSchema.parse(NZ_PACK),
   PA: countryPackSchema.parse(PA_PACK),
   PE: countryPackSchema.parse(PE_PACK),
   CA: countryPackSchema.parse(CA_PACK),

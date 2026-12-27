@@ -1,5 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import type { PersonalData } from '@shared/personal';
+import { withoutMaori } from './australasia';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
 
@@ -28,6 +29,8 @@ interface EnglishForms {
    * be asked, or undefined for any other label. Read before everything else here.
    */
   own?: (text: string) => FieldKey | null | undefined;
+  /** A normalized label as it is read, without what this country's forms write in another language. */
+  clean?: (text: string) => string;
 }
 
 /**
@@ -41,7 +44,7 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   IE: { money: 'EUR', places: { county: 'region', region: 'asked' } },
   // An Australian address has the suburb where others have the town.
   AU: { money: 'AUD', places: { suburb: 'city', region: 'asked' } },
-  NZ: { money: 'NZD', places: { region: 'asked' } },
+  NZ: { money: 'NZD', places: { region: 'asked' }, clean: withoutMaori },
 };
 
 const formsOf = (jobCountry: CountryCode | null): EnglishForms | null =>
@@ -65,7 +68,10 @@ const NOTES =
   /[([](?:e\.?g\.?|eg|i\.?e\.?|for example|such as|if |please |max|min|format|required|optional|mandatory|dd|as |in full|block )[^)\]]{0,200}[)\]]/giu;
 
 /** A label as it is read here: normalized, without notes. */
-const read = (label: string): string => normalizeLabel(label.replace(NOTES, ' '));
+const read = (label: string, forms: EnglishForms | null): string => {
+  const text = normalizeLabel(label.replace(NOTES, ' '));
+  return forms?.clean?.(text) ?? text;
+};
 
 /** Words that leave a detail the person's own, now, whatever the detail. */
 const OWN_WORDS =
@@ -199,7 +205,7 @@ const GIVEN_NAMES =
   /^(?:(?:your|all|full|legal) )?(?:first|given|christian|fore)[ -]?name(?:s| s|\/s)(?: (?:in full|as (?:in|on|per) (?:your )?passport))?$/u;
 /** Whether a label on a form in one of these countries asks for them all. */
 export const asksEveryGivenName = (label: string, jobCountry: CountryCode | null): boolean =>
-  readsEnglishForms(jobCountry) && GIVEN_NAMES.test(read(label));
+  readsEnglishForms(jobCountry) && GIVEN_NAMES.test(read(label, formsOf(jobCountry)));
 
 /** "Known as", "Preferred name / known as", "Name you would like to be known by". */
 const KNOWN_AS =
@@ -241,7 +247,7 @@ const PAY_WANTED =
  * pay, part time worked out as full time, a range or a lowest figure.
  */
 const PAY_OTHERWISE = words(
-  'super|superannuation|sgc|package|total|ote|on-target|on target|earnings|bonus(?:es)?|commission|benefits?|allowances?|net|take-home|take home|after tax|fte|pro-rata|pro rata|full-time equivalent|range|from|band|grade|scale|minimum|min|lowest|maximum|max|sacrifice|final|leaving|negotiable|increase|review',
+  'super|superannuation|sgc|kiwisaver|package|total|ote|on-target|on target|earnings|bonus(?:es)?|commission|benefits?|allowances?|net|take-home|take home|after tax|fte|pro-rata|pro rata|full-time equivalent|range|from|band|grade|scale|minimum|min|lowest|maximum|max|sacrifice|final|leaving|negotiable|increase|review',
 );
 
 /** Labels of a degree that ask for its class, date, subject or place. */
@@ -266,7 +272,7 @@ export function englishKey(
   if (!forms) return undefined;
   if (label.length > LONGEST) return null;
   if (key !== null && labelKey(label, 'en') === null) return undefined;
-  const text = read(label);
+  const text = read(label, forms);
   const own = forms.own?.(text);
   if (own !== undefined) return own;
 
@@ -318,7 +324,7 @@ export function asksUnkeptInEnglish(label: string, jobCountry: CountryCode | nul
   const forms = formsOf(jobCountry);
   if (!forms) return false;
   if (label.length > LONGEST) return true;
-  const text = read(label);
+  const text = read(label, forms);
   const own = forms.own?.(text);
   if (own !== undefined) return own === null;
   return (
@@ -382,7 +388,7 @@ export function englishPay(
   if (!forms) return undefined;
   if (label.length > LONGEST) return null;
   const written = label.normalize('NFKC').toLowerCase();
-  const text = read(label);
+  const text = read(label, forms);
   if (!PAY_WANTED.test(text) || PAY_OTHERWISE.test(text) || THOUSANDS.test(written)) return null;
   const named = new Set(
     CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),

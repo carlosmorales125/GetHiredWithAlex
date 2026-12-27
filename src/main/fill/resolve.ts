@@ -18,6 +18,7 @@ import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/add
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
+import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
@@ -160,6 +161,8 @@ export interface PageParts {
    * municipios, not the town. A page without the field reads it as false.
    */
   distrito?: boolean;
+  /** The suburb in a field of its own: "City" beside it in Australia is the big city. */
+  suburb?: boolean;
   /**
    * The family name in a field of its own in Arabic ("اللقب"): on a form in Chad, Djibouti or the Comoros a bare "الاسم" beside it
    * may be the given name alone, so it is asked. A page without the field reads it as false.
@@ -386,11 +389,13 @@ function streetLine(
   label: string,
   language: FormLanguage,
   page: PageParts | undefined,
+  jobCountry: CountryCode | null,
 ): string {
   if (namesHouseNumber(label, language) || asksAvenueAndNumber(label))
     return streetAndNumber(address, language);
   const whole = asksWholeAddress(label) || asksNumberToo(label, language);
-  if (!whole || !address.number.trim()) return address.street;
+  if (!whole) return address.street;
+  if (!address.number.trim()) return withUnitFirst(address, jobCountry, page?.unit !== false);
   const line = page?.streetNumber
     ? address.street.trim()
     : streetAndNumber(page?.building ? { ...address, building: '' } : address, language);
@@ -560,7 +565,7 @@ function lookUp(
     }
     case 'street':
       return address
-        ? text(streetLine(address.data, label, language, profile.page), address)
+        ? text(streetLine(address.data, label, language, profile.page, profile.jobCountry), address)
         : null;
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
@@ -600,6 +605,12 @@ function lookUp(
         : null;
     }
     case 'city':
+      // "Suburb" in Australia never takes "Sydney" from someone who lives in Newtown.
+      if (
+        address &&
+        !australianTownFits(label, address.data, profile.jobCountry, profile.page?.suburb === true)
+      )
+        return null;
       return text(address?.data.city, address);
     case 'region': {
       // On a Russian form in Belarus or Kazakhstan, the region's Russian name; on a French one, a
@@ -609,6 +620,8 @@ function lookUp(
       // "Island" there: a region of another country is none of its islands.
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
       const found = text(regionIn(country, address.data.region, language), address);
+      if (found?.kind === 'text' && profile.jobCountry === 'AU')
+        return { ...found, option: (options) => australianStateOption(address.data, options) };
       // "Extrême-Nord" is never the option "Nord".
       const saved = address.data.region;
       if (found?.kind === 'text' && regionOption(country, saved, []) !== undefined)

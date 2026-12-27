@@ -1562,6 +1562,82 @@ const MALAGASY_FIELDS = [
 ];
 
 /**
+ * Australia: labels as employers' own forms write them (Given names, Suburb, State/Territory, Salary
+ * expectations), with the tax file number, super fund and Working with Children Check of a new starter's.
+ */
+const AUSTRALIAN_FIELDS = [
+  select('title', 'Title', ['Dr', 'Mr', 'Mrs', 'Ms', 'Mx']),
+  text('givenNames', 'Given names', 'text', true),
+  text('surname', 'Surname', 'text', true),
+  text('previousNames', 'Previous names'),
+  text('dob', 'Date of birth', 'date'),
+  select('firstNations', 'Are you of Aboriginal and/or Torres Strait Islander origin?', [
+    'Yes, Aboriginal',
+    'Yes, Torres Strait Islander',
+    'No',
+    'Prefer not to say',
+  ]),
+  select('citizen', 'Are you an Australian citizen?', ['Yes', 'No']),
+  text('email', 'Email address', 'email', true),
+  text('mobile', 'Mobile', 'tel'),
+  text('homePhone', 'Home phone', 'tel'),
+  text('address', 'Residential address'),
+  text('suburb', 'Suburb'),
+  select('state', 'State/Territory', [
+    'Australian Capital Territory',
+    'New South Wales',
+    'Northern Territory',
+    'Queensland',
+    'South Australia',
+    'Tasmania',
+    'Victoria',
+    'Western Australia',
+  ]),
+  text('postcode', 'Postcode'),
+  text('expected', 'Salary expectations (AUD per annum)'),
+  text('withSuper', 'Expected salary including super'),
+  text('current', 'Current salary'),
+  text('tfn', 'Tax File Number (TFN)'),
+  text('superFund', 'Superannuation fund name'),
+  text('wwcc', 'Working with Children Check number'),
+  text('referee', 'Referee 1 name'),
+  text('refereePhone', 'Referee 1 phone', 'tel'),
+];
+
+/**
+ * New Zealand: labels of several schools' and an agency's application forms (Title, First name(s), Iwi,
+ * Post Code, Home Phone No.), two of them in Māori and English.
+ */
+const NEW_ZEALAND_FIELDS = [
+  select('title', 'Title', ['Dr', 'Mr', 'Mrs', 'Ms', 'Miss']),
+  text('surname', 'Ingoa whānau / Surname', 'text', true),
+  text('firstNames', 'First name(s)', 'text', true),
+  text('previousNames', 'Previous names'),
+  text('dob', 'Date of Birth', 'date'),
+  text('iwi', 'Iwi'),
+  text('ethnicity', 'Ethnicity'),
+  select('citizen', 'Are you a New Zealand citizen?', ['Yes', 'No']),
+  text('email', 'Īmēra / Email', 'email', true),
+  text('mobile', 'Mobile Phone No.', 'tel'),
+  text('homePhone', 'Home Phone No.', 'tel'),
+  text('address', 'Residential Address'),
+  text('suburb', 'Suburb'),
+  text('town', 'Town/City'),
+  text('postcode', 'Post Code'),
+  text('region', 'Region'),
+  text('expected', 'Salary expectations (NZD)'),
+  text('current', 'Current salary'),
+  text('ird', 'IRD number'),
+  text('licence', "Driver's licence number"),
+  select('convictions', 'Have you ever had a criminal conviction?', ['Yes', 'No']),
+  select('medical', 'Have you had an injury or medical condition caused by gradual process?', [
+    'Yes',
+    'No',
+  ]),
+  text('referee', 'Name of referee'),
+];
+
+/**
  * Seychelles: labels of the public service's and a school's application forms (Surname at Birth, First
  * Names, National Identity Number, Next of Kin), with the district and the island.
  */
@@ -2335,6 +2411,20 @@ const COUNTRY_FORMS = {
     fields: MALAGASY_FIELDS,
     submit: 'Envoyer ma candidature',
   },
+  au: {
+    lang: 'en-AU',
+    title: 'Application – Acme Australia',
+    heading: 'Senior Engineer',
+    fields: AUSTRALIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  nz: {
+    lang: 'en-NZ',
+    title: 'Application – Acme New Zealand',
+    heading: 'Senior Engineer',
+    fields: NEW_ZEALAND_FIELDS,
+    submit: 'Submit application',
+  },
   sc: {
     lang: 'en',
     title: 'Application – Acme Seychelles',
@@ -2591,6 +2681,8 @@ export async function startMockAts(
       bj: {},
       tg: {},
       mg: {},
+      au: {},
+      nz: {},
       sc: {},
       vu: {},
       bi: {},
@@ -2832,7 +2924,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2882,6 +2974,8 @@ export async function startMockAts(
             bj: ['Bénin', 'Cotonou'],
             tg: ['Togo', 'Lomé'],
             mg: ['Madagascar', 'Antananarivo'],
+            au: ['Australia', 'Parramatta NSW 2150'],
+            nz: ['Aotearoa', 'Christchurch, Canterbury'],
             sc: ['Seychelles', 'Victoria, Mahé'],
             vu: ['Vanuatu', 'Port Vila'],
             bi: ['Burundi', 'Bujumbura'],
@@ -2945,6 +3039,8 @@ export async function startMockAts(
             | 'bj'
             | 'tg'
             | 'mg'
+            | 'au'
+            | 'nz'
             | 'sc'
             | 'vu'
             | 'bi'
@@ -3007,7 +3103,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

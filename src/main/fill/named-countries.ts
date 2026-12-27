@@ -32,6 +32,10 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   wales: 'GB',
   'new south wales': 'AU',
   'republic of ireland': 'IE',
+  // New Zealand's name in Māori, alone or before its English one.
+  aotearoa: 'NZ',
+  'aotearoa new zealand': 'NZ',
+  'aotearoa / new zealand': 'NZ',
   haiti: 'HT',
   // The city in Nigeria, not Benin.
   'benin city': 'NG',
@@ -67,7 +71,7 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
 /** "Congo" with nothing that says which of the two, in the languages forms are read in. */
 const CONGO = /^(?:congo|kongo|конго|الكونغو|कांगो|刚果)$/u;
 /** Country codes that are read as names; other two-letter ones are words ("in", "is", "no"). */
-const SHORT_NAMES = new Set(['uk', 'usa', 'uae', 'rdc', 'drc']);
+const SHORT_NAMES = new Set(['uk', 'nz', 'usa', 'uae', 'rdc', 'drc']);
 const LONGEST_NAME = 6;
 
 const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');

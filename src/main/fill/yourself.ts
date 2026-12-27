@@ -324,11 +324,16 @@ const withoutFrenchHome = (text: string): string =>
   text.includes('domicile') ? text.replace(FRENCH_HOME, '$1') : text;
 
 /**
- * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
- * in scripts without spaces, or a word starting with one of their stems. Exact labels must be
- * the whole label, and count only as `exact` says.
+ * The readings `names` compares. The same text is asked about for every country and list in turn, and a
+ * line's pieces are often the same, so the last few short ones are kept: only in memory, since they
+ * may be a person's own.
  */
-function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
+const RECENT = 32;
+const LONGEST_RECENT = 200;
+const recent = new Map<string, readonly string[]>();
+function readingsOf(label: string): readonly string[] {
+  const known = recent.get(label);
+  if (known) return known;
   const texts = [
     ...new Set(
       [...foldLabel(label), ...foldLabel(withoutNotes(label))].map((text) =>
@@ -336,6 +341,20 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
       ),
     ),
   ].filter(Boolean);
+  if (label.length <= LONGEST_RECENT) {
+    if (recent.size >= RECENT) recent.delete(recent.keys().next().value!);
+    recent.set(label, texts);
+  }
+  return texts;
+}
+
+/**
+ * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
+ * in scripts without spaces, or a word starting with one of their stems. Exact labels must be
+ * the whole label, and count only as `exact` says.
+ */
+function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
+  const texts = readingsOf(label);
   if (texts.length === 0) return false;
   return fields.some((field) => namesOne(texts, field, exact));
 }

@@ -62,7 +62,7 @@ That is why Your details shows a note when Niger is your home country, with a **
 
 ## What's next
 
-This release also adds [Chad](/blog/alex-in-chad), Niger's neighbour, with forms in French and Arabic. Alex already works in [Mali](/blog/alex-in-mali) and [Burkina Faso](/blog/alex-in-burkina-faso), and other countries come next.
+This release also adds [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) and [the Central African Republic](/blog/alex-in-central-african-republic). Alex already works in [Mali](/blog/alex-in-mali) and [Burkina Faso](/blog/alex-in-burkina-faso), and other countries come next.
 
 ## In short
 

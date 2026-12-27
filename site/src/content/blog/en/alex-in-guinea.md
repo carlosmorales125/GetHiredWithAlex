@@ -58,7 +58,7 @@ That is why Your details shows a note when Guinea is your home country, with a *
 
 ## What's next
 
-This release also adds [the Central African Republic](/blog/alex-in-central-african-republic). Alex already works in Guinea's neighbors [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) and [Ivory Coast](/blog/alex-in-ivory-coast), and other French-speaking countries come next.
+This release also adds [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) and [the Central African Republic](/blog/alex-in-central-african-republic). Alex already works in Guinea's neighbors [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) and [Ivory Coast](/blog/alex-in-ivory-coast), and other French-speaking countries come next.
 
 ## In short
 

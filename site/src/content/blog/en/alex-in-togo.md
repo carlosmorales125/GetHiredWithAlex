@@ -58,7 +58,7 @@ That is why Your details shows a note when Togo is your home country, with a **R
 
 ## What's next
 
-Alex also works in [Benin](/blog/alex-in-benin) now. Alex already works in [Burkina Faso](/blog/alex-in-burkina-faso), [Ivory Coast](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) and [Senegal](/blog/alex-in-senegal), and other French-speaking countries come next.
+This release also adds [Benin](/blog/alex-in-benin), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) and [the Central African Republic](/blog/alex-in-central-african-republic). Alex already works in [Burkina Faso](/blog/alex-in-burkina-faso), [Ivory Coast](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) and [Senegal](/blog/alex-in-senegal), and other French-speaking countries come next.
 
 ## In short
 

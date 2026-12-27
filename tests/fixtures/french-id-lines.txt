@@ -1495,6 +1495,7 @@ Capital Improvement Program (CIP) 1250000000
 مديرية الحالة المدنية، نجامينا
 
 ## mg-catch
+MVola: +261 34 12 345 67
 CIN : 101 234 567 890
 CIN n° 101234567890
 CIN n° 101 234 567 890 du 12/03/2015 à Antananarivo
@@ -1525,6 +1526,8 @@ Orange Money : 032 12 345 67
 Airtel Money : 033 12 345 67
 
 ## mg-keep
+CNAPS: 2019-2021
+CNaPS : 020 22 421 19
 Téléphone : 034 12 345 67
 Tél. +261 34 12 345 67
 Tél : 020 22 421 19
@@ -1553,6 +1556,8 @@ Exportation de 1 200 tonnes de vanille, Sambava
 Circular RN7, 950 km, Antananarivo - Toliara
 
 ## sc-catch
+SPF: 1234567
+GOP: 12345/2023
 NIN: 978-0123-1-0-45
 NIN 97801231045
 NIN Number: 978 0123 1 0 45
@@ -1655,6 +1660,7 @@ Employment Act (Cap. 160)
 National ID enrolment of 12 000 people, 2022
 
 ## bi-catch
+EcoCash : 79 123 456
 CNI : 531.0204/12.345
 CNI n° 1201/123.456
 N° CNI 0301/123456
@@ -1689,6 +1695,12 @@ N° de la MFP 123 456
 Numéro de la MFP\n123456
 
 ## bi-keep
+CT No. 2019-2021
+Electrician, CT #0123456
+Hartford, CT #12345
+RN License CT #098765
+PE license: CT #12345, NY #098765
+HP MFP No. 281234
 Tél. : +257 79 39 10 97
 +257 7939 1097
 +257 68 022 790
@@ -1726,6 +1738,13 @@ MFP number: 4500
 Contrôle du matricule MFP de 2 500 agents
 
 ## rw-catch
+MoMo: 0788 123 456
+MoMo number: 0788 123 456
+MTN Mobile Money: 0788 123 456
+TIN\n100005050
+TIN | Phone\n100005050 | 0788 123 456
+My TIN is 100005050
+1 1990 80012345012
 National ID: 1 1990 8 0012345 0 12
 National ID number 1199080012345012
 NID 1199080012345012
@@ -1758,6 +1777,14 @@ RSSB number\n12345678
 Date of birth: 12/03/1990
 
 ## rw-keep
+RSSB: 2015-2019
+RSSB: 01/2015 - 12/2019
+RSSB: 0788 123 456
+RSSB : 12 000 000
+National ID 2015-2019
+PMP (ID #1234567890)
+Coursera (ID # 1234567890)
+Hot work permit No. 12345
 Tel: +250 788 123 456
 +250 252 584 562
 00250 728 123 456
@@ -1859,6 +1886,9 @@ Permis B, 2015
 خبرة 12 سنة
 
 ## km-catch
+Holo : 321 23 45
+NIP 123 456 7890
+MATRICULE N° 212345
 Numéro national d'identité : 1234567890
 Numéro national d'identité 1234567890
 N° national d'identité\n1234567890
@@ -1893,6 +1923,8 @@ Né le 12/03/1990 à Mutsamudu
 تاريخ الميلاد: 12/03/1990
 
 ## km-keep
+CNSPS : 01.2015 - 12.2018
+Certified Professional Secretary, CPS #12345
 Tél. : +269 321 23 45
 +269 432 12 34
 00269 321 23 45

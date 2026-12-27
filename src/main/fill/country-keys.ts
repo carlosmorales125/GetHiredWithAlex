@@ -204,8 +204,12 @@ export const asksAvenueAndNumber = (label: string): boolean => {
  */
 const CANTON_ASKED = french('cantons?');
 
+/** "Chief's name", "Name of Pastor": somebody else's, but for the applicant's and a school's. */
+const SOMEONES_NAME =
+  /(?<!\p{L})(?!(?:applicant|candidate|school|university|college|institution)'?s )\p{L}+'s (?:full |first |last |family )?names?(?!\p{L})|(?<!\p{L})names? of (?:the |your )?(?:(?:village |local |area )?chief|pastor|priest|imam|doctor|physician|elder|headman|counsell?or)(?!\p{L})/u;
+
 /**
- * The same on forms in English, for Cameroon, Rwanda, Burundi and the islands: the place of residence, the PO
+ * The same on forms in English, for Cameroon, Rwanda, Burundi, Djibouti, the Comoros and the islands: the place of residence, the PO
  * box and the postal address, the name at birth or by marriage, and pay that doesn't say it is the pay wanted.
  */
 const ENGLISH_ASKED = [
@@ -214,6 +218,9 @@ const ENGLISH_ASKED = [
   french('p ?o box|post(?:al)? box|(?:postal|mailing|permanent) address|domicile permanent'),
   french('(?:maiden|married|birth) name|name at birth|surname at birth'),
   /^(?!.*(?:expect|desired|wanted|requir)).*(?<!\p{L})(?:salary|salaries|remuneration|pay|wages?|compensation)(?!\p{L})/u,
+  // "Phone (home)", "Telephone (work)".
+  /^(?!.*(?<!\p{L})(?:mobile|cell|cellular)(?!\p{L}))(?=.*(?<!\p{L})(?:(?:tele)?phone|tel)(?!\p{L})).*(?<!\p{L})(?:home|work|office|business|landline)(?!\p{L})/u,
+  SOMEONES_NAME,
 ];
 
 /** The same on Cameroonian forms: also the division (département) and sub-division, and the council. */
@@ -332,6 +339,7 @@ const SAHEL_ASKED = [
  */
 const DJIBOUTI_ASKED = [
   ...SAHEL_ASKED,
+  ...ENGLISH_ASKED,
   french('provinces?|pr[ée]fectures?|cit[ée]s?|parcelles?'),
   french('adresse en|address in'),
 ];
@@ -346,6 +354,7 @@ const HOME_ISLAND =
  */
 const COMOROS_ASKED = [
   ...SAHEL_ASKED,
+  ...ENGLISH_ASKED,
   /^(?!.*(?<!\p{L})(?:pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
   french('provinces?|pr[ée]fectures?|parcelles?|cit[ée]s?'),
   french('adresse (?:aux?|en)|address in'),
@@ -388,7 +397,6 @@ const RWANDA_ASKED = [
   french('intara|akarere|umurenge|imirenge|akagari|umudugudu|amazina|aderesi|telefon[ei]?'),
   /^(?!.*(?<!\p{L})(?:provinces?|pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
   PLOT,
-  /^(?!.*(?<!\p{L})(?:mobile|cell|cellular)(?!\p{L}))(?=.*(?<!\p{L})(?:(?:tele)?phone|tel)(?!\p{L})).*(?<!\p{L})(?:home|work|office|business|landline)(?!\p{L})/u,
   french('adresse (?:au|en)|address in'),
 ];
 /** The home's district, as the whole label: "District of work" is the job's. */

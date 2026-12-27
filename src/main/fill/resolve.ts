@@ -680,6 +680,8 @@ function lookUp(
         return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
+      if (BY_WEEK.test(written)) return null;
+      if (namesOtherCurrency(written, availability?.data.salaryCurrency ?? '')) return null;
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
       if (
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
@@ -818,7 +820,25 @@ const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonl
 };
 
 const IN_THOUSANDS =
-  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|bif|rwf|frw|f ?bu|fg|fc|djf|fdj|fd|kmf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|bif|rwf|frw|f ?bu|xof|xaf|djf|fdj|kmf|euros?|dollars?))(?!\p{L})|(?<!\d[ .,'’]?)000 ?(?:bif|rwf|frw|f ?bu)(?!\p{L})/iu;
+  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|bif|rwf|frw|f ?bu|fg|fc|djf|fdj|fd|kmf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|bif|rwf|frw|f ?bu|xof|xaf|djf|fdj|kmf|euros?|dollars?))(?!\p{L})|(?<!\d[ .,'’]?)000 ?(?:bif|rwf|frw|f ?bu)(?!\p{L})|(?<![\p{L}\p{N}])(?:in )?['’]?000s(?!\p{L})/iu;
+/** Pay by the week or fortnight, which Your details don't keep. */
+const BY_WEEK =
+  /(?<!\p{L})(?:fortnight(?:ly)?|bi-?weekly|weekly|(?:per|a|each) ?week|par (?:semaine|quinzaine)|hebdomadaire)(?!\p{L})|\/ ?(?:week|wk|semaine)(?!\p{L})/iu;
+/** Codes of currencies that are also words forms write in capitals. */
+const CODE_WORDS = new Set(['ALL', 'TOP', 'TRY', 'PEN', 'CUP']);
+const CURRENCY_CODES = new Set(
+  Intl.supportedValuesOf('currency').filter((code) => !CODE_WORDS.has(code)),
+);
+/** The CFA francs of West and Central Africa are worth the same, and forms mix them up. */
+const oneFranc = (code: string) => (code === 'XOF' ? 'XAF' : code);
+/** Whether a pay label names a currency by its code ("Expected salary (KES)") and not the saved one. */
+function namesOtherCurrency(label: string, saved: string): boolean {
+  const codes = (label.match(/(?<![\p{L}\p{N}])[A-Z]{3}(?![\p{L}\p{N}])/gu) ?? []).filter((code) =>
+    CURRENCY_CODES.has(code),
+  );
+  const own = oneFranc(saved.trim().toUpperCase());
+  return codes.length > 0 && !codes.some((code) => oneFranc(code) === own);
+}
 /** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
 const PER_HOUR =
   /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/(?: ?(?:hour|heure)|hr?)(?!\p{L})/iu;
@@ -848,7 +868,10 @@ function anyPayPeriodFits(
 ): boolean {
   const asked = [
     ['month', /mensuel|par mois|\/ ?mois|monthly|(?:per|a|\/) ?month/iu],
-    ['year', /annuel|par an(?!\p{L})|\/ ?an(?!\p{L})|annual|yearly|(?:per|a|\/) ?(?:year|annum)/iu],
+    [
+      'year',
+      /annuel|par an(?!\p{L})|\/ ?an(?!\p{L})|annual|yearly|(?:per|a|\/) ?(?:year|annum)|(?<!\p{L})p\.? ?a\.?(?!\p{L})/iu,
+    ],
     ['day', /journalier|par jour|\/ ?jour|daily|(?:per|a|\/) ?day(?!\p{L})/iu],
   ] as const;
   const saved = salaryAmount === null ? 'hour' : salaryPeriod;

@@ -3903,6 +3903,9 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
       // A word that names no place, so the location isn't read as empty.
       .replace(/(?:inland|inner) niger delta/giu, 'basin')
       .replace(NIGER_STATE, 'Nigeria')
+      // A town in Israel, and one in India: neither Vanuatu's province nor Seychelles' island.
+      .replace(/shefa[-' ’]+amr/giu, 'basin')
+      .replace(/mah[eé](?=[ ,(]+(?:pondicherry|puducherry|kerala))/giu, 'basin')
       .replace(NIGER_AND_CHAD_WATERS, 'basin')
       .replace(N_DJAMENA, "N'Djamena"),
   };

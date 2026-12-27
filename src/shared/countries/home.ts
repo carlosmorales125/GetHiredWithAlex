@@ -19,6 +19,8 @@ const OFFICIAL_NAMES: Partial<
   Record<UiLanguage | FormLanguage, Readonly<Record<CountryCode, string>>>
 > = {
   ru: { KG: 'Кыргызстан' },
+  // `Intl` says "সিসিলি", which is Sicily.
+  bn: { SC: 'সেশেলস' },
 };
 
 /** A country's name in the interface language, or in a form's language. */

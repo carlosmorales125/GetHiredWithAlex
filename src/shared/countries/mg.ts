@@ -96,15 +96,24 @@ export const MG_PACK: CountryPack = {
       exact: { fr: ['NIF'], en: ['NIF'] },
     },
     {
-      // A business's, asked of consultants with the NIF ("NIF / STAT"). Elsewhere a figure.
+      // A business's, asked of consultants with the NIF.
       id: 'stat-number',
-      onlyOn: 'country',
       formOnly: true,
       labels: {
         fr: [...numberOf('STAT'), 'NIF / STAT', 'NIF/STAT', "Numéro d'identification statistique"],
-        en: ['STAT number'],
+        en: ['NIF / STAT'],
       },
-      exact: { fr: ['STAT'], en: ['STAT'] },
+    },
+    {
+      // On their own only on Malagasy forms: a figure, an employer (each of the funds), a product (MVola).
+      id: 'malagasy-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: {
+        fr: ['STAT', 'CNaPS', 'OSTIE', 'MVola'],
+        en: ['STAT', 'CNaPS', 'OSTIE', 'MVola'],
+      },
     },
     {
       id: 'social-security-number',
@@ -114,8 +123,9 @@ export const MG_PACK: CountryPack = {
       },
     },
     {
-      // In France the CNAPS gives security guards their professional card: only on Malagasy forms.
-      id: 'malagasy-funds',
+      // In France the CNAPS gives security guards their professional card, asked on forms there; the answer
+      // is an ID number too, and never kept.
+      id: 'cnaps-number',
       onlyOn: 'country',
       formOnly: true,
       labels: {
@@ -125,15 +135,23 @@ export const MG_PACK: CountryPack = {
           "Numéro d'affiliation CNaPS",
           "Numéro d'immatriculation CNaPS",
           'Carte CNaPS',
+        ],
+        en: ['CNaPS number', 'STAT number'],
+      },
+    },
+    {
+      id: 'malagasy-funds',
+      formOnly: true,
+      labels: {
+        fr: [
           ...numberOf('OSTIE'),
           'Matricule OSTIE',
           'Carte OSTIE',
           'Compte MVola',
-          'Numéro MVola',
+          ...numberOf('MVola'),
         ],
-        en: ['CNaPS number', 'OSTIE number', 'MVola number', 'MVola account'],
+        en: ['OSTIE number', 'MVola number', 'MVola account'],
       },
-      exact: { fr: ['CNaPS', 'OSTIE', 'MVola'], en: ['CNaPS', 'OSTIE', 'MVola'] },
     },
   ],
   sensitiveQuestions: joinLabels(

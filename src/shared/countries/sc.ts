@@ -41,8 +41,16 @@ export const SC_PACK: CountryPack = {
       },
     },
     {
-      // Only on Seychellois forms: "ID number" is also a student's or an employee's, "TIN" a metal and "SPF"
-      // a sun cream's.
+      id: 'work-permit-number',
+      formOnly: true,
+      labels: {
+        en: ['Gainful Occupation Permit number', 'Work permit number'],
+        fr: ['Numéro du permis de travail'],
+      },
+    },
+    {
+      // Only on Seychellois forms, though never kept from any: "ID number" is also a student's, and an "SPF
+      // number" a sun cream's.
       id: 'seychellois-numbers',
       onlyOn: 'country',
       formOnly: true,
@@ -56,30 +64,27 @@ export const SC_PACK: CountryPack = {
           'Tax identification number',
           'SPF number',
           'Pension fund number',
-          'Gainful Occupation Permit number',
           'GOP number',
-          'Work permit number',
         ],
-        fr: ['N° NIN', 'Numéro NIN', 'Numéro du permis de travail'],
+        fr: ['N° NIN', 'Numéro NIN'],
       },
       exact: {
-        en: [
-          'NIN',
-          'TIN',
-          'SPF',
-          'National ID',
-          'National identity card',
-          'Identity card',
-          'Passport',
-        ],
+        en: ['NIN', 'TIN', 'National ID', 'National identity card', 'Passport'],
         fr: ['NIN', 'TIN'],
       },
+    },
+    {
+      // On its own the pension fund is an employer, and elsewhere sun protection and an email record.
+      id: 'seychellois-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: { en: ['SPF', 'Identity card'], fr: ['SPF'] },
     },
   ],
   sensitiveQuestions: joinLabels(FRENCH_AFRICAN_QUESTIONS, ISLAND_FORM_QUESTIONS, [
     {
       id: 'seychellois-citizen',
-      onlyOn: 'country',
       formOnly: true,
       labels: {
         // Not the bare word: "Do you speak Seychellois Creole?" is asked.
@@ -87,13 +92,21 @@ export const SC_PACK: CountryPack = {
           'Are you Seychellois',
           'Are you a Seychellois',
           'Seychellois citizen',
-          'Seychellois national',
           'Citizen of Seychelles',
           'Seychelles citizen',
         ],
         fr: ['Êtes-vous seychellois', 'Êtes-vous seychelloise', 'Citoyen des Seychelles'],
       },
-      exact: { en: ['Citizen', 'Seychellois', 'Seychellois / Non-Seychellois'] },
+    },
+    {
+      id: 'citizen',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: {
+        en: ['Citizen', 'Seychellois', 'Seychellois / Non-Seychellois'],
+        fr: ['Seychellois', 'Seychelloise'],
+      },
     },
   ]),
   familyFirstLanguages: [],

@@ -50,7 +50,16 @@ export const VU_PACK: CountryPack = {
       },
     },
     {
-      // Only on Vanuatu's forms: the VNPF is an employer, and "CT number" a scan's or Connecticut's.
+      id: 'work-permit-number',
+      formOnly: true,
+      labels: {
+        en: ['Work permit number', 'Residence permit number', 'VNPF card'],
+        fr: ['Numéro du permis de travail', 'Carte VNPF'],
+      },
+    },
+    {
+      // Only on Vanuatu's forms, though never kept from any: "ID number" is also a student's, and a "CT
+      // number" a scan's.
       id: 'vanuatu-numbers',
       onlyOn: 'country',
       formOnly: true,
@@ -62,53 +71,54 @@ export const VU_PACK: CountryPack = {
           'TIN number',
           'Tax identification number',
           'CT number',
-          'Work permit number',
-          'Residence permit number',
-          'VNPF card',
         ],
-        fr: ['Numéro TIN', 'Numéro CT', 'Numéro du permis de travail'],
+        fr: ['Numéro TIN', 'Numéro CT'],
       },
       exact: {
-        en: [
-          'VNPF',
-          'V.N.P.F',
-          'TIN',
-          'National ID',
-          'National identity card',
-          'Identity card',
-          'Passport',
-        ],
+        // The fund is an employer too, but a label reads the same with and without its "#" ("VNPF #"), so its
+        // whole-label name counts as the number.
+        en: ['VNPF', 'V.N.P.F', 'TIN', 'National ID', 'National identity card', 'Passport'],
         fr: ['VNPF', 'CNPV', 'TIN'],
       },
+    },
+    {
+      id: 'vanuatu-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: { en: ['Identity card'], fr: ["Carte d'identité"] },
     },
   ],
   sensitiveQuestions: joinLabels(FRENCH_AFRICAN_QUESTIONS, ISLAND_FORM_QUESTIONS, [
     {
-      // "Home Island" is on the hotel's, the labour office's and the bank's forms.
-      id: 'home-island',
+      id: 'island-of-origin',
       onlyOn: 'country',
       formOnly: true,
       labels: {
         en: [
-          'Home island',
-          'Home province',
-          'Home village',
           'Island of origin',
           'Province of origin',
           'Village of origin',
-          'Place of origin',
-          'Custom name',
           'Melanesian name',
           'Melanesian names',
           'Melanesian Name/s',
         ],
         fr: ["Île d'origine", "Province d'origine", "Village d'origine", "Lieu d'origine"],
       },
+    },
+    {
+      // "Home Island" is on the hotel's, the labour office's and the bank's forms: the family's origin. On
+      // other forms it may be where someone lives.
+      id: 'home-island',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {
+        en: ['Home island', 'Home province', 'Home village', 'Place of origin', 'Custom name'],
+      },
       exact: { fr: ['Origine'], en: ['Origin', 'Tribe'] },
     },
     {
       id: 'ni-vanuatu',
-      onlyOn: 'country',
       formOnly: true,
       labels: {
         en: [
@@ -120,6 +130,12 @@ export const VU_PACK: CountryPack = {
         ],
         fr: ['Êtes-vous Ni-Vanuatu', 'Citoyen de Vanuatu', 'Citoyenne de Vanuatu'],
       },
+    },
+    {
+      id: 'citizen',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
       exact: { en: ['Citizen', 'Non-citizen', 'Ni-Vanuatu'], fr: ['Ni-Vanuatu'] },
     },
   ]),

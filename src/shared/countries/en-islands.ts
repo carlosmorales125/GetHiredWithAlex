@@ -69,9 +69,19 @@ export const ISLAND_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Do you have any medical condition',
         'Do you have any medical conditions',
       ],
+      fr: ['Avez-vous des problèmes de santé'],
+    },
+  },
+  {
+    // Elsewhere also whom someone works with.
+    id: 'children-and-health',
+    onlyOn: 'country',
+    formOnly: true,
+    labels: {},
+    exact: {
+      en: ['Children', 'Dependants', 'Dependents', 'Health problems'],
       fr: ['Problèmes de santé'],
     },
-    exact: { en: ['Children', 'Dependants', 'Dependents', 'Health problems'] },
   },
   {
     // The Public Service Commission's form in Vanuatu, and the hotel's ("trouble with the police").

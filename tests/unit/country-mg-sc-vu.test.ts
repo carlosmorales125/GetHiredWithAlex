@@ -163,26 +163,69 @@ describe('the packs', () => {
     expect(hit).toEqual([]);
   });
 
-  it('change no question of other countries’ forms, nor what is kept from them', () => {
-    const elsewhere = [
-      ...['Title', 'Children', 'Next of kin', 'Citizen', 'Origin', 'Passport', 'CIN', 'STAT'],
-      ...['TIN', 'VNPF', 'SPF', 'CNaPS', 'Numéro CNAPS', 'CT number', 'ID number', 'Home island'],
-      ...['Medical certificate', 'Certificat médical', 'Health problems', 'OSTIE', 'MVola'],
-    ];
-    const without = Object.fromEntries(
-      Object.entries(COUNTRY_PACKS).filter(([code]) => !CODES.includes(code as Code)),
-    );
-    for (const label of elsewhere)
-      for (const country of ['US', 'CA', 'SG', 'FR', 'MU', null]) {
-        expect(yourselfReason(label, 'en', country), `${label} ${country}`).toBe(
-          yourselfReason(label, 'en', country, without),
-        );
-        expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBe(
-          yourselfReason(label, 'fr', country, without),
-        );
-      }
-    for (const label of ['Title', 'Citizen', 'Relationship to applicant', 'Home island'])
-      expect(mayKeep(label, 'Senior engineer'), label).toBe(true);
+  const without = Object.fromEntries(
+    Object.entries(COUNTRY_PACKS).filter(([code]) => !CODES.includes(code as Code)),
+  );
+  /** Names that are ordinary words, employers or products on other countries' forms. */
+  const BARE = [
+    ...['STAT', 'CNaPS', 'CNAPS', 'OSTIE', 'MVola', 'SPF', 'Identity card'],
+    ...['Title', 'Children', 'Citizen', 'Home island', 'Custom name', 'Health problems'],
+  ];
+  /** Labels that name the number, the card or the account. */
+  const EXPLICIT = [
+    ...['N° CNaPS', 'Numéro CNaPS', 'Matricule CNaPS', 'Carte CNaPS', 'CNaPS number'],
+    ...['N° OSTIE', 'Matricule OSTIE', 'OSTIE number', 'N° STAT', 'NIF / STAT', 'STAT number'],
+    ...['Compte MVola', 'Numéro MVola', 'MVola account', 'CIN n°', 'Karapanondro', 'N° NUI'],
+    ...["Numéro d'identification statistique", 'NIN number', 'N° NIN', 'SPF number'],
+    ...['Pension fund number', 'GOP number', 'Gainful Occupation Permit number'],
+    ...[
+      'Work permit number',
+      'Residence permit number',
+      'VNPF number',
+      'VNPF No.',
+      'VNPF #',
+      'VNPF',
+    ],
+    ...['V.N.P.F No', 'N° VNPF', 'Numéro CNPV', 'VNPF card', 'CT number', 'National ID #'],
+    ...['ID number', 'TIN number', 'National Identity Number', 'Passport'],
+  ];
+
+  it('change no bare name on other countries’ forms, nor what is kept from them', () => {
+    for (const label of BARE) {
+      for (const country of ['US', 'CA', 'SG', 'FR', 'MU', null])
+        for (const language of ['en', 'fr'] as const)
+          expect(yourselfReason(label, language, country), `${label} ${country}`).toBe(
+            yourselfReason(label, language, country, { packs: without }),
+          );
+      if (label !== 'Children') expect(mayKeep(label, 'Some words'), label).toBe(true);
+    }
+    for (const label of [
+      ...['Describe how you set up SPF records', 'SPF and DKIM experience', 'STAT lab experience'],
+      ...['Which sun cream (SPF 50) did you develop?', 'Years at the VNPF', 'Mission à la CNaPS'],
+      'Expérience avec MVola',
+    ]) {
+      for (const country of ['US', 'FR', 'MG', 'SC', 'VU', null])
+        expect(yourselfReason(label, 'en', country), `${label} ${country}`).toBeNull();
+      expect(mayKeep(label, 'Five years of it'), label).toBe(true);
+    }
+  });
+
+  it('never keep an answer to a label that names the number, and take it for an ID where the country is unknown', () => {
+    for (const label of EXPLICIT) {
+      for (const answer of ['123456', '123 456 789', 'AB-12', 'oui'])
+        expect(mayKeep(label, answer), `${label} ${answer}`).toBe(false);
+      const language = /N°|Numéro|Matricule|Carte|Compte/.test(label) ? 'fr' : 'en';
+      expect(yourselfReason(label, language, null), label).toBe('id');
+    }
+    // Asked again on another country's form, with a label that means something else there.
+    for (const label of ['Numéro CNAPS', 'SPF number', 'CT number', 'STAT number'])
+      for (const country of ['US', 'CA', 'SG', 'FR'])
+        expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBeNull();
+    for (const label of [
+      ...['Are you Ni-Vanuatu?', 'Are you a citizen of Seychelles?', "Île d'origine"],
+      ...['Do you have any health problems?', "Certificat médical d'aptitude"],
+    ])
+      expect(mayKeep(label, 'Yes'), label).toBe(false);
   });
 });
 

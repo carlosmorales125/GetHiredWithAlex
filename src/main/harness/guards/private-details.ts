@@ -1103,11 +1103,19 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [FRENCH_SHAPES.td, '235'],
   [FRENCH_SHAPES.gn, '224'],
   [FRENCH_SHAPES.cf, '236'],
+  [FRENCH_SHAPES.mg, '261'],
+  [FRENCH_SHAPES.sc, '248'],
+  [FRENCH_SHAPES.vu, '678'],
+  [FRENCH_SHAPES.bi, '257'],
+  [FRENCH_SHAPES.rw, '250'],
+  [FRENCH_SHAPES.dj, '253'],
+  [FRENCH_SHAPES.km, '269'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
-  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236)[ .-]/.test(text) &&
-  Object.values(FRENCH_SHAPES).some(([shape]) => shape.test(digitsOf(text).slice(2)));
+  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269)[ .-]/.test(
+    text,
+  ) && Object.values(FRENCH_SHAPES).some(([shape]) => shape.test(digitsOf(text).slice(2)));
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/[ .-]/.test(run.text[prefix.length] ?? '');

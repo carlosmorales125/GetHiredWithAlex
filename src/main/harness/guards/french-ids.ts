@@ -3,7 +3,8 @@ import type { IdNaming } from './spanish-ids';
 
 /**
  * The IDs and accounts of France, Monaco, Ivory Coast, Senegal, Canada, Haiti, Cameroon, Gabon, Mali,
- * Burkina Faso, the two Congos, Benin, Togo, Niger, Chad, Guinea and the Central African Republic (sources in their packs): rows for the scan of `spanish-ids.ts`, and the numbers read by their shape or check digits.
+ * Burkina Faso, the two Congos, Benin, Togo, Niger, Chad, Guinea, the Central African Republic,
+ * Madagascar, Seychelles, Vanuatu, Burundi, Rwanda, Djibouti and the Comoros (sources in their packs): rows for the scan of `spanish-ids.ts`, and the numbers read by their shape or check digits.
  */
 
 /** "n°", "no", "numéro", "matricule": how French writes "number", with what may follow it. */
@@ -100,14 +101,14 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
   const nation =
     '(?: (?:ivoirien|s[ée]n[ée]galais|fran[çc]ais|canadien|ha[ïi]tien|mon[ée]gasque|camerounais|gabonais|malien|burkinab[èe]|b[ée]ninois|togolais|nig[ée]rien|tchadien|guin[ée]en|centrafricain)(?:ne|e)?)?';
   const FUNDS =
-    'cnps|cmu|ipres|css|ona|ofatma|cnss|cnamgs|inps|amo(?:/canam)?|canam|inpp|inss|onem|camu|inam|amu|ramu|arch|anpe|onape';
+    'cnps|cmu|ipres|css|ona|ofatma|cnss|cnamgs|inps|amo(?:/canam)?|canam|inpp|inss|onem|camu|inam|amu|ramu|arch|anpe|onape|cnaps|ostie|mfp|anefip|cnsps|cps';
   const wallet =
-    '(?:orange money|airtel money|m-?pesa|coris money|flooz|t-?money|mixx by yas|celtiis cash|sama money|mtn (?:momo|money|mobile money)|moov money|mobile money|free money|wave)';
+    "(?:orange money|airtel money|m-?pesa|coris money|flooz|t-?money|mixx by yas|celtiis cash|sama money|mtn (?:momo|money|mobile money)|moov money|mobile money|free money|wave|m['’]?vola|lumicash|ecocash|d-money|waafi|huri money|holo)";
   return [
     // Social security funds and health cover, whose numbers' lengths no source gives (CNPS, IPRES,
     // CSS, ONA, OFATMA), or only a search result (CMU). With a number word, any five digits or more.
     {
-      name: `(?:num[ée]ro )?(?:${FUNDS}) (?:est|porte) le(?: ${NUMBER})?|${NUMBER_OF}(?:${FUNDS})|(?:(?:${FUNDS}) ${NUMBER}|(?:cnps|ipres|ofatma) number)|carte (?:cnamgs|amo|aes|cib-aes|inam|amu|ramu|arch|lepi|anpe|onape)(?: ${NUMBER})?|cib-aes`,
+      name: `(?:num[ée]ro )?(?:${FUNDS}) (?:est|porte) le(?: ${NUMBER})?|${NUMBER_OF}(?:${FUNDS})|(?:(?:${FUNDS}) ${NUMBER}|(?:cnps|ipres|ofatma|rssb|vnpf|cnsps|spf|csr) number)|carte (?:cnamgs|amo|aes|cib-aes|inam|amu|ramu|arch|lepi|anpe|onape|mfp|ostie|anefip)(?: ${NUMBER})?|cib-aes`,
       flags: 'giu',
       digits: /^\d{5,15}$/,
       beside: /^\d{5,15}$/,
@@ -128,6 +129,11 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
         'ONEM',
         'INAM',
         'RAMU',
+        'CNaPS',
+        'OSTIE',
+        'CNSPS',
+        'VNPF',
+        'RSSB',
       ),
       strict: true,
       written: /^\d{4} \d{4}$/,
@@ -194,12 +200,14 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^(?!\d+0{5}$)\d{9,12}$/,
       common: 'heading',
     },
-    // Gabon's: two signs, four digits and the date of birth. Poland's tax number, a NIP too, has ten digits: left alone.
+    // Gabon's: two signs, four digits and the date of birth. The Comoros' planned one has ten digits, as
+    // Poland's tax number (`COMORIAN_NIP`): here only in a table's column or below the name.
     {
       name: `${caps('NIP')}|(?:${NUMBER_OF})?identification personnel(?:le)?`,
       strict: true,
       flags: 'giu',
-      digits: /^\d{14}$/,
+      digits: /^(?:\d{10}|\d{14})$/,
+      onLine: /^\d{14}$/,
       beside: /^\d{14}$/,
       letters: /^[A-Z\d]{2}\d{12}$/,
       common: 'heading',
@@ -283,7 +291,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     // Ivory Coast's NNI has eleven digits, Senegal's NIN thirteen or fourteen, with a letter fifth
     // since 2012 ("1 G01 1985 00654": `holdsNin`); Haiti's older card seventeen or fourteen.
     {
-      name: `num[ée]ro national d['’]identi(?:fication|t[ée])|${NUMBER_OF}identification nationale`,
+      name: `(?:num[ée]ro|n\\.? ?[°ºo]\\.?) national d['’]identi(?:fication|t[ée])|${NUMBER_OF}identification nationale`,
       flags: 'giu',
       digits: /^(?:\d{11}|\d{13,14}|\d{17})$/,
       beside: /^\d{10,17}$/,
@@ -437,9 +445,10 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       name: `${caps('CIN')}|carte d['’]identification nationale(?: unique)?`,
       strict: true,
       flags: 'giu',
-      digits: /^(?:\d{14}|\d{17})$/,
-      beside: /^(?:\d{14}|\d{17})$/,
-      value: /^(?:\d{14}|\d{17})$/,
+      // Madagascar's has twelve (unverified).
+      digits: /^(?:\d{12}|\d{14}|\d{17})$/,
+      beside: /^(?:\d{12}|\d{14}|\d{17})$/,
+      value: /^(?:\d{12}|\d{14}|\d{17})$/,
       letters: /^[A-Z]{1,2}\d{6}$/,
       common: 'heading',
     },
@@ -474,9 +483,10 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     {
       name: `(?:${NUMBER_OF}|compte )${wallet}`,
       flags: 'giu',
-      digits: /^\d{8,13}$/,
-      beside: /^\d{8,13}$/,
-      value: /^\d{8,13}$/,
+      // The Comoros' phones have seven digits.
+      digits: /^\d{7,13}$/,
+      beside: /^\d{7,13}$/,
+      value: /^\d{7,13}$/,
       account: true,
       common: 'heading',
     },
@@ -662,7 +672,60 @@ const SHORT_NIF =
  * a phone's, in twos or together, and never two years or a count.
  */
 const WALLET_NUMBER =
-  /(?<![\p{L}\p{N}])(?:(?:orange|airtel|moov|mobile|t-?)[ -]?money|(?:mtn )?momo|mtn mobile money|flooz|mixx(?: by yas)?|celtiis cash|m-?pesa|wave)(?: ?\([\p{L} ]{2,20}\))? ?: ?(?!(?:19|20)\d\d(?:[ -]|(?:0[1-9]|1[0-2])\d\d(?!\d))|\d+0{4}(?!\d))(?:\(?(?:\+|00)\d{3}\)? ?)?(?:\d\d(?:[ .-]?\d\d){3,4}|\d{3}(?:[ .-]?\d\d){3})(?![\d]|[ .,-]\d| ?(?:\p{Ll}|F ?CFA|XOF|XAF))/iu;
+  /(?<![\p{L}\p{N}])(?:(?:orange|airtel|moov|mobile|t-?)[ -]?money|(?:mtn )?momo|mtn mobile money|flooz|mixx(?: by yas)?|celtiis cash|m-?pesa|wave|m['’]?vola|lumicash|ecocash|d-money|waafi|huri money)(?: ?\([\p{L} ]{2,20}\))?(?: ?: ?| (?:number|no\.?|n[°º]) ?:? ?)(?!(?:19|20)\d\d(?:[ -]|(?:0[1-9]|1[0-2])\d\d(?!\d))|\d+0{4}(?!\d))(?:\(?(?:\+|00)\d{3}\)? ?)?(?:\d\d(?:[ .-]?\d\d){3,4}|\d{3}(?:[ .-]?\d\d){2,3}|0\d\d[ .-]?\d\d[ .-]?\d{3}[ .-]?\d\d)(?![\d]|[ .,-]\d| ?(?:\p{Ll}|F ?CFA|XOF|XAF))/iu;
+
+/** At least five digits, in any groups and maybe with a letter at an end, and no count, amount or year range after a name. */
+const CODE =
+  '(?:[A-Z]{1,3} ?)?\\d(?:[ ./-]{0,2}\\d){4,18}(?:[ /-]?[A-Z])?(?![\\p{L}\\d]|[ ./-]{1,2}\\d| ?(?:\\p{Ll}{3}|%|[$€£]|(?:F ?CFA|XOF|XAF|Ar|BIF|FBU|FBu|RWF|DJF|FDJ|KMF|FC|SCR|SR|VUV|VT)(?!\\p{L})))';
+const MARK = '(?:[Nn]umber|[Nn]um[ée]ro|[Nn]\\.?\\s?[º°]\\.?|[Nn][Oo]\\.?|#)';
+/**
+ * The IDs of Madagascar, Seychelles, Vanuatu, Burundi, Rwanda, Djibouti and the Comoros right after
+ * their names. No source gives most of their lengths, so any code of five digits or more counts:
+ * - names that are nothing but the ID's;
+ * - names of employers and other things ("SPF 50", "CT scans", "MFP 4500") only with a number word;
+ * - employers known by these letters alone also with a colon ("VNPF: 123456").
+ */
+const NAMED_CODE = new RegExp(
+  `(?<![\\p{L}\\p{N}])(?:` +
+    [
+      `(?:[Kk]arapanondro|[Kk]arangamuntu|[Ii]ndangamuntu|[Ii]rangamuntu)(?: ${MARK})? ?:? ?`,
+      `(?:[Nn]ational|NATIONAL|[Rr]efugee|[Ff]oreigner|[Aa]lien) (?:[Ii][Dd]|[Ii]dentity)(?: [Cc]ard)?(?: ${MARK})? ?:? ?`,
+      `[Ss]ocial [Ss]ecurity ${MARK} ?:? ?`,
+      `(?:[Ww]ork|[Rr]esidence|[Gg]ainful [Oo]ccupation) [Pp]ermit ${MARK} ?:? ?`,
+      `[Pp]ension [Ff]und ${MARK} ?:? ?`,
+      `(?:TIN|[Tt]ax [Ii]dentification)(?: ${MARK})? ?:? ?`,
+      `(?:CNaPS|CNAPS|OSTIE|ANEFIP|CNSPS|V\\.?N\\.?P\\.?F\\.?|CNPV|RSSB|SPF|CSR|CPS|GOP|CT|NUI) ?${MARK} ?:? ?`,
+      `${MARK} ?(?:de |du |de la )?(?:NUI|CNPV) ?:? ?`,
+      '(?:CNaPS|CNAPS|OSTIE|ANEFIP|CNSPS|V\\.?N\\.?P\\.?F\\.?|RSSB) ?: ?',
+      `${MARK} (?:de |du )?mutuelle ?:? ?`,
+      `[Nn]um[ée]ro d['’](?:affiliation(?: [àa] l['’]INSS)?|identit[ée]|identification personnel(?:le)?) ?:? ?`,
+      `(?:[Nn]um[ée]ro matricule|[Mm]atricule ?(?::|${MARK})) ?:? ?`,
+      `(?:ANZ|BRED|BSP|NBV) [Aa]ccount(?: ${MARK})? ?:? ?`,
+      `[Pp]assport(?: ${MARK})? ?: ?(?=[A-Z])`,
+    ].join('|') +
+    `)${CODE}` +
+    // "ID No. 978-0123-1-0-45", but never "Credential ID number 123456789".
+    `|(?:^|[|,;(])\\s*(?:[Mm]y )?ID(?: [Cc]ard)? ${MARK} ?:? ?(?=(?:[ ./-]?\\d){9})${CODE}` +
+    // Madagascar's statistics number has seventeen digits.
+    `|(?<![\\p{L}\\p{N}])STAT(?: ${MARK})? ?:? ?\\d(?:[ ./-]?\\d){16}(?!\\d)` +
+    `|(?<!\\p{L})[Pp]ermis de conduire ${MARK} ?:? ?\\d{4,8}\\/[A-Z]{1,3}(?!\\p{L})`,
+  'u',
+);
+
+/** The Comoros' NIP (planned) and any ten digits run together after the name; Poland's tax number is grouped. */
+const COMORIAN_NIP =
+  /(?<![\p{L}\p{N}])NIP ?(?:n[°º] ?)?:? ?\d{9,10}(?![\p{L}\d]|[ ./-]\d| ?\p{Ll}{3})/u;
+
+/**
+ * Rwanda's national ID: 1 (a citizen), 2 or 3, the birth year, the sex (7 or 8), a serial, the times
+ * issued and two digits whose rule is secret, together or in its own groups (World Bank, 2019).
+ */
+const RWANDAN_ID =
+  /(?<![\p{L}\p{N}+]|\d[ .-])[1-3]([ .-]?)((?:19|20)\d{2})\1[78]\1\d{7}\1\d\1\d{2}(?![\p{L}\p{N}]|[ .-]\d)/gu;
+/** Seychelles' national identity number in its own groups, "978-0123-1-0-45": nothing else is written so. */
+const SEYCHELLOIS_ID = /(?<![\p{L}\p{N}]|\d-)\d{3}-\d{4}-\d-\d-\d{2}(?![\p{L}\p{N}]|-\d)/u;
+const holdsRwandanId = (line: string) =>
+  [...line.matchAll(RWANDAN_ID)].some(([, , year]) => isYear(year!));
 
 /** Whether a line holds one of these numbers by its shape or check digits. */
 export const holdsFrenchId = (line: string) =>
@@ -674,6 +737,10 @@ export const holdsFrenchId = (line: string) =>
   AFRICAN_CODE.test(line) ||
   SHORT_NIF.test(line) ||
   WALLET_NUMBER.test(line) ||
+  NAMED_CODE.test(line) ||
+  COMORIAN_NIP.test(line) ||
+  SEYCHELLOIS_ID.test(line) ||
+  holdsRwandanId(line) ||
   CARD_CODE.test(line) ||
   CANADIAN_CODE.test(line);
 

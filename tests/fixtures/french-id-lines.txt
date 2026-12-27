@@ -1493,3 +1493,434 @@ Mobile Money : 12500000
 M-Pesa: 20190612
 Capital Improvement Program (CIP) 1250000000
 مديرية الحالة المدنية، نجامينا
+
+## mg-catch
+CIN : 101 234 567 890
+CIN n° 101234567890
+CIN n° 101 234 567 890 du 12/03/2015 à Antananarivo
+N° CIN : 101.234.567.890
+Carte d'identité nationale n° 201 012 345 678
+CNI n° 301 987 654 321
+Karapanondro : 101 234 567 890
+Numéro NUI : 1234567890
+CIN\n101 234 567 890
+N° CNaPS : 123456789
+CNaPS n° 850712 123456
+Matricule CNaPS : 1234567890123
+Numéro de sécurité sociale : 123456789
+OSTIE n° 123456
+N° OSTIE : 12345/A
+NIF : 4001234567
+NIF 4 001 234 567
+N° NIF : 4001234567 / STAT : 62011112012012345
+STAT 62011 11 2012 0 12345
+Numéro d'identification fiscale : 4001234567
+Passeport n° A12X34567
+Permis de conduire n° 123456/T
+IBAN MG4600005030071289421016045
+IBAN : MG46 0000 5030 0712 8942 1016 045
+RIB : 00005 03007 12894210160 45
+Compte MVola : 034 12 345 67
+Orange Money : 032 12 345 67
+Airtel Money : 033 12 345 67
+
+## mg-keep
+Téléphone : 034 12 345 67
+Tél. +261 34 12 345 67
+Tél : 020 22 421 19
+0341234567
++261341234567
+CNaPS, Antananarivo, 2015 - 2019
+Déclarations CNaPS et OSTIE de 120 salariés
+CNaPS : déclaration de 1 250 employés en 2021
+NIF et STAT de 350 fournisseurs vérifiés en 2022
+STAT 101, Introduction to Statistics, 2012
+CIN de 4 500 électeurs contrôlées en 2022
+Lot IVL 41 Ter B Andohatapenaka
+Lot 67 Parcelle 1139 Ankirihiry Nord
+101 Antananarivo
+501 Toamasina
+BP 1234, 101 Antananarivo
+Chiffre d'affaires : 125 000 000 Ar
+Budget de 1 200 000 000 Ariary géré en 2020
+Budget de 1 200 000 000 Ariary
+Salaire : 1 500 000 Ar
+MVola, Telma Madagascar, 2018 - 2021
+Déploiement de MVola dans 450 points de vente
+Loi n° 2014-038 du 9 janvier 2015
+Permis B, 2015
+Exportation de 1 200 tonnes de vanille, Sambava
+Circular RN7, 950 km, Antananarivo - Toliara
+
+## sc-catch
+NIN: 978-0123-1-0-45
+NIN 97801231045
+NIN Number: 978 0123 1 0 45
+National Identity Number: 978-0123-1-0-45
+National Identity Number\n978-0123-1-0-45
+My NIN is 978-0123-1-0-45
+978-0123-1-0-45
+N.I.N. 978-0123-1-0-45
+ID No. 978-0123-1-0-45
+National ID: 9780123104
+ID card number 97801231045
+TIN: 123456789
+Tax Identification Number 123 456 789
+SPF number: 1234567
+Pension fund number: 123456
+GOP number 12345/2023
+Gainful Occupation Permit No. 12345/2023
+Work permit number: 12345
+Passport No. N0123456
+Driving licence no. 123456
+IBAN SC74MCBL01031234567890123456USD
+IBAN: SC74 MCBL 0103 1234 5678 9012 3456 USD
+Bank account number: 0123456789012345
+Account No. 01-0312-345678-901
+
+## sc-keep
+Phone: 2 512 345
+Tel. +248 2 512 345
+Mobile: +248 2512345
+2512345
++248 4 32 10 00
+Tel: 4321000
+Seychelles Pension Fund, Victoria, 2015 - 2019
+SPF contributions for 120 staff
+SPF 50 sun cream range, 12 products
+TIN and VAT returns for 350 clients
+Tin mining, 2 500 tonnes a year
+Issued 4 500 NIN cards in 2022
+P.O. Box 1234, Victoria, Mahé
+207 Lari Vavang, Roche Caiman
+Revenue of SCR 125 000 000
+Budget of SR 1,200,000 a year
+Seychelles Employment Act 1995 (Cap. 69)
+Eden Island, Phase 2, 580 homes
+Tuna landings of 45 000 tonnes, Port Victoria
+Class C, 2015
+2015 - 2019, Mahé
+Part no. 978-0123-1 ordered in 2019
+ISBN 978-0-123-10456-7
+GOP, applications for 85 staff in 2023
+
+## vu-catch
+VNPF number: 123456
+VNPF No. 1234567
+VNPF # 123456
+V.N.P.F No 123456
+VNPF: 123456
+VNPF\n123456
+My VNPF is 1234567
+National ID #: 123456789
+National ID number 123 456 789
+National Identity Number: 123456789
+ID card no. 123456789
+TIN: 123456
+TIN No. 1234567
+CT number 012345
+CT No. 12345
+Passport No. RV0123456
+Driver's licence No. 123456
+Work permit number 1234/2023
+Residence permit no. 12345
+Bank account number: 1234567
+BRED account no. 12345678901
+ANZ account: 1234567
+
+## vu-keep
+Phone: 771 2345
+Tel. +678 771 2345
+Mobile: 5512345
+7712345
++678 22 345
+Tel: 23456
+Tel. (678) 24 000
+VNPF, Port Vila, 2015 - 2019
+VNPF returns for 120 staff
+VNPF, member services, 4 500 claims a year
+P.O. Box 43, Port Vila
+PMB 9024, Port Vila
+CT scans of 1 250 patients in 2021
+Hartford, CT 06103
+TIN registration of 2 300 businesses
+Budget of VT 125,000,000
+Sales of 1,200,000 vatu a month
+VUV 90 000
+Cyclone Pam response, 2015
+Act No. 27 of 2021
+Kava exports of 850 tonnes, Luganville
+Class B, 2015
+Employment Act (Cap. 160)
+National ID enrolment of 12 000 people, 2022
+
+## bi-catch
+CNI : 531.0204/12.345
+CNI n° 1201/123.456
+N° CNI 0301/123456
+Carte nationale d’identité n° 1201/12345 du 12/03/2015
+Karangamuntu : 1201/123.456
+NIF : 4005864068
+NIF 4000202020
+N° NIF : 4 005 864 068
+Numéro d’identification fiscale 4005864068
+INSS : 1234567
+N° INSS 123456
+Matricule INSS : 12345678
+Numéro d’affiliation à l’INSS 123.456
+Numéro de sécurité sociale : 1234567
+MFP n° 123456
+Carte MFP : 1234567
+Numéro de mutuelle : 123456
+Matricule : 212.345
+Numéro matricule 212345
+Passeport n° OP0123456
+Passeport : PP0012345
+Permis de conduire n° 12345
+IBAN BI42 10000 10001 00003320451 81
+BI1320001100010000123456789
+Compte n° 10000 10001 00003320451 81
+Compte Lumicash 68123456
+EcoCash : 79123456
+N° INSS\n1234567
+Né le 12/03/1990 à Ngozi
+Matricule MFP : 123456
+N° de la MFP 123 456
+Numéro de la MFP\n123456
+
+## bi-keep
+Tél. : +257 79 39 10 97
++257 7939 1097
++257 68 022 790
+00257 71 12 34 56
+Tél : 79 12 34 56 / 61 98 76 54
+79123456
+22 24 28 32
+B.P. 6702, Bujumbura
+Avenue de France, 14, Bujumbura
+Avenue Pierre Ngendandumwe, Rohero I, Bujumbura
+Comptable, INSS, 2016-2020
+INSS Bujumbura, 03/2019 - 07/2023
+Déclarations INSS de 120 salariés
+NIF et registre de commerce de 40 entreprises en 2022
+Agent Lumicash, 2019-2021
+Budget de 45 000 000 BIF
+Salaire de 1 500 000 FBU par mois
+Portefeuille de 4 005 864 068 BIF
+Collecte de café : 12 500 tonnes
+Appui à 5 provinces, 42 communes et 2 910 collines
+Distribution de vivres à 12 500 ménages
+MFP, chargé de dossiers, 2015-2018
+Humanités générales, 2006-2010
+Licence, Université du Burundi, 2011-2014
+Référence : Mme Nahimana, 71 98 76 54
+Permis B, 2015
+Route nationale 1, 115 km
+Vaccination de 320 000 enfants en 2022
+ISO 9001:2015
+Power BI, 2019-2021
+Installed MFP 4500 printers
+MFP 4500: maintenance of 120 devices
+HP LaserJet Pro MFP M428, 85 postes
+MFP number: 4500
+Contrôle du matricule MFP de 2 500 agents
+
+## rw-catch
+National ID: 1 1990 8 0012345 0 12
+National ID number 1199080012345012
+NID 1199080012345012
+NIN: 1199080012345012
+ID No. 1 1990 8 0012345 0 12
+ID Number: 1199080012345012
+Indangamuntu: 1 1990 7 0012345 1 34
+Irangamuntu 1199070012345134
+1 1990 8 0012345 0 12
+1199080012345012
+Refugee ID: 3 1990 7 0012345 0 12
+Numéro d’identité : 1199080012345012
+TIN 100005050
+TIN: 100 005 050
+TIN Number 100005050
+Tax identification number: 100005050
+RSSB number 12345678
+RSSB No: 1234567
+RSSB: 12345678A
+CSR number 1234567
+Social security number 12345678
+Passport No. PC123456
+Passport: PC 123456
+Driving licence No 1199080012345012
+Bank account number 00040 00123456 78
+Account No: 100012345678
+MoMo number 0788123456
+National ID | Phone\n1199080012345012 | 0788 123 456
+RSSB number\n12345678
+Date of birth: 12/03/1990
+
+## rw-keep
+Tel: +250 788 123 456
++250 252 584 562
+00250 728 123 456
+0788 700 173
+0788123456
+Tel: 0788 123 456 / 0722 987 654
+(+250) 738 123 456
+P.O. Box 7289, Kigali
+12 KG 7 Ave, Kigali
+4 KN 67 St, Nyarugenge
+KK 15 Rd, Kicukiro
+Accountant, RSSB, 2016-2020
+RSSB Kigali, 03/2019 - 07/2023
+RSSB declarations for 120 employees
+TIN registration for 40 companies in 2022
+National ID rollout: 45,000 people registered
+National ID project, 2008-2011
+Budget of 45,000,000 RWF
+Salary of 900,000 Frw a month
+Portfolio of 100 005 050 RWF
+MTN MoMo, product manager, 2020-2023
+Support to 30 districts and 416 sectors
+Ubudehe programme, 2012-2015
+A-Level, MCB, 2010
+Bachelor’s, University of Rwanda, 2011-2015
+Referee: Mr Habimana, 0788 987 654
+Driving licence category B, 2015
+Vaccination of 320,000 children in 2022
+ISO 9001:2015
+CSR projects, 2019-2021
+
+## dj-catch
+CNI n° 123456
+Carte nationale d'identité n° 1234567
+Carte nationale d’identité : 1 234 567
+Carte nationale d'identité\n1234567
+N° CNI 12-34567
+Pièce d'identité n° 1234567 délivrée le 12/03/2021
+رقم الهوية ١٢٣٤٥٦٧
+بطاقة الهوية رقم 1234567
+الرقم الوطني 1234567
+N° CNSS 123456
+CNSS : 123 456 789
+Matricule CNSS n° 12345
+Numéro de sécurité sociale : 12345678
+رقم الضمان الاجتماعي 1234567
+NIF 1234567
+NIF : 12 345 67
+N° NIF 12345 A
+Numéro d'identification fiscale 1234567
+الرقم الضريبي 1234567
+ANEFIP n° 12345/2021
+Carte ANEFIP n° 1234567
+N° ANEFIP : 123456
+Passeport n° 12AB34567
+رقم جواز السفر 1234567
+Permis de conduire n° 12345
+IBAN DJ21 1000 2010 0104 0994 3020 008
+IBAN DJ2110002010010409943020008
+DJ2110002010010409943020008
+Compte D-Money 77812904
+Compte Waafi : 77 81 29 04
+CNI | Téléphone\n1234567 | 77 81 29 04
+Né le 12/03/1990 à Dikhil
+تاريخ الميلاد: 12/03/1990
+
+## dj-keep
+Tél. : +253 77 81 29 04
++253 77 12 34 56
+00253 77 81 29 04
+Tél : 77 81 29 04 / 21 35 30 99
+77812904
+الهاتف: 77 81 29 04
+رقم الهاتف +253 77 81 29 04
+27 42 01 23
+BP 1663 Djibouti
+77101 Djibouti Ville
+Rue de Bender, Quartier 2, Djibouti
+Cité Hodan, lot 123, Balbala
+PK 12, Djibouti
+Agent, CNSS, 2016-2020
+CNSS Djibouti, 03/2019 - 07/2023
+Déclarations CNSS de 120 salariés
+Conseiller, ANEFIP, 2015-2018
+ANEFIP : 12 000 demandeurs inscrits
+D-Money : 45 agents formés en 2022
+NIF et RCCM de 40 entreprises en 2022
+Budget de 45 000 000 FDJ
+Portefeuille de 1 250 000 DJF
+ميزانية 45 000 000 فرنك
+Port de Doraleh, 900 000 EVP par an
+Chemin de fer Djibouti-Addis-Abeba, 756 km
+DJ résident, 2012-2016, 120 soirées
+DJ set, 24 h
+BEF 2006, BAC S 2010
+Licence, Université de Djibouti, 2011-2014
+Référence : M. Abdillahi, 77 65 43 21
+Permis B, 2015
+خبرة 12 سنة
+
+## km-catch
+Numéro national d'identité : 1234567890
+Numéro national d'identité 1234567890
+N° national d'identité\n1234567890
+Numéro d'identification personnel 123 456 7890
+NIP 1234567890
+N° NIP : 1234567890
+الرقم الوطني 1234567890
+Carte nationale d'identité n° 1234567 délivrée à Moroni
+CNI n° NBE123456
+Pièce d'identité n° 1234567
+رقم بطاقة الهوية ١٢٣٤٥٦٧
+N° CNSPS 123456
+CNSPS : 12345
+Matricule CNSPS n° 12345-A
+N° CPS 12345
+CPS n° 123 456
+رقم الضمان الاجتماعي 1234567
+NIF 1234567
+NIF : 12 345 67
+الرقم الضريبي 1234567
+Passeport n° NBE123456
+رقم جواز السفر 1234567
+Permis de conduire n° 1234/AN
+IBAN KM46 0000 5000 0100 1090 4400 137
+KM4600005000010010904400137
+RIB 00005 00001 00109044001 37
+رقم الحساب البنكي 00109044001
+Compte Huri Money 3212345
+Compte MVola : 432 12 34
+NIP | Téléphone\n1234567890 | 321 23 45
+Né le 12/03/1990 à Mutsamudu
+تاريخ الميلاد: 12/03/1990
+
+## km-keep
+Tél. : +269 321 23 45
++269 432 12 34
+00269 321 23 45
+002693212345
+Tél : 321 23 45 / 773 87 61
+3212345
+الهاتف: 321 23 45
+رقم الهاتف +269 321 23 45
+773 87 61
+BP 350 Moroni
+Rue de la Corniche, Badjanani, Moroni
+Livraisons sur 1 200 km par semaine
+Route nationale RN2, 45 km
+KM 5, route de l'aéroport
+Agent, CNSPS, 2016-2020
+CNSPS : gestion de 3 500 dossiers
+Déclarations CNSPS de 120 salariés
+CPS : 45 000 clics, campagne 2021
+Test CPS, 2021
+NIF et RCCM de 40 entreprises en 2022
+Enrôlement CNI de 45 000 personnes
+Budget de 45 000 000 FC
+Portefeuille de 1 250 000 KMF
+ميزانية 45 000 000 فرنك
+MVola : 45 agents formés en 2022
+Exportation de 120 tonnes d'ylang-ylang
+BEPC 2006, BAC D 2010
+Licence, Université des Comores, 2011-2014
+Référence : Mme Soilihi, 432 12 34
+Permis B, 2015
+خبرة 12 سنة

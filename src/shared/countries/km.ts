@@ -28,10 +28,12 @@ const COMORIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Île natale',
         'Île de naissance',
       ],
-      en: ['Island of origin', 'Region of origin', 'Village of origin', 'Home island'],
+      en: ['Island of origin', 'Region of origin', 'Village of origin'],
     },
     exact: { fr: ['Clan', 'Tribu'], en: ['Clan', 'Tribe'] },
   },
+  // Apart, since "Home island" is an ordinary question in the Bahamas (as in Vanuatu's pack).
+  { id: 'home-island', onlyOn: 'country', formOnly: true, labels: { en: ['Home island'] } },
 ];
 
 /**

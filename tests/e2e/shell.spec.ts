@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import { expect, launchSecondCopy, resize, test } from './app';
@@ -246,6 +246,10 @@ test('keeps the saved data encrypted', async ({ launch, userData }) => {
   const { page, app } = await launch();
   await expect(page.getByText('Working, and encrypted on this computer')).toBeVisible();
   await page.evaluate(() => window.api.settings.set({ high_contrast: true }));
+  // The worker makes its file a little after the window opens.
+  await expect
+    .poll(() => statSync(join(userData, 'checkpoints.db'), { throwIfNoEntry: false })?.size ?? 0)
+    .toBeGreaterThan(0);
   await app.close();
   for (const file of ['alex.db', 'checkpoints.db']) {
     const plain = new Database(join(userData, file));

@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии в Бурунди
-description: "Alex заполняет анкеты в Бурунди на французском или английском: quartier и province. Номера CNI, NIF и INSS остаются у вас."
+description: 'Alex заполняет анкеты в Бурунди на французском или английском: quartier и province. Номера CNI, NIF и INSS остаются у вас.'
 date: 2026-12-27
 author: Quanhex
 tags:

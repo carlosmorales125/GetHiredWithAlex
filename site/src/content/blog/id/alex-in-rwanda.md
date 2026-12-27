@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Rwanda
-description: "Alex mengisi formulir kerja di Rwanda, berbahasa Inggris atau Prancis: provinsi dan distrik. Nomor identitas, TIN, dan RSSB tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Rwanda, berbahasa Inggris atau Prancis: provinsi dan distrik. Nomor identitas, TIN, dan RSSB tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

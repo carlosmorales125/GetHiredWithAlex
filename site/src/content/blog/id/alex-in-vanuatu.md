@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Vanuatu
-description: "Alex mengisi formulir kerja di Vanuatu, berbahasa Inggris atau Prancis: kota dan provinsi. Nomor VNPF dan pulau asal tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Vanuatu, berbahasa Inggris atau Prancis: kota dan provinsi. Nomor VNPF dan pulau asal tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

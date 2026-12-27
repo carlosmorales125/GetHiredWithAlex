@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Burundi
-description: "Alex mengisi formulir kerja di Burundi, berbahasa Prancis atau Inggris: quartier dan province. Nomor CNI, NIF, dan INSS tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Burundi, berbahasa Prancis atau Inggris: quartier dan province. Nomor CNI, NIF, dan INSS tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

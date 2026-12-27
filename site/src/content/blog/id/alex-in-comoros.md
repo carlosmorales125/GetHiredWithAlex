@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Komoro
-description: "Alex mengisi formulir kerja di Komoro: pulau dan quartier. Nomor nasional, nomor CNSPS, dan jawaban pribadi lain tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Komoro: pulau dan quartier. Nomor nasional, nomor CNSPS, dan jawaban pribadi lain tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

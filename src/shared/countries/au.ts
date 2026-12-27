@@ -1,4 +1,4 @@
-import { ENGLISH_FORM_QUESTIONS } from './en-questions';
+import { askedOfTraits, ENGLISH_FORM_QUESTIONS } from './en-questions';
 import { joinLabels } from './es-questions';
 import type { CountryPack } from './schema';
 
@@ -17,22 +17,16 @@ const AUSTRALIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     formOnly: true,
     labels: {
       en: [
-        ...['Are you', 'Do you identify as', 'Identify as', 'Identify yourself as'].flatMap((ask) =>
-          [
-            'of Aboriginal',
-            'Aboriginal',
-            'an Aboriginal',
-            'of Torres Strait',
-            'Torres Strait',
-            'a Torres Strait',
-            'Indigenous',
-            'an Indigenous',
-            'First Nations',
-            'a First Nations',
-            'being Aboriginal',
-            'being of Aboriginal',
-          ].map((who) => `${ask} ${who}`),
-        ),
+        ...askedOfTraits([
+          'Aboriginal',
+          'of Aboriginal',
+          'Torres Strait',
+          'of Torres Strait',
+          'Indigenous',
+          'First Nations',
+          'being Aboriginal',
+          'being of Aboriginal',
+        ]),
         ...['and/or', 'and', 'or', '/'].flatMap((and) =>
           ['origin', 'descent', 'heritage', 'status', 'identity'].map(
             (what) => `Aboriginal ${and} Torres Strait Islander ${what}`,
@@ -94,8 +88,7 @@ const AUSTRALIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     formOnly: true,
     labels: {
       en: [
-        'Are you an Australian citizen',
-        'Do you hold Australian citizenship',
+        ...askedOfTraits(['Australian citizen', 'citizen of Australia']),
         'Australian citizenship',
         'What citizenships',
         'Which citizenships',
@@ -104,15 +97,9 @@ const AUSTRALIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       ],
     },
     except: {
-      en: [
-        'Are you an Australian citizen or',
-        'Are you an Australian citizen/',
-        'Are you an Australian citizen /',
-        'Are you an Australian citizen resident',
-        'Are you an Australian citizen permanent',
-        'Do you hold Australian citizenship or',
-        'Australian citizenship or',
-      ],
+      en: ['Australian citizen', 'citizen of Australia', 'Australian citizenship'].flatMap(
+        (status) => [' or', '/', ' /', ' resident', ' permanent'].map((next) => `${status}${next}`),
+      ),
     },
   },
   {

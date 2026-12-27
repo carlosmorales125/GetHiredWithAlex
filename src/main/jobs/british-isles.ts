@@ -254,6 +254,8 @@ export function fromBritishIsles(location: string, read: Reading): CountryCode |
 
   const [only] = places;
   if (!only) return undefined;
+  // In New Jersey: "City" would be dropped, as from "Cork City", and leave the island.
+  if (/^jersey city$/u.test(normalize(only))) return 'US';
   const parts = only
     .replace(POSTCODE, ' ')
     .replace(EIRCODE, ' ')

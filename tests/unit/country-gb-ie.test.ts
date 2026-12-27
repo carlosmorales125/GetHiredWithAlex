@@ -561,6 +561,7 @@ describe('the country of a job', () => {
   it('is never the United Kingdom for Jersey, Guernsey, Man and Gibraltar', () => {
     for (const [place, code] of [
       ['Jersey', 'JE'],
+      ['Jersey City', 'US'],
       ['St Helier, Jersey', 'JE'],
       ['Jersey, UK', 'JE'],
       ['St Helier JE2 3RT', 'JE'],

@@ -1,9 +1,9 @@
-import { ENGLISH_FORM_QUESTIONS } from './en-questions';
+import { askedOfTraits, ENGLISH_FORM_QUESTIONS } from './en-questions';
 import { joinLabels } from './es-questions';
 import type { CountryPack } from './schema';
 
 /** "Are you of Māori descent?", "Do you identify as Māori?": the person, never whom they work with. */
-const PEOPLES = ['Māori', 'of Māori', 'a Māori', 'Pasifika', 'of Pacific', 'a Pacific', 'Pacific'];
+const PEOPLES = ['Māori', 'of Māori', 'Pasifika', 'of Pasifika', 'Pacific', 'of Pacific'];
 
 /**
  * What New Zealand forms ask beyond the shared questions (`ENGLISH_FORM_QUESTIONS`). They count only on
@@ -39,9 +39,7 @@ const NEW_ZEALAND_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Māori ancestry',
         'Your whakapapa',
         'Your pepeha',
-        ...['Are you', 'Do you identify as', 'Identify as', 'Identify yourself as'].flatMap((ask) =>
-          PEOPLES.map((who) => `${ask} ${who}`),
-        ),
+        ...askedOfTraits(PEOPLES),
       ],
     },
     exact: {
@@ -70,10 +68,7 @@ const NEW_ZEALAND_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     formOnly: true,
     labels: {
       en: [
-        'Are you a New Zealand citizen',
-        'Are you a NZ citizen',
-        'Are you an NZ citizen',
-        'Do you hold New Zealand citizenship',
+        ...askedOfTraits(['New Zealand citizen', 'NZ citizen', 'citizen of New Zealand']),
         'New Zealand citizenship',
         'What citizenships',
         'Which citizenships',
@@ -83,24 +78,13 @@ const NEW_ZEALAND_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     },
     except: {
       en: [
-        'Are you a New Zealand citizen or',
-        'Are you a New Zealand citizen/',
-        'Are you a New Zealand citizen /',
-        'Are you a New Zealand citizen resident',
-        'Are you a New Zealand citizen permanent',
-        'Are you a NZ citizen or',
-        'Are you a NZ citizen/',
-        'Are you a NZ citizen /',
-        'Are you a NZ citizen resident',
-        'Are you a NZ citizen permanent',
-        'Are you an NZ citizen or',
-        'Are you an NZ citizen/',
-        'Are you an NZ citizen /',
-        'Are you an NZ citizen resident',
-        'Are you an NZ citizen permanent',
-        'Do you hold New Zealand citizenship or',
-        'New Zealand citizenship or',
-      ],
+        'New Zealand citizen',
+        'NZ citizen',
+        'citizen of New Zealand',
+        'New Zealand citizenship',
+      ].flatMap((status) =>
+        [' or', '/', ' /', ' resident', ' permanent'].map((next) => `${status}${next}`),
+      ),
     },
   },
   {

@@ -1421,6 +1421,60 @@ const BURKINABE_FIELDS = [
 ];
 
 /**
+ * Benin: Alex's own form, since no real one was found. The département is the region, with the commune and
+ * arrondissement under it; the NPI, IFU and CNSS numbers.
+ */
+const BENINESE_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('npi', 'N° NPI'),
+  text('ifu', 'IFU'),
+  text('cnss', 'N° CNSS'),
+  text('dob', 'Date et lieu de naissance'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('ethnie', 'Ethnie'),
+  text('email', 'Adresse mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('ilot', 'Lot / Îlot'),
+  text('quartier', 'Quartier'),
+  text('arrondissement', 'Arrondissement'),
+  text('commune', 'Commune'),
+  text('ville', 'Ville'),
+  select('departement', 'Département', ['Atlantique', 'Borgou', 'Littoral', 'Ouémé', 'Zou']),
+  text('contact', 'Personne à contacter en cas de besoin'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
+/**
+ * Togo: labels of the CNSS's form for workers (N° Assurance, Nom époux, Quartier actuel, Boîte Postale,
+ * Préfecture, N° pièce, Handicapé ?), with the NIU and what applications ask.
+ */
+const TOGOLESE_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('epoux', 'Nom époux'),
+  text('niu', 'NIU'),
+  text('assurance', 'N° Assurance'),
+  text('piece', 'N° pièce'),
+  text('dob', 'Date de naissance', 'date'),
+  text('nationalite', 'Nationalité'),
+  select('handicap', 'Handicapé ?', ['Oui', 'Non']),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'N° Téléphone', 'tel'),
+  text('quartier', 'Quartier actuel'),
+  text('rue', 'Rue'),
+  text('bp', 'Boîte Postale'),
+  text('ville', 'Ville'),
+  text('prefecture', 'Préfecture'),
+  select('region', 'Région', ['Centrale', 'Grand Lomé', 'Kara', 'Maritime', 'Plateaux', 'Savanes']),
+  text('contact', 'Personne à prévenir'),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
+/**
  * The Democratic Republic of the Congo: no real application form was found. The address is the ONEM's
  * yearly form's (Province, Ville, Commune, Quartier, Avenue, n°), the names and the origin the voter
  * card's.
@@ -1893,6 +1947,20 @@ const COUNTRY_FORMS = {
     fields: BURKINABE_FIELDS,
     submit: 'Déposer ma candidature',
   },
+  bj: {
+    lang: 'fr',
+    title: 'Candidature – Acme Bénin',
+    heading: 'Ingénieur senior',
+    fields: BENINESE_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  tg: {
+    lang: 'fr',
+    title: 'Candidature – Acme Togo',
+    heading: 'Ingénieur senior',
+    fields: TOGOLESE_FIELDS,
+    submit: 'Soumettre ma candidature',
+  },
   cd: {
     lang: 'fr',
     title: 'Candidature – Acme Kinshasa',
@@ -2006,7 +2074,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -2060,6 +2128,8 @@ export async function startMockAts(
       ga: {},
       ml: {},
       bf: {},
+      bj: {},
+      tg: {},
       cd: {},
       cg: {},
       es: {},
@@ -2289,7 +2359,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2336,6 +2406,8 @@ export async function startMockAts(
             ga: ['Gabon', 'Libreville'],
             ml: ['Mali', 'Bamako'],
             bf: ['Burkina', 'Ouagadougou'],
+            bj: ['Bénin', 'Cotonou'],
+            tg: ['Togo', 'Lomé'],
             cd: ['Kinshasa', 'Kinshasa, RDC'],
             cg: ['Brazzaville', 'Brazzaville, Congo'],
             es: ['España', 'Madrid'],
@@ -2384,6 +2456,8 @@ export async function startMockAts(
             | 'ga'
             | 'ml'
             | 'bf'
+            | 'bj'
+            | 'tg'
             | 'cd'
             | 'cg'
             | 'es'
@@ -2434,7 +2508,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

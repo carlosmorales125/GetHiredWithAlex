@@ -911,6 +911,32 @@ const burkinabeProfile = lusophoneProfile(
   'XOF',
   9000000,
 );
+const benineseProfile = lusophoneProfile(
+  { firstName: 'Afi', lastName: 'Hounkpatin' },
+  '+229 01 95 12 34 56',
+  {
+    street: 'Lot 111, rue 12.345',
+    area: 'Fidjrossè',
+    city: 'Cotonou',
+    region: 'Littoral',
+    country: 'BJ',
+  },
+  'XOF',
+  7500000,
+);
+const togoleseProfile = lusophoneProfile(
+  { firstName: 'Kossi', lastName: 'Amegah' },
+  '+228 90 12 34 56',
+  {
+    street: '4638 boulevard Eyadema',
+    area: 'Tokoin',
+    city: 'Lomé',
+    region: 'Grand Lomé',
+    country: 'TG',
+  },
+  'XOF',
+  7500000,
+);
 const kinshasaProfile = lusophoneProfile(
   { firstName: 'Grace', lastName: 'Ilunga' },
   '+243 81 234 5678',
@@ -1412,6 +1438,8 @@ const burkinaFaso = {
   job: jobIn('Acme Burkina', 'Ouagadougou'),
   code: 'bf',
 };
+const benin = { profile: benineseProfile, job: jobIn('Acme Bénin', 'Cotonou'), code: 'bj' };
+const togo = { profile: togoleseProfile, job: jobIn('Acme Togo', 'Lomé'), code: 'tg' };
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -4563,6 +4591,100 @@ test.describe('Burkina Faso', () => {
       rtlProbe: 'N° CNIB',
     });
     expect(site.state.forms.bf.telephone?.replace(/\D/g, '')).toContain('70123456');
+  });
+});
+
+test.describe('Benin', () => {
+  test('fills the prénoms, quartier and département, asks the lot, arrondissement and commune, and leaves the NPI, IFU, CNSS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: benin,
+      shows: ['Afi', 'Hounkpatin', 'Lot 111, rue 12.345', 'Fidjrossè', 'Littoral', '7500000'],
+      yourself: [
+        'Nom de jeune fille',
+        'N° NPI',
+        'IFU',
+        'N° CNSS',
+        'Date et lieu de naissance',
+        'Situation matrimoniale',
+        'Ethnie',
+        'Personne à contacter en cas de besoin',
+      ],
+      form: {
+        nom: 'Hounkpatin',
+        prenoms: 'Afi',
+        email: 'afi.hounkpatin@example.com',
+        adresse: 'Lot 111, rue 12.345',
+        ilot: '',
+        quartier: 'Fidjrossè',
+        arrondissement: '',
+        commune: '',
+        ville: 'Cotonou',
+        departement: 'Littoral',
+        pretentions: '7500000',
+        jeuneFille: '',
+        npi: '',
+        ifu: '',
+        cnss: '',
+        dob: '',
+        matrimoniale: '',
+        ethnie: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Benin'),
+      rtlProbe: 'N° NPI',
+    });
+    expect(site.state.forms.bj.telephone?.replace(/\D/g, '')).toContain('95123456');
+  });
+});
+
+test.describe('Togo', () => {
+  test('fills the quartier and the région, asks the préfecture, boîte postale and current pay, and leaves the NIU, CNSS number, papers and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: togo,
+      shows: ['Kossi', 'Amegah', '4638 boulevard Eyadema', 'Tokoin', 'Grand Lomé', '7500000'],
+      yourself: [
+        'Nom époux',
+        'NIU',
+        'N° Assurance',
+        'N° pièce',
+        'Date de naissance',
+        'Nationalité',
+        'Handicapé ?',
+        'Personne à prévenir',
+      ],
+      form: {
+        nom: 'Amegah',
+        prenoms: 'Kossi',
+        email: 'kossi.amegah@example.com',
+        quartier: 'Tokoin',
+        rue: '4638 boulevard Eyadema',
+        bp: '',
+        ville: 'Lomé',
+        prefecture: '',
+        region: 'Grand Lomé',
+        actuel: '',
+        pretentions: '7500000',
+        epoux: '',
+        niu: '',
+        assurance: '',
+        piece: '',
+        dob: '',
+        nationalite: '',
+        handicap: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Togo'),
+      rtlProbe: 'N° Assurance',
+    });
+    expect(site.state.forms.tg.telephone?.replace(/\D/g, '')).toContain('90123456');
   });
 });
 

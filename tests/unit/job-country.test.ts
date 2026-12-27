@@ -1163,6 +1163,24 @@ describe('jobCountryOf, Mali and Burkina Faso', () => {
   });
 });
 
+describe('jobCountryOf, Benin and Togo', () => {
+  it.each<[string, string | null]>([
+    ['Cotonou', 'BJ'],
+    ['Porto-Novo, Bénin', 'BJ'],
+    ['Pobè, Plateau', 'BJ'],
+    ['Lomé', 'TG'],
+    ['Kara, Togo', 'TG'],
+    ['Benin City', null],
+    ['Benin City, Nigeria', 'NG'],
+    ['Porto-Novo', null],
+    ['Frauenfeld, TG', null],
+    ['Beijing, BJ', 'CN'],
+    ['Cotonou / Lomé', null],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, the two Congos', () => {
   it.each<[string, string | null]>([
     ['Kinshasa', 'CD'],

@@ -155,6 +155,9 @@ const CONGO_HOME_REGION = new RegExp(
   'u',
 );
 
+/** Where that is so: the two Congos, and Benin, whose regions are départements too. */
+const DEPARTMENT_OR_PROVINCE: ReadonlySet<CountryCode> = new Set([...CONGOS, 'BJ']);
+
 /**
  * What forms in the two Congos ask besides: the rural divisions of the Democratic Republic (territoire,
  * secteur, chefferie, groupement; "Ville ou territoire" is the town), the plot, the town and the region in
@@ -237,6 +240,35 @@ const BURKINA_ASKED = [
   ...FRENCH_AFRICA_ASKED,
   french('provinces?|secteurs?|sectors?'),
   /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
+  french('adresse au'),
+];
+
+/**
+ * A plot or a house by its number alone, as the whole label: Benin's "Îlot", "Lot", "Carré" and "Parcelle",
+ * and Togo's "Maison". Your details keep it with the street.
+ */
+const PLOT =
+  /^(?:(?:num[ée]ro|n|no|n o) (?:de |du |de la |d')?)?(?:[îi]lot|lot|carr[ée]|parcelle|maison|porte)(?: ?(?:\/|-|et|ou) ?(?:n )?(?:[îi]lot|lot|carr[ée]|parcelle|maison|porte)){0,3}$/u;
+
+/**
+ * The same on Beninese forms, where the département is the region Your details keep
+ * (`CONGO_HOME_REGION`): a "Région" that names no département may be another place, such as a health
+ * region, and the country isn't divided into provinces.
+ */
+const BENIN_ASKED = [
+  ...frenchAfricaAsked('sous-d[ée]partements?'),
+  /^(?!.*(?<!\p{L})(?:d[ée]partements?|pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  french('provinces?'),
+  PLOT,
+  french('adresse au'),
+];
+
+/** The same on Togolese forms: the préfecture and the canton under the région, and a "province". */
+const TOGO_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  CANTON_ASKED,
+  french('pr[ée]fectures?|provinces?'),
+  PLOT,
   french('adresse au'),
 ];
 
@@ -343,6 +375,7 @@ const FRANCE_ASKED = [
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   BF: BURKINA_ASKED,
+  BJ: BENIN_ASKED,
   CI: FRENCH_AFRICA_ASKED,
   CM: CAMEROON_ASKED,
   CA: [ADMINISTRATIVE_REGION, FRENCH_OTHER_NAME, FRENCH_DEPARTMENT],
@@ -375,6 +408,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   PY: PARAGUAY_ASKED,
   SN: FRENCH_AFRICA_ASKED,
   SV: [RURAL_ASKED.SV!],
+  TG: TOGO_ASKED,
   VE: VENEZUELA_ASKED,
 };
 
@@ -388,7 +422,9 @@ export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): b
   const text = normalizeLabel(label);
   return (
     UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
-    (CONGOS.has(jobCountry) && CONGO_REGION.test(text) && !CONGO_HOME_REGION.test(text))
+    (DEPARTMENT_OR_PROVINCE.has(jobCountry) &&
+      CONGO_REGION.test(text) &&
+      !CONGO_HOME_REGION.test(text))
   );
 }
 
@@ -486,6 +522,7 @@ function asksHomePlace(key: FieldKey, text: string): boolean {
 /** The countries whose place fields are read so. */
 const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'BF',
+  'BJ',
   'CD',
   'CG',
   'CI',
@@ -493,6 +530,7 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'GA',
   'ML',
   'SN',
+  'TG',
 ]);
 
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */

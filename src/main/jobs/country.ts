@@ -1425,6 +1425,68 @@ const CITIES: Record<CountryCode, string[]> = {
     'Hauts-Bassins',
     'Boucle du Mouhoun',
   ],
+  // Benin and Togo, with those of their regions no other place shares (`REGIONS_ONLY_WITH_COUNTRY`).
+  // Porto-Novo is a town of Cape Verde too, Kandi one of India and Kara a sea, a name and a river
+  // (`PLACES`).
+  BJ: [
+    'Cotonou',
+    'Abomey-Calavi',
+    'Abomey',
+    'Parakou',
+    'Bohicon',
+    'Natitingou',
+    'Djougou',
+    'Lokossa',
+    'Ouidah',
+    'Malanville',
+    'Godomey',
+    'Sèmè-Kpodji',
+    'Seme-Kpodji',
+    'Sèmè-Podji',
+    'Dassa-Zoumè',
+    'Dassa-Zoumé',
+    'Savalou',
+    'Aplahoué',
+    'Glo-Djigbé',
+    'Glo-Djigbe',
+    'Banikoara',
+    'Tanguiéta',
+    'Grand-Popo',
+    'Tchaourou',
+    'Akpakpa',
+    'Fidjrossè',
+    'Alibori',
+    'Atacora',
+    'Borgou',
+    'Couffo',
+    'Ouémé',
+  ],
+  TG: [
+    'Lomé',
+    'Lome',
+    'Sokodé',
+    'Sokode',
+    'Kpalimé',
+    'Kpalime',
+    'Atakpamé',
+    'Atakpame',
+    'Dapaong',
+    'Tsévié',
+    'Tsevie',
+    'Aného',
+    'Aneho',
+    'Notsé',
+    'Tabligbo',
+    'Sotouboua',
+    'Niamtougou',
+    'Sansanné-Mango',
+    'Bafilo',
+    'Blitta',
+    'Agoè-Nyivé',
+    'Agoe-Nyive',
+    'Adétikopé',
+    'Adidogomé',
+  ],
   // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
   // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
   // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
@@ -2222,6 +2284,39 @@ const PLACES: Record<CountryCode, string[]> = {
     'Boromo',
     'Diébougou',
   ],
+  BJ: [
+    'Porto-Novo',
+    'Kandi',
+    'Nikki',
+    'Allada',
+    'Savè',
+    'Comè',
+    'Covè',
+    'Bassila',
+    'Dogbo',
+    'Pobè',
+    'Kétou',
+    'Sakété',
+    'Atlantique',
+    'Collines',
+    'Donga',
+    'Littoral',
+    'Mono',
+    'Zou',
+  ],
+  TG: [
+    'Kara',
+    'Mango',
+    'Badou',
+    'Bassar',
+    'Tchamba',
+    'Kanté',
+    'Vogan',
+    'Centrale',
+    'Maritime',
+    'Plateaux',
+    'Savanes',
+  ],
   CD: ['Équateur', 'Equateur', 'Tanganyika', 'Beni', 'Boma', 'Moanda', 'Masina', 'Lemba', 'Kivu'],
   CG: ['Oyo', 'Loango', 'Ewo', 'Pool', 'Cuvette', 'Plateaux', 'Sangha'],
   // "SV" is Savona's code too, and "HN" Hanoi's.
@@ -2332,6 +2427,17 @@ const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<st
     towns: new Set(['Oyo', 'Ewo', 'Loango'].map(normalize)),
     regions: new Set(['Cuvette', 'Cuvette-Ouest', 'Plateaux', 'Kouilou'].map(normalize)),
   },
+  // Plateau is also a state of Nigeria.
+  BJ: {
+    towns: new Set(
+      ['Pobè', 'Pobe', 'Kétou', 'Ketou', 'Sakété', 'Sakete', 'Porto-Novo', 'Kandi'].map(normalize),
+    ),
+    regions: new Set(['Plateau', 'Ouémé', 'Oueme', 'Alibori'].map(normalize)),
+  },
+  TG: {
+    towns: new Set(['Kara', 'Mango', 'Badou', 'Bassar', 'Tchamba', 'Vogan'].map(normalize)),
+    regions: new Set(['Kara', 'Savanes', 'Plateaux', 'Centrale', 'Maritime'].map(normalize)),
+  },
   // Équateur is also Ecuador in French, which `placeOf` reads after this.
   CD: {
     towns: new Set(['Mbandaka', 'Basankusu', 'Bikoro', 'Kalemie', 'Moba'].map(normalize)),
@@ -2359,9 +2465,11 @@ function fromTownAndRegion(location: string): CountryCode | null {
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
 // "CI" is also continuous integration, the Channel Islands and Carbonia-Iglesias, and "SN" Saxony.
 // "CM" is Campeche, centimetres and a content manager, "GA" Georgia in the US, "ML"
-// machine learning, "BF" Black Friday, "CD" continuous delivery and "CG" Chhattisgarh.
+// machine learning, "BF" Black Friday, "CD" continuous delivery and "CG" Chhattisgarh. "BJ" is
+// Beijing, and "TG" the canton of Thurgau and Telangana.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BF',
+  'BJ',
   'CD',
   'CG',
   'CI',
@@ -2372,13 +2480,19 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'NI',
   'PA',
   'SN',
+  'TG',
 ]);
 
 /**
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
- * and "Adamawa", a state of Nigeria): read as places only before the country's code (`PLACES`).
+ * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime"): read as
+ * places only before the country's code (`PLACES`).
  */
-const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['CM']);
+const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['BJ', 'CM', 'TG']);
+
+/** Nigeria's Benin City and its university, and the bay: none is in the country. */
+const BENIN_ELSEWHERE =
+  /(?<![\p{L}\p{N}])(?:benin city|(?:university|kingdom|bight|gulf) of benin)(?![\p{L}\p{N}])/giu;
 
 /** "Panama City" with no other sign: Florida's as often as Panama's. "Panama City Beach" is Florida's. */
 const PANAMA_CITY = /(?<![\p{L}\p{N}])panama city(?: beach)?(?![\p{L}\p{N}])/giu;
@@ -2440,7 +2554,7 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|b[ée]nin|togo)(?![\p{L}\p{N}])/giu;
 
 /** Towns of Croatia and Serbia whose first word is "small": "Mali Lošinj", "Mali Iđoš", "Mali Zvornik". */
 const SMALL_TOWN = /(?<![\p{L}\p{N}])mali (?:lo[šs]inj|i[đd]o[šs]|zvornik)(?![\p{L}\p{N}])/giu;
@@ -2529,6 +2643,9 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   oyo: ['CG'],
   boma: ['CD'],
   beni: ['BO', 'CD'],
+  // Benin's capital and a town of Togo, on their own sites.
+  'porto novo': ['BJ', 'CV'],
+  kara: ['TG'],
   barcelona: ['VE'],
   trujillo: ['PE', 'VE'],
   'ciudad bolívar': ['VE'],
@@ -3055,6 +3172,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER, ' ')
     .replace(NAMED_AFTER_CANADA, ' ')
     .replace(SMALL_TOWN, ' ')
+    .replace(BENIN_ELSEWHERE, ' ')
     .replace(PANAMA_CITY, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;

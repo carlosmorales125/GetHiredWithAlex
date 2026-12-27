@@ -293,6 +293,42 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Yaadga'],
     ],
   },
+  // Benin: the bundled data has no layout. The regions are the twelve départements; there is no postcode
+  // (UPU).
+  BJ: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'department',
+    k: [
+      ['Alibori'],
+      ['Atacora'],
+      ['Atlantique'],
+      ['Borgou'],
+      ['Collines'],
+      ['Couffo'],
+      ['Donga'],
+      ['Littoral'],
+      ['Mono'],
+      ['Ouémé', 'Oueme'],
+      ['Plateau'],
+      ['Zou'],
+    ],
+  },
+  // Togo: no bundled layout and no postcode (UPU) either. The five régions, and the capital's district,
+  // which has its own governor and which forms list apart or leave in Maritime.
+  TG: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: [
+      ['Centrale'],
+      ['Grand Lomé', 'Grand-Lomé', 'Grand Lome', 'District autonome du Grand Lomé'],
+      ['Kara'],
+      ['Maritime'],
+      ['Plateaux'],
+      ['Savanes'],
+    ],
+  },
   // The Democratic Republic of the Congo: forms ask the avenue, the quartier, the commune, the town and
   // the province (26 since 2015); the postcode is seven digits (UPU), rarely written.
   CD: {

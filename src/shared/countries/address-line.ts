@@ -50,6 +50,8 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'SN',
   // UPU: "566 Avenue de la Nation".
   'BF',
+  // The regulator's own: "4638, Boulevard Eyadema".
+  'TG',
   // UPU: "12, rue Kakamoueka".
   'CG',
   // UPU: "1 AVENUE DE L HERMITAGE".

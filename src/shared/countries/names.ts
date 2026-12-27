@@ -59,6 +59,13 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   "cote d'ivoire": 'CI',
   'cote d’ivoire': 'CI',
   burkina: 'BF',
+  'république du bénin': 'BJ',
+  'republique du benin': 'BJ',
+  'rép du bénin': 'BJ',
+  'republic of benin': 'BJ',
+  'république togolaise': 'TG',
+  'republique togolaise': 'TG',
+  'togolese republic': 'TG',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.
@@ -157,6 +164,7 @@ export function countryCodeOf(text: string): CountryCode | null {
 /** The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. */
 export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'BF',
+  'BJ',
   'CD',
   'CG',
   'CI',
@@ -164,4 +172,5 @@ export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'GA',
   'ML',
   'SN',
+  'TG',
 ]);

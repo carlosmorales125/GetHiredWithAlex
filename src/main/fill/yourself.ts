@@ -45,11 +45,15 @@ type Use = 'fill' | 'place' | 'keep' | 'draft';
  *   is still used again. On Canadian and Haitian forms, and where the job's country is unknown, the
  *   question is left to them;
  * - the village or region a person's family comes from in Cameroon (`cameroon-origin`), the name at
- *   birth and the person to contact in Cameroon and Gabon: "Village" is a part of an address in India.
+ *   birth and the person to contact in Cameroon and Gabon: "Village" is a part of an address in India;
+ * - Benin's NPI, in the US the number of a doctor or a nurse, and Togo's
+ *   "N° Assurance" and "N° pièce", elsewhere a car's insurance or an invoice.
  */
 const ORDINARY_ELSEWHERE = new Set([
   'cameroon-origin',
   'maiden-name',
+  'npi',
+  'insured-person',
   'person-to-contact',
   'mother-tongue',
   'residency-status',

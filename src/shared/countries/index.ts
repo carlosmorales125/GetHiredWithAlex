@@ -7,6 +7,7 @@ import { AT_PACK } from './at';
 import { BD_PACK } from './bd';
 import { BE_PACK } from './be';
 import { BF_PACK } from './bf';
+import { BJ_PACK } from './bj';
 import { BO_PACK } from './bo';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
@@ -55,6 +56,7 @@ import { SG_PACK } from './sg';
 import { SN_PACK } from './sn';
 import { ST_PACK } from './st';
 import { SV_PACK } from './sv';
+import { TG_PACK } from './tg';
 import { TL_PACK } from './tl';
 import { US_PACK } from './us';
 import { UY_PACK } from './uy';
@@ -71,6 +73,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   BD: countryPackSchema.parse(BD_PACK),
   BE: countryPackSchema.parse(BE_PACK),
   BF: countryPackSchema.parse(BF_PACK),
+  BJ: countryPackSchema.parse(BJ_PACK),
   BO: countryPackSchema.parse(BO_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
@@ -119,6 +122,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   SN: countryPackSchema.parse(SN_PACK),
   ST: countryPackSchema.parse(ST_PACK),
   SV: countryPackSchema.parse(SV_PACK),
+  TG: countryPackSchema.parse(TG_PACK),
   TL: countryPackSchema.parse(TL_PACK),
   US: countryPackSchema.parse(US_PACK),
   UY: countryPackSchema.parse(UY_PACK),

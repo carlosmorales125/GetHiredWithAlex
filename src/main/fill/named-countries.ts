@@ -26,6 +26,8 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'etats unis': 'US',
   'royaume uni': 'GB',
   haiti: 'HT',
+  // The city in Nigeria, not Benin.
+  'benin city': 'NG',
   zaire: 'CD',
   zaïre: 'CD',
   kinshasa: 'CD',

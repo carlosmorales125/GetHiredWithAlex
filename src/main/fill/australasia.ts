@@ -20,14 +20,27 @@ const MAORI_WORDS =
 const IN_MAORI =
   /(?<![\p{L}\p{M}\p{N}])(?:ingoa|wh[āa]nau|[īi]m[ēe]ra|waea|w[āa]hi|k[āa]inga|t[āa]one)(?![\p{L}\p{M}\p{N}])/u;
 
-/** A normalized label without its Māori form words; as it is when it has none. */
+/** Māori words that say which name or phone it is, and the English that must say the same. */
+const SAME_IN_ENGLISH: readonly [RegExp, RegExp][] = [
+  [/wh[āa]nau/u, /(?<!\p{L})(?:surname|family|last)(?!\p{L})/u],
+  [/tuatahi/u, /(?<!\p{L})(?:first|given|forename)/u],
+  [/p[ūu]koro/u, /(?<!\p{L})(?:mobile|cell)/u],
+];
+
+/**
+ * A normalized label without its Māori form words; as it is when it has none, or when the English says
+ * less than they do ("Ingoa whānau / Name", the family name).
+ */
 export function withoutMaori(text: string): string {
   if (!IN_MAORI.test(text)) return text;
-  return text
+  const english = text
     .replace(MAORI_WORDS, ' ')
     .replace(/(?:^|\s)[/-]+(?=\s|$)/g, ' ')
     .replace(/^[\s/-]+|[\s/-]+$/g, '')
     .replace(/\s+/g, ' ');
+  return SAME_IN_ENGLISH.some(([maori, same]) => maori.test(text) && !same.test(english))
+    ? text
+    : english;
 }
 
 /**

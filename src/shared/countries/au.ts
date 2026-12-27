@@ -107,6 +107,9 @@ const AUSTRALIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       en: [
         'Are you an Australian citizen or',
         'Are you an Australian citizen/',
+        'Are you an Australian citizen /',
+        'Are you an Australian citizen resident',
+        'Are you an Australian citizen permanent',
         'Do you hold Australian citizenship or',
         'Australian citizenship or',
       ],

@@ -242,7 +242,8 @@ describe('the address', () => {
       '18 King Street',
     );
     // Not when Alex doesn't know the page, or "Address line 2" stands beside it.
-    const { page: _page, ...unseen } = au;
+    const unseen = { ...au };
+    delete unseen.page;
     expect(fill('Address', unseen)).toBe('18 King Street');
     expect(fill('Address line 1', { ...au, page: { streetNumber: false, unit: true } })).toBe(
       '18 King Street',
@@ -381,6 +382,8 @@ describe('names, contact details, pay and leave to work', () => {
       'What best describes your eligibility to work in Australia?',
       'Do you have full working rights in Australia?',
       'Are you an Australian citizen or permanent resident?',
+      'Are you an Australian citizen, permanent resident or visa holder?',
+      'Are you an Australian citizen / permanent resident?',
       'Do you hold Australian citizenship or permanent residency?',
       'Do you have the right to work in Australia and New Zealand?',
       'Are you covered by the Trans-Tasman Travel Arrangement?',
@@ -390,6 +393,8 @@ describe('names, contact details, pay and leave to work', () => {
       expect(fill(yesNo(label), au), label).toBe('ask');
     for (const label of [
       'Are you a New Zealand citizen or resident?',
+      'Are you a New Zealand Citizen / Permanent Resident?',
+      'Are you a New Zealand citizen, resident or visa holder?',
       'If not, do you have resident status?',
       'Describe your right to work in New Zealand',
     ])
@@ -426,6 +431,9 @@ describe('labels in Māori and English', () => {
     for (const label of [
       'Ingoa o te kura / Name',
       'Ingoa kaitautoko / Name',
+      'Ingoa whānau / Name',
+      'Ingoa tuatahi / Name',
+      'Whānau name',
       'Waea kaitautoko / Phone',
       'Ingoa',
       'Īmēra',
@@ -606,7 +614,7 @@ describe('the forms of other countries', () => {
         for (const field of [{ label, type: 'text' as const }, yesNo(label)]) {
           const profile = { ...profileOf('AU', country), items: [...fullProfile] };
           const now = resolveField(field, profile);
-          const before = resolveField(field, { ...profile, packs: released } as Profile);
+          const before = resolveField(field, { ...profile, packs: released });
           expect(now, `${country} ${label}`).toEqual(before);
         }
   });

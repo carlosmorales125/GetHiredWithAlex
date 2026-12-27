@@ -191,7 +191,7 @@ export function fromAustralasia(
     const countries = new Set(found.filter((code) => code !== null));
     const here = found.find((code) => code === 'AU' || code === 'NZ');
     if (here && countries.size > 1) return null;
-    if (here && found.every((code) => code === here)) return here as 'AU' | 'NZ';
+    if (here && found.every((code) => code === here)) return here;
   }
   const all = text.split(',').filter((part) => whole(part) !== '');
   if (all.length > 1) {

@@ -1,6 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
-import { chadianKey, holdsArabic } from './chad';
+import { arabicFormKey, readsArabicWhole } from './arabic';
 import { CONGOS, namesPostNom } from './congo';
 import { normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
@@ -410,7 +410,7 @@ const FRANCE_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
- * - Niger and Chad: `SAHEL_ASKED`; Chad's labels in Arabic: `fill/chad.ts`.
+ * - Niger and Chad: `SAHEL_ASKED`; labels in Arabic: `fill/arabic.ts`.
  * - The two Congos: `CONGO_ASKED`, and a province or département that isn't the home's.
  * - Canada: the région administrative; Haiti: the section communale. Both: names in French other than
  *   the person's own now, and a company's department.
@@ -466,8 +466,8 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
 export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): boolean {
   if (namesPostNom(label)) return true;
   if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
-  // Chadian labels in Arabic are read whole or asked, never placed by a model.
-  if (jobCountry === 'TD' && holdsArabic(label)) return countryKey(null, label, 'TD') === null;
+  // Labels in Arabic in Chad, Djibouti and the Comoros are read whole or asked, never placed by a model.
+  if (readsArabicWhole(label, jobCountry)) return countryKey(null, label, jobCountry) === null;
   const text = normalizeLabel(label);
   return (
     UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
@@ -626,8 +626,8 @@ export function countryKey(
   // "Provincia, cantón y distrito" asks for all three, never one of them.
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
-  if (jobCountry === 'TD' && holdsArabic(label))
-    return chadianKey(label, (french, half) => countryKey(french, half, 'TD'));
+  if (readsArabicWhole(label, jobCountry))
+    return arabicFormKey(label, jobCountry, (french, half) => countryKey(french, half, jobCountry));
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
   if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';

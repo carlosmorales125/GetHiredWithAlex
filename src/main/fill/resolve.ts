@@ -17,7 +17,7 @@ import {
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
-import { arabicPayFits, chadianHalf, isBareArabicName } from './chad';
+import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { namedPlaces } from './named-countries';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
@@ -159,7 +159,7 @@ export interface PageParts {
    */
   distrito?: boolean;
   /**
-   * The family name in a field of its own in Arabic ("اللقب"): on a Chadian form a bare "الاسم" beside it
+   * The family name in a field of its own in Arabic ("اللقب"): on a form in Chad, Djibouti or the Comoros a bare "الاسم" beside it
    * may be the given name alone, so it is asked. A page without the field reads it as false.
    */
   arabicSurname?: boolean;
@@ -638,7 +638,11 @@ function lookUp(
         !anyPayPeriodFits(written, availability.data)
       )
         return null;
-      if (availability && profile.jobCountry === 'TD' && !arabicPayFits(written, availability.data))
+      if (
+        availability &&
+        profile.jobCountry &&
+        !arabicPayFits(written, availability.data, profile.jobCountry)
+      )
         return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
@@ -1300,14 +1304,15 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.page,
     profile.jobCountry,
   );
-  const inChad = profile.jobCountry === 'TD';
-  if (key && !(inChad && profile.page?.arabicSurname && isBareArabicName(field.label))) {
-    // A Chadian label in French and Arabic is answered as its first half asks.
-    const half = inChad ? chadianHalf(field.label, key) : null;
+  // Chad, Djibouti and the Comoros.
+  const both = hasArabicForms(profile.jobCountry) ? profile.jobCountry! : null;
+  if (key && !(both && profile.page?.arabicSurname && isBareArabicName(field.label, both))) {
+    // A label in French and Arabic is answered as its first half asks.
+    const half = both ? arabicFormHalf(field.label, both, key) : null;
     const read = half?.language ?? language;
     // Its lists may be in either language, whichever the label is in.
     const languages = new Set<FormLanguage>(
-      inChad && CHOICES.has(field.type) ? [read, 'fr', 'ar'] : [read],
+      both && CHOICES.has(field.type) ? [read, 'fr', 'ar'] : [read],
     );
     let result: Resolution | null = null;
     for (const one of languages) {

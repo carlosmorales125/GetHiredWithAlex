@@ -10,7 +10,7 @@ import { FRENCH_FORM_QUESTIONS } from '@shared/countries/fr-questions';
 import { countryCodeOf } from '@shared/countries/names';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
-import { arabicPayFits, chadianKey, holdsArabic } from '../../src/main/fill/chad';
+import { arabicFormKey, arabicPayFits, holdsArabic } from '../../src/main/fill/arabic';
 import { asksUnkeptPart, countryKey } from '../../src/main/fill/country-keys';
 import { FIELD_LABELS } from '../../src/main/fill/field-labels';
 import {
@@ -626,8 +626,8 @@ describe('Chadian forms in Arabic', () => {
     expect(fill('الراتب المتوقع بالفرنك الأفريقي', chad())).toBe('750000');
     expect(fill('الراتب السنوي المتوقع', chad())).toBe('ask');
     const pay = { salaryAmount: 900, salaryPeriod: 'month', salaryCurrency: 'USD' } as never;
-    expect(arabicPayFits('الراتب المتوقع بالفرنك', pay)).toBe(false);
-    expect(arabicPayFits('الراتب المتوقع', pay)).toBe(true);
+    expect(arabicPayFits('الراتب المتوقع بالفرنك', pay, 'TD')).toBe(false);
+    expect(arabicPayFits('الراتب المتوقع', pay, 'TD')).toBe(true);
   });
 
   it('answer leave to work only for Chad, from a permission saved for it', () => {
@@ -718,6 +718,9 @@ describe('Chadian labels in French and Arabic', () => {
       'Adresse postale / العنوان',
       'Prétentions salariales (par an) / الراتب المتوقع',
       'رقم الهاتف (WhatsApp)',
+      // Two scripts in one word, which once had no end.
+      'Nomالاسم',
+      'Pays (البلدBLD)',
     ])
       for (const language of LANGUAGES) {
         expect(fill(label, chad(language)), `${language} ${label}`).toBe('ask');
@@ -913,9 +916,9 @@ describe('long texts', () => {
       'ا-',
     ])
       timed(words, (label) => {
-        chadianKey(label, (key) => key);
+        arabicFormKey(label, 'TD', (key) => key);
         countryKey('region', label, 'TD');
-        arabicPayFits(label, { salaryCurrency: 'XAF' } as never);
+        arabicPayFits(label, { salaryCurrency: 'XAF' } as never, 'TD');
       });
     for (const words of ['niger ', 'minna, ', 'lac ', 'n ', "n'", 'delta du ', 'rue du tchad '])
       timed(words, (location) => at(location));

@@ -17,6 +17,7 @@ import {
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
+import { arabicPayFits, chadianHalf, isBareArabicName } from './chad';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { namedPlaces } from './named-countries';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
@@ -156,6 +157,11 @@ export interface PageParts {
    * municipios, not the town. A page without the field reads it as false.
    */
   distrito?: boolean;
+  /**
+   * The family name in a field of its own in Arabic ("اللقب"): on a Chadian form a bare "الاسم" beside it
+   * may be the given name alone, so it is asked. A page without the field reads it as false.
+   */
+  arabicSurname?: boolean;
 }
 
 /**
@@ -626,6 +632,8 @@ function lookUp(
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
         !anyPayPeriodFits(written, availability.data)
       )
+        return null;
+      if (availability && profile.jobCountry === 'TD' && !arabicPayFits(written, availability.data))
         return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
@@ -1283,17 +1291,24 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.page,
     profile.jobCountry,
   );
-  if (key) {
-    const found = lookUp(
-      key,
-      items,
-      label,
-      profile.now ?? new Date(),
-      language,
-      profile,
-      field.label,
+  const inChad = profile.jobCountry === 'TD';
+  if (key && !(inChad && profile.page?.arabicSurname && isBareArabicName(field.label))) {
+    // A Chadian label in French and Arabic is answered as its first half asks.
+    const half = inChad ? chadianHalf(field.label, key) : null;
+    const read = half?.language ?? language;
+    // Its lists may be in either language, whichever the label is in.
+    const languages = new Set<FormLanguage>(
+      inChad && CHOICES.has(field.type) ? [read, 'fr', 'ar'] : [read],
     );
-    if (found) return fit(field, key, found, language);
+    let result: Resolution | null = null;
+    for (const one of languages) {
+      const now = profile.now ?? new Date();
+      const found = lookUp(key, items, half?.label ?? label, now, one, profile, field.label);
+      const fitted = found ? fit(field, key, found, one) : null;
+      if (fitted?.kind === 'fill') return fitted;
+      result ??= fitted;
+    }
+    if (result) return result;
   }
 
   const found = profile.bank(field.label);

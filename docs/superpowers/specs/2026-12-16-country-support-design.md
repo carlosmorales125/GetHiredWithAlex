@@ -20,6 +20,8 @@ A country counts for a language if that language is official at the national lev
 
 ## Order (decided: fewest countries left per language first)
 
+Changed by Carlos on 2026-12-27: after French (finished in 2.6.0), the English-speaking countries come before the Arabic-speaking ones, starting with the United Kingdom, Ireland, Australia and New Zealand.
+
 | # | Release | Languages it finishes | Countries |
 |---|---|---|---|
 | 1 | India | hi, mr, te (and half of bn and ur) | 1 |
@@ -30,9 +32,9 @@ A country counts for a language if that language is official at the national lev
 | 6 | Germany, Austria, Switzerland, Liechtenstein, Luxembourg, Belgium | de | 6 |
 | 7 | Portugal, Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe, Timor-Leste, Equatorial Guinea | pt-PT | 8 |
 | 8 | Spanish-speaking countries | es | 20 |
-| 9 | Arab League countries and Chad (Egypt already done) | ar | 23 |
-| 10 | French-speaking countries | fr | about 29 |
-| 11 | English-speaking countries (US done) | en | about 58 |
+| 9 | French-speaking countries | fr | about 29 |
+| 10 | English-speaking countries (US done) | en | about 58 |
+| 11 | Arab League countries (Egypt, Chad, Djibouti and Comoros already done) | ar | 19 |
 
 Shared wins lower the cost of later languages: Egypt counts for arz and ar, Singapore for zh-Hans and en, Switzerland and Belgium for de and fr, Canada for en and fr. The builder may combine small neighbouring countries into one release once their research is done.
 

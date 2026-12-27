@@ -197,7 +197,8 @@ describe('the packs', () => {
           expect(yourselfReason(label, language, country), `${label} ${country}`).toBe(
             yourselfReason(label, language, country, { packs: without }),
           );
-      if (label !== 'Children') expect(mayKeep(label, 'Some words'), label).toBe(true);
+      // An operator's name alone asks for the account: the Comoros' pack keeps no answer to it.
+      if (label !== 'Children') expect(mayKeep(label, 'Some words'), label).toBe(label !== 'MVola');
     }
     for (const label of [
       ...['Describe how you set up SPF records', 'SPF and DKIM experience', 'STAT lab experience'],

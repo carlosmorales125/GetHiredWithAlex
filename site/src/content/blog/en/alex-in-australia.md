@@ -23,7 +23,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **The pay you want, not the pay you have.** "Salary expectations" gets the pay you want from Your details, when the form asks for it in the currency and period you saved. "Current salary" is always asked. A day rate, an hourly rate, and any amount "including super" or "plus super" are asked too, because the figure you saved doesn't say which one it is.
 
-**Permission to work.** A plain question such as "Are you legally entitled to work in Australia?" is answered only from a permission you saved for Australia. One saved for New Zealand doesn't count. Lists of citizenship, residency and visa types ("Which best describes your working rights?") are yours to answer.
+**Permission to work.** A plain question such as "Are you legally entitled to work in Australia?" is answered only from a permission you saved for Australia. One saved for New Zealand doesn't count. Lists of citizenship, residency and visa types ("Which best describes your working rights?") are asked, so you choose the answer.
 
 **What else Alex fills in.** When you choose "Fill it for me", Alex fills your name, email, mobile and notice period. A referee's name, email or phone is never filled with yours. Next to every answer, the review shows where it came from.
 
@@ -35,7 +35,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 - **Who you are:** your title, gender and pronouns, your cultural background, religion, politics, union membership, sexual orientation, and nationality or citizenship.
 - **Whether you are Aboriginal or Torres Strait Islander.** Many employers ask, some to fill roles set aside for Aboriginal and Torres Strait Islander people. Whether and how to answer is yours alone.
 - **Your health and family:** a disability, a medical condition or an injury, the adjustments you may need, your date of birth and age, your marital status, your carer's responsibilities, and an emergency contact.
-- **Your situation:** your visa or residency status, and any criminal record.
+- **Your situation:** any criminal record, and questions about debts or bankruptcy.
 
 The law is on your side here. The [Fair Work Act covers people applying for a job](https://www.alrc.gov.au/publication/family-violence-and-commonwealth-laws-improving-legal-frameworks-alrc-report-117/16-fair-work-act-2009-cth/general-protections-2/), not only employees. It forbids adverse action because of race, sex, age, disability, marital status, family or carer's responsibilities, pregnancy, religion, political opinion and more. The Privacy Act treats [racial or ethnic origin, beliefs, union membership, criminal record and health information as sensitive](https://www.alrc.gov.au/publication/for-your-information-australian-privacy-law-and-practice-alrc-report-108/22-sensitive-information/background-6/). The rest of the list is Alex's own rule.
 

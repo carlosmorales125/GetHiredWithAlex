@@ -25,7 +25,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **The pay you want, not the pay you have.** "Salary expectations" gets the pay you want from Your details, when the form asks for it in the currency and period you saved. "Current salary" is always asked, and so is an hourly rate if you saved a yearly amount.
 
-**Permission to work.** A plain question such as "Are you legally entitled to work in New Zealand?" is answered only from a permission you saved for New Zealand. One saved for Australia doesn't count. Questions about citizenship, residency or a visa are yours to answer.
+**Permission to work.** A plain question such as "Are you legally entitled to work in New Zealand?" is answered only from a permission you saved for New Zealand. One saved for Australia doesn't count. Alex asks you about residency or a visa, and leaves your citizenship to you.
 
 **What else Alex fills in.** When you choose "Fill it for me", Alex fills your name, email, mobile and notice period. A home or work phone isn't filled with your mobile, and a referee's name, email or phone is never filled with yours. Next to every answer, the review shows where it came from.
 
@@ -37,7 +37,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 - **Your ethnicity, your iwi and any Māori descent.** Some forms ask, and some roles are for people with those ties. Whether and how to answer is yours alone.
 - **Who you are:** your title, gender and pronouns, any previous names, your religion, politics, union membership, sexual orientation, and nationality or citizenship.
 - **Your health and family:** a disability, a medical condition or an injury, your date of birth and age, your marital status, your children, and an emergency contact.
-- **Your situation:** your visa or residency status, and any convictions or charges.
+- **Your situation:** any convictions or charges, and questions about debts or bankruptcy.
 
 The law is on your side here. The Human Rights Commission's [guide for employers and applicants](https://cdn.sanity.io/files/tvxlqs0f/dev/45135ff2f793aa677b99492c7a0df88cacfdc4d9.pdf) says you shouldn't be asked your age or your marital status. It also says that an employer may ask whether you are entitled to work in New Zealand, but not what country you come from. On convictions, the [Clean Slate law](https://www.privacy.org.nz/resources-and-learning/knowledge-base/view/330/) sets out what some people don't have to disclose, so read the question's small print before you answer. The rest of the list is Alex's own rule.
 

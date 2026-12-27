@@ -33,6 +33,9 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   kinshasa: 'CD',
   brazzaville: 'CG',
   conakry: 'GN',
+  bujumbura: 'BI',
+  gitega: 'BI',
+  kigali: 'RW',
   bangui: 'CF',
   // In a question about leave to work it is the country, never the brand.
   rca: 'CF',

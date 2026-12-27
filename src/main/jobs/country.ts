@@ -1613,6 +1613,40 @@ const CITIES: Record<CountryCode, string[]> = {
     'Grimari',
     'Sibut',
   ],
+  // Burundi and Rwanda. Nyanza, Muhanga and Gisagara are places of both, Matongo is also a quarter of
+  // Brussels, Burunga a town of Panama, Kibuye a quarter of Kampala and Ngoma a drum and other places
+  // (`PLACES`). Left out, since both have them: Bugarama, Kabarore, Gisozi.
+  BI: [
+    ...[
+      'Bujumbura',
+      'Bujumbura Mairie',
+      'Bujumbura Rural',
+      'Gitega',
+      'Ngozi',
+      'Rumonge',
+      'Kayanza',
+    ],
+    ...['Muyinga', 'Kirundo', 'Ruyigi', 'Makamba', 'Bururi', 'Cibitoke', 'Bubanza', 'Cankuzo'],
+    ...['Karusi', 'Karuzi', 'Muramvya', 'Mwaro', 'Rutana', 'Musongati', 'Ntahangwa', 'Mukaza'],
+    ...['Rohero', 'Ngagara', 'Kinindo', 'Bukinanyana', 'Butihinda'],
+  ],
+  RW: [
+    ...['Kigali', 'Kigali City', 'Musanze', 'Ruhengeri', 'Rubavu', 'Gisenyi', 'Huye', 'Butare'],
+    ...[
+      'Rusizi',
+      'Cyangugu',
+      'Karongi',
+      'Gitarama',
+      'Rwamagana',
+      'Nyagatare',
+      'Kayonza',
+      'Kibungo',
+    ],
+    ...['Byumba', 'Gicumbi', 'Bugesera', 'Nyamata', 'Kirehe', 'Gatsibo', 'Rulindo', 'Gakenke'],
+    ...['Burera', 'Kamonyi', 'Ruhango', 'Nyamagabe', 'Gikongoro', 'Nyaruguru', 'Nyabihu'],
+    ...['Ngororero', 'Nyamasheke', 'Rutsiro', 'Gasabo', 'Kicukiro', 'Nyarugenge', 'Kacyiru'],
+    ...['Kimihurura', 'Nyarutarama'],
+  ],
   // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
   // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
   // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
@@ -2478,6 +2512,20 @@ const PLACES: Record<CountryCode, string[]> = {
     ...['Sanoyah', 'Manéah', 'Doko', 'Kouankan', 'Sinko'],
   ],
   CF: [...CENTRAL_AFRICAN_TOWNS, 'Kémo', 'Kemo'],
+  BI: ['Nyanza', 'Muhanga', 'Gisagara', 'Matongo', 'Burunga'],
+  RW: [
+    ...[
+      'Nyanza',
+      'Muhanga',
+      'Gisagara',
+      'Kibuye',
+      'Ngoma',
+      'Eastern Province',
+      'Northern Province',
+    ],
+    ...['Southern Province', 'Western Province', "Province de l'Est", 'Province du Nord'],
+    ...['Province du Sud', "Province de l'Ouest"],
+  ],
   // "SV" is Savona's code too, and "HN" Hanoi's.
   SV: [
     'San Salvador',
@@ -2597,6 +2645,19 @@ const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<st
     towns: new Set(['Kara', 'Mango', 'Badou', 'Bassar', 'Tchamba', 'Vogan'].map(normalize)),
     regions: new Set(['Kara', 'Savanes', 'Plateaux', 'Centrale', 'Maritime'].map(normalize)),
   },
+  // Towns of both Burundi and Rwanda, by their provinces.
+  BI: {
+    towns: new Set(['Nyanza', 'Muhanga', 'Gisagara', 'Matongo'].map(normalize)),
+    regions: new Set(['Burunga', 'Butanyerera', 'Buhumuza'].map(normalize)),
+  },
+  RW: {
+    towns: new Set(['Nyanza', 'Muhanga', 'Gisagara', 'Kibuye'].map(normalize)),
+    regions: new Set(
+      ['Southern Province', 'Province du Sud', 'Western Province', "Province de l'Ouest"].map(
+        normalize,
+      ),
+    ),
+  },
   // "RCA" alone is also a brand and an insurance, but not after a town.
   CF: {
     towns: new Set(CENTRAL_AFRICAN_TOWNS.map(normalize)),
@@ -2632,9 +2693,12 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // machine learning, "NE" Nebraska and the north east, "TD" a bank, "BF" Black Friday,
 // "CD" continuous delivery and "CG" Chhattisgarh. "BJ" is
 // Beijing, and "TG" the canton of Thurgau and Telangana.
+// "BI" is business intelligence and Biella's and Bielefeld's code, and "RW" a part of an Indonesian
+// address.
 // "CF" is Cardiff's postcode and a chief's or a carbon fibre's letters, and "GN" a general notice's.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BF',
+  'BI',
   'BJ',
   'CD',
   'CF',
@@ -2648,6 +2712,7 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'NE',
   'NI',
   'PA',
+  'RW',
   'SN',
   'TG',
   'TD',
@@ -2655,10 +2720,10 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
 
 /**
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
- * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime"): read as
- * places only before the country's code (`PLACES`).
+ * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", Togo's "Maritime", and
+ * Rwanda's "Eastern Province"): read as places only before the country's code (`PLACES`).
  */
-const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['BJ', 'CM', 'TG']);
+const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['BJ', 'CM', 'RW', 'TG']);
 
 /** Nigeria's Benin City and its university, and the bay: none is in the country. */
 const BENIN_ELSEWHERE =
@@ -2724,7 +2789,7 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad|b[ée]nin|togo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad|b[ée]nin|togo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine|burundi|rwanda)(?![\p{L}\p{N}])/giu;
 
 /** Streets named after Guinea in English ("Guinea Street, London"), and the bird and the animal. */
 const GUINEA_STREET =
@@ -2835,6 +2900,14 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   // Benin's capital and a town of Togo, on their own sites.
   'porto novo': ['BJ', 'CV'],
   kara: ['TG'],
+  // Places of both Burundi and Rwanda, and of one that share their name with another, on their own sites.
+  nyanza: ['BI', 'RW'],
+  muhanga: ['BI', 'RW'],
+  gisagara: ['BI', 'RW'],
+  matongo: ['BI'],
+  burunga: ['BI'],
+  kibuye: ['RW'],
+  ngoma: ['RW'],
   barcelona: ['VE'],
   trujillo: ['PE', 'VE'],
   'ciudad bolívar': ['VE'],
@@ -3020,6 +3093,8 @@ const AMBIGUOUS_PLACES = new Set(
     // Mali's: San (Spanish saints' towns), Kita (wards of Osaka and Tokyo), Gao (a surname, an
     // agency) and Nioro (Senegal's Nioro du Rip). Burkina's: a surname, and names of rivers and lands
     // that Mali or Niger have too.
+    // A province of Burundi and a town of Panama.
+    'burunga',
     // Nigeria's Niger State, which is no sign of Nigeria alone; and Chad's: a lake in French, names of
     // people and towns elsewhere, and the Bahr el Ghazal of South Sudan.
     'niger',

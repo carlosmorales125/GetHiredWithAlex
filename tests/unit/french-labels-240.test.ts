@@ -56,6 +56,7 @@ describe('places in Ivory Coast and Senegal', () => {
 
 const AFRICA = [
   'BF',
+  'BI',
   'BJ',
   'CD',
   'CF',
@@ -66,6 +67,7 @@ const AFRICA = [
   'GN',
   'ML',
   'NE',
+  'RW',
   'SN',
   'TD',
   'TG',

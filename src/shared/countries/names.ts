@@ -92,6 +92,20 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'republique du tchad': 'TD',
   'republic of chad': 'TD',
   'جمهورية تشاد': 'TD',
+  'république du burundi': 'BI',
+  'republique du burundi': 'BI',
+  'republic of burundi': 'BI',
+  // In Kirundi and Kinyarwanda, as the countries write their own names.
+  'republika y’uburundi': 'BI',
+  "republika y'uburundi": 'BI',
+  uburundi: 'BI',
+  'république du rwanda': 'RW',
+  'republique du rwanda': 'RW',
+  'république rwandaise': 'RW',
+  'republique rwandaise': 'RW',
+  'republic of rwanda': 'RW',
+  "repubulika y'u rwanda": 'RW',
+  'repubulika y’u rwanda': 'RW',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.
@@ -250,9 +264,13 @@ export function countryCodeOf(text: string): CountryCode | null {
   return allNames().get(key) ?? allNames().get(guineasApart(key).toLowerCase()) ?? null;
 }
 
-/** The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. */
+/**
+ * The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. Rwanda's are
+ * mostly in English, but its French ones and its questions about leave to work follow the same rules.
+ */
 export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'BF',
+  'BI',
   'BJ',
   'CD',
   'CF',
@@ -263,6 +281,7 @@ export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'GN',
   'ML',
   'NE',
+  'RW',
   'SN',
   'TG',
   'TD',

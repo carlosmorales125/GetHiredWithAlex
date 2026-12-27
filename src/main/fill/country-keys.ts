@@ -128,9 +128,9 @@ const french = (words: string) =>
  * - "Adresse à Dakar" (a second address), and where the person comes from ("Région d'origine").
  * - Past and present pay in the plural, which no word list reads.
  */
-const frenchAfricaAsked = (divisions: string) => [
+const frenchAfricaAsked = (divisions: string, districts = '|districts?') => [
   /^(?!.*(?<![\p{L}\p{N}])ville(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])communes?(?![\p{L}\p{N}])/u,
-  french(`${divisions}|districts?|arrondissements?|sous-pr[ée]fectures?|villages?`),
+  french(`${divisions}${districts}|arrondissements?|sous-pr[ée]fectures?|villages?`),
   french("lieu (?:de r[ée]sidence|d'habitation|de domicile)"),
   french('bo[îi]te postale|b ?p|adresse postale'),
   french('adresse [àa]'),
@@ -195,19 +195,23 @@ export const asksAvenueAndNumber = (label: string): boolean => {
 const CANTON_ASKED = french('cantons?');
 
 /**
- * The same on Cameroonian forms in English: the division (département) and sub-division, the council,
- * the place of residence, the PO box and the postal address, the name at
- * birth or by marriage, and pay that doesn't say it is the pay wanted.
+ * The same on forms in English, for Cameroon, Rwanda and Burundi: the place of residence, the PO box and
+ * the postal address, the name at birth or by marriage, and pay that doesn't say it is the pay wanted.
  */
-const CAMEROON_ASKED = [
-  ...FRENCH_AFRICA_ASKED,
-  CANTON_ASKED,
-  french('(?:sub[ -]?)?divisions?|councils?'),
+const ENGLISH_ASKED = [
   french('place of (?:residence|abode)'),
   /^(?:current )?residence$/u,
   french('p ?o box|post(?:al)? box|(?:postal|mailing|permanent) address|domicile permanent'),
   french('(?:maiden|married|birth) name|name at birth|surname at birth'),
   /^(?!.*(?:expect|desired|wanted|requir)).*(?<!\p{L})(?:salary|salaries|remuneration|pay|wages?|compensation)(?!\p{L})/u,
+];
+
+/** The same on Cameroonian forms: also the division (département) and sub-division, and the council. */
+const CAMEROON_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  CANTON_ASKED,
+  french('(?:sub[ -]?)?divisions?|councils?'),
+  ...ENGLISH_ASKED,
 ];
 
 /**
@@ -315,6 +319,64 @@ const SAHEL_ASKED = [
 const NIGER_ASKED = [...SAHEL_ASKED, french('provinces?|communaut[ée]s? urbaines?')];
 
 /**
+ * The same on Burundian forms: the zone and the colline (or sous-colline) a commune is divided into, the
+ * plot, and "Adresse au Burundi". The province is the level Your details keep, so a "Région" that names
+ * none is asked.
+ */
+const BURUNDI_ASKED = [
+  // The family name, or every name.
+  /^(?:vos |les )?noms$/u,
+  ...FRENCH_AFRICA_ASKED,
+  ...ENGLISH_ASKED,
+  CANTON_ASKED,
+  french('zones?|(?:sous[ -])?collines?|hills?|secteurs?|sectors?'),
+  /^(?!.*(?<!\p{L})(?:provinces?|pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  PLOT,
+  french('adresse (?:au|en)|address in'),
+];
+
+/**
+ * The same on Rwandan forms, mostly in English: the sector, the cell and the village under the district,
+ * also by their Kinyarwanda names, with the province's and the district's, since no field is filled from a
+ * label in Kinyarwanda; and a home or work phone ("Telephone (home)"). The district and the province are
+ * kept (`rwandanPlace`).
+ */
+const RWANDA_ASKED = [
+  ...frenchAfricaAsked('d[ée]partements?', ''),
+  ...ENGLISH_ASKED,
+  CANTON_ASKED,
+  french('sectors?|secteurs?|cells?(?! ?(?:phone|number|no|tel))|cellules?'),
+  french('(?:plot|parcel|house plot)(?: (?:number|no))?|upi'),
+  // "Desired institution", on a district's form, is the employer: only a school's is the person's.
+  /^(?!.*(?<!\p{L})(?:schools?|education\p{L}*|academic|universit\p{L}*|learning|graduat\p{L}*|attended|degree|teaching)(?!\p{L})).*(?<!\p{L})institutions?(?!\p{L})/u,
+  french('intara|akarere|umurenge|imirenge|akagari|umudugudu|amazina|aderesi|telefon[ei]?'),
+  /^(?!.*(?<!\p{L})(?:provinces?|pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  PLOT,
+  /^(?!.*(?<!\p{L})(?:mobile|cell|cellular)(?!\p{L}))(?=.*(?<!\p{L})(?:(?:tele)?phone|tel)(?!\p{L})).*(?<!\p{L})(?:home|work|office|business|landline)(?!\p{L})/u,
+  french('adresse (?:au|en)|address in'),
+];
+/** The home's district, as the whole label: "District of work" is the job's. */
+const RWANDAN_DISTRICT =
+  /^(?:(?:your|current|residential|votre|what is your|quel est votre) )?district(?: (?:of (?:residence|domicile)|de (?:votre )?(?:r[ée]sidence|domicile)|where you (?:live|reside)|o[ùu] vous (?:habitez|r[ée]sidez)|actuel))?$/u;
+/** "Province/Kigali City", on a district's own form: the province, one of which is the City of Kigali. */
+const PROVINCE_OR_KIGALI =
+  /^(?:(?:your|current|votre) )?province ?(?:\/|-|or|ou)? ?(?:(?:the )?(?:kigali city|city of kigali)|(?:la )?ville de kigali)$/u;
+/** The whole name, as Rwandan forms and the national ID ask it ("Names", "Noms", "Name of the applicant"). */
+const RWANDAN_NAMES =
+  /^(?:(?:your |applicant'?s? )?(?:full )?names|noms|names? of (?:the )?(?:applicant|candidate))$/u;
+
+/** "E-mail address", the person's own, as Rwandan and Burundian forms in English write it. */
+const E_MAIL_ADDRESS = /^(?:(?:your|personal|applicant'?s?) )?e-mail address(?:es)?$/u;
+
+/** The field of a Rwandan form that only it words so, null when it is asked, undefined for any other. */
+function rwandanKey(text: string): FieldKey | null | undefined {
+  // `districtKey` in `resolve.ts` reads a district as the area Your details keep it in.
+  if (namesDistrito(text)) return RWANDAN_DISTRICT.test(text) ? 'region' : null;
+  if (PROVINCE_OR_KIGALI.test(text)) return 'region';
+  return RWANDAN_NAMES.test(text) ? 'fullName' : undefined;
+}
+
+/**
  * A name in French that isn't the one the person goes by now ("Nom de naissance", "Nom de jeune
  * fille"), or of something else ("Nom du poste", "Nom d'utilisateur"): "Nom de famille" is their own.
  */
@@ -410,6 +472,7 @@ const FRANCE_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
+ * - Burundi: the commune, zone and colline; Rwanda: the sector, cell and village.
  * - Niger and Chad: `SAHEL_ASKED`; Chad's labels in Arabic: `fill/chad.ts`.
  * - The two Congos: `CONGO_ASKED`, and a province or département that isn't the home's.
  * - Canada: the région administrative; Haiti: the section communale. Both: names in French other than
@@ -418,6 +481,7 @@ const FRANCE_ASKED = [
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   BF: BURKINA_ASKED,
+  BI: BURUNDI_ASKED,
   BJ: BENIN_ASKED,
   CF: CENTRAL_AFRICAN_ASKED,
   CI: FRENCH_AFRICA_ASKED,
@@ -452,6 +516,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
     COMARCA,
   ],
   PY: PARAGUAY_ASKED,
+  RW: RWANDA_ASKED,
   SN: FRENCH_AFRICA_ASKED,
   SV: [RURAL_ASKED.SV!],
   TG: TOGO_ASKED,
@@ -571,6 +636,7 @@ function asksHomePlace(key: FieldKey, text: string): boolean {
 /** The countries whose place fields are read so. */
 const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'BF',
+  'BI',
   'BJ',
   'CD',
   'CF',
@@ -581,6 +647,7 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'GN',
   'ML',
   'NE',
+  'RW',
   'SN',
   'TG',
   'TD',
@@ -629,10 +696,26 @@ export function countryKey(
   if (jobCountry === 'TD' && holdsArabic(label))
     return chadianKey(label, (french, half) => countryKey(french, half, 'TD'));
   if (asksUnkeptPart(label, jobCountry)) return null;
-  if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
+  if (
+    (jobCountry === 'CD' || jobCountry === 'BI') &&
+    key === null &&
+    AVENUE.test(normalizeLabel(label))
+  )
+    return 'street';
+  // Known by "address" alone otherwise, which is the street.
+  if ((jobCountry === 'RW' || jobCountry === 'BI') && E_MAIL_ADDRESS.test(normalizeLabel(label)))
+    return 'email';
+  if (jobCountry === 'RW') {
+    const own = rwandanKey(normalizeLabel(label));
+    if (own !== undefined) return own;
+  }
   if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
-    if (jobCountry === 'CM' && key === null && NEIGHBOURHOOD.CM!.test(normalizeLabel(label)))
+    if (
+      (jobCountry === 'CM' || jobCountry === 'BI') &&
+      key === null &&
+      NEIGHBOURHOOD.CM!.test(normalizeLabel(label))
+    )
       return 'area';
     if (
       key !== null &&

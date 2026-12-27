@@ -937,6 +937,32 @@ const togoleseProfile = lusophoneProfile(
   'XOF',
   7500000,
 );
+const burundianProfile = lusophoneProfile(
+  { firstName: 'Diane', lastName: 'Ndayizeye' },
+  '+257 79 12 34 56',
+  {
+    street: 'Avenue de France, 14',
+    area: 'Rohero',
+    city: 'Bujumbura',
+    region: 'Bujumbura',
+    country: 'BI',
+  },
+  'BIF',
+  18000000,
+);
+const rwandanProfile = lusophoneProfile(
+  { firstName: 'Aline', lastName: 'Uwase' },
+  '+250 788 123 456',
+  {
+    street: '12 KG 7 Ave',
+    area: 'Gasabo',
+    city: 'Kigali',
+    region: 'Kigali City',
+    country: 'RW',
+  },
+  'RWF',
+  14400000,
+);
 const guineanProfile = lusophoneProfile(
   { firstName: 'Fatoumata', lastName: 'Diallo' },
   '+224 621 23 45 67',
@@ -1492,6 +1518,8 @@ const burkinaFaso = {
 };
 const benin = { profile: benineseProfile, job: jobIn('Acme Bénin', 'Cotonou'), code: 'bj' };
 const togo = { profile: togoleseProfile, job: jobIn('Acme Togo', 'Lomé'), code: 'tg' };
+const burundi = { profile: burundianProfile, job: jobIn('Acme Burundi', 'Bujumbura'), code: 'bi' };
+const rwanda = { profile: rwandanProfile, job: jobIn('Acme Rwanda', 'Kigali'), code: 'rw' };
 const guinea = {
   profile: guineanProfile,
   job: jobIn('Acme Guinée', 'Conakry, Guinée'),
@@ -4750,6 +4778,98 @@ test.describe('Togo', () => {
       rtlProbe: 'N° Assurance',
     });
     expect(site.state.forms.tg.telephone?.replace(/\D/g, '')).toContain('90123456');
+  });
+});
+
+test.describe('Burundi', () => {
+  test('fills the avenue, quartier and province, asks the commune, zone, colline and current pay, and leaves the CNI, NIF, INSS number and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: burundi,
+      shows: ['Diane', 'Ndayizeye', 'Avenue de France, 14', 'Rohero', 'Bujumbura', '18000000'],
+      yourself: [
+        'N° CNI',
+        'NIF',
+        'N° INSS',
+        'Date et lieu de naissance',
+        'Nationalité',
+        'État civil',
+        "Colline d'origine",
+        "Personne à contacter en cas d'urgence",
+      ],
+      form: {
+        nom: 'Ndayizeye',
+        prenom: 'Diane',
+        email: 'diane.ndayizeye@example.com',
+        avenue: 'Avenue de France, 14',
+        quartier: 'Rohero',
+        colline: '',
+        zone: '',
+        commune: '',
+        ville: 'Bujumbura',
+        province: 'Bujumbura',
+        actuel: '',
+        pretentions: '18000000',
+        cni: '',
+        nif: '',
+        inss: '',
+        dob: '',
+        nationalite: '',
+        civil: '',
+        colline0: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Burundi'),
+      rtlProbe: 'N° INSS',
+    });
+    expect(site.state.forms.bi.telephone?.replace(/\D/g, '')).toContain('79123456');
+  });
+});
+
+test.describe('Rwanda', () => {
+  test('fills an English form with the province and district, asks the sector, cell, village and current pay, and leaves the national ID, RSSB number and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: rwanda,
+      shows: ['Aline Uwase', '12 KG 7 Ave', 'Kigali City', 'Gasabo', '14400000'],
+      yourself: [
+        "Father's name",
+        "Mother's name",
+        'National ID number',
+        'RSSB number',
+        'Date of birth',
+        'Marital status',
+      ],
+      form: {
+        name: 'Aline Uwase',
+        email: 'aline.uwase@example.com',
+        address: '12 KG 7 Ave',
+        province: 'Kigali City',
+        district: 'Gasabo',
+        sector: '',
+        cell: '',
+        village: '',
+        institution: '',
+        current: '',
+        expected: '14400000',
+        father: '',
+        mother: '',
+        nid: '',
+        rssb: '',
+        dob: '',
+        marital: '',
+      },
+      // Sources disagree on the date of birth, and none asks for a photo.
+      note: null,
+      rtlProbe: 'RSSB number',
+    });
+    expect(site.state.forms.rw.phone?.replace(/\D/g, '')).toContain('788123456');
   });
 });
 

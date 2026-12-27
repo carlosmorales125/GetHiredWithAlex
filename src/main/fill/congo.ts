@@ -47,15 +47,17 @@ export function congoOption(country: CountryCode, options: readonly string[]): s
 }
 
 const FRANCS =
-  /(?<![\p{L}\p{N}])(?<!guinean )francs?(?! ?(?:cfa|congolais|guin[ée]en))(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?<!(?:guinean|burundian|burundi|rwandan|rwanda) )francs?(?! ?(?:cfa|congolais|guin[ée]en|burundais|rwandais))(?![\p{L}\p{N}])/u;
 
 /**
  * The money of a country, which a pay label there means when it names none or says only "francs".
- * Guinea's franc isn't the CFA franc: a CFA one is worth about fifteen. Not the Democratic Republic of
- * the Congo, where pay is in dollars as often as in francs.
+ * Guinea's, Burundi's and Rwanda's francs aren't the CFA franc: a CFA one is worth about fifteen of
+ * Guinea's. Not the Democratic Republic of the Congo, where pay is in dollars as often as in francs.
  */
 const OWN_MONEY: Readonly<Record<CountryCode, readonly string[]>> = {
+  BI: ['BIF'],
   GN: ['GNF'],
+  RW: ['RWF'],
   ...Object.fromEntries(
     ['BF', 'BJ', 'CF', 'CG', 'CI', 'CM', 'GA', 'ML', 'NE', 'SN', 'TD', 'TG'].map((code) => [
       code,
@@ -70,6 +72,11 @@ const CURRENCIES: readonly (readonly [words: RegExp, codes: readonly string[]])[
     /(?<![\p{L}\p{N}])(?:gnf|f\.? ?g\.?|francs? guin[ée]ens?|guinean francs?)(?![\p{L}\p{N}])/u,
     ['GNF'],
   ],
+  [
+    /(?<![\p{L}\p{N}])(?:bif|f\.? ?bu|francs? burundais|burundi(?:an)? francs?)(?![\p{L}\p{N}])/u,
+    ['BIF'],
+  ],
+  [/(?<![\p{L}\p{N}])(?:rwf|frw|rf|francs? rwandais|rwandan? francs?)(?![\p{L}\p{N}])/u, ['RWF']],
   [
     /(?<![\p{L}\p{N}])(?:f\.? ?c\.?|cdf|francs? congolais|congolese francs?)(?![\p{L}\p{N}])/u,
     ['CDF'],

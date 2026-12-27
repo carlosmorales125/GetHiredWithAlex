@@ -250,6 +250,9 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
  * but never for another country than its own.
  */
 const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu)(?!\p{L})/iu;
+/** Those of Burundi and Rwanda, read only on their own forms: "EAC" is something else in other places. */
+const EAST_AFRICAN_ZONE =
+  /(?<!\p{L})(?:eac|comesa|sadc|cepgl|east african|afrique de l['’]est)(?!\p{L})/iu;
 
 function authorizationFor(
   items: readonly PersonalItem[],
@@ -258,6 +261,8 @@ function authorizationFor(
   written: string,
 ) {
   const all = ofKind(items, 'authorization');
+  if ((jobCountry === 'BI' || jobCountry === 'RW') && EAST_AFRICAN_ZONE.test(written))
+    return undefined;
   if (jobCountry === 'CA' || jobCountry === 'HT' || FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '')) {
     const read = namedPlaces(written);
     // "Congo" alone is the job's own country where the job is in one of the two.
@@ -306,6 +311,13 @@ function authorizationFor(
   if (asked.length > 0 || named.length > 0) return one;
   return jobCountry && jobCountry !== saved ? undefined : one;
 }
+
+/**
+ * A Rwandan address keeps its district as the area: it fills only a district, never a "Neighbourhood"
+ * or "Quartier", and "District" on a Rwandan form takes no other country's area.
+ */
+const districtFits = (home: CountryCode | null, label: string, jobCountry: CountryCode | null) =>
+  home === 'RW' ? namesDistrict(label) : jobCountry !== 'RW' || !namesDistrict(label);
 
 /** Years: with one skill when the question names it, else counted from the jobs. */
 function years(items: readonly PersonalItem[], label: string, now: Date): Found | null {
@@ -557,7 +569,8 @@ function lookUp(
     case 'area':
       // A Chilean address keeps its comuna as the area: it fills only "Comuna", never "Barrio",
       // and "Comuna" takes no other country's area.
-      return (countryCodeOf(address?.data.country ?? '') === 'CL') === asksComuna(label)
+      return (countryCodeOf(address?.data.country ?? '') === 'CL') === asksComuna(label) &&
+        districtFits(countryCodeOf(address?.data.country ?? ''), label, profile.jobCountry ?? null)
         ? text(address?.data.area, address)
         : null;
     case 'city':
@@ -779,7 +792,7 @@ const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonl
 };
 
 const IN_THOUSANDS =
-  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|fg|fc)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|xof|xaf|euros?|dollars?))(?!\p{L})/iu;
+  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|bif|rwf|frw|f ?bu|fg|fc)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|bif|rwf|frw|f ?bu|xof|xaf|euros?|dollars?))(?!\p{L})|(?<!\d[ .,'’]?)000 ?(?:bif|rwf|frw|f ?bu)(?!\p{L})/iu;
 /** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
 const PER_HOUR =
   /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/(?: ?(?:hour|heure)|hr?)(?!\p{L})/iu;

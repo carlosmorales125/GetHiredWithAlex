@@ -808,6 +808,9 @@ describe('released countries', () => {
       for (const country of ['EG', 'US', 'FR'])
         expect(yourselfReason(label, 'ar', country, { packs: scoped }), label).not.toBe('id');
     }
+    // A US form's equal-opportunity question in Arabic, answered from the person's own answer.
+    expect(isSensitiveLabel('الأصل العرقي', COUNTRY_PACKS, 'fill')).toBe(false);
+    expect(yourselfReason('الأصل العرقي', 'ar', 'TD')).toBe('sensitive');
     // Refused on any form in Arabic, wherever the job is.
     for (const country of ['EG', 'US', 'TD', null])
       for (const label of ['الرقم الوطني', 'رقم التعريف الوطني', 'الرقم الضريبي', 'رقم الحساب'])
@@ -852,7 +855,7 @@ describe('a resume', () => {
       ])
         expect(removeForbidden(line).trim(), line).toBe('');
     for (const line of [
-      'الأصل العرقي: قرعان',
+      'الانتماء العرقي: قرعان',
       'القبيلة: سارا',
       'مسقط الرأس: موندو',
       'الوضع العائلي: متزوج',

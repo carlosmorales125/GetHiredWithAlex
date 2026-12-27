@@ -114,14 +114,17 @@ const ARABIC_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   // The constitution of 2023 (art. 15) and the Labour Code (art. 6 and 7) name origin and race.
   everywhere(
     'arabic-origin',
-    ['الأصل العرقي', 'الانتماء العرقي', 'الانتماء القبلي', 'الأصل القبلي'],
+    ['الانتماء العرقي', 'الانتماء القبلي', 'الأصل القبلي'],
     ['القبيلة', 'اسم القبيلة', 'مسقط الرأس'],
   ),
-  // "العرق" is also sweat, "الأصل" an original or an asset, "لون البشرة" a make-up artist's word, and
-  // the rest subjects of study or where goods come from.
+  // "الأصل العرقي" is what a US form in Arabic calls ethnicity, which Alex fills from the person's own
+  // equal-opportunity answer: counting it everywhere would stop that. "العرق" is also sweat, "الأصل" an
+  // original or an asset, "لون البشرة" a make-up artist's word, and the rest subjects of study or where
+  // goods come from.
   onlyInChad(
     'arabic-origin-words',
     [
+      'الأصل العرقي',
       'المجموعة العرقية',
       'الولاية الأصلية',
       'ولاية الأصل',

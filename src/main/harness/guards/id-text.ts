@@ -284,6 +284,32 @@ export const FRENCH_SHAPES = {
 } satisfies Record<string, [RegExp, RegExp]>;
 
 /**
+ * The phones of the United Kingdom, Ireland, Australia and New Zealand, international form first. The
+ * trunk 0 is often left in after the code ("+44 (0)7911 123456").
+ * - United Kingdom: +44, landlines 1 and 2, companies 3 and 800 or 808, mobiles 7: nine or ten digits.
+ *   Jersey, Guernsey and the Isle of Man share it.
+ * - Ireland: +353, mobiles 83, 85, 86, 87 and 89 and seven digits, landlines of seven to nine.
+ * - Australia: +61, mobiles 4, landlines 2, 3, 7 and 8, nine digits; 13, 1300 and 1800 at home.
+ * - New Zealand: +64, mobiles 2 and seven to nine digits, landlines 3, 4, 6, 7 and 9 and seven.
+ * Sources: Wikipedia's "Telephone numbers in …" pages, read 2026-12-27, and the packs.
+ */
+export const ENGLISH_SHAPES = {
+  gb: [
+    /^440?(?:[1-3]\d{8,9}|7\d{9}|80[08]\d{6,7})$/,
+    /^(?:(?:00)?440?|0)(?:[1-3]\d{8,9}|7\d{9}|80[08]\d{6,7})$/,
+  ],
+  ie: [
+    /^3530?(?:8[35-79]\d{7}|[1-79]\d{6,8})$/,
+    /^(?:(?:00)?3530?|0)(?:8[35-79]\d{7}|[1-79]\d{6,8})$/,
+  ],
+  au: [/^610?[23478]\d{8}$/, /^(?:(?:(?:00)?610?|0)[23478]\d{8}|1[38]00\d{6}|13\d{4})$/],
+  nz: [
+    /^640?(?:2\d{7,9}|[34679]\d{7})$/,
+    /^(?:(?:(?:00)?640?|0)(?:2\d{7,9}|[34679]\d{7})|0[58]0[08]\d{5,7})$/,
+  ],
+} satisfies Record<string, [RegExp, RegExp]>;
+
+/**
  * The phones a number right after "+" may be: each country's international form only. A form with
  * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
  */
@@ -310,6 +336,8 @@ export const AFTER_PLUS = [
   ...Object.values(ES_MX_SHAPES).map(([international]) => international),
   // Those of the French-speaking countries and Canada (`FRENCH_SHAPES`).
   ...Object.values(FRENCH_SHAPES).map(([international]) => international),
+  // Those of the United Kingdom, Ireland, Australia and New Zealand (`ENGLISH_SHAPES`).
+  ...Object.values(ENGLISH_SHAPES).map(([international]) => international),
 ];
 
 export interface Run {

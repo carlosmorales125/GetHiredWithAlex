@@ -26,6 +26,7 @@ import {
   ANDEAN_SHAPES,
   CENTRAL_AMERICAN_SHAPES,
   FRENCH_SHAPES,
+  ENGLISH_SHAPES,
   AFTER_PLUS,
   type Run,
   TIN,
@@ -1110,12 +1111,20 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [FRENCH_SHAPES.rw, '250'],
   [FRENCH_SHAPES.dj, '253'],
   [FRENCH_SHAPES.km, '269'],
+  // The English-speaking countries', read in the same way.
+  [ENGLISH_SHAPES.gb, '44'],
+  [ENGLISH_SHAPES.ie, '353'],
+  [ENGLISH_SHAPES.au, '61'],
+  [ENGLISH_SHAPES.nz, '64'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
-  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269)[ .-]/.test(
+  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269|44|353|61|64)[ .-]/.test(
     text,
-  ) && Object.values(FRENCH_SHAPES).some(([shape]) => shape.test(digitsOf(text).slice(2)));
+  ) &&
+  [...Object.values(FRENCH_SHAPES), ...Object.values(ENGLISH_SHAPES)].some(([shape]) =>
+    shape.test(digitsOf(text).slice(2)),
+  );
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/[ .-]/.test(run.text[prefix.length] ?? '');
@@ -1170,6 +1179,7 @@ const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromE
     ...DO_SHAPES,
     ...ES_MX_SHAPES,
     ...FRENCH_SHAPES,
+    ...ENGLISH_SHAPES,
   }).map(([code, shapes]) => [code.toUpperCase(), shapes]),
 );
 
@@ -1257,7 +1267,7 @@ function ownCountryPhone(
     .flatMap((code) => (code && Object.hasOwn(COUNTRY_PHONES, code) ? [COUNTRY_PHONES[code]!] : []))
     // Only there: "(213456702)" is a Portuguese NIF.
     .filter(
-      (country) => run === part || Object.values(FRENCH_SHAPES).some((one) => one === country),
+      (country) => run === part || FRENCH_CODES.has(country) || country === COUNTRY_PHONES.CA,
     );
   if (shapes.length === 0 || !asksPhone(question)) return false;
   const plus = text.startsWith('+');
@@ -1383,7 +1393,14 @@ const FRENCH_ID_WORD =
 /** In capitals only: "sin" is Spanish and "nas" Portuguese. */
 const FRENCH_ID_CAPS =
   /(?<![\p{L}\p{N}])(?:NNI|NPI|INAM|RAMU|CNPS|CNSS|CNAMGS|INPS|INPP|ONEM|CAMU|CANAM|NINA|CNIB|IFU|NIU|NIP|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
+/** Those of the United Kingdom, Ireland, Australia and New Zealand; the short ones in capitals only. */
+const ENGLISH_ID_WORD =
+  /(?<![\p{L}\p{N}])(?:national insurance|unique taxpayer reference|personal public service|tax file|medicare|passport|driv(?:er['’]?s?|ing) licen[cs]e|inland revenue)(?![\p{L}\p{N}])/iu;
+const ENGLISH_ID_CAPS =
+  /(?<![\p{L}\p{N}])(?:NINO|NI (?:number|no)|UTR|NHS (?:number|no)|PPSN?|TFN|IRD|NHI|ABN|CRN)(?![\p{L}\p{N}])/u;
 const namesAnId = (text: string) =>
+  ENGLISH_ID_WORD.test(text) ||
+  ENGLISH_ID_CAPS.test(text) ||
   FRENCH_ID_WORD.test(text) ||
   FRENCH_ID_CAPS.test(text) ||
   SOUTHERN_CONE_ID_WORD(text) ||

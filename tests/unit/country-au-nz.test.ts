@@ -656,12 +656,17 @@ describe('the forms of other countries', () => {
 
 describe('the buttons', () => {
   it('stop before sending', () => {
-    for (const name of ['Submit application', 'Quick apply', 'Submit expression of interest'])
+    for (const name of [
+      'Submit application',
+      'Quick apply',
+      'Submit expression of interest',
+      'Lodge application',
+    ])
       expect(clickKind({ role: 'button', name, href: null, filledOnPage: true }), name).toBe(
         'submit',
       );
     // Never clicked: the person decides.
-    for (const name of ['Lodge application', 'Register your interest', 'Tuku tono'])
+    for (const name of ['Register your interest', 'Tuku tono'])
       expect(clickKind({ role: 'button', name, href: null, filledOnPage: true }), name).toBe(
         'unknown',
       );

@@ -93,6 +93,8 @@ export const TG_PACK: CountryPack = {
           'Numéro de sécurité sociale',
           'N° de sécurité sociale',
           'N° sécurité sociale',
+          "Numéro d'assuré",
+          "Numéro d'assurance sociale",
         ],
         en: ['CNSS number', 'Social security number'],
       },
@@ -118,13 +120,19 @@ export const TG_PACK: CountryPack = {
       exact: { fr: ["Carte d'électeur"], en: ['Voter card'] },
     },
     {
+      // Never kept from any country's form, but on forms only: "N° d'assuré : contrôle de 2 500 dossiers" is
+      // a line of a resume.
+      id: 'insured-number',
+      formOnly: true,
+      labels: { fr: ["N° d'assuré"], en: ['CNSS insured number'] },
+    },
+    {
       // The CNSS's form for workers: its own number is "N° Assurance", the identity paper's "N° pièce".
       // Elsewhere a car's insurance and a part's or an invoice's number.
       id: 'insured-person',
       onlyOn: 'country',
       formOnly: true,
       labels: {
-        fr: ["Numéro d'assuré", "N° d'assuré", "Numéro d'assurance sociale"],
         en: ['Insured person number'],
       },
       exact: {

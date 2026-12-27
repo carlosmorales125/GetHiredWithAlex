@@ -40,8 +40,8 @@ const BENINESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * ID numbers. No check digit rule was found for any of them:
  * - The NPI (numéro personnel d'identification): unique, random and for life, on the identity card, the
  *   passport, the driving licence and the CIP (certificat d'identification personnelle). No source
- *   gives how many digits it has. "NPI" and "CIP" count on Beninese forms only: a US form's NPI is a
- *   doctor's number, and a CIP code a field of study.
+ *   gives how many digits it has. Bare "NPI" and "CIP" count on Beninese forms only: a US form's NPI is
+ *   a doctor's number, and a CIP code a field of study. "N° NPI" and "N° CIP" count on every form.
  * - The IFU (tax): thirteen digits, the last a check digit whose rule the decree doesn't give.
  * - The CNSS number (social security): fourteen digits with the sex, year and month of birth, by one
  *   student's thesis. Bare "CNSS" on Beninese forms only, since the CNSS is an employer.
@@ -74,15 +74,27 @@ export const BJ_PACK: CountryPack = {
       },
     },
     {
+      // With "numéro" in French they can only be the person's: never kept from any country's form.
+      id: 'npi-number',
+      labels: { fr: numberOf('NPI'), en: ['Beninese NPI number'] },
+    },
+    {
+      // Never kept from any country's form either, but on forms only: in France a "numéro CIP" is a
+      // medicine's code, and a pharmacist's "N° CIP : codification de 3 000 médicaments" stays on a resume.
+      id: 'cip-number',
+      formOnly: true,
+      labels: {
+        fr: [...numberOf('CIP'), 'Numéro du CIP', 'N° du CIP'],
+        en: ['Beninese CIP number'],
+      },
+    },
+    {
       // On Beninese forms only, and an answer kept from another country's form is still used there
       // (`ORDINARY_ELSEWHERE` in `fill/yourself.ts`): nurses and doctors in the US have an "NPI number".
       id: 'npi',
       onlyOn: 'country',
       formOnly: true,
-      labels: {
-        fr: [...numberOf('NPI'), ...numberOf('CIP'), 'Numéro du CIP', 'N° du CIP'],
-        en: ['NPI number', 'CIP number'],
-      },
+      labels: { en: ['NPI number', 'CIP number'] },
       exact: { fr: ['NPI', 'CIP', 'NPI / CIP', 'CIP / NPI'], en: ['NPI', 'CIP'] },
     },
     {

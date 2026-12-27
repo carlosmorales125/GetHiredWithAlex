@@ -9,11 +9,12 @@ import { countryCodeOf } from '@shared/countries/names';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
 import { asksUnkeptPart, countryKey } from '../../src/main/fill/country-keys';
-import { FIELD_LABELS } from '../../src/main/fill/field-labels';
+import { FIELD_LABELS, labelKey } from '../../src/main/fill/field-labels';
 import { planPage } from '../../src/main/fill/plan-page';
 import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import { isIdLabel, isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
+import { removeForbidden } from '../../src/main/harness/guards/private-details';
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
@@ -146,7 +147,7 @@ describe('the packs', () => {
       for (const code of CODES) expect(yourselfReason(label, 'fr', code), label).toBeNull();
     // A doctor's number in the US, a part's or an invoice's and a car insurance's elsewhere: asked, and
     // an answer the person chose to save is kept.
-    for (const label of ['NPI number', 'NPI', 'N° pièce', "N° d'assurance"]) {
+    for (const label of ['NPI number', 'NPI', 'CIP number', 'CIP', 'N° pièce', "N° d'assurance"]) {
       for (const country of ['US', 'FR', 'BF', null])
         expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBeNull();
       expect(mayKeep(label, 'X'), label).toBe(true);
@@ -154,6 +155,42 @@ describe('the packs', () => {
     // A referee elsewhere.
     for (const country of ['FR', 'CI', 'CH', 'US'])
       expect(yourselfReason('Personne à contacter', 'fr', country), String(country)).toBeNull();
+  });
+});
+
+describe('the ID labels of one country on the forms of others', () => {
+  it('are never kept when only an ID can be meant', () => {
+    for (const label of [
+      'N° NPI',
+      'Numéro NPI',
+      'Numéro de NPI',
+      'N° CIP',
+      'Numéro CIP',
+      'Numéro du CIP',
+      'N° du CIP',
+      "Numéro d'assuré",
+      "N° d'assuré",
+      "Numéro d'assurance sociale",
+    ]) {
+      expect(mayKeep(label, 'X'), label).toBe(false);
+      for (const country of ['BJ', 'TG', 'FR', 'CI', 'US', null])
+        expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBe('id');
+      // Nothing filled them before either.
+      expect(labelKey(label, 'fr'), label).toBeNull();
+    }
+  });
+
+  it('take no ordinary line out of a resume', () => {
+    for (const line of [
+      'N° CIP : codification de 3 000 médicaments',
+      'Numéro CIP : saisie de 3 000 références',
+      "N° d'assuré : contrôle de 2 500 dossiers",
+      "Gestion des numéros d'assuré, CPAM de Lyon, 2015-2019",
+      'Attribution du numéro NPI à 12 000 personnes, ANIP',
+      'Certified IRB Professional (CIP), 2019',
+      'NPI Number: 1234567893',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
   });
 });
 

@@ -1363,6 +1363,62 @@ const CITIES: Record<CountryCode, string[]> = {
     'Owendo',
     'Akanda',
   ],
+  // Niger and Chad, whose régions and provinces come from `FORM_OVERRIDES`. Chad's Lac, Sila, Salamat and
+  // Batha are AMBIGUOUS_PLACES; short names other countries share (Mao, Bol, Pala, Gaya) are in PLACES.
+  NE: [
+    'Niamey',
+    'Arlit',
+    'Dogondoutchi',
+    "Birni N'Konni",
+    'Birni N’Konni',
+    'Tessaoua',
+    'Magaria',
+    'Mirriah',
+    'Madaoua',
+    'Abalak',
+    "N'Guigmi",
+    'N’Guigmi',
+    'Filingué',
+    'Ouallam',
+    'Ayorou',
+    'Bilma',
+    'نيامي',
+  ],
+  TD: [
+    "N'Djamena",
+    'Ndjamena',
+    'Ndjaména',
+    'N Djamena',
+    'Moundou',
+    'Abéché',
+    'Abeche',
+    'Sarh',
+    'Koumra',
+    'Bongor',
+    'Faya-Largeau',
+    'Faya Largeau',
+    'Moussoro',
+    'Massenya',
+    'Amdjarass',
+    'Massakory',
+    'Am Timan',
+    'Am-Timan',
+    'Goz Beïda',
+    'Goz Beida',
+    'Goz-Beïda',
+    'Bardaï',
+    'Biltine',
+    'أنجمينا',
+    'انجمينا',
+    'نجامينا',
+    'موندو',
+    'مندو',
+    'أبشي',
+    'ابشي',
+    'أبشة',
+    'بنقور',
+    'بونقور',
+  ],
   // Mali and Burkina Faso, whose régions come from `FORM_OVERRIDES`. Gao, Kita, Nioro, San and some of
   // Burkina's régions are AMBIGUOUS_PLACES. Left out: Kati, Kaya, Dori, Manga, Yako, Léo and Pô (given
   // names, words, or other countries' places), and Plateau-Central (Haiti's and France's too).
@@ -2222,6 +2278,25 @@ const PLACES: Record<CountryCode, string[]> = {
     'Boromo',
     'Diébougou',
   ],
+  NE: ['Gaya', 'Téra', 'Tera', 'Konni', 'Say', 'Loga', 'Liptako'],
+  TD: [
+    'Mao',
+    'Bol',
+    'Pala',
+    'Ati',
+    'Fada',
+    'Doba',
+    'Mongo',
+    'Laï',
+    'Lai',
+    'Kélo',
+    'Kelo',
+    'Lac',
+    'Sila',
+    'Salamat',
+    'Batha',
+    'Komé',
+  ],
   CD: ['Équateur', 'Equateur', 'Tanganyika', 'Beni', 'Boma', 'Moanda', 'Masina', 'Lemba', 'Kivu'],
   CG: ['Oyo', 'Loango', 'Ewo', 'Pool', 'Cuvette', 'Plateaux', 'Sangha'],
   // "SV" is Savona's code too, and "HN" Hanoi's.
@@ -2359,7 +2434,7 @@ function fromTownAndRegion(location: string): CountryCode | null {
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
 // "CI" is also continuous integration, the Channel Islands and Carbonia-Iglesias, and "SN" Saxony.
 // "CM" is Campeche, centimetres and a content manager, "GA" Georgia in the US, "ML"
-// machine learning, "BF" Black Friday, "CD" continuous delivery and "CG" Chhattisgarh.
+// machine learning, "NE" Nebraska and the north east, "TD" a bank, "BF" Black Friday, "CD" continuous delivery and "CG" Chhattisgarh.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BF',
   'CD',
@@ -2369,9 +2444,11 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'GA',
   'MC',
   'ML',
+  'NE',
   'NI',
   'PA',
   'SN',
+  'TD',
 ]);
 
 /**
@@ -2440,7 +2517,20 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad)(?![\p{L}\p{N}])/giu;
+
+/**
+ * Nigeria's Niger State and the Niger Delta, and the towns of the state before a bare "Niger" ("Minna,
+ * Niger"): Nigeria, never the country of Niger.
+ */
+const NIGER_STATE =
+  /(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])|(?<=(?<![\p{L}\p{N}])(?:minna|suleja|bida|kontagora|lapai|mokwa|new bussa|zungeru|wushishi|agaie|abuja) ?[,(/-] ?)niger(?![\p{L}\p{N}])/giu;
+/** The river Niger and Lake Chad, which several countries share, and Mali's Office du Niger. */
+const NIGER_AND_CHAD_WATERS =
+  /(?<![\p{L}\p{N}])(?:(?:(?:inland|inner) )?niger (?:river|basin|bend|valley)|(?:fleuve|(?:boucle|bassin|delta(?: int[ée]rieur)?|office|vall[ée]e|autorit[ée] du bassin) du) niger|(?:lake|lac) (?:chad|tchad))(?![\p{L}\p{N}])/giu;
+
+/** N'Djamena with any apostrophe, or a space after it. */
+const N_DJAMENA = /(?<![\p{L}\p{N}])n ?['’‘ʼ`´′] ?djam[ée]na(?![\p{L}\p{N}])/giu;
 
 /** Towns of Croatia and Serbia whose first word is "small": "Mali Lošinj", "Mali Iđoš", "Mali Zvornik". */
 const SMALL_TOWN = /(?<![\p{L}\p{N}])mali (?:lo[šs]inj|i[đd]o[šs]|zvornik)(?![\p{L}\p{N}])/giu;
@@ -2456,6 +2546,8 @@ const SHARED_WITH_INDIA = new Set(['punjab']);
  * job's site is the other's ("Freiburg" on jobs.ch is Fribourg; "Luxembourg" on vdab.be is Belgium).
  */
 const SHARED_NAMES: Record<string, CountryCode[]> = {
+  // A state of Nigeria, on a Nigerian site.
+  niger: ['NE', 'NG'],
   luxembourg: ['LU', 'BE'],
   luxemburg: ['LU', 'BE'],
   freiburg: ['DE', 'CH'],
@@ -2714,6 +2806,19 @@ const AMBIGUOUS_PLACES = new Set(
     // Mali's: San (Spanish saints' towns), Kita (wards of Osaka and Tokyo), Gao (a surname, an
     // agency) and Nioro (Senegal's Nioro du Rip). Burkina's: a surname, and names of rivers and lands
     // that Mali or Niger have too.
+    // Nigeria's Niger State, which is no sign of Nigeria alone; and Chad's: a lake in French, names of
+    // people and towns elsewhere, and the Bahr el Ghazal of South Sudan.
+    'niger',
+    'lac',
+    'البحيرة',
+    'sila',
+    'سيلا',
+    'salamat',
+    'سلامات',
+    'batha',
+    'البطحاء',
+    'bahr el-ghazal',
+    'بحر الغزال',
     'san',
     'kita',
     'gao',
@@ -3210,7 +3315,12 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
   // "Remote - CI/CD": continuous integration and delivery, neither Ivory Coast nor the Congo.
   const input = {
     ...posting,
-    location: withoutCommunes(posting.location.replace(/\bCI ?\/ ?CD\b/gi, ' ')),
+    location: withoutCommunes(posting.location.replace(/\bCI ?\/ ?CD\b/gi, ' '))
+      // A word that names no place, so the location isn't read as empty.
+      .replace(/(?:inland|inner) niger delta/giu, 'basin')
+      .replace(NIGER_STATE, 'Nigeria')
+      .replace(NIGER_AND_CHAD_WATERS, 'basin')
+      .replace(N_DJAMENA, "N'Djamena"),
   };
   const text = normalize(input.location);
   if (NOT_MAINLAND.test(text)) return null;

@@ -312,6 +312,32 @@ const SAHEL_ASKED = [
   /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
   french('adresse au'),
 ];
+/**
+ * The same on Djiboutian forms, where the région is the level Your details keep: the cité a quarter of
+ * the capital is part of ("Cité du Stade"), and a province or préfecture.
+ */
+const DJIBOUTI_ASKED = [
+  ...SAHEL_ASKED,
+  french('provinces?|pr[ée]fectures?|cit[ée]s?|parcelles?'),
+  french('adresse en|address in'),
+];
+
+/** The home's island, which Your details keep as the region of a Comorian address, as the whole label. */
+const HOME_ISLAND =
+  /^(?:(?:votre|quelle est votre|your|current) )?(?:[îi]le(?: autonome)?|island)(?: (?:de (?:votre )?(?:r[ée]sidence|domicile)|o[ùu] vous (?:habitez|r[ée]sidez|vivez)|actuelle|of residence|where you live))?$/u;
+/**
+ * The same on Comorian forms, where the island is the level Your details keep: the préfecture and the
+ * "région" (Bambao, Itsandra), parts of an island; and another island than the home's, or an island
+ * and a town in one field.
+ */
+const COMOROS_ASKED = [
+  ...SAHEL_ASKED,
+  /^(?!.*(?<!\p{L})(?:pays|country)(?!\p{L})).*(?<!\p{L})r[ée]gions?(?!\p{L})/u,
+  french('provinces?|pr[ée]fectures?|parcelles?|cit[ée]s?'),
+  french('adresse (?:aux?|en)|address in'),
+  french('(?:[îi]les?|islands?)'),
+];
+
 const NIGER_ASKED = [...SAHEL_ASKED, french('provinces?|communaut[ée]s? urbaines?')];
 
 /**
@@ -410,7 +436,7 @@ const FRANCE_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
- * - Niger and Chad: `SAHEL_ASKED`; labels in Arabic: `fill/arabic.ts`.
+ * - Niger, Chad, Djibouti and the Comoros: `SAHEL_ASKED`; labels in Arabic: `fill/arabic.ts`.
  * - The two Congos: `CONGO_ASKED`, and a province or département that isn't the home's.
  * - Canada: the région administrative; Haiti: the section communale. Both: names in French other than
  *   the person's own now, and a company's department.
@@ -426,6 +452,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   CD: [...FRENCH_AFRICA_ASKED, ...CONGO_ASKED],
   // The département is the region Your details keep there (`CONGO_HOME_REGION`).
   CG: [...frenchAfricaAsked('sous-d[ée]partements?'), ...CONGO_ASKED],
+  DJ: DJIBOUTI_ASKED,
   EC: [
     /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
     /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
@@ -436,6 +463,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   GN: GUINEA_ASKED,
   HN: [RURAL_ASKED.HN!],
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
+  KM: COMOROS_ASKED,
   MC: FRANCE_ASKED,
   ML: MALI_ASKED,
   NE: NIGER_ASKED,
@@ -465,10 +493,12 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
  */
 export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): boolean {
   if (namesPostNom(label)) return true;
-  if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
-  // Labels in Arabic in Chad, Djibouti and the Comoros are read whole or asked, never placed by a model.
+  // Labels in Arabic in Chad, Djibouti and the Comoros are read whole or asked, never placed by a
+  // model. Before the table below, so that a country needs no row in it for that.
   if (readsArabicWhole(label, jobCountry)) return countryKey(null, label, jobCountry) === null;
+  if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
   const text = normalizeLabel(label);
+  if (jobCountry === 'KM' && HOME_ISLAND.test(text)) return false;
   return (
     UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
     (DEPARTMENT_OR_PROVINCE.has(jobCountry) &&
@@ -577,8 +607,10 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'CG',
   'CI',
   'CM',
+  'DJ',
   'GA',
   'GN',
+  'KM',
   'ML',
   'NE',
   'SN',
@@ -631,6 +663,7 @@ export function countryKey(
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
   if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';
+  if (jobCountry === 'KM' && HOME_ISLAND.test(normalizeLabel(label))) return 'region';
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
     if (jobCountry === 'CM' && key === null && NEIGHBOURHOOD.CM!.test(normalizeLabel(label)))
       return 'area';

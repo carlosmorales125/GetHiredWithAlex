@@ -545,6 +545,7 @@ describe('names, phones and pay in French', () => {
         'Prétentions salariales en F.C.F.A.',
         'Prétentions salariales en milliers',
         'Prétentions salariales (K DJF)',
+        'Prétentions salariales (K FD)',
         'Prétentions salariales (K KMF)',
         'Prétentions salariales en millions de francs',
         `Prétentions salariales en ${code === 'DJ' ? 'KMF' : 'DJF'}`,
@@ -857,6 +858,7 @@ describe('a resume', () => {
     for (const line of [
       'ANEFIP : conseillère, 2015-2018',
       'CNSS : 2016-2020',
+      'NIP : déploiement du projet, 2023-2024',
       'CNSPS : gestionnaire de comptes, 2014-2019',
       'D-Money : chef de produit, 2020-2023',
       'MVola : 45 agents formés',

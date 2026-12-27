@@ -86,7 +86,6 @@ export const KM_PACK: CountryPack = {
         ],
         en: ['National identity number', 'NIP number'],
       },
-      exact: { fr: ['NIP'], en: ['NIP'] },
     },
     {
       id: 'social-security-number',
@@ -110,7 +109,7 @@ export const KM_PACK: CountryPack = {
       exact: { fr: ['NIF'], en: ['NIF'] },
     },
     {
-      // On Comorian forms only: the funds and the mobile money services are employers too, and a French
+      // On Comorian forms only: "NIP" is also a project's name and a card's code, the funds and the mobile money services are employers too, and a French
       // nurse has a "numéro CPS" of another kind.
       id: 'bare-names',
       onlyOn: 'country',
@@ -129,8 +128,8 @@ export const KM_PACK: CountryPack = {
         en: ['CPS number', 'Huri Money account', 'MVola account', 'MVola number', 'Holo account'],
       },
       exact: {
-        fr: ['CNSPS', 'CPS', 'Huri Money', 'MVola', "M'Vola", 'Holo'],
-        en: ['CNSPS', 'CPS', 'Huri Money', 'MVola', 'Holo'],
+        fr: ['NIP', 'CNSPS', 'CPS', 'Huri Money', 'MVola', "M'Vola", 'Holo'],
+        en: ['NIP', 'CNSPS', 'CPS', 'Huri Money', 'MVola', 'Holo'],
       },
     },
     ...ARABIC_ID_FIELDS,

@@ -1257,6 +1257,7 @@ describe('jobCountryOf, Djibouti and the Comoros', () => {
     ['Domoni', null],
     ['Domoni, Fiji', 'FJ'],
     ['القمر', null],
+    ['Avenue des Comores', null],
     ['Avenue des Comores, Marseille', 'FR'],
     ['Paris / Moroni', null],
     // Mayotte is its own, and with another island it is neither.

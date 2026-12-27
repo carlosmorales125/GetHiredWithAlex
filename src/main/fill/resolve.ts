@@ -788,7 +788,7 @@ const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonl
 };
 
 const IN_THOUSANDS =
-  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|fg|fc|djf|fdj|kmf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|xof|xaf|djf|fdj|kmf|euros?|dollars?))(?!\p{L})/iu;
+  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|fg|fc|djf|fdj|fd|kmf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|xof|xaf|djf|fdj|kmf|euros?|dollars?))(?!\p{L})/iu;
 /** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
 const PER_HOUR =
   /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/(?: ?(?:hour|heure)|hr?)(?!\p{L})/iu;

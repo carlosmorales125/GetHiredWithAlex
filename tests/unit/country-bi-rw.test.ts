@@ -150,7 +150,7 @@ describe('the packs', () => {
   });
 
   it('count employers and ordinary words only on their own forms', () => {
-    for (const label of ['INSS', 'MFP', 'Lumicash', 'EcoCash', 'RSSB', 'National ID', 'ID number'])
+    for (const label of ['INSS', 'MFP', 'MFP number', 'N° MFP', 'RSSB', 'National ID', 'ID number'])
       expect(isIdLabel(label, only, undefined, 'fill'), label).toBe(false);
     for (const [label, language, code] of [
       ["Années à l'INSS", 'fr', 'BI'],
@@ -159,6 +159,53 @@ describe('the packs', () => {
       ['Experience in tax', 'en', 'RW'],
     ] as const)
       expect(yourselfReason(label, language, code), label).toBeNull();
+  });
+});
+
+describe('the ID labels that can mean nothing else', () => {
+  const ONLY_IDS = [
+    'Matricule MFP',
+    'N° de la MFP',
+    'Numéro de la MFP',
+    'Numéro de mutuelle',
+    'N° de mutuelle',
+    "Numéro d'identité",
+    "N° d'identité",
+    'Karangamuntu',
+    'N° Karangamuntu',
+    'Indangamuntu',
+    'Irangamuntu',
+    'N° NIF',
+    'N° INSS',
+    'N° RSSB',
+    'N° TIN',
+  ];
+  it('count on every form, whatever its country, and are never kept', () => {
+    for (const label of ONLY_IDS) {
+      for (const country of ['BI', 'RW', 'FR', 'CI', 'CM', 'US', null])
+        expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBe('id');
+      expect(mayKeep(label, 'X'), label).toBe(false);
+    }
+    // The operators' accounts too, though on a resume they are employers.
+    for (const label of ['Compte Lumicash', 'Numéro EcoCash'])
+      for (const country of ['BI', 'RW', 'FR', null])
+        expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBe('id');
+  });
+
+  it('take their line out of a resume, and leave a printer', () => {
+    for (const label of ONLY_IDS)
+      expect(removeForbidden(`${label} : 1234567`).trim(), label).toBe('');
+    for (const line of [
+      'Installed MFP 4500 printers',
+      'MFP 4500: maintenance of 120 devices',
+      'MFP number: 4500',
+      'N° MFP : 4500',
+      'Gestion des numéros de mutuelle, 2015-2019',
+      'Contrôle du matricule MFP de 2 500 agents',
+      'Indangamuntu project, NIDA: 45,000 cards issued',
+      'Compte Lumicash : 45 000 clients',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
   });
 });
 

@@ -144,8 +144,16 @@ export const RW_PACK: CountryPack = {
           'NID No',
           'NIN number',
         ],
-        fr: ["Numéro d'identité nationale", "Numéro national d'identité", ...numberOf('NID')],
+        fr: [
+          "Numéro d'identité",
+          "N° d'identité",
+          "Numéro national d'identité",
+          ...numberOf('NID'),
+          ...numberOf('Indangamuntu'),
+        ],
       },
+      // The card's own names in Kinyarwanda, which name nothing else.
+      exact: { en: ['Indangamuntu', 'Irangamuntu'], fr: ['Indangamuntu', 'Irangamuntu'] },
     },
     {
       id: 'tin',
@@ -192,16 +200,11 @@ export const RW_PACK: CountryPack = {
           'Driving license No',
           'Driving license number',
         ],
-        fr: [
-          "Numéro d'assurance maladie",
-          "Numéro d'identité",
-          "N° d'identité",
-          "Carte d'identité ou passeport",
-        ],
+        fr: ["Numéro d'assurance maladie", "Carte d'identité ou passeport"],
       },
       exact: {
-        en: ['NID', 'NIN', 'TIN', 'RSSB', 'ID', 'Indangamuntu', 'Irangamuntu', 'Passport'],
-        fr: ['NID', 'NIN', 'TIN', 'RSSB', 'Indangamuntu', 'Irangamuntu'],
+        en: ['NID', 'NIN', 'TIN', 'RSSB', 'ID', 'Passport'],
+        fr: ['NID', 'NIN', 'TIN', 'RSSB'],
       },
     },
   ],

@@ -125,30 +125,49 @@ export const BI_PACK: CountryPack = {
       },
     },
     {
-      // Only on Burundian forms: "INSS, 2019-2021" on a resume is a job, Lumicash and EcoCash are
-      // employers, and an "MFP" is also a printer.
+      // Nothing else is written so: they count on every form, and on a resume.
+      id: 'identity-number',
+      labels: {
+        fr: ["Numéro d'identité", "N° d'identité", ...numberOf('Karangamuntu')],
+        en: ['Karangamuntu number'],
+      },
+      exact: { fr: ['Karangamuntu'], en: ['Karangamuntu'] },
+    },
+    {
+      // The civil servants' health fund, by the names that can't be a printer's (below).
+      id: 'health-cover',
+      labels: {
+        fr: [
+          'Matricule MFP',
+          'Numéro de la MFP',
+          'N° de la MFP',
+          'Numéro de mutuelle',
+          'N° de mutuelle',
+        ],
+        en: ['MFP membership number'],
+      },
+    },
+    {
+      // As the shared `mobile-money-account`: on a resume the operators are employers.
+      id: 'burundian-mobile-money',
+      formOnly: true,
+      labels: {
+        fr: ['Compte Lumicash', 'Numéro Lumicash', 'Compte EcoCash', 'Numéro EcoCash'],
+        en: ['Lumicash number', 'Lumicash account', 'EcoCash number', 'EcoCash account'],
+      },
+      exact: { fr: ['Lumicash', 'EcoCash'], en: ['Lumicash', 'EcoCash'] },
+    },
+    {
+      // Only on Burundian forms: "INSS, 2019-2021" on a resume is a job, and an "MFP" or "MFP number" is
+      // also a multifunction printer's.
       id: 'bare-names',
       onlyOn: 'country',
       formOnly: true,
       labels: {
-        fr: [
-          'Compte Lumicash',
-          'Numéro Lumicash',
-          'Compte EcoCash',
-          'Numéro EcoCash',
-          ...numberOf('MFP'),
-          'Matricule MFP',
-          'Numéro de mutuelle',
-          'N° de mutuelle',
-          "Numéro d'identité",
-          "N° d'identité",
-        ],
-        en: ['MFP number', 'Lumicash number', 'EcoCash number', 'National ID', 'ID card'],
+        fr: ['Numéro MFP', 'Numéro de MFP', 'N° MFP', 'N° de MFP'],
+        en: ['MFP number', 'National ID', 'ID card'],
       },
-      exact: {
-        fr: ['INSS', 'MFP', 'Lumicash', 'EcoCash', 'Karangamuntu'],
-        en: ['INSS', 'MFP', 'Lumicash', 'EcoCash', 'Karangamuntu', 'ID number', 'ID No'],
-      },
+      exact: { fr: ['INSS', 'MFP'], en: ['INSS', 'MFP', 'ID number', 'ID No'] },
     },
   ],
   sensitiveQuestions: joinLabels(

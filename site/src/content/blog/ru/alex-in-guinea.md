@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии в Гвинее
-description: "Alex заполняет гвинейские анкеты на французском или английском: quartier и région. Номера NPI, CNSS и NIF остаются у вас."
+description: 'Alex заполняет гвинейские анкеты на французском или английском: quartier и région. Номера NPI, CNSS и NIF остаются у вас.'
 date: 2026-12-27
 author: Quanhex
 tags:

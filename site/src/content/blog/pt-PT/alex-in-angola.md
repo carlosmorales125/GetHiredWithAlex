@@ -45,7 +45,7 @@ Algumas perguntas dos formulários angolanos dizem respeito a quem é, e não ao
 
 A lei angolana de proteção de dados pessoais, a [Lei n.º 22/11](https://angolex.com/paginas/leis/lei-de-protecao-de-dados-pessoais.html), considera sensíveis os dados sobre convicções filosóficas ou políticas, filiação partidária ou sindical, fé religiosa, vida privada, origem racial ou étnica, saúde e vida sexual, incluindo os dados genéticos (alínea c) do artigo 5.º), e só permite tratá-los nos casos previstos no artigo 13.º. O resto da lista é uma regra que Alex segue em todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa, como «Tratamento» ou «N.º do BI». Essas respostas escreve-as na janela do navegador, antes de carregar no botão de envio.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa, como «Tratamento» ou «N.º do BI». Essas respostas são escritas por si, na janela do navegador, antes de carregar no botão de envio.
 
 Porque não guardá-las e preenchê-las sempre? Porque são precisamente os dados que menos gostaria de ver divulgados:
 

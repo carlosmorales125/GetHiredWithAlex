@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Niger
-description: "Alex mengisi formulir kerja di Niger, berbahasa Prancis atau Inggris: quartier dan région. Nomor CNI, CNSS, dan NIF tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Niger, berbahasa Prancis atau Inggris: quartier dan région. Nomor CNI, CNSS, dan NIF tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

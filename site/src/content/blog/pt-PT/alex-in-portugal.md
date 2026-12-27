@@ -45,7 +45,7 @@ Algumas perguntas dos formulários portugueses dizem respeito a quem é, e não 
 
 O [Código do Trabalho](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=1047&tabela=leis&so_miolo=) proíbe o empregador de exigir a um candidato informações sobre a vida privada, salvo quando estritamente necessárias e relevantes para avaliar a aptidão para o trabalho, e sobre a saúde ou a gravidez, salvo quando a própria atividade o justifique (artigo 17.º). O artigo 24.º garante a todos os candidatos igualdade no acesso ao emprego, seja qual for a idade, o sexo, o estado civil, a nacionalidade, a origem étnica, a religião, as convicções políticas, a filiação sindical ou a deficiência, entre outros fatores. E o [artigo 9.º do RGPD](https://dsgvo-gesetz.de/art-9-dsgvo/) trata dados como a saúde, a religião, a origem étnica e a filiação sindical como categorias especiais.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa, como «Tratamento» ou «NIF». Essas respostas escreve-as na janela do navegador, antes de carregar no botão de envio.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa, como «Tratamento» ou «NIF». Essas respostas são escritas por si, na janela do navegador, antes de carregar no botão de envio.
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são precisamente os dados que menos gostaria de ver divulgados:
 

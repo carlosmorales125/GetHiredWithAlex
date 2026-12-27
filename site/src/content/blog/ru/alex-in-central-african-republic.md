@@ -1,6 +1,6 @@
 ---
 title: Alex теперь работает в Центрально-Африканской Республике
-description: "Alex заполняет анкеты в Центрально-Африканской Республике: quartier и préfecture. Номера CNI, CNSS и NIF остаются у вас."
+description: 'Alex заполняет анкеты в Центрально-Африканской Республике: quartier и préfecture. Номера CNI, CNSS и NIF остаются у вас.'
 date: 2026-12-27
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Guinea
-description: "Alex mengisi formulir kerja Guinea berbahasa Prancis atau Inggris: quartier dan région. Nomor NPI, CNSS, dan NIF tetap pada Anda."
+description: 'Alex mengisi formulir kerja Guinea berbahasa Prancis atau Inggris: quartier dan région. Nomor NPI, CNSS, dan NIF tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

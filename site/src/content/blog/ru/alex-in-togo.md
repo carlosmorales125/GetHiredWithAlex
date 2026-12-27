@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии в Того
-description: "Alex заполняет анкеты в Того на французском или английском: quartier и région. Номера NIU, NIF и CNSS остаются у вас."
+description: 'Alex заполняет анкеты в Того на французском или английском: quartier и région. Номера NIU, NIF и CNSS остаются у вас.'
 date: 2026-12-27
 author: Quanhex
 tags:

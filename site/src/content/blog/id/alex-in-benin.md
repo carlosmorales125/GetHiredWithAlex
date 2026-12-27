@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Benin
-description: "Alex mengisi formulir kerja di Benin, berbahasa Prancis atau Inggris: quartier dan département. Nomor NPI, IFU, dan CNSS tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Benin, berbahasa Prancis atau Inggris: quartier dan département. Nomor NPI, IFU, dan CNSS tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

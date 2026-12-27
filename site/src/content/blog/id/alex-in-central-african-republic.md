@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Republik Afrika Tengah
-description: "Alex mengisi formulir kerja di Republik Afrika Tengah: quartier dan préfecture. Nomor CNI, CNSS, dan NIF tetap pada Anda."
+description: 'Alex mengisi formulir kerja di Republik Afrika Tengah: quartier dan préfecture. Nomor CNI, CNSS, dan NIF tetap pada Anda.'
 date: 2026-12-27
 author: Quanhex
 tags:

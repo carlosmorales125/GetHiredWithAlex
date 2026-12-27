@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии в Нигере
-description: "Alex заполняет анкеты в Нигере на французском или английском: quartier и région. Номера CNI, CNSS и NIF остаются у вас."
+description: 'Alex заполняет анкеты в Нигере на французском или английском: quartier и région. Номера CNI, CNSS и NIF остаются у вас.'
 date: 2026-12-27
 author: Quanhex
 tags:

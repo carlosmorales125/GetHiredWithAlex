@@ -45,7 +45,7 @@ Algumas perguntas dos formulários moçambicanos dizem respeito a quem é, e nã
 
 A Lei do Trabalho de Moçambique, a Lei n.º 13/2023, proíbe o empregador de pedir a um candidato informações sobre a vida privada, salvo quando a natureza do trabalho o exija, e proíbe submetê-lo a testes de VIH. Não conseguimos ler o texto da lei; baseamo-nos no [resumo dos artigos 8.º e 9.º feito pela ENSafrica](https://www.legal500.com/intelligence/mozambique/employment-and-hr/an-employee%27s-right-to-privacy-under-mozambican-law). Ainda não existe uma lei geral de proteção de dados. O resto da lista é uma regra que Alex segue em todos os países.
 
-Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa, como «Tratamento» ou «NUIT». Essas respostas escreve-as na janela do navegador, antes de carregar no botão de envio.
+Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e inclui-o em **«Preencha estes campos pessoalmente antes de submeter»**, com o rótulo que o próprio formulário usa, como «Tratamento» ou «NUIT». Essas respostas são escritas por si, na janela do navegador, antes de carregar no botão de envio.
 
 Porque não guardá-las e preenchê-las sempre? Porque são precisamente os dados que menos gostaria de ver divulgados:
 

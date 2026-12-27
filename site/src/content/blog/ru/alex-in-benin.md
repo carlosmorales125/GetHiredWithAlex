@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии в Бенине
-description: "Alex заполняет анкеты в Бенине на французском или английском: quartier и département. Номера NPI, IFU и CNSS остаются у вас."
+description: 'Alex заполняет анкеты в Бенине на французском или английском: quartier и département. Номера NPI, IFU и CNSS остаются у вас.'
 date: 2026-12-27
 author: Quanhex
 tags:

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: c3387650b85c7187
+  hash: 0ec43d321958211c
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं। इसके बाद फ़्रेंच बोलने वाले दूसरे देशों की बारी है।
+इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं। इसके बाद दूसरे देशों की बारी है।
 
 ## संक्षेप में
 

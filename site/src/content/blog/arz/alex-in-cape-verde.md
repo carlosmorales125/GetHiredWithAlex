@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
-  hash: d2551fbb97bfd1dd
+  hash: b80df01480ca9903
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex مش بيجاوب على دول بدالك:
 
 ## الخطوة الجاية
 
-الرأس الأخضر مش لوحده. الإصدار 1.5.0 من Alex جايب معاه [البرتغال](/blog/alex-in-portugal) و[أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، وكل بلد ليه البوست بتاعه. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. ومن ساعتها انضافت بلاد بتتكلم إسباني، والبلاد اللي بتتكلم فرنساوي في الطريق.
+الرأس الأخضر مش لوحده. الإصدار 1.5.0 من Alex جايب معاه [البرتغال](/blog/alex-in-portugal) و[أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، وكل بلد ليه البوست بتاعه. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. ومن ساعتها انضافت بلاد بتتكلم إسباني وبلاد بتتكلم فرنساوي.
 
 ## باختصار
 

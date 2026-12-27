@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Republik Afrika Tengah adalah n
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), dan [Guinea](/blog/alex-in-guinea). Alex sudah berfungsi di negara-negara tetangganya, yaitu [Kamerun](/blog/alex-in-cameroon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), dan [Republik Kongo](/blog/alex-in-republic-of-the-congo), dan negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), dan [Guinea](/blog/alex-in-guinea). Alex sudah berfungsi di negara-negara tetangganya, yaitu [Kamerun](/blog/alex-in-cameroon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), dan [Republik Kongo](/blog/alex-in-republic-of-the-congo), dan negara lainnya akan menyusul.
 
 ## Singkatnya
 

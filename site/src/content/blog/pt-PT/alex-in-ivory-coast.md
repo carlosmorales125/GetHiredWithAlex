@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ O suporte para a Costa do Marfim foi construído a partir de fontes públicas, c
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e o [Senegal](/blog/alex-in-senegal), cada país com o seu próprio artigo. Seguem-se outros países francófonos.
+Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e o [Senegal](/blog/alex-in-senegal), cada país com o seu próprio artigo. Seguem-se outros países.
 
 ## Em resumo
 

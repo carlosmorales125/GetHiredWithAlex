@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 4a19a6c7da606b83
+  hash: 26ff01445b4225fc
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Đức và thấy điều gì sai, xin hãy cho chúng t�
 
 ## Tiếp theo
 
-Đức không phải nước duy nhất. Đức ra mắt trong cùng bản phát hành với [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
+Đức không phải nước duy nhất. Đức ra mắt trong cùng bản phát hành với [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và sau đó đã có thêm nhiều nước nói tiếng Pháp khác.
 
 ## Tóm lại
 

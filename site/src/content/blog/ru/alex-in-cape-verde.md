@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
-  hash: d2551fbb97bfd1dd
+  hash: b80df01480ca9903
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## Что дальше
 
-Кабо-Верде — не единственная новая страна. В Alex 1.5.0 появляются также [Португалия](/blog/alex-in-portugal), [Ангола](/blog/alex-in-angola), [Мозамбик](/blog/alex-in-mozambique), [Гвинея-Бисау](/blog/alex-in-guinea-bissau), [Сан-Томе и Принсипи](/blog/alex-in-sao-tome-and-principe), [Восточный Тимор](/blog/alex-in-timor-leste) и [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea), и о каждой стране есть своя статья. С учётом [Бразилии](/blog/alex-in-brazil) Alex теперь помогает с откликами на вакансии во всех девяти странах, где португальский — официальный язык. С тех пор добавились испаноязычные страны, а франкоязычные — на очереди.
+Кабо-Верде — не единственная новая страна. В Alex 1.5.0 появляются также [Португалия](/blog/alex-in-portugal), [Ангола](/blog/alex-in-angola), [Мозамбик](/blog/alex-in-mozambique), [Гвинея-Бисау](/blog/alex-in-guinea-bissau), [Сан-Томе и Принсипи](/blog/alex-in-sao-tome-and-principe), [Восточный Тимор](/blog/alex-in-timor-leste) и [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea), и о каждой стране есть своя статья. С учётом [Бразилии](/blog/alex-in-brazil) Alex теперь помогает с откликами на вакансии во всех девяти странах, где португальский — официальный язык. С тех пор добавились испаноязычные и франкоязычные страны.
 
 ## Коротко
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 999c8b3e2289b175
+  hash: 9129a4cf9e296b54
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Mali là quốc gia bạn sống, Thông tin của bạn hiển t
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

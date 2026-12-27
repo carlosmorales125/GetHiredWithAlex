@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 1892d8794596d633
+  hash: 9bb6ae508be60ab4
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Benin là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Burkina Faso](/blog/alex-in-burkina-faso), [Bờ Biển Ngà](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Burkina Faso](/blog/alex-in-burkina-faso), [Bờ Biển Ngà](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

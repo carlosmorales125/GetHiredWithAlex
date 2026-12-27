@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [فرنسا](/blog/alex-in-france) و[موناكو](/blog/alex-in-monaco) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وبعد كده جاية بلاد تانية بتتكلم فرنساوي.
+الإصدار ده بيضيف كمان [فرنسا](/blog/alex-in-france) و[موناكو](/blog/alex-in-monaco) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وبعد كده جاية بلاد تانية.
 
 ## باختصار
 

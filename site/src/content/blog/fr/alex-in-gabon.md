@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: bc7d119bc3555b03
+  hash: e976fad3e71d585b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand le Gabon est votre pa
 
 ## La suite
 
-Cette version ajoute aussi le [Cameroun](/blog/alex-in-cameroon), la [République démocratique du Congo](/blog/alex-in-dr-congo), la [République du Congo](/blog/alex-in-republic-of-the-congo), le [Mali](/blog/alex-in-mali) et le [Burkina Faso](/blog/alex-in-burkina-faso). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Sénégal](/blog/alex-in-senegal), et d’autres pays francophones viendront ensuite.
+Cette version ajoute aussi le [Cameroun](/blog/alex-in-cameroon), la [République démocratique du Congo](/blog/alex-in-dr-congo), la [République du Congo](/blog/alex-in-republic-of-the-congo), le [Mali](/blog/alex-in-mali) et le [Burkina Faso](/blog/alex-in-burkina-faso). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Sénégal](/blog/alex-in-senegal), et d’autres pays viendront ensuite.
 
 ## En bref
 

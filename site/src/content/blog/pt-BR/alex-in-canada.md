@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Por isso, Seus dados mostra um aviso quando o Canadá é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Outros países de língua francesa vêm em seguida.
+Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Outros países vêm em seguida.
 
 ## Resumindo
 

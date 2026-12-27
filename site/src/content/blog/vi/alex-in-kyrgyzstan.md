@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 038feefea2574848
+  hash: 2d0df40b56b25ad9
 draft: false
 ---
 
@@ -73,7 +73,7 @@ Vì vậy, Thông tin của bạn hiển thị một ghi chú khi Kyrgyzstan là
 
 ## Tiếp theo là gì
 
-Kyrgyzstan là quốc gia thứ mười lăm mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga, Belarus và Kazakhstan. Với nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
+Kyrgyzstan là quốc gia thứ mười lăm mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga, Belarus và Kazakhstan. Với nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và sau đó đã có thêm nhiều nước nói tiếng Pháp khác.
 
 ## Tóm lại
 

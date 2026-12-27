@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 6a0bbc4f5a66aaab
+  hash: c68ea0374403a233
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Vì vậy, Thông tin của bạn hiển thị một ghi chú khi Belarus là qu
 
 ## Tiếp theo là gì
 
-Belarus là quốc gia thứ mười ba mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore và Nga. Kazakhstan và Kyrgyzstan ra mắt cùng lúc. Với hai nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
+Belarus là quốc gia thứ mười ba mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore và Nga. Kazakhstan và Kyrgyzstan ra mắt cùng lúc. Với hai nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và sau đó đã có thêm nhiều nước nói tiếng Pháp khác.
 
 ## Tóm lại
 

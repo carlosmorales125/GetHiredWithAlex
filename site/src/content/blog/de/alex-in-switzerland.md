@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 9d4b400263d934be
+  hash: dbf9d57d4e7b4875
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Wenn Sie in der Schweiz leben und etwas falsch aussieht, sagen Sie es uns bitte.
 
 ## Wie es weitergeht
 
-In derselben Version erscheinen [Deutschland](/blog/alex-in-germany), [Österreich](/blog/alex-in-austria), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxemburg](/blog/alex-in-luxembourg) und [Belgien](/blog/alex-in-belgium), jeweils mit eigenem Beitrag, sodass Alex jetzt bei Bewerbungen in allen sechs Ländern funktioniert. Seit Alex 2.3.0 sind auch Frankreich, Monaco, Kanada, Haiti, die Elfenbeinküste und der Senegal dabei, und weitere französischsprachige Länder sind auf dem Weg.
+In derselben Version erscheinen [Deutschland](/blog/alex-in-germany), [Österreich](/blog/alex-in-austria), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxemburg](/blog/alex-in-luxembourg) und [Belgien](/blog/alex-in-belgium), jeweils mit eigenem Beitrag, sodass Alex jetzt bei Bewerbungen in allen sechs Ländern funktioniert. Seit Alex 2.3.0 sind auch Frankreich, Monaco, Kanada, Haiti, die Elfenbeinküste und der Senegal dabei, und weitere französischsprachige Länder sind gefolgt.
 
 ## Kurz gesagt
 

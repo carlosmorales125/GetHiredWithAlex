@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [فرنسا](/blog/alex-in-france) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وتأتي بعد ذلك بلدان أخرى ناطقة بالفرنسية.
+يضيف هذا الإصدار أيضًا [فرنسا](/blog/alex-in-france) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وتأتي بعد ذلك بلدان أخرى.
 
 ## باختصار
 

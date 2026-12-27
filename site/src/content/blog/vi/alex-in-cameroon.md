@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: e71e348230949b9a
+  hash: 14a71ee2cdf3c13e
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Vì vậy, khi Cameroon là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Gabon](/blog/alex-in-gabon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Gabon](/blog/alex-in-gabon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

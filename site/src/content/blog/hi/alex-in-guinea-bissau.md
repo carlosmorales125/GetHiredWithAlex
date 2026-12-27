@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
-  hash: 9a2fcc134ffcf847
+  hash: 4704f53377c2a6cd
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-गिनी-बिसाउ अकेला नहीं है। Alex 1.5.0 इसी रिलीज़ में [पुर्तगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोज़ांबिक](/blog/alex-in-mozambique), [केप वर्ड](/blog/alex-in-cape-verde), [साओ टोम और प्रिंसिपे](/blog/alex-in-sao-tome-and-principe), [तिमोर-लेस्त](/blog/alex-in-timor-leste) और [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) को भी लाता है, और हर देश पर अलग पोस्ट है। [ब्राज़ील](/blog/alex-in-brazil) को मिलाकर, Alex अब उन सभी नौ देशों में नौकरी के आवेदनों के लिए काम करता है जहाँ पुर्तगाली एक आधिकारिक भाषा है। इसके बाद स्पैनिश बोलने वाले देश जुड़ चुके हैं, और फ़्रेंच बोलने वाले देश आने वाले हैं।
+गिनी-बिसाउ अकेला नहीं है। Alex 1.5.0 इसी रिलीज़ में [पुर्तगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोज़ांबिक](/blog/alex-in-mozambique), [केप वर्ड](/blog/alex-in-cape-verde), [साओ टोम और प्रिंसिपे](/blog/alex-in-sao-tome-and-principe), [तिमोर-लेस्त](/blog/alex-in-timor-leste) और [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) को भी लाता है, और हर देश पर अलग पोस्ट है। [ब्राज़ील](/blog/alex-in-brazil) को मिलाकर, Alex अब उन सभी नौ देशों में नौकरी के आवेदनों के लिए काम करता है जहाँ पुर्तगाली एक आधिकारिक भाषा है। इसके बाद स्पैनिश और फ़्रेंच बोलने वाले देश जुड़ चुके हैं।
 
 ## संक्षेप में
 

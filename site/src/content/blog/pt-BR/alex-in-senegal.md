@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 660ea2b30ba84dce
+  hash: 0a6ebdc718afb751
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando o Senegal é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e a [Costa do Marfim](/blog/alex-in-ivory-coast), cada país com seu próprio post. Outros países de língua francesa vêm em seguida.
+Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e a [Costa do Marfim](/blog/alex-in-ivory-coast), cada país com seu próprio post. Outros países vêm em seguida.
 
 ## Resumindo
 

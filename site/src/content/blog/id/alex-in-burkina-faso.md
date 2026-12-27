@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 0e073225ac6c03b1
+  hash: 7f1ab89f4a503880
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Burkina Faso adalah negara temp
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), dan [Mali](/blog/alex-in-mali). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), dan [Mali](/blog/alex-in-mali). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara lainnya akan menyusul.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mozambique
 translatedFrom:
   language: en
-  hash: 78873377796cd534
+  hash: 391b33ef1158dd7e
 draft: false
 ---
 
@@ -81,7 +81,7 @@ Leben Sie in Mosambik und kommt Ihnen etwas falsch vor, dann schreiben Sie uns b
 
 ## Wie es weitergeht
 
-Mosambik ist nicht das einzige neue Land. In Alex 1.5.0 kommen [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea) hinzu, jedes mit einem eigenen Beitrag. Gemeinsam mit [Brasilien](/blog/alex-in-brazil) deckt Alex damit Bewerbungen in allen neun Ländern ab, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige Länder dazugekommen, und französischsprachige sind in Arbeit.
+Mosambik ist nicht das einzige neue Land. In Alex 1.5.0 kommen [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea) hinzu, jedes mit einem eigenen Beitrag. Gemeinsam mit [Brasilien](/blog/alex-in-brazil) deckt Alex damit Bewerbungen in allen neun Ländern ab, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige und französischsprachige Länder dazugekommen.
 
 ## Kurz gesagt
 

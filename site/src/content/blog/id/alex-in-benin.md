@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 1892d8794596d633
+  hash: 9bb6ae508be60ab4
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Benin adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di [Burkina Faso](/blog/alex-in-burkina-faso), [Pantai Gading](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali), dan [Senegal](/blog/alex-in-senegal), dan negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di [Burkina Faso](/blog/alex-in-burkina-faso), [Pantai Gading](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali), dan [Senegal](/blog/alex-in-senegal), dan negara lainnya akan menyusul.
 
 ## Singkatnya
 

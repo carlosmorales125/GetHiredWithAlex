@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: da8d9e0f5fefedb7
+  hash: 1e2212c0144400fe
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [బెనిన్](/blog/alex-in-benin), [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [చాద్](/blog/alex-in-chad), [సెంట్రల్ ఆఫ్రికన్ రిపబ్లిక్](/blog/alex-in-central-african-republic) కూడా చేరాయి. Alex ఇప్పటికే గినియా పొరుగు దేశాలైన [గినియా-బిస్సావ్](/blog/alex-in-guinea-bissau), [సెనెగల్](/blog/alex-in-senegal), [మాలి](/blog/alex-in-mali), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast) లలో పనిచేస్తుంది, తర్వాత ఫ్రెంచ్ మాట్లాడే ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [బెనిన్](/blog/alex-in-benin), [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [చాద్](/blog/alex-in-chad), [సెంట్రల్ ఆఫ్రికన్ రిపబ్లిక్](/blog/alex-in-central-african-republic) కూడా చేరాయి. Alex ఇప్పటికే గినియా పొరుగు దేశాలైన [గినియా-బిస్సావ్](/blog/alex-in-guinea-bissau), [సెనెగల్](/blog/alex-in-senegal), [మాలి](/blog/alex-in-mali), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
 
 ## సంక్షిప్తంగా
 

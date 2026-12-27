@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
-  hash: eb951250a48c3f0d
+  hash: a570fbfcf7e92de5
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn São Tomé und Príncipe Ihr Woh
 
 ## Wie es weitergeht
 
-São Tomé und Príncipe kommt nicht allein. Alex 1.5.0 bringt außerdem [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige Länder dazugekommen, und französischsprachige sind in Arbeit.
+São Tomé und Príncipe kommt nicht allein. Alex 1.5.0 bringt außerdem [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige und französischsprachige Länder dazugekommen.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: baeac47bf7304333
+  hash: 1e89d750137b8c29
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## Что дальше
 
-Португалия не одна. В той же версии, Alex 1.5.0, появляется поддержка [Анголы](/blog/alex-in-angola), [Мозамбика](/blog/alex-in-mozambique), [Кабо-Верде](/blog/alex-in-cape-verde), [Гвинеи-Бисау](/blog/alex-in-guinea-bissau), [Сан-Томе и Принсипи](/blog/alex-in-sao-tome-and-principe), [Восточного Тимора](/blog/alex-in-timor-leste) и [Экваториальной Гвинеи](/blog/alex-in-equatorial-guinea), и о каждой из этих стран есть своя статья. Вместе с [Бразилией](/blog/alex-in-brazil) Alex теперь помогает с откликами на вакансии во всех девяти странах, где португальский — официальный язык. С тех пор добавились испаноязычные страны, а франкоязычные — на очереди.
+Португалия не одна. В той же версии, Alex 1.5.0, появляется поддержка [Анголы](/blog/alex-in-angola), [Мозамбика](/blog/alex-in-mozambique), [Кабо-Верде](/blog/alex-in-cape-verde), [Гвинеи-Бисау](/blog/alex-in-guinea-bissau), [Сан-Томе и Принсипи](/blog/alex-in-sao-tome-and-principe), [Восточного Тимора](/blog/alex-in-timor-leste) и [Экваториальной Гвинеи](/blog/alex-in-equatorial-guinea), и о каждой из этих стран есть своя статья. Вместе с [Бразилией](/blog/alex-in-brazil) Alex теперь помогает с откликами на вакансии во всех девяти странах, где португальский — официальный язык. С тех пор добавились испаноязычные и франкоязычные страны.
 
 ## Коротко
 

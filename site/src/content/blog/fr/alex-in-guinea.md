@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: da8d9e0f5fefedb7
+  hash: 1e2212c0144400fe
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand la Guinée est votre 
 
 ## La suite
 
-Cette version ajoute aussi le [Bénin](/blog/alex-in-benin), le [Togo](/blog/alex-in-togo), le [Niger](/blog/alex-in-niger), le [Tchad](/blog/alex-in-chad) et la [République centrafricaine](/blog/alex-in-central-african-republic). Alex fonctionne déjà chez les voisins de la Guinée : la [Guinée-Bissau](/blog/alex-in-guinea-bissau), le [Sénégal](/blog/alex-in-senegal), le [Mali](/blog/alex-in-mali) et la [Côte d’Ivoire](/blog/alex-in-ivory-coast), et d’autres pays francophones viendront ensuite.
+Cette version ajoute aussi le [Bénin](/blog/alex-in-benin), le [Togo](/blog/alex-in-togo), le [Niger](/blog/alex-in-niger), le [Tchad](/blog/alex-in-chad) et la [République centrafricaine](/blog/alex-in-central-african-republic). Alex fonctionne déjà chez les voisins de la Guinée : la [Guinée-Bissau](/blog/alex-in-guinea-bissau), le [Sénégal](/blog/alex-in-senegal), le [Mali](/blog/alex-in-mali) et la [Côte d’Ivoire](/blog/alex-in-ivory-coast), et d’autres pays viendront ensuite.
 
 ## En bref
 

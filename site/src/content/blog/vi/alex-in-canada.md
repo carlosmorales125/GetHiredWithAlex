@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Vì vậy, khi Canada là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Pháp](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal). Tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Pháp](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal). Tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

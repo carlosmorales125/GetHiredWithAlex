@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: baeac47bf7304333
+  hash: 1e89d750137b8c29
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Jika Anda tinggal di Portugal dan ada yang tampak keliru, beri tahu kami. Email 
 
 ## Selanjutnya
 
-Portugal tidak sendirian. Alex 1.5.0 menghadirkan [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol sudah menyusul, dan negara-negara berbahasa Prancis sedang disiapkan.
+Portugal tidak sendirian. Alex 1.5.0 menghadirkan [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol dan negara-negara berbahasa Prancis sudah menyusul.
 
 ## Singkatnya
 

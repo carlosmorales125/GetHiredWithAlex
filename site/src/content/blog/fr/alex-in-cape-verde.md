@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
-  hash: d2551fbb97bfd1dd
+  hash: b80df01480ca9903
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand le Cap-Vert est votre
 
 ## La suite
 
-Le Cap-Vert n’arrive pas seul. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones s’y sont ajoutés depuis, et les pays francophones sont en préparation.
+Le Cap-Vert n’arrive pas seul. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones et francophones s’y sont ajoutés depuis.
 
 ## En bref
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Karena itulah Data Anda menampilkan catatan jika Pantai Gading adalah negara tem
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), dan [Senegal](/blog/alex-in-senegal), masing-masing dengan artikelnya sendiri. Negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), dan [Senegal](/blog/alex-in-senegal), masing-masing dengan artikelnya sendiri. Negara lainnya akan menyusul.
 
 ## Singkatnya
 

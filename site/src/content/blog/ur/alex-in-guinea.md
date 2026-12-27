@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: da8d9e0f5fefedb7
+  hash: 1e2212c0144400fe
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [بینن](/blog/alex-in-benin)، [ٹوگو](/blog/alex-in-togo)، [نائجر](/blog/alex-in-niger)، [چاڈ](/blog/alex-in-chad) اور [وسط افریقی جمہوریہ](/blog/alex-in-central-african-republic) بھی شامل ہوئے ہیں۔ گنی کے پڑوسی ممالک [گنی بساؤ](/blog/alex-in-guinea-bissau)، [سینیگال](/blog/alex-in-senegal)، [مالی](/blog/alex-in-mali) اور [آئیوری کوسٹ](/blog/alex-in-ivory-coast) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد فرانسیسی بولنے والے دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [بینن](/blog/alex-in-benin)، [ٹوگو](/blog/alex-in-togo)، [نائجر](/blog/alex-in-niger)، [چاڈ](/blog/alex-in-chad) اور [وسط افریقی جمہوریہ](/blog/alex-in-central-african-republic) بھی شامل ہوئے ہیں۔ گنی کے پڑوسی ممالک [گنی بساؤ](/blog/alex-in-guinea-bissau)، [سینیگال](/blog/alex-in-senegal)، [مالی](/blog/alex-in-mali) اور [آئیوری کوسٹ](/blog/alex-in-ivory-coast) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد دوسرے ممالک کی باری ہے۔
 
 ## مختصراً
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وكان Alex يقرأ من قبل الاستمارات الفرنسية في [سويسرا](/blog/alex-in-switzerland) و[بلجيكا](/blog/alex-in-belgium) و[لوكسمبورغ](/blog/alex-in-luxembourg). وتأتي بعد ذلك بلدان أخرى ناطقة بالفرنسية.
+يضيف هذا الإصدار أيضًا [موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وكان Alex يقرأ من قبل الاستمارات الفرنسية في [سويسرا](/blog/alex-in-switzerland) و[بلجيكا](/blog/alex-in-belgium) و[لوكسمبورغ](/blog/alex-in-luxembourg). وتأتي بعد ذلك بلدان أخرى.
 
 ## باختصار
 

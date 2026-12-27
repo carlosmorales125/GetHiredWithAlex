@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
-  hash: 17f5275e87581ff9
+  hash: cf27d319b81fc212
 draft: false
 ---
 
@@ -67,7 +67,7 @@ C’est pourquoi Vos informations affichent une note quand la Guinée équatoria
 
 ## La suite
 
-La Guinée équatoriale n’arrive pas seule. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe) et [le Timor oriental](/blog/alex-in-timor-leste), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones s’y sont ajoutés depuis, et les pays francophones sont en préparation.
+La Guinée équatoriale n’arrive pas seule. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe) et [le Timor oriental](/blog/alex-in-timor-leste), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones et francophones s’y sont ajoutés depuis.
 
 ## En bref
 

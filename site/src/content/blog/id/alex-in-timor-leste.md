@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
-  hash: 04498c796bf88ae3
+  hash: 8a2d3efc12482703
 draft: false
 ---
 
@@ -74,7 +74,7 @@ Karena itulah Data Anda menampilkan catatan jika Timor Leste adalah negara tempa
 
 ## Selanjutnya
 
-Timor Leste tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol sudah menyusul, dan negara-negara berbahasa Prancis sedang disiapkan.
+Timor Leste tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol dan negara-negara berbahasa Prancis sudah menyusul.
 
 ## Singkatnya
 

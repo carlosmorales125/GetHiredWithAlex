@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: e71e348230949b9a
+  hash: 14a71ee2cdf3c13e
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [গ্যাবন](/blog/alex-in-gabon), [গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র](/blog/alex-in-dr-congo), [কঙ্গো প্রজাতন্ত্র](/blog/alex-in-republic-of-the-congo), [মালি](/blog/alex-in-mali) আর [বুরকিনা ফাসো](/blog/alex-in-burkina-faso)-ও যোগ হয়েছে। Alex [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগালে](/blog/alex-in-senegal) আগে থেকেই কাজ করে, আর এরপর আসবে ফরাসিভাষী অন্য দেশগুলো।
+এই রিলিজে [গ্যাবন](/blog/alex-in-gabon), [গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র](/blog/alex-in-dr-congo), [কঙ্গো প্রজাতন্ত্র](/blog/alex-in-republic-of-the-congo), [মালি](/blog/alex-in-mali) আর [বুরকিনা ফাসো](/blog/alex-in-burkina-faso)-ও যোগ হয়েছে। Alex [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগালে](/blog/alex-in-senegal) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
 
 ## সংক্ষেপে
 

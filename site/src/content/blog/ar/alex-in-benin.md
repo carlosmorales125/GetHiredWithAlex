@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 1892d8794596d633
+  hash: 9bb6ae508be60ab4
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [توغو](/blog/alex-in-togo) و[النيجر](/blog/alex-in-niger) و[تشاد](/blog/alex-in-chad) و[غينيا](/blog/alex-in-guinea) و[جمهورية أفريقيا الوسطى](/blog/alex-in-central-african-republic). ويعمل Alex من قبل في [بوركينا فاسو](/blog/alex-in-burkina-faso) و[ساحل العاج](/blog/alex-in-ivory-coast) و[مالي](/blog/alex-in-mali) و[السنغال](/blog/alex-in-senegal)، وتأتي بعد ذلك بلدان أخرى ناطقة بالفرنسية.
+يضيف هذا الإصدار أيضًا [توغو](/blog/alex-in-togo) و[النيجر](/blog/alex-in-niger) و[تشاد](/blog/alex-in-chad) و[غينيا](/blog/alex-in-guinea) و[جمهورية أفريقيا الوسطى](/blog/alex-in-central-african-republic). ويعمل Alex من قبل في [بوركينا فاسو](/blog/alex-in-burkina-faso) و[ساحل العاج](/blog/alex-in-ivory-coast) و[مالي](/blog/alex-in-mali) و[السنغال](/blog/alex-in-senegal)، وتأتي بعد ذلك بلدان أخرى.
 
 ## باختصار
 

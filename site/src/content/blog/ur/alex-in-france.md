@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [موناکو](/blog/alex-in-monaco)، [کینیڈا](/blog/alex-in-canada)، [ہیٹی](/blog/alex-in-haiti)، [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [سینیگال](/blog/alex-in-senegal) بھی شامل ہوئے ہیں۔ [سوئٹزرلینڈ](/blog/alex-in-switzerland)، [بیلجیم](/blog/alex-in-belgium) اور [لکسمبرگ](/blog/alex-in-luxembourg) کے فرانسیسی فارم Alex پہلے سے پڑھتی تھی۔ اس کے بعد فرانسیسی بولنے والے دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [موناکو](/blog/alex-in-monaco)، [کینیڈا](/blog/alex-in-canada)، [ہیٹی](/blog/alex-in-haiti)، [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [سینیگال](/blog/alex-in-senegal) بھی شامل ہوئے ہیں۔ [سوئٹزرلینڈ](/blog/alex-in-switzerland)، [بیلجیم](/blog/alex-in-belgium) اور [لکسمبرگ](/blog/alex-in-luxembourg) کے فرانسیسی فارم Alex پہلے سے پڑھتی تھی۔ اس کے بعد دوسرے ممالک کی باری ہے۔
 
 ## مختصراً
 

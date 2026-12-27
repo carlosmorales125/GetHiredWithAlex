@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 999c8b3e2289b175
+  hash: 9129a4cf9e296b54
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand le Mali est votre pay
 
 ## La suite
 
-Cette version ajoute aussi le [Cameroun](/blog/alex-in-cameroon), le [Gabon](/blog/alex-in-gabon), la [République démocratique du Congo](/blog/alex-in-dr-congo), la [République du Congo](/blog/alex-in-republic-of-the-congo) et le [Burkina Faso](/blog/alex-in-burkina-faso). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Sénégal](/blog/alex-in-senegal), et d’autres pays francophones viendront ensuite.
+Cette version ajoute aussi le [Cameroun](/blog/alex-in-cameroon), le [Gabon](/blog/alex-in-gabon), la [République démocratique du Congo](/blog/alex-in-dr-congo), la [République du Congo](/blog/alex-in-republic-of-the-congo) et le [Burkina Faso](/blog/alex-in-burkina-faso). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Sénégal](/blog/alex-in-senegal), et d’autres pays viendront ensuite.
 
 ## En bref
 

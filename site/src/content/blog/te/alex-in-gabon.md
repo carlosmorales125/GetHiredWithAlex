@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: bc7d119bc3555b03
+  hash: e976fad3e71d585b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [కామెరూన్](/blog/alex-in-cameroon), [కాంగో ప్రజాస్వామ్య గణతంత్రం](/blog/alex-in-dr-congo), [కాంగో గణతంత్రం](/blog/alex-in-republic-of-the-congo), [మాలి](/blog/alex-in-mali), [బుర్కినా ఫాసో](/blog/alex-in-burkina-faso) కూడా చేరాయి. Alex ఇప్పటికే [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) లలో పనిచేస్తుంది, తర్వాత ఫ్రెంచ్ మాట్లాడే ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [కామెరూన్](/blog/alex-in-cameroon), [కాంగో ప్రజాస్వామ్య గణతంత్రం](/blog/alex-in-dr-congo), [కాంగో గణతంత్రం](/blog/alex-in-republic-of-the-congo), [మాలి](/blog/alex-in-mali), [బుర్కినా ఫాసో](/blog/alex-in-burkina-faso) కూడా చేరాయి. Alex ఇప్పటికే [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
 
 ## సంక్షిప్తంగా
 

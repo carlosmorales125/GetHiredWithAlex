@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Prancis adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal). Sebelumnya Alex sudah membaca formulir berbahasa Prancis di [Swiss](/blog/alex-in-switzerland), [Belgia](/blog/alex-in-belgium), dan [Luksemburg](/blog/alex-in-luxembourg). Negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal). Sebelumnya Alex sudah membaca formulir berbahasa Prancis di [Swiss](/blog/alex-in-switzerland), [Belgia](/blog/alex-in-belgium), dan [Luksemburg](/blog/alex-in-luxembourg). Negara lainnya akan menyusul.
 
 ## Singkatnya
 

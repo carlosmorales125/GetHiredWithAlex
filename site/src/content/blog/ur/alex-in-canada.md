@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [فرانس](/blog/alex-in-france)، [موناکو](/blog/alex-in-monaco)، [ہیٹی](/blog/alex-in-haiti)، [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [سینیگال](/blog/alex-in-senegal) بھی شامل ہوئے ہیں۔ اس کے بعد فرانسیسی بولنے والے دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [فرانس](/blog/alex-in-france)، [موناکو](/blog/alex-in-monaco)، [ہیٹی](/blog/alex-in-haiti)، [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [سینیگال](/blog/alex-in-senegal) بھی شامل ہوئے ہیں۔ اس کے بعد دوسرے ممالک کی باری ہے۔
 
 ## مختصراً
 

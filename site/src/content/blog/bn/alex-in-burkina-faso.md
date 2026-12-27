@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 0e073225ac6c03b1
+  hash: 7f1ab89f4a503880
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [ক্যামেরুন](/blog/alex-in-cameroon), [গ্যাবন](/blog/alex-in-gabon), [গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র](/blog/alex-in-dr-congo), [কঙ্গো প্রজাতন্ত্র](/blog/alex-in-republic-of-the-congo) আর [মালি](/blog/alex-in-mali)-ও যোগ হয়েছে। Alex [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগালে](/blog/alex-in-senegal) আগে থেকেই কাজ করে, আর এরপর আসবে ফরাসিভাষী অন্য দেশগুলো।
+এই রিলিজে [ক্যামেরুন](/blog/alex-in-cameroon), [গ্যাবন](/blog/alex-in-gabon), [গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র](/blog/alex-in-dr-congo), [কঙ্গো প্রজাতন্ত্র](/blog/alex-in-republic-of-the-congo) আর [মালি](/blog/alex-in-mali)-ও যোগ হয়েছে। Alex [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগালে](/blog/alex-in-senegal) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
 
 ## সংক্ষেপে
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dr-congo
 translatedFrom:
   language: en
-  hash: 63fb300969cc67ad
+  hash: e7f9bdd6c3898110
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn dies Ihr Wohnland ist, mit dem L
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Kamerun](/blog/alex-in-cameroon), [Gabun](/blog/alex-in-gabon), die [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) hinzu. In der [Elfenbeinküste](/blog/alex-in-ivory-coast) und im [Senegal](/blog/alex-in-senegal) funktioniert Alex bereits, und als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Kamerun](/blog/alex-in-cameroon), [Gabun](/blog/alex-in-gabon), die [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) hinzu. In der [Elfenbeinküste](/blog/alex-in-ivory-coast) und im [Senegal](/blog/alex-in-senegal) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

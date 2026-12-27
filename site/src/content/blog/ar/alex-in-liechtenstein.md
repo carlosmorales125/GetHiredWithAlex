@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: be64b5592622f9e6
+  hash: 110de5f031fa50a1
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## ما التالي
 
-ليختنشتاين ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ومزيد من البلدان الناطقة بالفرنسية في الطريق.
+ليختنشتاين ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ثم تبعها مزيد من البلدان الناطقة بالفرنسية.
 
 ## باختصار
 

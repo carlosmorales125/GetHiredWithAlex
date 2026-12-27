@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 999c8b3e2289b175
+  hash: 9129a4cf9e296b54
 draft: false
 ---
 
@@ -60,7 +60,7 @@ O suporte para o Mali foi construído a partir de fontes públicas, como as leis
 
 ## O que vem a seguir
 
-Esta versão acrescenta também os [Camarões](/blog/alex-in-cameroon), o [Gabão](/blog/alex-in-gabon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo) e o [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e seguem-se outros países francófonos.
+Esta versão acrescenta também os [Camarões](/blog/alex-in-cameroon), o [Gabão](/blog/alex-in-gabon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo) e o [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e seguem-se outros países.
 
 ## Em resumo
 

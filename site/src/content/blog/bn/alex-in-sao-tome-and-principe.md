@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
-  hash: eb951250a48c3f0d
+  hash: a570fbfcf7e92de5
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-সাওটোমা ও প্রিন্সিপি একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [কেপ ভার্দে](/blog/alex-in-cape-verde), [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [তিমুর-লেস্তে](/blog/alex-in-timor-leste) আর [নিরক্ষীয় গিনি](/blog/alex-in-equatorial-guinea), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil) যোগ করলে, পর্তুগিজ যেসব দেশের সরকারি ভাষা, সেই নয়টি দেশের সবগুলোতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর স্প্যানিশভাষী দেশ যুক্ত হয়েছে, আর ফরাসিভাষী দেশগুলো আসছে।
+সাওটোমা ও প্রিন্সিপি একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [কেপ ভার্দে](/blog/alex-in-cape-verde), [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [তিমুর-লেস্তে](/blog/alex-in-timor-leste) আর [নিরক্ষীয় গিনি](/blog/alex-in-equatorial-guinea), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil) যোগ করলে, পর্তুগিজ যেসব দেশের সরকারি ভাষা, সেই নয়টি দেশের সবগুলোতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর স্প্যানিশভাষী আর ফরাসিভাষী দেশ যুক্ত হয়েছে।
 
 ## সংক্ষেপে
 

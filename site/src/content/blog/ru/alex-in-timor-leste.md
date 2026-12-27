@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
-  hash: 04498c796bf88ae3
+  hash: 8a2d3efc12482703
 draft: false
 ---
 
@@ -74,7 +74,7 @@ draft: false
 
 ## Что дальше
 
-Восточный Тимор не один. В той же версии, Alex 1.5.0, появляется поддержка [Португалии](/blog/alex-in-portugal), [Анголы](/blog/alex-in-angola), [Мозамбика](/blog/alex-in-mozambique), [Кабо-Верде](/blog/alex-in-cape-verde), [Гвинеи-Бисау](/blog/alex-in-guinea-bissau), [Сан-Томе и Принсипи](/blog/alex-in-sao-tome-and-principe) и [Экваториальной Гвинеи](/blog/alex-in-equatorial-guinea), и о каждой стране есть своя статья. Вместе с [Бразилией](/blog/alex-in-brazil) Alex теперь помогает с откликами на вакансии во всех девяти странах, где португальский — официальный язык. С тех пор добавились испаноязычные страны, а франкоязычные — на очереди.
+Восточный Тимор не один. В той же версии, Alex 1.5.0, появляется поддержка [Португалии](/blog/alex-in-portugal), [Анголы](/blog/alex-in-angola), [Мозамбика](/blog/alex-in-mozambique), [Кабо-Верде](/blog/alex-in-cape-verde), [Гвинеи-Бисау](/blog/alex-in-guinea-bissau), [Сан-Томе и Принсипи](/blog/alex-in-sao-tome-and-principe) и [Экваториальной Гвинеи](/blog/alex-in-equatorial-guinea), и о каждой стране есть своя статья. Вместе с [Бразилией](/blog/alex-in-brazil) Alex теперь помогает с откликами на вакансии во всех девяти странах, где португальский — официальный язык. С тех пор добавились испаноязычные и франкоязычные страны.
 
 ## Коротко
 

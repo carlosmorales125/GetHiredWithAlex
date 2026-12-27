@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 1892d8794596d633
+  hash: 9bb6ae508be60ab4
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Este suporte foi construído a partir de fontes públicas, como as leis acima. C
 
 ## O que vem a seguir
 
-Esta versão acrescenta também o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad), a [Guiné (Conacri)](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona no [Burquina Faso](/blog/alex-in-burkina-faso), na [Costa do Marfim](/blog/alex-in-ivory-coast), no [Mali](/blog/alex-in-mali) e no [Senegal](/blog/alex-in-senegal), e seguem-se outros países francófonos.
+Esta versão acrescenta também o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad), a [Guiné (Conacri)](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona no [Burquina Faso](/blog/alex-in-burkina-faso), na [Costa do Marfim](/blog/alex-in-ivory-coast), no [Mali](/blog/alex-in-mali) e no [Senegal](/blog/alex-in-senegal), e seguem-se outros países.
 
 ## Em resumo
 

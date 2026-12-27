@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Por eso Tus datos muestra una nota cuando Costa de Marfil es tu país de residen
 
 ## Lo que viene
 
-Esta versión también añade [Francia](/blog/alex-in-france), [Mónaco](/blog/alex-in-monaco), [Canadá](/blog/alex-in-canada), [Haití](/blog/alex-in-haiti) y [Senegal](/blog/alex-in-senegal), cada país con su propia entrada en el blog. Después vendrán otros países francófonos.
+Esta versión también añade [Francia](/blog/alex-in-france), [Mónaco](/blog/alex-in-monaco), [Canadá](/blog/alex-in-canada), [Haití](/blog/alex-in-haiti) y [Senegal](/blog/alex-in-senegal), cada país con su propia entrada en el blog. Después vendrán otros países.
 
 ## En resumen
 

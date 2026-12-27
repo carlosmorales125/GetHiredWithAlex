@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn die Zentralafrikanische Republik
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), der [Tschad](/blog/alex-in-chad) und [Guinea](/blog/alex-in-guinea) hinzu. In den Nachbarländern [Kamerun](/blog/alex-in-cameroon), [Demokratische Republik Kongo](/blog/alex-in-dr-congo) und [Republik Kongo](/blog/alex-in-republic-of-the-congo) funktioniert Alex bereits, und als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), der [Tschad](/blog/alex-in-chad) und [Guinea](/blog/alex-in-guinea) hinzu. In den Nachbarländern [Kamerun](/blog/alex-in-cameroon), [Demokratische Republik Kongo](/blog/alex-in-dr-congo) und [Republik Kongo](/blog/alex-in-republic-of-the-congo) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

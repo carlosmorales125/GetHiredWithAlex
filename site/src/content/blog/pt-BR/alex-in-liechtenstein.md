@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: be64b5592622f9e6
+  hash: 110de5f031fa50a1
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se você mora em Liechtenstein e algo parece errado, conte para a gente. Um e-ma
 
 ## O que vem por aí
 
-Liechtenstein não vem sozinho. Ele chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com seu próprio post, então Alex agora funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona na França, em Mônaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e mais países de língua francesa estão a caminho.
+Liechtenstein não vem sozinho. Ele chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com seu próprio post, então Alex agora funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona na França, em Mônaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e depois vieram mais países de língua francesa.
 
 ## Em resumo
 

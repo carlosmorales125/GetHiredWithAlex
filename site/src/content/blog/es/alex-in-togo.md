@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-togo
 translatedFrom:
   language: en
-  hash: 0538f4abd2e7f16d
+  hash: 1c82cdc4422412fd
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Togo es tu país de residencia, con un
 
 ## Lo que viene
 
-Esta versión también añade [Benín](/blog/alex-in-benin), [Níger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) y la [República Centroafricana](/blog/alex-in-central-african-republic). Alex ya funciona en [Burkina Faso](/blog/alex-in-burkina-faso), [Costa de Marfil](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) y [Senegal](/blog/alex-in-senegal), y después vendrán otros países francófonos.
+Esta versión también añade [Benín](/blog/alex-in-benin), [Níger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) y la [República Centroafricana](/blog/alex-in-central-african-republic). Alex ya funciona en [Burkina Faso](/blog/alex-in-burkina-faso), [Costa de Marfil](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) y [Senegal](/blog/alex-in-senegal), y después vendrán otros países.
 
 ## En resumen
 

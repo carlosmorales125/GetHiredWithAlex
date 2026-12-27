@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [मोनॅको](/blog/alex-in-monaco), [कॅनडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे. Alex [स्वित्झर्लंड](/blog/alex-in-switzerland), [बेल्जियम](/blog/alex-in-belgium) आणि [लक्झेंबर्ग](/blog/alex-in-luxembourg) मधील फ्रेंच फॉर्म आधीपासूनच वाचत होते. यानंतर इतर फ्रेंच भाषिक देशांची पाळी आहे.
+या रिलीझमध्ये [मोनॅको](/blog/alex-in-monaco), [कॅनडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे. Alex [स्वित्झर्लंड](/blog/alex-in-switzerland), [बेल्जियम](/blog/alex-in-belgium) आणि [लक्झेंबर्ग](/blog/alex-in-luxembourg) मधील फ्रेंच फॉर्म आधीपासूनच वाचत होते. यानंतर इतर देशांची पाळी आहे.
 
 ## थोडक्यात
 

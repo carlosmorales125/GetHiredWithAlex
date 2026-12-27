@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: e71e348230949b9a
+  hash: 14a71ee2cdf3c13e
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Por isso, Seus dados mostra um aviso quando Camarões é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Gabão](/blog/alex-in-gabon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo), o [Mali](/blog/alex-in-mali) e [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e outros países de língua francesa vêm em seguida.
+Esta versão também adiciona o [Gabão](/blog/alex-in-gabon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo), o [Mali](/blog/alex-in-mali) e [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e outros países vêm em seguida.
 
 ## Resumindo
 

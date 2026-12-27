@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand Monaco est votre pays
 
 ## La suite
 
-Cette version ajoute aussi la [France](/blog/alex-in-france), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti), la [Côte d’Ivoire](/blog/alex-in-ivory-coast) et le [Sénégal](/blog/alex-in-senegal). D’autres pays francophones viendront ensuite.
+Cette version ajoute aussi la [France](/blog/alex-in-france), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti), la [Côte d’Ivoire](/blog/alex-in-ivory-coast) et le [Sénégal](/blog/alex-in-senegal). D’autres pays viendront ensuite.
 
 ## En bref
 

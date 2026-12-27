@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belgium
 translatedFrom:
   language: en
-  hash: e4eabca477636eaf
+  hash: 4719fb8daba4d5e6
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se vive na Bélgica e algo lhe parecer errado, diga-nos. Um e-mail de uma linha 
 
 ## O que se segue
 
-A Bélgica não chega sozinha. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein) e o [Luxemburgo](/blog/alex-in-luxembourg), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e há mais países de língua francesa a caminho.
+A Bélgica não chega sozinha. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein) e o [Luxemburgo](/blog/alex-in-luxembourg), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e entretanto juntaram-se mais países de língua francesa.
 
 ## Em resumo
 

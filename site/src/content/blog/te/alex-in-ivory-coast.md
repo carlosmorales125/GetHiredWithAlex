@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఫ్రాన్స్](/blog/alex-in-france), [మొనాకో](/blog/alex-in-monaco), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [సెనెగల్](/blog/alex-in-senegal) కూడా చేరాయి, ప్రతి దేశానికీ సొంత పోస్ట్ ఉంది. తర్వాత ఫ్రెంచ్ మాట్లాడే ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [ఫ్రాన్స్](/blog/alex-in-france), [మొనాకో](/blog/alex-in-monaco), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [సెనెగల్](/blog/alex-in-senegal) కూడా చేరాయి, ప్రతి దేశానికీ సొంత పోస్ట్ ఉంది. తర్వాత ఇతర దేశాలు వస్తాయి.
 
 ## సంక్షిప్తంగా
 

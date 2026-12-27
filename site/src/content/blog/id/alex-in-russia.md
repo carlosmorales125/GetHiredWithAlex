@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-russia
 translatedFrom:
   language: en
-  hash: 6845994891f2686e
+  hash: 3e052bb275919055
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Jika Anda tinggal di Rusia dan ada yang tampak salah, beri tahu kami. Email satu
 
 ## Selanjutnya
 
-Rusia adalah negara kedua belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, dan Singapura. Belarus, Kazakstan, dan Kirgizstan hadir bersamaan. Dengan ketiganya, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Sejak Alex 2.3.0, Prancis, Monako, Kanada, Haiti, Pantai Gading, dan Senegal juga didukung, dan negara berbahasa Prancis lainnya akan menyusul.
+Rusia adalah negara kedua belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, dan Singapura. Belarus, Kazakstan, dan Kirgizstan hadir bersamaan. Dengan ketiganya, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Sejak Alex 2.3.0, Prancis, Monako, Kanada, Haiti, Pantai Gading, dan Senegal juga didukung, dan sejak itu lebih banyak negara berbahasa Prancis sudah menyusul.
 
 ## Singkatnya
 

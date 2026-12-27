@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [بینن](/blog/alex-in-benin)، [ٹوگو](/blog/alex-in-togo)، [نائجر](/blog/alex-in-niger)، [چاڈ](/blog/alex-in-chad) اور [گنی](/blog/alex-in-guinea) بھی شامل ہوئے ہیں۔ پڑوسی ممالک [کیمرون](/blog/alex-in-cameroon)، [جمہوری جمہوریہ کانگو (کنشاسا)](/blog/alex-in-dr-congo) اور [جمہوریہ کانگو (برازاویلے)](/blog/alex-in-republic-of-the-congo) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد فرانسیسی بولنے والے دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [بینن](/blog/alex-in-benin)، [ٹوگو](/blog/alex-in-togo)، [نائجر](/blog/alex-in-niger)، [چاڈ](/blog/alex-in-chad) اور [گنی](/blog/alex-in-guinea) بھی شامل ہوئے ہیں۔ پڑوسی ممالک [کیمرون](/blog/alex-in-cameroon)، [جمہوری جمہوریہ کانگو (کنشاسا)](/blog/alex-in-dr-congo) اور [جمہوریہ کانگو (برازاویلے)](/blog/alex-in-republic-of-the-congo) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد دوسرے ممالک کی باری ہے۔
 
 ## مختصراً
 

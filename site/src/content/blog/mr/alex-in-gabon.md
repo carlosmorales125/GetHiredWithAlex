@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: bc7d119bc3555b03
+  hash: e976fad3e71d585b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [कॅमेरून](/blog/alex-in-cameroon), [काँगो लोकशाही प्रजासत्ताक](/blog/alex-in-dr-congo), [काँगो प्रजासत्ताक](/blog/alex-in-republic-of-the-congo), [माली](/blog/alex-in-mali) आणि [बुर्किना फासो](/blog/alex-in-burkina-faso) या देशांचीही भर पडली आहे. [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर फ्रेंच भाषिक देशांची पाळी आहे.
+या रिलीझमध्ये [कॅमेरून](/blog/alex-in-cameroon), [काँगो लोकशाही प्रजासत्ताक](/blog/alex-in-dr-congo), [काँगो प्रजासत्ताक](/blog/alex-in-republic-of-the-congo), [माली](/blog/alex-in-mali) आणि [बुर्किना फासो](/blog/alex-in-burkina-faso) या देशांचीही भर पडली आहे. [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर देशांची पाळी आहे.
 
 ## थोडक्यात
 

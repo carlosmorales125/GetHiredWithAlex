@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ C’est pourquoi Vos informations affichent une note quand la Côte d’Ivoire e
 
 ## La suite
 
-Cette version ajoute aussi la [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti) et le [Sénégal](/blog/alex-in-senegal), chaque pays avec son propre article. D’autres pays francophones viendront ensuite.
+Cette version ajoute aussi la [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti) et le [Sénégal](/blog/alex-in-senegal), chaque pays avec son propre article. D’autres pays viendront ensuite.
 
 ## En bref
 

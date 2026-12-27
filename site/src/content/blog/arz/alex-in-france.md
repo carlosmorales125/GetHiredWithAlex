@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وكان Alex بيقرا من قبل كده الاستمارات الفرنساوي في [سويسرا](/blog/alex-in-switzerland) و[بلجيكا](/blog/alex-in-belgium) و[لوكسمبورج](/blog/alex-in-luxembourg). وبعد كده جاية بلاد تانية بتتكلم فرنساوي.
+الإصدار ده بيضيف كمان [موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal). وكان Alex بيقرا من قبل كده الاستمارات الفرنساوي في [سويسرا](/blog/alex-in-switzerland) و[بلجيكا](/blog/alex-in-belgium) و[لوكسمبورج](/blog/alex-in-luxembourg). وبعد كده جاية بلاد تانية.
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఫ్రాన్స్](/blog/alex-in-france), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) కూడా చేరాయి. తర్వాత ఫ్రెంచ్ మాట్లాడే ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [ఫ్రాన్స్](/blog/alex-in-france), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) కూడా చేరాయి. తర్వాత ఇతర దేశాలు వస్తాయి.
 
 ## సంక్షిప్తంగా
 

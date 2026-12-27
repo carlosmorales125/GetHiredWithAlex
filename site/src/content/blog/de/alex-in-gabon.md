@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: bc7d119bc3555b03
+  hash: e976fad3e71d585b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Gabun Ihr Wohnland ist, mit dem 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Kamerun](/blog/alex-in-cameroon), die [Demokratische Republik Kongo](/blog/alex-in-dr-congo), die [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) hinzu. In der [Elfenbeinküste](/blog/alex-in-ivory-coast) und im [Senegal](/blog/alex-in-senegal) funktioniert Alex bereits, und als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Kamerun](/blog/alex-in-cameroon), die [Demokratische Republik Kongo](/blog/alex-in-dr-congo), die [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) hinzu. In der [Elfenbeinküste](/blog/alex-in-ivory-coast) und im [Senegal](/blog/alex-in-senegal) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

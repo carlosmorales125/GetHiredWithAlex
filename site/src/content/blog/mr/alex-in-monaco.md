@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [फ्रान्स](/blog/alex-in-france), [कॅनडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे. यानंतर इतर फ्रेंच भाषिक देशांची पाळी आहे.
+या रिलीझमध्ये [फ्रान्स](/blog/alex-in-france), [कॅनडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे. यानंतर इतर देशांची पाळी आहे.
 
 ## थोडक्यात
 

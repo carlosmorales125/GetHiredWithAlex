@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 4a19a6c7da606b83
+  hash: 26ff01445b4225fc
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## ما التالي
 
-ألمانيا ليست وحدها. فهي تصل في الإصدار نفسه مع [النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ومزيد من البلدان الناطقة بالفرنسية في الطريق.
+ألمانيا ليست وحدها. فهي تصل في الإصدار نفسه مع [النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ثم تبعها مزيد من البلدان الناطقة بالفرنسية.
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-austria
 translatedFrom:
   language: en
-  hash: 59e80bbc1cbaccf9
+  hash: b389c938ea4b0043
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## ما التالي
 
-النمسا ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ومزيد من البلدان الناطقة بالفرنسية في الطريق.
+النمسا ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ثم تبعها مزيد من البلدان الناطقة بالفرنسية.
 
 ## باختصار
 

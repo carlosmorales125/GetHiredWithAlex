@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: be64b5592622f9e6
+  hash: 110de5f031fa50a1
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Liechtenstein và thấy điều gì không đúng, hãy 
 
 ## Tiếp theo
 
-Liechtenstein không phải nước duy nhất. Liechtenstein ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
+Liechtenstein không phải nước duy nhất. Liechtenstein ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và sau đó đã có thêm nhiều nước nói tiếng Pháp khác.
 
 ## Tóm lại
 

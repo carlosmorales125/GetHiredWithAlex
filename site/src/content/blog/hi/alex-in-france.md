@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं। Alex [स्विट्ज़रलैंड](/blog/alex-in-switzerland), [बेल्जियम](/blog/alex-in-belgium) और [लक्ज़मबर्ग](/blog/alex-in-luxembourg) में फ़्रेंच फ़ॉर्म पहले से पढ़ता था। इसके बाद फ़्रेंच बोलने वाले दूसरे देशों की बारी है।
+इस रिलीज़ में [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं। Alex [स्विट्ज़रलैंड](/blog/alex-in-switzerland), [बेल्जियम](/blog/alex-in-belgium) और [लक्ज़मबर्ग](/blog/alex-in-luxembourg) में फ़्रेंच फ़ॉर्म पहले से पढ़ता था। इसके बाद दूसरे देशों की बारी है।
 
 ## संक्षेप में
 

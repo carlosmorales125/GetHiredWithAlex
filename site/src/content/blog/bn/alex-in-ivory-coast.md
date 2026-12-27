@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [ফ্রান্স](/blog/alex-in-france), [মোনাকো](/blog/alex-in-monaco), [কানাডা](/blog/alex-in-canada), [হাইতি](/blog/alex-in-haiti) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে, প্রতিটির নিজস্ব পোস্ট আছে। এরপর আসবে ফরাসিভাষী অন্য দেশগুলো।
+এই রিলিজে [ফ্রান্স](/blog/alex-in-france), [মোনাকো](/blog/alex-in-monaco), [কানাডা](/blog/alex-in-canada), [হাইতি](/blog/alex-in-haiti) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে, প্রতিটির নিজস্ব পোস্ট আছে। এরপর আসবে অন্য দেশগুলো।
 
 ## সংক্ষেপে
 

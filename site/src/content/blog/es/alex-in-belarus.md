@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 6a0bbc4f5a66aaab
+  hash: c68ea0374403a233
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Por eso Tus datos muestra una nota cuando Bielorrusia es tu país de residencia:
 
 ## Qué viene después
 
-Bielorrusia es el decimotercer país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur y Rusia. Kazajistán y Kirguistán llegan al mismo tiempo. Con ellos, los países que planeamos para formularios en ruso están listos. Alex ahora también funciona para solicitudes de empleo en [Alemania](/blog/alex-in-germany), Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Desde Alex 2.3.0 también funciona en Francia, Mónaco, Canadá, Haití, Costa de Marfil y Senegal, y hay más países francófonos en camino.
+Bielorrusia es el decimotercer país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur y Rusia. Kazajistán y Kirguistán llegan al mismo tiempo. Con ellos, los países que planeamos para formularios en ruso están listos. Alex ahora también funciona para solicitudes de empleo en [Alemania](/blog/alex-in-germany), Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Desde Alex 2.3.0 también funciona en Francia, Mónaco, Canadá, Haití, Costa de Marfil y Senegal, y después se han sumado más países francófonos.
 
 ## En resumen
 

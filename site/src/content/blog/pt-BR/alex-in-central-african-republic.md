@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando a República Centro-Africana é seu 
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Benin](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [Guiné](/blog/alex-in-guinea). Alex já funciona nos países vizinhos: [Camarões](/blog/alex-in-cameroon), [República Democrática do Congo](/blog/alex-in-dr-congo) e [República do Congo](/blog/alex-in-republic-of-the-congo), e outros países de língua francesa vêm em seguida.
+Esta versão também adiciona o [Benin](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [Guiné](/blog/alex-in-guinea). Alex já funciona nos países vizinhos: [Camarões](/blog/alex-in-cameroon), [República Democrática do Congo](/blog/alex-in-dr-congo) e [República do Congo](/blog/alex-in-republic-of-the-congo), e outros países vêm em seguida.
 
 ## Resumindo
 

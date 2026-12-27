@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: c3387650b85c7187
+  hash: 0ec43d321958211c
 draft: false
 ---
 
@@ -60,7 +60,7 @@ O suporte para o Haiti foi construído a partir de fontes públicas. Cada uma es
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Seguem-se outros países francófonos.
+Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Seguem-se outros países.
 
 ## Em resumo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
-  hash: d2551fbb97bfd1dd
+  hash: b80df01480ca9903
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando Cabo Verde é seu país de residênc
 
 ## O que vem por aí
 
-Cabo Verde não chega sozinho. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Contando o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países onde o português é língua oficial. Desde então vieram países de língua espanhola, e os de língua francesa estão a caminho.
+Cabo Verde não chega sozinho. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Contando o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países onde o português é língua oficial. Desde então vieram países de língua espanhola e de língua francesa.
 
 ## Resumindo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: e71e348230949b9a
+  hash: 14a71ee2cdf3c13e
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kamerun Ihr Wohnland ist, mit de
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Gabun](/blog/alex-in-gabon), die [Demokratische Republik Kongo](/blog/alex-in-dr-congo), die [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) hinzu. In der [Elfenbeinküste](/blog/alex-in-ivory-coast) und im [Senegal](/blog/alex-in-senegal) funktioniert Alex bereits, und als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Gabun](/blog/alex-in-gabon), die [Demokratische Republik Kongo](/blog/alex-in-dr-congo), die [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) hinzu. In der [Elfenbeinküste](/blog/alex-in-ivory-coast) und im [Senegal](/blog/alex-in-senegal) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

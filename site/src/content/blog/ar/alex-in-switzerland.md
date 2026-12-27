@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 9d4b400263d934be
+  hash: dbf9d57d4e7b4875
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## ما التالي
 
-سويسرا ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[النمسا](/blog/alex-in-austria) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ومزيد من البلدان الناطقة بالفرنسية في الطريق.
+سويسرا ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[النمسا](/blog/alex-in-austria) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورغ](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ثم تبعها مزيد من البلدان الناطقة بالفرنسية.
 
 ## باختصار
 

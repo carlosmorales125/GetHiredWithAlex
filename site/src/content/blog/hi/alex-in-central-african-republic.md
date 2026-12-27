@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [चाड](/blog/alex-in-chad) और [गिनी](/blog/alex-in-guinea) भी जुड़े हैं। Alex पड़ोसी देशों [कैमरून](/blog/alex-in-cameroon), [कांगो लोकतांत्रिक गणराज्य](/blog/alex-in-dr-congo) और [कांगो गणराज्य](/blog/alex-in-republic-of-the-congo) में पहले से काम करता है, और इसके बाद फ़्रेंच बोलने वाले दूसरे देशों की बारी है।
+इस रिलीज़ में [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [चाड](/blog/alex-in-chad) और [गिनी](/blog/alex-in-guinea) भी जुड़े हैं। Alex पड़ोसी देशों [कैमरून](/blog/alex-in-cameroon), [कांगो लोकतांत्रिक गणराज्य](/blog/alex-in-dr-congo) और [कांगो गणराज्य](/blog/alex-in-republic-of-the-congo) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
 
 ## संक्षेप में
 

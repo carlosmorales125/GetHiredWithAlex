@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
-  hash: 3239238022cf5293
+  hash: 314e524d31dd2eeb
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Si vous vivez au Luxembourg et que quelque chose vous semble faux, dites-le-nous
 
 ## La suite
 
-Le Luxembourg n’est pas seul. Il arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones suivront.
+Le Luxembourg n’est pas seul. Il arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones ont suivi.
 
 ## En bref
 

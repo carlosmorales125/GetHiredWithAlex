@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-republic-of-the-congo
 translatedFrom:
   language: en
-  hash: 44f5406b07a47ff6
+  hash: a7c9f6a3b974e3ad
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Камерун](/blog/alex-in-cameroon), [Габон](/blog/alex-in-gabon), [Демократическая Республика Конго](/blog/alex-in-dr-congo), [Мали](/blog/alex-in-mali) и [Буркина-Фасо](/blog/alex-in-burkina-faso). В [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) и [Сенегале](/blog/alex-in-senegal) Alex уже работает, а следующими будут другие франкоязычные страны.
+В этой же версии появились [Камерун](/blog/alex-in-cameroon), [Габон](/blog/alex-in-gabon), [Демократическая Республика Конго](/blog/alex-in-dr-congo), [Мали](/blog/alex-in-mali) и [Буркина-Фасо](/blog/alex-in-burkina-faso). В [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) и [Сенегале](/blog/alex-in-senegal) Alex уже работает, а следующими будут другие страны.
 
 ## Коротко
 

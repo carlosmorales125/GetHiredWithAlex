@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Monaco là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Pháp](/blog/alex-in-france), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal). Tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Pháp](/blog/alex-in-france), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal). Tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

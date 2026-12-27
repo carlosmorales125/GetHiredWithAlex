@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: da8d9e0f5fefedb7
+  hash: 1e2212c0144400fe
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Нигер](/blog/alex-in-niger), [Чад](/blog/alex-in-chad) и [Центрально-Африканская Республика](/blog/alex-in-central-african-republic). В соседних с Гвинеей странах — [Гвинее-Бисау](/blog/alex-in-guinea-bissau), [Сенегале](/blog/alex-in-senegal), [Мали](/blog/alex-in-mali) и [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) — Alex уже работает, а следующими будут другие франкоязычные страны.
+В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Нигер](/blog/alex-in-niger), [Чад](/blog/alex-in-chad) и [Центрально-Африканская Республика](/blog/alex-in-central-african-republic). В соседних с Гвинеей странах — [Гвинее-Бисау](/blog/alex-in-guinea-bissau), [Сенегале](/blog/alex-in-senegal), [Мали](/blog/alex-in-mali) и [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) — Alex уже работает, а следующими будут другие страны.
 
 ## Коротко
 

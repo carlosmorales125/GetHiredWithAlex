@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-austria
 translatedFrom:
   language: en
-  hash: 59e80bbc1cbaccf9
+  hash: b389c938ea4b0043
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex كان بيعرف من قبل يكتب السي ڤي وجواب التقد�
 
 ## الخطوة الجاية
 
-النمسا مش لوحدها. جاية في نفس الإصدار مع [ألمانيا](/blog/alex-in-germany) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورج](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، وكل واحدة ليها البوست بتاعها، وبكده Alex دلوقتي شغال مع طلبات الشغل في الست بلاد كلهم. ومن أول إصدار Alex 2.3.0 اتضافت كمان فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ولسه فيه بلاد تانية بتتكلم فرنساوي جاية في الطريق.
+النمسا مش لوحدها. جاية في نفس الإصدار مع [ألمانيا](/blog/alex-in-germany) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورج](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، وكل واحدة ليها البوست بتاعها، وبكده Alex دلوقتي شغال مع طلبات الشغل في الست بلاد كلهم. ومن أول إصدار Alex 2.3.0 اتضافت كمان فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، وبعدها اتضافت بلاد تانية بتتكلم فرنساوي.
 
 ## باختصار
 

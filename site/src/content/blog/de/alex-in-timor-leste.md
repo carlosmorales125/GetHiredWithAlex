@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
-  hash: 04498c796bf88ae3
+  hash: 8a2d3efc12482703
 draft: false
 ---
 
@@ -74,7 +74,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Timor-Leste Ihr Wohnland ist: �
 
 ## Wie es weitergeht
 
-Timor-Leste kommt nicht allein. Alex 1.5.0 bringt außerdem [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige Länder dazugekommen, und französischsprachige sind in Arbeit.
+Timor-Leste kommt nicht allein. Alex 1.5.0 bringt außerdem [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige und französischsprachige Länder dazugekommen.
 
 ## Kurz gesagt
 

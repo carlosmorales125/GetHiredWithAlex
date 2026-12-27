@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [फ्रान्स](/blog/alex-in-france), [मोनॅको](/blog/alex-in-monaco), [कॅनडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे, आणि प्रत्येकाची स्वतंत्र पोस्ट आहे. यानंतर इतर फ्रेंच भाषिक देशांची पाळी आहे.
+या रिलीझमध्ये [फ्रान्स](/blog/alex-in-france), [मोनॅको](/blog/alex-in-monaco), [कॅनडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे, आणि प्रत्येकाची स्वतंत्र पोस्ट आहे. यानंतर इतर देशांची पाळी आहे.
 
 ## थोडक्यात
 

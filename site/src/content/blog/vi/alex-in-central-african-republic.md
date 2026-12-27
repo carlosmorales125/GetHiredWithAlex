@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Cộng hòa Trung Phi là quốc gia bạn sống, Thông tin c�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) và [Guinea](/blog/alex-in-guinea). Alex đã hỗ trợ các nước láng giềng là [Cameroon](/blog/alex-in-cameroon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo) và [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), và tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) và [Guinea](/blog/alex-in-guinea). Alex đã hỗ trợ các nước láng giềng là [Cameroon](/blog/alex-in-cameroon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo) và [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), và tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

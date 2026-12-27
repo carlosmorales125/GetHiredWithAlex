@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
-  hash: 17f5275e87581ff9
+  hash: cf27d319b81fc212
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-赤道几内亚并不是唯一的国家。Alex 1.5.0 在同一版本中还带来了[葡萄牙](/blog/alex-in-portugal)、[安哥拉](/blog/alex-in-angola)、[莫桑比克](/blog/alex-in-mozambique)、[佛得角](/blog/alex-in-cape-verde)、[几内亚比绍](/blog/alex-in-guinea-bissau)、[圣多美和普林西比](/blog/alex-in-sao-tome-and-principe)和[东帝汶](/blog/alex-in-timor-leste)，每个国家都有自己的文章。连同[巴西](/blog/alex-in-brazil)，以葡萄牙语为官方语言的九个国家，Alex 现在全部支持。此后已加入西班牙语国家，法语国家也在准备中。
+赤道几内亚并不是唯一的国家。Alex 1.5.0 在同一版本中还带来了[葡萄牙](/blog/alex-in-portugal)、[安哥拉](/blog/alex-in-angola)、[莫桑比克](/blog/alex-in-mozambique)、[佛得角](/blog/alex-in-cape-verde)、[几内亚比绍](/blog/alex-in-guinea-bissau)、[圣多美和普林西比](/blog/alex-in-sao-tome-and-principe)和[东帝汶](/blog/alex-in-timor-leste)，每个国家都有自己的文章。连同[巴西](/blog/alex-in-brazil)，以葡萄牙语为官方语言的九个国家，Alex 现在全部支持。此后，西班牙语国家和法语国家都已加入。
 
 ## 简而言之
 

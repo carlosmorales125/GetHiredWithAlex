@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 038feefea2574848
+  hash: 2d0df40b56b25ad9
 draft: false
 ---
 
@@ -73,7 +73,7 @@ Karena itu Data Anda menampilkan catatan saat Kirgizstan menjadi negara tempat t
 
 ## Selanjutnya
 
-Kirgizstan adalah negara kelima belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, Rusia, Belarus, dan Kazakhstan. Dengan itu, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Sejak Alex 2.3.0, Prancis, Monako, Kanada, Haiti, Pantai Gading, dan Senegal juga didukung, dan negara berbahasa Prancis lainnya akan menyusul.
+Kirgizstan adalah negara kelima belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, Rusia, Belarus, dan Kazakhstan. Dengan itu, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Sejak Alex 2.3.0, Prancis, Monako, Kanada, Haiti, Pantai Gading, dan Senegal juga didukung, dan sejak itu lebih banyak negara berbahasa Prancis sudah menyusul.
 
 ## Ringkasnya
 

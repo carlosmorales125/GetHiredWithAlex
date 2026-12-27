@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: baeac47bf7304333
+  hash: 1e89d750137b8c29
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-ポルトガルだけではありません。同じリリースの Alex 1.5.0 で、[アンゴラ](/blog/alex-in-angola)、[モザンビーク](/blog/alex-in-mozambique)、[カーボベルデ](/blog/alex-in-cape-verde)、[ギニアビサウ](/blog/alex-in-guinea-bissau)、[サントメ・プリンシペ](/blog/alex-in-sao-tome-and-principe)、[東ティモール](/blog/alex-in-timor-leste)、[赤道ギニア](/blog/alex-in-equatorial-guinea)にも対応し、それぞれの国について記事を用意しています。[ブラジル](/blog/alex-in-brazil)と合わせて、ポルトガル語が公用語である 9 か国すべての求人応募で Alex が使えるようになりました。その後スペイン語圏の国々が加わり、フランス語圏の国々も準備中です。
+ポルトガルだけではありません。同じリリースの Alex 1.5.0 で、[アンゴラ](/blog/alex-in-angola)、[モザンビーク](/blog/alex-in-mozambique)、[カーボベルデ](/blog/alex-in-cape-verde)、[ギニアビサウ](/blog/alex-in-guinea-bissau)、[サントメ・プリンシペ](/blog/alex-in-sao-tome-and-principe)、[東ティモール](/blog/alex-in-timor-leste)、[赤道ギニア](/blog/alex-in-equatorial-guinea)にも対応し、それぞれの国について記事を用意しています。[ブラジル](/blog/alex-in-brazil)と合わせて、ポルトガル語が公用語である 9 か国すべての求人応募で Alex が使えるようになりました。その後、スペイン語圏の国々とフランス語圏の国々が加わりました。
 
 ## まとめ
 

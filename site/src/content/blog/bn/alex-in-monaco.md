@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [ফ্রান্স](/blog/alex-in-france), [কানাডা](/blog/alex-in-canada), [হাইতি](/blog/alex-in-haiti), [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে। এরপর আসবে ফরাসিভাষী অন্য দেশগুলো।
+এই রিলিজে [ফ্রান্স](/blog/alex-in-france), [কানাডা](/blog/alex-in-canada), [হাইতি](/blog/alex-in-haiti), [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে। এরপর আসবে অন্য দেশগুলো।
 
 ## সংক্ষেপে
 

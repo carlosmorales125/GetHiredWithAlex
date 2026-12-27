@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
-  hash: 9a2fcc134ffcf847
+  hash: 4704f53377c2a6cd
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando a Guiné-Bissau é seu país de resi
 
 ## O que vem por aí
 
-A Guiné-Bissau não chega sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Somando o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países que têm o português como língua oficial. Desde então vieram países de língua espanhola, e os de língua francesa estão a caminho.
+A Guiné-Bissau não chega sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Somando o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países que têm o português como língua oficial. Desde então vieram países de língua espanhola e de língua francesa.
 
 ## Resumindo
 

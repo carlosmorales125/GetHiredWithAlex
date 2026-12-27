@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 1892d8794596d633
+  hash: 9bb6ae508be60ab4
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando o Benin é seu país de residência,
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad), a [Guiné](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona em [Burquina Faso](/blog/alex-in-burkina-faso), na [Costa do Marfim](/blog/alex-in-ivory-coast), no [Mali](/blog/alex-in-mali) e no [Senegal](/blog/alex-in-senegal), e outros países de língua francesa vêm em seguida.
+Esta versão também adiciona o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad), a [Guiné](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona em [Burquina Faso](/blog/alex-in-burkina-faso), na [Costa do Marfim](/blog/alex-in-ivory-coast), no [Mali](/blog/alex-in-mali) e no [Senegal](/blog/alex-in-senegal), e outros países vêm em seguida.
 
 ## Resumindo
 

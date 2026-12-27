@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-austria
 translatedFrom:
   language: en
-  hash: 59e80bbc1cbaccf9
+  hash: b389c938ea4b0043
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se vive na Áustria e algo lhe parecer errado, diga-nos. Um e-mail de uma linha 
 
 ## O que se segue
 
-A Áustria não chega sozinha. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e há mais países de língua francesa a caminho.
+A Áustria não chega sozinha. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e entretanto juntaram-se mais países de língua francesa.
 
 ## Em resumo
 

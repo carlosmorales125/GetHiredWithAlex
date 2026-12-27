@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: 6749664b11d26a1b
+  hash: e6f01821f5bb5b99
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kasachstan Ihr Wohnland ist: „
 
 ## Wie es weitergeht
 
-Kasachstan ist das vierzehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur, Russland und Belarus. Kirgisistan kommt zur selben Zeit. Damit sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Alex funktioniert jetzt auch für Bewerbungen in [Deutschland](/blog/alex-in-germany), Österreich, der Schweiz, Liechtenstein, Luxemburg und Belgien. Seit Alex 2.3.0 sind auch Frankreich, Monaco, Kanada, Haiti, die Elfenbeinküste und der Senegal dabei, und weitere französischsprachige Länder sind auf dem Weg.
+Kasachstan ist das vierzehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur, Russland und Belarus. Kirgisistan kommt zur selben Zeit. Damit sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Alex funktioniert jetzt auch für Bewerbungen in [Deutschland](/blog/alex-in-germany), Österreich, der Schweiz, Liechtenstein, Luxemburg und Belgien. Seit Alex 2.3.0 sind auch Frankreich, Monaco, Kanada, Haiti, die Elfenbeinküste und der Senegal dabei, und weitere französischsprachige Länder sind gefolgt.
 
 ## Kurz gesagt
 

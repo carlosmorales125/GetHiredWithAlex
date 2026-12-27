@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[法国](/blog/alex-in-france)、[摩纳哥](/blog/alex-in-monaco)、[海地](/blog/alex-in-haiti)、[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)的支持。接下来是其他法语国家。
+这次更新还新增了对[法国](/blog/alex-in-france)、[摩纳哥](/blog/alex-in-monaco)、[海地](/blog/alex-in-haiti)、[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)的支持。接下来是其他国家。
 
 ## 简而言之
 

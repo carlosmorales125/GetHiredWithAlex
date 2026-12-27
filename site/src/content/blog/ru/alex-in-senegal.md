@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 660ea2b30ba84dce
+  hash: 0a6ebdc718afb751
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Франция](/blog/alex-in-france), [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Гаити](/blog/alex-in-haiti) и [Кот-д’Ивуар](/blog/alex-in-ivory-coast), и о каждой стране есть отдельная статья. Следующими будут другие франкоязычные страны.
+В этой же версии появились [Франция](/blog/alex-in-france), [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Гаити](/blog/alex-in-haiti) и [Кот-д’Ивуар](/blog/alex-in-ivory-coast), и о каждой стране есть отдельная статья. Следующими будут другие страны.
 
 ## Коротко
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por eso Tus datos muestra una nota cuando Mónaco es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Francia](/blog/alex-in-france), [Canadá](/blog/alex-in-canada), [Haití](/blog/alex-in-haiti), [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal). Después vendrán otros países francófonos.
+Esta versión también añade [Francia](/blog/alex-in-france), [Canadá](/blog/alex-in-canada), [Haití](/blog/alex-in-haiti), [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal). Después vendrán otros países.
 
 ## En resumen
 

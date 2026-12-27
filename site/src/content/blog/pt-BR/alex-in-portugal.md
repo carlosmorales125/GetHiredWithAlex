@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: baeac47bf7304333
+  hash: 1e89d750137b8c29
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se você mora em Portugal e algo parece errado, conte para a gente. Um e-mail de
 
 ## O que vem por aí
 
-Portugal não chega sozinho. Alex 1.5.0 traz, na mesma versão, [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países onde o português é língua oficial. Desde então vieram países de língua espanhola, e os de língua francesa estão a caminho.
+Portugal não chega sozinho. Alex 1.5.0 traz, na mesma versão, [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países onde o português é língua oficial. Desde então vieram países de língua espanhola e de língua francesa.
 
 ## Resumindo
 

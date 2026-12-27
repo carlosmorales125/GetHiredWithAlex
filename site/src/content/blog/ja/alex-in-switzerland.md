@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 9d4b400263d934be
+  hash: dbf9d57d4e7b4875
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex が保存する情報は、お使いのシステムが対応していれば
 
 ## 今後の予定
 
-同じリリースで、[ドイツ](/blog/alex-in-germany)、[オーストリア](/blog/alex-in-austria)、[リヒテンシュタイン](/blog/alex-in-liechtenstein)、[ルクセンブルク](/blog/alex-in-luxembourg)、[ベルギー](/blog/alex-in-belgium)にも対応しました。各国に専用の記事があり、Alex は6か国すべての応募に対応しています。Alex 2.3.0 からは、フランス、モナコ、カナダ、ハイチ、コートジボワール、セネガルにも対応しており、ほかのフランス語圏の国々への対応も準備中です。
+同じリリースで、[ドイツ](/blog/alex-in-germany)、[オーストリア](/blog/alex-in-austria)、[リヒテンシュタイン](/blog/alex-in-liechtenstein)、[ルクセンブルク](/blog/alex-in-luxembourg)、[ベルギー](/blog/alex-in-belgium)にも対応しました。各国に専用の記事があり、Alex は6か国すべての応募に対応しています。Alex 2.3.0 からは、フランス、モナコ、カナダ、ハイチ、コートジボワール、セネガルにも対応しており、その後、さらに多くのフランス語圏の国々が加わりました。
 
 ## まとめ
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ C’est pourquoi Vos informations affichent une note quand le Canada est votre p
 
 ## La suite
 
-Cette version ajoute aussi la [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haïti](/blog/alex-in-haiti), la [Côte d’Ivoire](/blog/alex-in-ivory-coast) et le [Sénégal](/blog/alex-in-senegal). D’autres pays francophones viendront ensuite.
+Cette version ajoute aussi la [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haïti](/blog/alex-in-haiti), la [Côte d’Ivoire](/blog/alex-in-ivory-coast) et le [Sénégal](/blog/alex-in-senegal). D’autres pays viendront ensuite.
 
 ## En bref
 

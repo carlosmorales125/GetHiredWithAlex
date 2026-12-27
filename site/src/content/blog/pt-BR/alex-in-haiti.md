@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: c3387650b85c7187
+  hash: 0ec43d321958211c
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando o Haiti é seu país de residência,
 
 ## O que vem por aí
 
-Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Outros países de língua francesa vêm em seguida.
+Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Outros países vêm em seguida.
 
 ## Resumindo
 

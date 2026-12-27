@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: be64b5592622f9e6
+  hash: 110de5f031fa50a1
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se vive no Listenstaine e algo lhe parecer errado, diga-nos. Um e-mail de uma li
 
 ## O que se segue
 
-O Listenstaine não chega sozinho. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e há mais países de língua francesa a caminho.
+O Listenstaine não chega sozinho. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e entretanto juntaram-se mais países de língua francesa.
 
 ## Em resumo
 

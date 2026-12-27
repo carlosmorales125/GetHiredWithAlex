@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: bc7d119bc3555b03
+  hash: e976fad3e71d585b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Gabon là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

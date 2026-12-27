@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: bc7d119bc3555b03
+  hash: e976fad3e71d585b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Gabon adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara lainnya akan menyusul.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-china
 translatedFrom:
   language: en
-  hash: a16062cccc49b76e
+  hash: 8661ac6eb29a34b2
 draft: false
 ---
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: e71e348230949b9a
+  hash: 14a71ee2cdf3c13e
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Karena itulah Data Anda menampilkan catatan jika Kamerun adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara lainnya akan menyusul.
 
 ## Singkatnya
 

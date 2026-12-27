@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-russia
 translatedFrom:
   language: en
-  hash: 6845994891f2686e
+  hash: 3e052bb275919055
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Se você mora na Rússia e algo parece errado, conte para nós. Um e-mail de uma
 
 ## O que vem a seguir
 
-A Rússia é o décimo segundo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China e Singapura. Belarus, Cazaquistão e Quirguistão chegam ao mesmo tempo. Com eles, os países que planejamos para formulários em russo ficam prontos. O Alex agora também funciona para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, em Liechtenstein, em Luxemburgo e na Bélgica. Desde o Alex 2.3.0, também funciona na França, em Mônaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e mais países de língua francesa estão a caminho.
+A Rússia é o décimo segundo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China e Singapura. Belarus, Cazaquistão e Quirguistão chegam ao mesmo tempo. Com eles, os países que planejamos para formulários em russo ficam prontos. O Alex agora também funciona para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, em Liechtenstein, em Luxemburgo e na Bélgica. Desde o Alex 2.3.0, também funciona na França, em Mônaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e depois vieram mais países de língua francesa.
 
 ## Em resumo
 

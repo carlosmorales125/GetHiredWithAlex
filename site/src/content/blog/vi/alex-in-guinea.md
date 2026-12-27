@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: da8d9e0f5fefedb7
+  hash: 1e2212c0144400fe
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Guinea là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ các nước láng giềng của Guinea là [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) và [Bờ Biển Ngà](/blog/alex-in-ivory-coast), và tiếp theo sẽ là những nước nói tiếng Pháp khác.
+Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ các nước láng giềng của Guinea là [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) và [Bờ Biển Ngà](/blog/alex-in-ivory-coast), và tiếp theo sẽ là những nước khác.
 
 ## Tóm lại
 

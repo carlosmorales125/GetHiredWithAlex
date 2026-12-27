@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
-  hash: eb951250a48c3f0d
+  hash: a570fbfcf7e92de5
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi São Tomé và Príncipe là quốc gia bạn sống, Thông tin 
 
 ## Tiếp theo
 
-São Tomé và Príncipe không phải là nước duy nhất. Alex 1.5.0 mang đến cùng lúc [Bồ Đào Nha](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Cùng với [Brazil](/blog/alex-in-brazil), giờ đây Alex hỗ trợ hồ sơ xin việc ở cả chín quốc gia có tiếng Bồ Đào Nha là ngôn ngữ chính thức. Sau đó đã có thêm các nước nói tiếng Tây Ban Nha, còn các nước nói tiếng Pháp đang được chuẩn bị.
+São Tomé và Príncipe không phải là nước duy nhất. Alex 1.5.0 mang đến cùng lúc [Bồ Đào Nha](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Cùng với [Brazil](/blog/alex-in-brazil), giờ đây Alex hỗ trợ hồ sơ xin việc ở cả chín quốc gia có tiếng Bồ Đào Nha là ngôn ngữ chính thức. Sau đó đã có thêm các nước nói tiếng Tây Ban Nha và các nước nói tiếng Pháp.
 
 ## Tóm lại
 

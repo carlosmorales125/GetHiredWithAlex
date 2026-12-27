@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
-  hash: 17f5275e87581ff9
+  hash: cf27d319b81fc212
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Karena itulah Data Anda menampilkan catatan jika Guinea Ekuatorial adalah negara
 
 ## Selanjutnya
 
-Guinea Ekuatorial tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), dan [Timor Leste](/blog/alex-in-timor-leste) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol sudah menyusul, dan negara-negara berbahasa Prancis sedang disiapkan.
+Guinea Ekuatorial tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), dan [Timor Leste](/blog/alex-in-timor-leste) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol dan negara-negara berbahasa Prancis sudah menyusul.
 
 ## Singkatnya
 

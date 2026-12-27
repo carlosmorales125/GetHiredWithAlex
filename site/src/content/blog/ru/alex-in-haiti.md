@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: c3387650b85c7187
+  hash: 0ec43d321958211c
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex читает анкеты на французском и английско
 
 ## Что дальше
 
-В этой же версии появились [Франция](/blog/alex-in-france), [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Кот-д’Ивуар](/blog/alex-in-ivory-coast) и [Сенегал](/blog/alex-in-senegal). Следующими будут другие франкоязычные страны.
+В этой же версии появились [Франция](/blog/alex-in-france), [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Кот-д’Ивуар](/blog/alex-in-ivory-coast) и [Сенегал](/blog/alex-in-senegal). Следующими будут другие страны.
 
 ## Коротко
 

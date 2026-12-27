@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belgium
 translatedFrom:
   language: en
-  hash: e4eabca477636eaf
+  hash: 4719fb8daba4d5e6
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Si vous vivez en Belgique et que quelque chose vous semble faux, dites-le-nous. 
 
 ## La suite
 
-La Belgique n’est pas seule. Elle arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein) et [le Luxembourg](/blog/alex-in-luxembourg), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones suivront.
+La Belgique n’est pas seule. Elle arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein) et [le Luxembourg](/blog/alex-in-luxembourg), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones ont suivi.
 
 ## En bref
 

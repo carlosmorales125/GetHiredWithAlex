@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mozambique
 translatedFrom:
   language: en
-  hash: 78873377796cd534
+  hash: 391b33ef1158dd7e
 draft: false
 ---
 
@@ -81,7 +81,7 @@ Si vous vivez au Mozambique et que quelque chose vous semble faux, écrivez-nous
 
 ## La suite
 
-Le Mozambique n’est pas le seul. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones s’y sont ajoutés depuis, et les pays francophones sont en préparation.
+Le Mozambique n’est pas le seul. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones et francophones s’y sont ajoutés depuis.
 
 ## En bref
 

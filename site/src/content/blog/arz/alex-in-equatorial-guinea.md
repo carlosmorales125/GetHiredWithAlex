@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
-  hash: 17f5275e87581ff9
+  hash: cf27d319b81fc212
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex مش بيجاوب على دول بدالك، سواء الاستمارة ب
 
 ## الخطوة الجاية
 
-غينيا الاستوائية مش لوحدها. الإصدار 1.5.0 من Alex جايب معاها [البرتغال](/blog/alex-in-portugal) و[أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste)، وكل واحدة ليها البوست بتاعها. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. ومن ساعتها انضافت بلاد بتتكلم إسباني، والبلاد اللي بتتكلم فرنساوي في الطريق.
+غينيا الاستوائية مش لوحدها. الإصدار 1.5.0 من Alex جايب معاها [البرتغال](/blog/alex-in-portugal) و[أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste)، وكل واحدة ليها البوست بتاعها. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. ومن ساعتها انضافت بلاد بتتكلم إسباني وبلاد بتتكلم فرنساوي.
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: 6749664b11d26a1b
+  hash: e6f01821f5bb5b99
 draft: false
 ---
 
@@ -72,7 +72,7 @@ C’est pourquoi Vos informations affiche une remarque quand le Kazakhstan est v
 
 ## Et ensuite
 
-Le Kazakhstan est le quatorzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine, Singapour, la Russie et la Biélorussie. Le Kirghizstan arrive en même temps. Avec lui, les pays que nous avions prévus pour les formulaires en russe sont prêts. Alex fonctionne désormais aussi pour les candidatures en [Allemagne](/blog/alex-in-germany), en Autriche, en Suisse, au Liechtenstein, au Luxembourg et en Belgique. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones suivront.
+Le Kazakhstan est le quatorzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine, Singapour, la Russie et la Biélorussie. Le Kirghizstan arrive en même temps. Avec lui, les pays que nous avions prévus pour les formulaires en russe sont prêts. Alex fonctionne désormais aussi pour les candidatures en [Allemagne](/blog/alex-in-germany), en Autriche, en Suisse, au Liechtenstein, au Luxembourg et en Belgique. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones ont suivi.
 
 ## En bref
 

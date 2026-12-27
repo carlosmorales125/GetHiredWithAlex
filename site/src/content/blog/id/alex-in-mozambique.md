@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mozambique
 translatedFrom:
   language: en
-  hash: 78873377796cd534
+  hash: 391b33ef1158dd7e
 draft: false
 ---
 
@@ -81,7 +81,7 @@ Jika Anda tinggal di Mozambik dan menemukan sesuatu yang keliru, kabari kami; su
 
 ## Selanjutnya
 
-Mozambik tidak sendirian. Alex 1.5.0 juga menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Ditambah [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang bahasa resminya mencakup bahasa Portugis. Sejak itu, negara-negara berbahasa Spanyol sudah menyusul, dan negara-negara berbahasa Prancis sedang disiapkan.
+Mozambik tidak sendirian. Alex 1.5.0 juga menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Ditambah [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang bahasa resminya mencakup bahasa Portugis. Sejak itu, negara-negara berbahasa Spanyol dan negara-negara berbahasa Prancis sudah menyusul.
 
 ## Singkatnya
 

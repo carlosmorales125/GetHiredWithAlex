@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
-  hash: eb951250a48c3f0d
+  hash: a570fbfcf7e92de5
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando São Tomé e Príncipe é seu país 
 
 ## O que vem por aí
 
-São Tomé e Príncipe não chega sozinho. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países em que o português é língua oficial. Desde então vieram países de língua espanhola, e os de língua francesa estão a caminho.
+São Tomé e Príncipe não chega sozinho. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países em que o português é língua oficial. Desde então vieram países de língua espanhola e de língua francesa.
 
 ## Resumindo
 

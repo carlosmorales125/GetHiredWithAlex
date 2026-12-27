@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: 755541cb8132fb29
+  hash: d999d9a43a03b8b7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Monaco Ihr Wohnland ist, mit dem
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

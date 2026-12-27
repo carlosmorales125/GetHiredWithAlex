@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand la France est votre p
 
 ## La suite
 
-Cette version ajoute aussi [Monaco](/blog/alex-in-monaco), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti), la [Côte d’Ivoire](/blog/alex-in-ivory-coast) et le [Sénégal](/blog/alex-in-senegal). Alex lisait déjà les formulaires en français en [Suisse](/blog/alex-in-switzerland), en [Belgique](/blog/alex-in-belgium) et au [Luxembourg](/blog/alex-in-luxembourg). D’autres pays francophones viendront ensuite.
+Cette version ajoute aussi [Monaco](/blog/alex-in-monaco), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti), la [Côte d’Ivoire](/blog/alex-in-ivory-coast) et le [Sénégal](/blog/alex-in-senegal). Alex lisait déjà les formulaires en français en [Suisse](/blog/alex-in-switzerland), en [Belgique](/blog/alex-in-belgium) et au [Luxembourg](/blog/alex-in-luxembourg). D’autres pays viendront ensuite.
 
 ## En bref
 

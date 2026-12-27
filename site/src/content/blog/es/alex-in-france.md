@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Francia es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Mónaco](/blog/alex-in-monaco), [Canadá](/blog/alex-in-canada), [Haití](/blog/alex-in-haiti), [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal). Alex ya leía formularios en francés en [Suiza](/blog/alex-in-switzerland), [Bélgica](/blog/alex-in-belgium) y [Luxemburgo](/blog/alex-in-luxembourg). Después vendrán otros países francófonos.
+Esta versión también añade [Mónaco](/blog/alex-in-monaco), [Canadá](/blog/alex-in-canada), [Haití](/blog/alex-in-haiti), [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal). Alex ya leía formularios en francés en [Suiza](/blog/alex-in-switzerland), [Bélgica](/blog/alex-in-belgium) y [Luxemburgo](/blog/alex-in-luxembourg). Después vendrán otros países.
 
 ## En resumen
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: bf4224676ca099c1
+  hash: 307216ae8c051f30
 draft: false
 ---
 
@@ -58,7 +58,7 @@ O suporte para o Canadá foi construído a partir de fontes públicas, como as i
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Seguem-se outros países francófonos.
+Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Seguem-se outros países.
 
 ## Em resumo
 

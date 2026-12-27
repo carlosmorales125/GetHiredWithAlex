@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: be64b5592622f9e6
+  hash: 110de5f031fa50a1
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Si vous vivez au Liechtenstein et que quelque chose vous semble faux, dites-le-n
 
 ## La suite
 
-Le Liechtenstein n’est pas seul. Il arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones suivront.
+Le Liechtenstein n’est pas seul. Il arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones ont suivi.
 
 ## En bref
 

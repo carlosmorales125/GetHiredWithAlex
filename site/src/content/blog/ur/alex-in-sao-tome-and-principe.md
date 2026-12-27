@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
-  hash: eb951250a48c3f0d
+  hash: a570fbfcf7e92de5
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex جو تفصیلات محفوظ رکھتی ہے وہ آپ کے کمپیوٹ�
 
 ## آگے کیا ہے
 
-ساؤ ٹومے اور پرنسپے اکیلا نہیں۔ Alex 1.5.0 اسی ریلیز میں [پرتگال](/blog/alex-in-portugal)، [انگولا](/blog/alex-in-angola)، [موزمبیق](/blog/alex-in-mozambique)، [کیپ ورڈی](/blog/alex-in-cape-verde)، [گنی بساؤ](/blog/alex-in-guinea-bissau)، [تیمور لیسٹ](/blog/alex-in-timor-leste) اور [استوائی گیانا](/blog/alex-in-equatorial-guinea) کو بھی لاتی ہے، اور ہر ملک پر الگ پوسٹ ہے۔ [برازیل](/blog/alex-in-brazil) کو ملا کر، Alex اب ان تمام نو ممالک میں نوکری کی درخواستوں کے لیے کام کرتی ہے جہاں پرتگالی سرکاری زبان ہے۔ اس کے بعد ہسپانوی بولنے والے ممالک شامل ہو چکے ہیں، اور فرانسیسی بولنے والے ممالک آ رہے ہیں۔
+ساؤ ٹومے اور پرنسپے اکیلا نہیں۔ Alex 1.5.0 اسی ریلیز میں [پرتگال](/blog/alex-in-portugal)، [انگولا](/blog/alex-in-angola)، [موزمبیق](/blog/alex-in-mozambique)، [کیپ ورڈی](/blog/alex-in-cape-verde)، [گنی بساؤ](/blog/alex-in-guinea-bissau)، [تیمور لیسٹ](/blog/alex-in-timor-leste) اور [استوائی گیانا](/blog/alex-in-equatorial-guinea) کو بھی لاتی ہے، اور ہر ملک پر الگ پوسٹ ہے۔ [برازیل](/blog/alex-in-brazil) کو ملا کر، Alex اب ان تمام نو ممالک میں نوکری کی درخواستوں کے لیے کام کرتی ہے جہاں پرتگالی سرکاری زبان ہے۔ اس کے بعد ہسپانوی اور فرانسیسی بولنے والے ممالک بھی شامل ہو چکے ہیں۔
 
 ## مختصراً
 

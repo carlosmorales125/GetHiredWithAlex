@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 37c4ebe3609b6ad1
+  hash: a1ee2667ba1f778a
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn die Elfenbeinküste Ihr Wohnland
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) und der [Senegal](/blog/alex-in-senegal) hinzu, jedes Land mit einem eigenen Beitrag. Als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) und der [Senegal](/blog/alex-in-senegal) hinzu, jedes Land mit einem eigenen Beitrag. Als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

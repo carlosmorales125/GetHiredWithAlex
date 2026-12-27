@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 660ea2b30ba84dce
+  hash: 0a6ebdc718afb751
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn der Senegal Ihr Wohnland ist, mi
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) und die [Elfenbeinküste](/blog/alex-in-ivory-coast) hinzu, jedes Land mit einem eigenen Beitrag. Als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) und die [Elfenbeinküste](/blog/alex-in-ivory-coast) hinzu, jedes Land mit einem eigenen Beitrag. Als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

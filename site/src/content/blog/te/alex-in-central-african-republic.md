@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [బెనిన్](/blog/alex-in-benin), [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [చాద్](/blog/alex-in-chad), [గినియా](/blog/alex-in-guinea) కూడా చేరాయి. Alex ఇప్పటికే పొరుగు దేశాలైన [కామెరూన్](/blog/alex-in-cameroon), [కాంగో ప్రజాస్వామ్య గణతంత్రం](/blog/alex-in-dr-congo), [కాంగో గణతంత్రం](/blog/alex-in-republic-of-the-congo) లలో పనిచేస్తుంది, తర్వాత ఫ్రెంచ్ మాట్లాడే ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [బెనిన్](/blog/alex-in-benin), [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [చాద్](/blog/alex-in-chad), [గినియా](/blog/alex-in-guinea) కూడా చేరాయి. Alex ఇప్పటికే పొరుగు దేశాలైన [కామెరూన్](/blog/alex-in-cameroon), [కాంగో ప్రజాస్వామ్య గణతంత్రం](/blog/alex-in-dr-congo), [కాంగో గణతంత్రం](/blog/alex-in-republic-of-the-congo) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
 
 ## సంక్షిప్తంగా
 

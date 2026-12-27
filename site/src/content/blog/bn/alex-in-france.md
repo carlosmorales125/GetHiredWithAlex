@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [মোনাকো](/blog/alex-in-monaco), [কানাডা](/blog/alex-in-canada), [হাইতি](/blog/alex-in-haiti), [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে। Alex আগে থেকেই [সুইজারল্যান্ড](/blog/alex-in-switzerland), [বেলজিয়াম](/blog/alex-in-belgium) আর [লুক্সেমবার্গের](/blog/alex-in-luxembourg) ফরাসি ফর্ম পড়তে পারত। এরপর আসবে ফরাসিভাষী অন্য দেশগুলো।
+এই রিলিজে [মোনাকো](/blog/alex-in-monaco), [কানাডা](/blog/alex-in-canada), [হাইতি](/blog/alex-in-haiti), [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে। Alex আগে থেকেই [সুইজারল্যান্ড](/blog/alex-in-switzerland), [বেলজিয়াম](/blog/alex-in-belgium) আর [লুক্সেমবার্গের](/blog/alex-in-luxembourg) ফরাসি ফর্ম পড়তে পারত। এরপর আসবে অন্য দেশগুলো।
 
 ## সংক্ষেপে
 

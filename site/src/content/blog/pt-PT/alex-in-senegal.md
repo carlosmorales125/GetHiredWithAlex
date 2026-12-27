@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 660ea2b30ba84dce
+  hash: 0a6ebdc718afb751
 draft: false
 ---
 
@@ -60,7 +60,7 @@ O suporte para o Senegal foi construído a partir de fontes públicas, como as l
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e a [Costa do Marfim](/blog/alex-in-ivory-coast), cada país com o seu próprio artigo. Seguem-se outros países francófonos.
+Esta versão acrescenta também a [França](/blog/alex-in-france), o [Mónaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e a [Costa do Marfim](/blog/alex-in-ivory-coast), cada país com o seu próprio artigo. Seguem-se outros países.
 
 ## Em resumo
 

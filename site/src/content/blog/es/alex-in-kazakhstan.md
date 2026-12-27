@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: 6749664b11d26a1b
+  hash: e6f01821f5bb5b99
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Por eso Tus datos muestra una nota cuando Kazajistán es tu país de residencia:
 
 ## Qué viene después
 
-Kazajistán es el decimocuarto país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia y Bielorrusia. Kirguistán llega al mismo tiempo. Con él, los países que planeamos para formularios en ruso están listos. Alex ahora también funciona para solicitudes de empleo en [Alemania](/blog/alex-in-germany), Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Desde Alex 2.3.0 también funciona en Francia, Mónaco, Canadá, Haití, Costa de Marfil y Senegal, y hay más países francófonos en camino.
+Kazajistán es el decimocuarto país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia y Bielorrusia. Kirguistán llega al mismo tiempo. Con él, los países que planeamos para formularios en ruso están listos. Alex ahora también funciona para solicitudes de empleo en [Alemania](/blog/alex-in-germany), Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Desde Alex 2.3.0 también funciona en Francia, Mónaco, Canadá, Haití, Costa de Marfil y Senegal, y después se han sumado más países francófonos.
 
 ## En resumen
 

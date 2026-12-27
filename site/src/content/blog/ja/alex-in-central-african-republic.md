@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: cdab46a598ee819c
+  hash: 4a616a036673e4b6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[ベナン](/blog/alex-in-benin)、[トーゴ](/blog/alex-in-togo)、[ニジェール](/blog/alex-in-niger)、[チャド](/blog/alex-in-chad)、[ギニア](/blog/alex-in-guinea)にも対応しました。隣国の[カメルーン](/blog/alex-in-cameroon)、[コンゴ民主共和国](/blog/alex-in-dr-congo)、[コンゴ共和国](/blog/alex-in-republic-of-the-congo)には、Alex はすでに対応しています。次は、ほかのフランス語圏の国々です。
+今回のリリースでは、[ベナン](/blog/alex-in-benin)、[トーゴ](/blog/alex-in-togo)、[ニジェール](/blog/alex-in-niger)、[チャド](/blog/alex-in-chad)、[ギニア](/blog/alex-in-guinea)にも対応しました。隣国の[カメルーン](/blog/alex-in-cameroon)、[コンゴ民主共和国](/blog/alex-in-dr-congo)、[コンゴ共和国](/blog/alex-in-republic-of-the-congo)には、Alex はすでに対応しています。次は、ほかの国々です。
 
 ## まとめ
 

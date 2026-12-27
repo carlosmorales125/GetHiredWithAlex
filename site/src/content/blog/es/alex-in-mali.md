@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 999c8b3e2289b175
+  hash: 9129a4cf9e296b54
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por eso Tus datos muestra una nota cuando Mali es tu país de residencia, con un
 
 ## Lo que viene
 
-Esta versión también añade [Camerún](/blog/alex-in-cameroon), [Gabón](/blog/alex-in-gabon), la [República Democrática del Congo](/blog/alex-in-dr-congo), la [República del Congo](/blog/alex-in-republic-of-the-congo) y [Burkina Faso](/blog/alex-in-burkina-faso). Alex ya funciona en [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal), y después vendrán otros países francófonos.
+Esta versión también añade [Camerún](/blog/alex-in-cameroon), [Gabón](/blog/alex-in-gabon), la [República Democrática del Congo](/blog/alex-in-dr-congo), la [República del Congo](/blog/alex-in-republic-of-the-congo) y [Burkina Faso](/blog/alex-in-burkina-faso). Alex ya funciona en [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal), y después vendrán otros países.
 
 ## En resumen
 

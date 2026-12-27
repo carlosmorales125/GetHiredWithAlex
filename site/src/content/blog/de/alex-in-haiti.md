@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: c3387650b85c7187
+  hash: 0ec43d321958211c
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Haiti Ihr Wohnland ist, mit dem 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Als Nächstes folgen weitere französischsprachige Länder.
+Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Als Nächstes folgen weitere Länder.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 1892d8794596d633
+  hash: 9bb6ae508be60ab4
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[トーゴ](/blog/alex-in-togo)、[ニジェール](/blog/alex-in-niger)、[チャド](/blog/alex-in-chad)、[ギニア](/blog/alex-in-guinea)、[中央アフリカ共和国](/blog/alex-in-central-african-republic)にも対応しました。[ブルキナファソ](/blog/alex-in-burkina-faso)、[コートジボワール](/blog/alex-in-ivory-coast)、[マリ](/blog/alex-in-mali)、[セネガル](/blog/alex-in-senegal)には、Alex はすでに対応しています。次は、ほかのフランス語圏の国々です。
+今回のリリースでは、[トーゴ](/blog/alex-in-togo)、[ニジェール](/blog/alex-in-niger)、[チャド](/blog/alex-in-chad)、[ギニア](/blog/alex-in-guinea)、[中央アフリカ共和国](/blog/alex-in-central-african-republic)にも対応しました。[ブルキナファソ](/blog/alex-in-burkina-faso)、[コートジボワール](/blog/alex-in-ivory-coast)、[マリ](/blog/alex-in-mali)、[セネガル](/blog/alex-in-senegal)には、Alex はすでに対応しています。次は、ほかの国々です。
 
 ## まとめ
 

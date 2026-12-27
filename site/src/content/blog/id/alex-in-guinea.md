@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: da8d9e0f5fefedb7
+  hash: 1e2212c0144400fe
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Guinea adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di negara-negara tetangga Guinea, yaitu [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali), dan [Pantai Gading](/blog/alex-in-ivory-coast), dan negara berbahasa Prancis lainnya menyusul.
+Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di negara-negara tetangga Guinea, yaitu [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali), dan [Pantai Gading](/blog/alex-in-ivory-coast), dan negara lainnya akan menyusul.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
-  hash: eb951250a48c3f0d
+  hash: a570fbfcf7e92de5
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या आवृत्तीत फक्त साओ टोम आणि प्रिंसिपेच नाही. Alex 1.5.0 मध्ये [पोर्तुगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोझाम्बिक](/blog/alex-in-mozambique), [केप व्हर्डे](/blog/alex-in-cape-verde), [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [तिमोर-लेस्ते](/blog/alex-in-timor-leste) आणि [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) हे देशही येत आहेत, आणि प्रत्येकाची स्वतःची पोस्ट आहे. [ब्राझील](/blog/alex-in-brazil) धरून, पोर्तुगीज ही अधिकृत भाषा असलेल्या सर्व नऊ देशांतील नोकरी अर्जांसाठी Alex आता काम करते. त्यानंतर स्पॅनिश भाषिक देश जोडले गेले आहेत, आणि फ्रेंच भाषिक देश येत आहेत.
+या आवृत्तीत फक्त साओ टोम आणि प्रिंसिपेच नाही. Alex 1.5.0 मध्ये [पोर्तुगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोझाम्बिक](/blog/alex-in-mozambique), [केप व्हर्डे](/blog/alex-in-cape-verde), [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [तिमोर-लेस्ते](/blog/alex-in-timor-leste) आणि [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) हे देशही येत आहेत, आणि प्रत्येकाची स्वतःची पोस्ट आहे. [ब्राझील](/blog/alex-in-brazil) धरून, पोर्तुगीज ही अधिकृत भाषा असलेल्या सर्व नऊ देशांतील नोकरी अर्जांसाठी Alex आता काम करते. त्यानंतर स्पॅनिश भाषिक आणि फ्रेंच भाषिक देश जोडले गेले आहेत.
 
 ## थोडक्यात
 

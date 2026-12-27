@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: aea883afb84303c9
+  hash: 5047cf0bc7cf8f1b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [మొనాకో](/blog/alex-in-monaco), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) కూడా చేరాయి. [స్విట్జర్లాండ్](/blog/alex-in-switzerland), [బెల్జియం](/blog/alex-in-belgium), [లక్సెంబర్గ్](/blog/alex-in-luxembourg) లోని ఫ్రెంచ్ ఫారమ్‌లను Alex ఇంతకు ముందే చదివేది. తర్వాత ఫ్రెంచ్ మాట్లాడే ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [మొనాకో](/blog/alex-in-monaco), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) కూడా చేరాయి. [స్విట్జర్లాండ్](/blog/alex-in-switzerland), [బెల్జియం](/blog/alex-in-belgium), [లక్సెంబర్గ్](/blog/alex-in-luxembourg) లోని ఫ్రెంచ్ ఫారమ్‌లను Alex ఇంతకు ముందే చదివేది. తర్వాత ఇతర దేశాలు వస్తాయి.
 
 ## సంక్షిప్తంగా
 

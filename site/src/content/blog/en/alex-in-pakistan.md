@@ -43,8 +43,8 @@ When a form asks any of these, Alex leaves the field empty and lists it under **
 
 Why not just save them once and fill them every time? Because they are exactly the details you would least want leaked, and the ones that are easiest to get wrong without you noticing:
 
-- **ID numbers and dates of birth are never stored.** Alex is built never to keep government ID numbers or dates of birth, and that hasn't changed for Pakistan. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
-- **Answers to sensitive questions are never stored either.** When Alex recognizes a question as asking for your father's name, your domicile, your religion or another of these, it never saves your answer and never asks an AI model to draft one.
+- **Alex is built never to store ID numbers or dates of birth.** What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
+- **The same goes for answers to sensitive questions.** When Alex recognizes a question as asking for your father's name, your domicile, your religion or another of these, it never saves your answer and never asks an AI model to draft one.
 - **US equal-opportunity answers stay on US forms.** If you saved answers to US voluntary self-identification questions, Alex uses them only on forms for jobs it places in the United States. A Pakistani form's gender question is always yours to answer.
 
 The details Alex does keep stay on your computer, in an encrypted database where your system supports it. AI models see placeholders such as `{{phone.primary}}` instead of your contact details and addresses, and Alex puts the real values in on your computer. The [privacy by design page](/privacy-by-design) explains how this works.

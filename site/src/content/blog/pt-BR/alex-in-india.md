@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-india
 translatedFrom:
   language: en
-  hash: 5869a02ceaba3d2a
+  hash: 486dcce4f4a7cb25
 draft: false
 ---
 
@@ -42,8 +42,8 @@ Quando um formulário pergunta qualquer uma dessas coisas, o Alex deixa o campo 
 
 Por que não salvar tudo uma vez e preencher sempre? Porque esses são justamente os dados que você menos gostaria de ver vazados, e os mais fáceis de errar sem perceber:
 
-- **Números de documentos e datas de nascimento nunca são guardados.** Criamos Alex para nunca guardar números de documentos oficiais nem datas de nascimento, e isso não mudou para a Índia. O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca preenche esses dados por você.
-- **Respostas a perguntas sensíveis também nunca são guardadas.** Quando o Alex reconhece que uma pergunta pede sua categoria de reserva ou casta, sua religião ou o nome de um dos pais, responsável legal ou cônjuge, o Alex nunca salva sua resposta e nunca pede a um modelo de IA que escreva uma.
+- **Criamos Alex para nunca guardar números de documentos nem datas de nascimento.** O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca preenche esses dados por você.
+- **O mesmo vale para as respostas a perguntas sensíveis.** Quando o Alex reconhece que uma pergunta pede sua categoria de reserva ou casta, sua religião ou o nome de um dos pais, responsável legal ou cônjuge, o Alex nunca salva sua resposta e nunca pede a um modelo de IA que escreva uma.
 - **Respostas de igualdade de oportunidades dos EUA ficam em formulários dos EUA.** Se você salvou respostas às perguntas voluntárias de autoidentificação dos EUA, o Alex as usa só em formulários de vagas que localiza nos Estados Unidos: pela localização do anúncio ou, quando o anúncio não cita um lugar, pelo site, pelo idioma do formulário ou pelo seu próprio país. Quando o Alex não consegue saber onde fica uma vaga, considera que ela não é nos Estados Unidos. A pergunta de gênero de um formulário indiano é sempre você quem responde.
 
 Todo o resto funciona como antes. Os dados que o Alex guarda ficam no seu computador, em um banco de dados criptografado quando o seu sistema permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus dados de contato e do seu endereço, e o Alex coloca os valores reais no seu computador. A [página de privacidade desde a concepção](/privacy-by-design) explica como isso funciona.

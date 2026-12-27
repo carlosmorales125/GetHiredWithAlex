@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 26ff01445b4225fc
+  hash: 75eb543997335ee1
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Khi một biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để
 
 Sao không lưu một lần rồi điền mỗi lần? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất, và dễ điền sai nhất mà bạn không nhận ra:
 
-- **Số giấy tờ, thông tin ngân hàng và ngày sinh không bao giờ được lưu.** Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh, và điều đó không đổi với Đức. Alex nhận ra Steuer-ID, số bảo hiểm xã hội và IBAN qua chữ số kiểm tra, cũng như số căn cước hay hộ chiếu nằm cạnh tên của chúng, và không bao giờ lưu chúng. Một số được viết như số điện thoại trong ô số điện thoại thì được coi là số điện thoại. Thứ Alex không bao giờ lưu thì không thể rò rỉ từ dữ liệu của Alex, và Alex cũng không bao giờ điền chúng thay bạn.
-- **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về quốc tịch, Familienstand, Konfession hay mục nhạy cảm khác, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn một câu.
+- **Alex được xây dựng để không bao giờ lưu số giấy tờ tùy thân, thông tin ngân hàng hay ngày sinh.** Alex nhận ra Steuer-ID, số bảo hiểm xã hội và IBAN qua chữ số kiểm tra, cũng như số căn cước hay hộ chiếu nằm cạnh tên của chúng, và không bao giờ lưu chúng. Một số được viết như số điện thoại trong ô số điện thoại thì được coi là số điện thoại. Thứ Alex không bao giờ lưu thì không thể rò rỉ từ dữ liệu của Alex, và Alex cũng không bao giờ điền chúng thay bạn.
+- **Câu trả lời cho các câu hỏi nhạy cảm cũng vậy.** Khi Alex nhận ra một câu hỏi về quốc tịch, Familienstand, Konfession hay mục nhạy cảm khác, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn một câu.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ ở lại trên biểu mẫu Mỹ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự nhận dạng tự nguyện của Mỹ, Alex chỉ dùng chúng trên biểu mẫu của công việc mà Alex xác định là ở Hoa Kỳ. Câu hỏi của biểu mẫu Đức về giới tính hay nguồn gốc dân tộc của bạn luôn do bạn tự trả lời.
 
 Thông tin Alex lưu vẫn nằm trên máy tính của bạn, trong cơ sở dữ liệu được mã hóa khi hệ thống của bạn hỗ trợ. Các mô hình AI thấy các chỗ giữ chỗ như `{{phone.primary}}` thay cho thông tin liên hệ và địa chỉ của bạn, còn Alex điền giá trị thật ngay trên máy tính của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách việc này hoạt động.

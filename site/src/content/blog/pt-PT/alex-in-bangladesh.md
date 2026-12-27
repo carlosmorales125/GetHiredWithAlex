@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
-  hash: eec98444e2fee103
+  hash: 994b5429f2334c8d
 draft: false
 ---
 
@@ -47,8 +47,8 @@ Quando um formulário pergunta qualquer uma destas coisas, Alex deixa o campo va
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados, e os mais fáceis de errar sem dar por isso:
 
-- **Os números de identificação e as datas de nascimento nunca são guardados.** Criámos Alex para nunca guardar números de documentos oficiais nem datas de nascimento, e isso não muda com o Bangladesh. O que Alex nunca guarda não pode ser divulgado a partir dos dados de Alex, e Alex nunca os preenche por si.
-- **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece que uma pergunta pede o nome do seu pai, o seu distrito de origem, a sua religião ou outro destes dados, nunca guarda a sua resposta e nunca pede a um modelo de IA que redija uma.
+- **Criámos Alex para nunca guardar números de identificação nem datas de nascimento.** O que Alex nunca guarda não pode ser divulgado a partir dos dados de Alex, e Alex nunca os preenche por si.
+- **O mesmo se aplica às respostas a perguntas sensíveis.** Quando Alex reconhece que uma pergunta pede o nome do seu pai, o seu distrito de origem, a sua religião ou outro destes dados, nunca guarda a sua resposta e nunca pede a um modelo de IA que redija uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se guardou respostas às perguntas de autoidentificação voluntária dos EUA, Alex só as usa em formulários de empregos que situa nos Estados Unidos. A pergunta sobre o género de um formulário do Bangladesh é sempre sua para responder.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados encriptada quando o seu sistema o permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus contactos e das suas moradas, e Alex coloca os valores reais no seu computador. A [página de privacidade desde a conceção](/privacy-by-design) explica como isto funciona.

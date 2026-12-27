@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: c68ea0374403a233
+  hash: 10d2e47e0db839de
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi điền mỗi lần? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ và ngày sinh không bao giờ được lưu.** Alex nhận ra số định danh Belarus qua [dạng của nó](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (bảy chữ số, một chữ cái, ba chữ số, hai chữ cái và một chữ số) trong bất kỳ câu trả lời nào của bạn, và số hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
-- **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về национальность, nghĩa vụ quân sự hay tiền án của bạn, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
+- **Alex được xây dựng để không bao giờ lưu số giấy tờ tùy thân hay ngày sinh.** Alex nhận ra số định danh Belarus qua [dạng của nó](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (bảy chữ số, một chữ cái, ba chữ số, hai chữ cái và một chữ số) trong bất kỳ câu trả lời nào của bạn, và số hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
+- **Câu trả lời cho các câu hỏi nhạy cảm cũng vậy.** Khi Alex nhận ra một câu hỏi về национальность, nghĩa vụ quân sự hay tiền án của bạn, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Câu hỏi về giới tính hay национальность trên biểu mẫu Belarus luôn do bạn tự trả lời.
 
 Những thông tin Alex lưu vẫn ở trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa khi hệ thống của bạn hỗ trợ. Các mô hình AI thấy các ký hiệu giữ chỗ như `{{phone.primary}}` thay vì thông tin liên hệ và địa chỉ của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách hoạt động.

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 26ff01445b4225fc
+  hash: 75eb543997335ee1
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo inclu
 
 ¿Por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías que se filtraran, y los más fáciles de equivocar sin que te des cuenta:
 
-- **Los números de identificación, los datos bancarios y las fechas de nacimiento nunca se guardan.** Creamos Alex para que no guarde nunca números de documentos oficiales, datos de pago ni fechas de nacimiento, y eso no ha cambiado para Alemania. Alex reconoce un Steuer-ID, un número de la seguridad social y un IBAN por sus dígitos de control, y un número de documento de identidad o de pasaporte junto a su nombre, y nunca los guarda. Un número escrito como un teléfono en un campo de teléfono se toma como un teléfono. Lo que Alex nunca guarda no puede filtrarse de los datos de Alex, y Alex nunca lo rellena por ti.
-- **Las respuestas a preguntas sensibles tampoco se guardan.** Cuando Alex reconoce que una pregunta pide tu nacionalidad, tu Familienstand, tu Konfession u otro de estos datos, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
+- **Creamos Alex para que no guarde nunca números de identificación, datos bancarios ni fechas de nacimiento.** Alex reconoce un Steuer-ID, un número de la seguridad social y un IBAN por sus dígitos de control, y un número de documento de identidad o de pasaporte junto a su nombre, y nunca los guarda. Un número escrito como un teléfono en un campo de teléfono se toma como un teléfono. Lo que Alex nunca guarda no puede filtrarse de los datos de Alex, y Alex nunca lo rellena por ti.
+- **Lo mismo vale para las respuestas a preguntas sensibles.** Cuando Alex reconoce que una pregunta pide tu nacionalidad, tu Familienstand, tu Konfession u otro de estos datos, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de EE. UU. se quedan en los formularios de EE. UU.** Si guardaste respuestas a las preguntas voluntarias de autoidentificación de EE. UU., Alex solo las usa en formularios de empleos que sitúa en Estados Unidos. La pregunta de un formulario alemán sobre tu género o tu origen étnico siempre la respondes tú.
 
 Los datos que Alex sí guarda se quedan en tu computadora, en una base de datos cifrada cuando tu sistema lo permite. Los modelos de IA ven marcadores como `{{phone.primary}}` en lugar de tus datos de contacto y tus direcciones, y Alex pone los valores reales en tu computadora. La [página de privacidad por diseño](/privacy-by-design) explica cómo funciona.

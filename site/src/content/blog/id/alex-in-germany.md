@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 26ff01445b4225fc
+  hash: 75eb543997335ee1
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Bila formulir menanyakan salah satunya, Alex membiarkan kolomnya kosong dan mend
 
 Mengapa tidak disimpan sekali saja lalu diisi setiap kali? Karena itulah data yang paling tidak ingin Anda lihat bocor, dan yang paling mudah salah diisi tanpa Anda sadari:
 
-- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir, dan itu tidak berubah untuk Jerman. Alex mengenali Steuer-ID, nomor jaminan sosial, dan IBAN dari digit pemeriksanya, juga nomor kartu identitas atau paspor di samping namanya, dan tidak pernah menyimpannya. Nomor yang ditulis seperti nomor telepon di kolom telepon dianggap sebagai nomor telepon. Apa yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
-- **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Bila Alex mengenali sebuah pertanyaan menanyakan kewarganegaraan, Familienstand, Konfession, atau hal sensitif lain, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat rancangannya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas, data bank, atau tanggal lahir.** Alex mengenali Steuer-ID, nomor jaminan sosial, dan IBAN dari digit pemeriksanya, juga nomor kartu identitas atau paspor di samping namanya, dan tidak pernah menyimpannya. Nomor yang ditulis seperti nomor telepon di kolom telepon dianggap sebagai nomor telepon. Apa yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Bila Alex mengenali sebuah pertanyaan menanyakan kewarganegaraan, Familienstand, Konfession, atau hal sensitif lain, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat rancangannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Bila Anda menyimpan jawaban untuk pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya di formulir untuk pekerjaan yang ditempatkan Alex di Amerika Serikat. Pertanyaan formulir Jerman tentang jenis kelamin atau asal etnis Anda selalu Anda jawab sendiri.
 
 Data yang disimpan Alex tetap ada di komputer Anda, dalam basis data terenkripsi bila sistem Anda mendukungnya. Model AI melihat tempat penampung seperti `{{phone.primary}}` sebagai ganti detail kontak dan alamat Anda, dan Alex memasukkan nilai sebenarnya di komputer Anda. [Halaman privasi sejak rancangan](/privacy-by-design) menjelaskan cara kerjanya.

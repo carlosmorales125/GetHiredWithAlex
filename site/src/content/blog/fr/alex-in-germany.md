@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 26ff01445b4225fc
+  hash: 75eb543997335ee1
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations dont vous voudriez le moins qu’elles fuient, et celles qu’il est le plus facile de mal remplir sans s’en rendre compte :
 
-- **Les numéros d’identité, les coordonnées bancaires et les dates de naissance ne sont jamais conservés.** Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles, de données de paiement ni de dates de naissance, et cela ne change pas pour l’Allemagne. Alex reconnaît un Steuer-ID, un numéro de sécurité sociale et un IBAN à leurs chiffres de contrôle, ainsi qu’un numéro de carte d’identité ou de passeport à côté de son nom, et ne les conserve jamais. Un numéro écrit comme un numéro de téléphone dans un champ de téléphone est pris pour un numéro de téléphone. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
-- **Les réponses aux questions sensibles ne sont jamais conservées non plus.** Quand Alex reconnaît qu’une question porte sur votre nationalité, votre Familienstand, votre Konfession ou un autre de ces sujets, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
+- **Nous avons conçu Alex pour ne jamais conserver de numéros d’identité, de coordonnées bancaires ni de dates de naissance.** Alex reconnaît un Steuer-ID, un numéro de sécurité sociale et un IBAN à leurs chiffres de contrôle, ainsi qu’un numéro de carte d’identité ou de passeport à côté de son nom, et ne les conserve jamais. Un numéro écrit comme un numéro de téléphone dans un champ de téléphone est pris pour un numéro de téléphone. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
+- **Il en va de même pour les réponses aux questions sensibles.** Quand Alex reconnaît qu’une question porte sur votre nationalité, votre Familienstand, votre Konfession ou un autre de ces sujets, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions américaines d’auto-identification volontaire, Alex ne les utilise que sur les formulaires d’emplois qu’Alex situe aux États-Unis. La question d’un formulaire allemand sur votre genre ou votre origine ethnique reste toujours à vous.
 
 Les informations qu’Alex conserve restent sur votre ordinateur, dans une base de données chiffrée quand votre système le permet. Les modèles d’IA voient des espaces réservés comme `{{phone.primary}}` au lieu de vos coordonnées et de vos adresses, et Alex insère les vraies valeurs sur votre ordinateur. La [page Confidentialité dès la conception](/privacy-by-design) explique comment cela fonctionne.

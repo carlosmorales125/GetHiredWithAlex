@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: c68ea0374403a233
+  hash: 10d2e47e0db839de
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo inclu
 
 ¿Por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías que se filtraran:
 
-- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Alex reconoce un número de identificación bielorruso por [su forma](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (siete dígitos, una letra, tres dígitos, dos letras y un dígito) en cualquier respuesta que des, y un número de pasaporte junto a su nombre, y nunca guarda ninguno de los dos.
-- **Las respuestas a preguntas sensibles tampoco se guardan.** Cuando Alex reconoce una pregunta sobre tu национальность, tu servicio militar o tus antecedentes penales, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
+- **Creamos Alex para que no guarde nunca números de identificación ni fechas de nacimiento.** Alex reconoce un número de identificación bielorruso por [su forma](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (siete dígitos, una letra, tres dígitos, dos letras y un dígito) en cualquier respuesta que des, y un número de pasaporte junto a su nombre, y nunca guarda ninguno de los dos.
+- **Lo mismo vale para las respuestas a preguntas sensibles.** Cuando Alex reconoce una pregunta sobre tu национальность, tu servicio militar o tus antecedentes penales, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de EE. UU. se quedan en los formularios de EE. UU.** La pregunta de un formulario bielorruso sobre tu género o tu национальность siempre la respondes tú.
 
 Los datos que Alex sí guarda se quedan en tu computadora, en una base de datos cifrada cuando tu sistema lo permite. Los modelos de IA ven marcadores como `{{phone.primary}}` en lugar de tus datos de contacto y tus direcciones. La [página de privacidad por diseño](/privacy-by-design) explica cómo funciona.

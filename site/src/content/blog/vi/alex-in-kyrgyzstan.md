@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 2d0df40b56b25ad9
+  hash: fd9381cdfa8aad11
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi điền mỗi lần? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ và ngày sinh không bao giờ được lưu.** ПИН của bạn có mười bốn chữ số: [một chữ số cho giới tính, ngày sinh của bạn, một dấu đăng ký, một số thứ tự và một chữ số kiểm tra](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex nhận ra nó qua dạng đó trong bất kỳ câu trả lời nào của bạn, và số thẻ căn cước hay hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
-- **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về национальность, nghĩa vụ quân sự hay tiền án của bạn, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
+- **Alex được xây dựng để không bao giờ lưu số giấy tờ tùy thân hay ngày sinh.** ПИН của bạn có mười bốn chữ số: [một chữ số cho giới tính, ngày sinh của bạn, một dấu đăng ký, một số thứ tự và một chữ số kiểm tra](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex nhận ra nó qua dạng đó trong bất kỳ câu trả lời nào của bạn, và số thẻ căn cước hay hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
+- **Câu trả lời cho các câu hỏi nhạy cảm cũng vậy.** Khi Alex nhận ra một câu hỏi về национальность, nghĩa vụ quân sự hay tiền án của bạn, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Câu hỏi về giới tính hay национальность trên biểu mẫu Kyrgyzstan luôn do bạn tự trả lời.
 
 Những thông tin Alex lưu vẫn ở trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa khi hệ thống của bạn hỗ trợ. Các mô hình AI thấy các ký hiệu giữ chỗ như `{{phone.primary}}` thay vì thông tin liên hệ và địa chỉ của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách hoạt động.

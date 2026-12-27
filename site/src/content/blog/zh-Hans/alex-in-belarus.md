@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: c68ea0374403a233
+  hash: 10d2e47e0db839de
 draft: false
 ---
 
@@ -50,8 +50,8 @@ draft: false
 
 为什么不保存一次、每次自动填写？因为这些恰恰是你最不希望泄露的信息：
 
-- **证件号码和出生日期从不保存。** 在你的任何回答中，Alex都能根据[其格式](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode)（七位数字、一个字母、三位数字、两个字母和一位数字）识别白俄罗斯身份识别号，也能识别名称旁边的护照号码，并且两者都从不保存。
-- **敏感问题的答案也从不保存。** 当Alex识别出某个问题是在问你的национальность、兵役或犯罪记录时，Alex从不保存你的答案，也从不请AI模型起草答案。
+- **Alex 的设计就是绝不保存证件号码或出生日期。** 在你的任何回答中，Alex都能根据[其格式](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode)（七位数字、一个字母、三位数字、两个字母和一位数字）识别白俄罗斯身份识别号，也能识别名称旁边的护照号码，并且两者都从不保存。
+- **敏感问题的答案也是如此。** 当Alex识别出某个问题是在问你的национальность、兵役或犯罪记录时，Alex从不保存你的答案，也从不请AI模型起草答案。
 - **美国平等机会问题的答案只用于美国表格。** 白俄罗斯表格上关于性别或национальность的问题始终由你自己回答。
 
 Alex保存的信息留在你的电脑上，在你的系统支持时保存在加密数据库中。AI模型看到的是`{{phone.primary}}`这样的占位符，而不是你的联系方式和地址。[隐私设计页面](/privacy-by-design)介绍了其工作方式。

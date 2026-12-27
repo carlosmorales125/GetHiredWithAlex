@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mozambique
 translatedFrom:
   language: en
-  hash: 391b33ef1158dd7e
+  hash: e0c29c39ab6fb05c
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Si un formulario pregunta cualquiera de estas cosas, Alex deja el campo en blanc
 
 ¿Y si Alex las guardara para rellenarlas cada vez? No lo hace, porque son los datos cuya filtración más te dolería:
 
-- **Los números de identificación, los datos bancarios y las fechas de nacimiento nunca se guardan.** Creamos Alex para que no guarde nunca números de documentos oficiales, datos de pago ni fechas de nacimiento, y Mozambique no es una excepción. Lo que Alex no guarda no puede filtrarse desde sus datos, y Alex tampoco rellena nunca esos campos por ti.
-- **Tampoco se guardan las respuestas a preguntas sensibles.** Cuando Alex detecta que una pregunta busca tu nacionalidad, tu estado civil, tu religión u otro dato de este tipo, no guarda lo que respondes ni pide a ningún modelo de IA que redacte una respuesta.
+- **Creamos Alex para que no guarde nunca números de identificación, datos bancarios ni fechas de nacimiento.** Lo que Alex no guarda no puede filtrarse desde sus datos, y Alex tampoco rellena nunca esos campos por ti.
+- **Lo mismo vale para las respuestas a preguntas sensibles.** Cuando Alex detecta que una pregunta busca tu nacionalidad, tu estado civil, tu religión u otro dato de este tipo, no guarda lo que respondes ni pide a ningún modelo de IA que redacte una respuesta.
 - **Las respuestas de igualdad de oportunidades de EE. UU. solo sirven para formularios de EE. UU.** Si guardaste respuestas a las preguntas voluntarias de autoidentificación de EE. UU., Alex las usa únicamente en formularios de empleos situados en Estados Unidos. Lo que un formulario mozambiqueño pregunte sobre tu género o tu origen étnico lo contestas siempre tú.
 
 Lo que Alex sí guarda permanece en tu computadora, en una base de datos cifrada si tu sistema lo admite, y los modelos de IA solo ven marcadores como `{{phone.primary}}` en lugar de tus datos de contacto y tu dirección. En la [página de privacidad por diseño](/privacy-by-design) se explica cómo.

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 2d0df40b56b25ad9
+  hash: fd9381cdfa8aad11
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados:
 
-- **Os números de identificação e as datas de nascimento nunca são guardados.** O seu ПИН tem catorze algarismos: [um algarismo para o sexo, a sua data de nascimento, uma marca de registo, um número de série e um algarismo de controlo](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex reconhece-o por esse formato em qualquer resposta que der, e um número de cartão de identificação ou de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
-- **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece uma pergunta sobre a sua национальность, o seu serviço militar ou o seu registo criminal, Alex nunca guarda a sua resposta nem pede a um modelo de IA que redija uma.
+- **Criámos Alex para nunca guardar números de identificação nem datas de nascimento.** O seu ПИН tem catorze algarismos: [um algarismo para o sexo, a sua data de nascimento, uma marca de registo, um número de série e um algarismo de controlo](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex reconhece-o por esse formato em qualquer resposta que der, e um número de cartão de identificação ou de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
+- **O mesmo se aplica às respostas a perguntas sensíveis.** Quando Alex reconhece uma pergunta sobre a sua национальность, o seu serviço militar ou o seu registo criminal, Alex nunca guarda a sua resposta nem pede a um modelo de IA que redija uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** A pergunta de um formulário quirguiz sobre o seu género ou a sua национальность é sempre respondida por si.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados encriptada quando o seu sistema o permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus contactos e moradas. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.

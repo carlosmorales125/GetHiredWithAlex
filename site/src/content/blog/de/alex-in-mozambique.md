@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mozambique
 translatedFrom:
   language: en
-  hash: 391b33ef1158dd7e
+  hash: e0c29c39ab6fb05c
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Stellt ein Formular eine dieser Fragen, lässt Alex das Feld leer und setzt es a
 
 Warum speichert Alex sie nicht und setzt sie jedes Mal ein? Weil Sie gerade diese Angaben am wenigsten in fremden Händen sehen wollen:
 
-- **Ausweisnummern, Bankdaten und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten nie zu speichern, und auch für Mosambik bleibt es dabei. Was Alex nie speichert, kann aus den Daten von Alex nicht nach außen gelangen, und Alex trägt es auch nie für Sie ein.
-- **Antworten auf sensible Fragen speichert Alex ebenfalls nie.** Erkennt Alex, dass eine Frage nach Ihrer Staatsangehörigkeit, Ihrem Familienstand, Ihrer Religion oder einem anderen dieser Punkte fragt, wird Ihre Antwort nicht gespeichert, und kein KI-Modell soll einen Entwurf dafür schreiben.
+- **Alex ist darauf ausgelegt, Ausweisnummern, Bankdaten und Geburtsdaten nie zu speichern.** Was Alex nie speichert, kann aus den Daten von Alex nicht nach außen gelangen, und Alex trägt es auch nie für Sie ein.
+- **Dasselbe gilt für Antworten auf sensible Fragen.** Erkennt Alex, dass eine Frage nach Ihrer Staatsangehörigkeit, Ihrem Familienstand, Ihrer Religion oder einem anderen dieser Punkte fragt, wird Ihre Antwort nicht gespeichert, und kein KI-Modell soll einen Entwurf dafür schreiben.
 - **US-Antworten zur Chancengleichheit bleiben auf US-Formularen.** Gespeicherte Antworten auf die freiwilligen US-Fragen zur Selbstauskunft setzt Alex nur auf Formularen für Stellen in den USA ein. Fragt ein mosambikanisches Formular nach Ihrem Geschlecht oder Ihrer ethnischen Herkunft, antworten immer Sie.
 
 Was Alex speichert, bleibt auf Ihrem Computer, in einer verschlüsselten Datenbank, wo Ihr System das unterstützt, und KI-Modelle sehen Platzhalter wie `{{phone.primary}}` statt Ihrer Kontaktdaten und Adresse. Wie das funktioniert, erklärt die Seite [Datenschutz von Grund auf](/privacy-by-design).

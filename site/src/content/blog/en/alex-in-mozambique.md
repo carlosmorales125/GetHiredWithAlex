@@ -45,8 +45,8 @@ When a form asks any of these, Alex leaves the field empty and lists it under **
 
 Why not save them and fill them every time? Because these are the details you would least want leaked:
 
-- **ID numbers, bank details and dates of birth are never stored.** Alex is built never to keep government ID numbers, payment details or dates of birth, and that hasn't changed for Mozambique. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
-- **Answers to sensitive questions are never stored either.** When Alex recognizes a question as asking for your nationality, your estado civil, your religion or another of these, Alex never saves your answer and never asks an AI model to draft one.
+- **Alex is built never to store ID numbers, bank details or dates of birth.** What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
+- **The same goes for answers to sensitive questions.** When Alex recognizes a question as asking for your nationality, your estado civil, your religion or another of these, Alex never saves your answer and never asks an AI model to draft one.
 - **US equal-opportunity answers stay on US forms.** If you saved answers to US voluntary self-identification questions, Alex uses them only on forms for jobs placed in the United States. A Mozambican form's question about your gender or ethnic origin is always yours to answer.
 
 The details Alex does keep stay on your computer, in an encrypted database where your system supports it, and AI models see placeholders such as `{{phone.primary}}` instead of your contact details and address. The [privacy by design page](/privacy-by-design) explains how this works.

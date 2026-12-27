@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-pakistan
 translatedFrom:
   language: en
-  hash: b0e75b2b1989d1f7
+  hash: bdfbafcede097b8d
 draft: false
 ---
 
@@ -47,8 +47,8 @@ Jika formulir menanyakan salah satu dari hal ini, Alex membiarkan kolomnya koson
 
 Mengapa tidak disimpan sekali saja lalu diisi setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor, dan yang paling mudah salah tanpa Anda sadari:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi atau tanggal lahir, dan hal itu tidak berubah untuk Pakistan. Apa yang tidak pernah Alex simpan tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
-- **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Jika Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang nama ayah Anda, domicile Anda, agama Anda, atau hal sejenis lainnya, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat drafnya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas atau tanggal lahir.** Apa yang tidak pernah Alex simpan tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Jika Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang nama ayah Anda, domicile Anda, agama Anda, atau hal sejenis lainnya, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat drafnya.
 - **Jawaban kesempatan setara AS tetap di formulir AS.** Jika Anda menyimpan jawaban untuk pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya di formulir untuk pekerjaan yang Alex tempatkan di Amerika Serikat. Pertanyaan jenis kelamin di formulir Pakistan selalu Anda jawab sendiri.
 
 Data yang Alex simpan tetap berada di komputer Anda, dalam database terenkripsi jika sistem Anda mendukungnya. Model AI melihat placeholder seperti `{{phone.primary}}`, bukan detail kontak dan alamat Anda, dan Alex memasukkan nilai sebenarnya di komputer Anda. [Halaman privasi sejak rancangan](/privacy-by-design) menjelaskan cara kerjanya.

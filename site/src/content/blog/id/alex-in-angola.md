@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-angola
 translatedFrom:
   language: en
-  hash: d7ec77d17fa451c9
+  hash: 21bd4e7104917558
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Jika formulir menanyakan salah satu hal ini, Alex membiarkan kolomnya kosong dan
 
 Mengapa tidak disimpan saja lalu diisi otomatis setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor:
 
-- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir, dan hal itu tidak berubah untuk Angola. Nomor BI terdiri atas empat belas karakter, yaitu sembilan angka, dua huruf, dan tiga angka, misalnya “004512345LA042”, sebagaimana ditetapkan [Lei n.º 3/21 (pasal 9)](https://lex.ao/docs/assembleia-nacional/2021/lei-n-o-3-21-de-25-de-janeiro/). Bagi warga negara Angola, nomor ini sekaligus menjadi NIF, menurut [Decreto Presidencial n.º 245/21 (pasal 5)](https://lex.ao/docs/presidente-da-republica/2021/decreto-presidencial-n-o-245-21-de-04-de-outubro/). Rumus digit pemeriksanya tidak pernah diterbitkan, jadi Alex hanya berpatokan pada bentuknya: nomor yang ditulis seperti itu, utuh atau dengan spasi atau tanda hubung di antara bagian-bagiannya, tidak pernah disimpan, di mana pun Anda mengetiknya. NIF warga asing dan nomor kartu penduduk asing tidak punya bentuk yang diterbitkan, jadi Alex menolaknya jika tertulis di sebelah namanya. Apa yang tidak pernah disimpan Alex tidak mungkin bocor dari data Alex, dan Alex juga tidak pernah mengisi kolom seperti itu atas nama Anda.
-- **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali bahwa sebuah pertanyaan menanyakan filiação, estado civil, agama, atau hal serupa, jawaban Anda tidak pernah disimpan, dan tidak ada model AI yang diminta membuat draf jawabannya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas, data bank, atau tanggal lahir.** Nomor BI terdiri atas empat belas karakter, yaitu sembilan angka, dua huruf, dan tiga angka, misalnya “004512345LA042”, sebagaimana ditetapkan [Lei n.º 3/21 (pasal 9)](https://lex.ao/docs/assembleia-nacional/2021/lei-n-o-3-21-de-25-de-janeiro/). Bagi warga negara Angola, nomor ini sekaligus menjadi NIF, menurut [Decreto Presidencial n.º 245/21 (pasal 5)](https://lex.ao/docs/presidente-da-republica/2021/decreto-presidencial-n-o-245-21-de-04-de-outubro/). Rumus digit pemeriksanya tidak pernah diterbitkan, jadi Alex hanya berpatokan pada bentuknya: nomor yang ditulis seperti itu, utuh atau dengan spasi atau tanda hubung di antara bagian-bagiannya, tidak pernah disimpan, di mana pun Anda mengetiknya. NIF warga asing dan nomor kartu penduduk asing tidak punya bentuk yang diterbitkan, jadi Alex menolaknya jika tertulis di sebelah namanya. Apa yang tidak pernah disimpan Alex tidak mungkin bocor dari data Alex, dan Alex juga tidak pernah mengisi kolom seperti itu atas nama Anda.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Saat Alex mengenali bahwa sebuah pertanyaan menanyakan filiação, estado civil, agama, atau hal serupa, jawaban Anda tidak pernah disimpan, dan tidak ada model AI yang diminta membuat draf jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Jika Anda pernah menyimpan jawaban untuk pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya di formulir lowongan yang Alex tentukan berada di Amerika Serikat. Pertanyaan formulir Angola tentang gender atau asal etnis Anda selalu Anda jawab sendiri.
 
 Data yang memang disimpan Alex tetap berada di komputer Anda, dalam basis data terenkripsi jika sistem Anda mendukungnya, dan model AI hanya melihat penanda seperti `{{phone.primary}}`, bukan kontak dan alamat Anda. [Halaman privasi sejak rancangan](/privacy-by-design) menjelaskan cara kerjanya.

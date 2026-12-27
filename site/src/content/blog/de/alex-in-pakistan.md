@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-pakistan
 translatedFrom:
   language: en
-  hash: b0e75b2b1989d1f7
+  hash: bdfbafcede097b8d
 draft: false
 ---
 
@@ -47,8 +47,8 @@ Wenn ein Formular etwas davon fragt, lässt Alex das Feld leer und führt es unt
 
 Warum sie nicht einfach einmal speichern und jedes Mal ausfüllen? Weil genau diese Angaben die sind, die Sie am wenigsten in fremden Händen sehen möchten, und die, bei denen sich am leichtesten unbemerkt ein Fehler einschleicht:
 
-- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente und Geburtsdaten nie zu speichern, und daran ändert sich auch für Pakistan nichts. Was Alex nie speichert, kann aus den Daten von Alex nicht abfließen, und Alex füllt es auch nie für Sie aus.
-- **Antworten auf sensible Fragen werden ebenfalls nie gespeichert.** Wenn Alex eine Frage nach dem Namen Ihres Vaters, Ihrem Domicile, Ihrer Religion oder einer anderen dieser Angaben erkennt, speichert Alex Ihre Antwort nie und bittet nie ein KI-Modell, eine zu entwerfen.
+- **Alex ist darauf ausgelegt, Ausweisnummern und Geburtsdaten nie zu speichern.** Was Alex nie speichert, kann aus den Daten von Alex nicht abfließen, und Alex füllt es auch nie für Sie aus.
+- **Dasselbe gilt für Antworten auf sensible Fragen.** Wenn Alex eine Frage nach dem Namen Ihres Vaters, Ihrem Domicile, Ihrer Religion oder einer anderen dieser Angaben erkennt, speichert Alex Ihre Antwort nie und bittet nie ein KI-Modell, eine zu entwerfen.
 - **US-Antworten zur Chancengleichheit bleiben bei US-Formularen.** Wenn Sie Antworten auf die freiwilligen Selbstauskunftsfragen der USA gespeichert haben, verwendet Alex sie nur in Formularen für Jobs, die Alex in den Vereinigten Staaten verortet. Die Frage nach dem Geschlecht in einem pakistanischen Formular beantworten immer Sie selbst.
 
 Die Angaben, die Alex speichert, bleiben auf Ihrem Computer, in einer verschlüsselten Datenbank, wo Ihr System das unterstützt. KI-Modelle sehen Platzhalter wie `{{phone.primary}}` statt Ihrer Kontaktdaten und Adressen, und Alex setzt die echten Werte auf Ihrem Computer ein. Die Seite [Datenschutz von Grund auf](/privacy-by-design) erklärt, wie das funktioniert.

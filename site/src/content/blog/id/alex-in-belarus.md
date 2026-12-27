@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: c68ea0374403a233
+  hash: 10d2e47e0db839de
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Jika formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencantu
 
 Mengapa tidak menyimpannya sekali lalu mengisinya setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex mengenali nomor identifikasi Belarus dari [bentuknya](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (tujuh angka, satu huruf, tiga angka, dua huruf, dan satu angka) dalam jawaban apa pun yang Anda berikan, serta nomor paspor di samping namanya, dan tidak pernah menyimpan keduanya.
-- **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali pertanyaan tentang национальность, dinas militer, atau catatan kriminal Anda, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI menyusun jawabannya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas atau tanggal lahir.** Alex mengenali nomor identifikasi Belarus dari [bentuknya](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (tujuh angka, satu huruf, tiga angka, dua huruf, dan satu angka) dalam jawaban apa pun yang Anda berikan, serta nomor paspor di samping namanya, dan tidak pernah menyimpan keduanya.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Saat Alex mengenali pertanyaan tentang национальность, dinas militer, atau catatan kriminal Anda, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI menyusun jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Pertanyaan tentang gender atau национальность di formulir Belarus selalu Anda jawab sendiri.
 
 Data yang Alex simpan tetap di komputer Anda, dalam basis data terenkripsi jika sistem Anda mendukungnya. Model AI melihat placeholder seperti `{{phone.primary}}`, bukan kontak dan alamat Anda. [Halaman privasi sejak rancangan](/privacy-by-design) menjelaskan cara kerjanya.

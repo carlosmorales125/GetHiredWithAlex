@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 26ff01445b4225fc
+  hash: 75eb543997335ee1
 draft: false
 ---
 
@@ -45,12 +45,12 @@ Alex 早就能用德语写你的简历（Lebenslauf）和求职信（Anschreiben
 
 [联邦反歧视局的求职者指南](https://www.antidiskriminierungsstelle.gov.de/SharedDocs/downloads/DE/publikationen/Leitfaeden/leitfaden_fair_in_den_job.pdf?__blob=publicationFile&v=3)指出，求职者仍然会被问到年龄、婚姻状况、国籍、宗教、重度残疾、子女和怀孕情况。然而，[《一般平等待遇法》（AGG）](https://dejure.org/gesetze/AGG/1.html)旨在防止因族裔出身、性别、宗教或世界观、残疾、年龄和性取向身份而受到不利对待，[GDPR 第 9 条](https://dsgvo-gesetz.de/art-9-dsgvo/)也把健康、宗教、族裔出身和工会会员身份等数据列为特殊类别。
 
-当表格问到其中任何一项时，Alex 会把该栏留空，并列在**“发送前，请自己填写以下内容”**下，使用表格自己的标签，如 Anrede 或 Steuer-ID。你要在点击发送按钮之前，自己在浏览器窗口中填写这些答案。
+当表格问到其中任何一项时，Alex 会把该栏留空，并列在 **“发送前，请自己填写以下内容”** 下，使用表格自己的标签，如 Anrede 或 Steuer-ID。你要在点击发送按钮之前，自己在浏览器窗口中填写这些答案。
 
 为什么不保存一次、每次都填？因为这些恰恰是你最不希望泄露的信息，也是最容易在你没留意时填错的信息：
 
-- **证件号码、银行信息和出生日期从不保存。** Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期，对德国也不例外。Alex 凭校验位识别 Steuer-ID、社会保险号和 IBAN，还会识别紧挨着名称的身份证或护照号码，并且从不保存。在电话栏里写得像电话号码的号码，会被当作电话号码。Alex 从不保存的内容，不可能从 Alex 的数据中泄露，Alex 也从不替你填写它们。
-- **敏感问题的答案同样从不保存。** 当 Alex 认出某个问题问的是你的国籍、Familienstand、Konfession 或其他此类内容时，从不保存你的答案，也从不请 AI 模型起草答案。
+- **Alex 的设计就是绝不保存证件号码、银行信息或出生日期。** Alex 凭校验位识别 Steuer-ID、社会保险号和 IBAN，还会识别紧挨着名称的身份证或护照号码，并且从不保存。在电话栏里写得像电话号码的号码，会被当作电话号码。Alex 从不保存的内容，不可能从 Alex 的数据中泄露，Alex 也从不替你填写它们。
+- **敏感问题的答案也是如此。** 当 Alex 认出某个问题问的是你的国籍、Familienstand、Konfession 或其他此类内容时，从不保存你的答案，也从不请 AI 模型起草答案。
 - **美国的平等机会答案只留在美国表格上。** 如果你保存了美国自愿自我认同问题的答案，Alex 只会在它判定位于美国的职位表格上使用。德国表格中关于你的性别或族裔出身的问题，始终由你自己回答。
 
 Alex 保存的信息留在你的电脑上，在系统支持时存放于加密的数据库中。AI 模型看到的是 `{{phone.primary}}` 之类的占位符，而不是你的联系方式和地址，真实内容由 Alex 在你的电脑上填入。[隐私设计页面](/privacy-by-design)说明了这是如何实现的。

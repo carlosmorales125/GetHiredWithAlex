@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-russia
 translatedFrom:
   language: en
-  hash: 3e052bb275919055
+  hash: 291c6563a2af52de
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo inclu
 
 ¿Por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías que se filtraran, y los más fáciles de equivocar sin que te des cuenta:
 
-- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Creamos Alex para que no guarde nunca números de documentos oficiales ni fechas de nacimiento, y eso no ha cambiado para Rusia. Alex reconoce un СНИЛС y un ИНН personal por sus dígitos de control en cualquier respuesta que des, y un número de pasaporte junto a su nombre, y nunca los guarda. Lo que Alex nunca guarda no puede filtrarse de los datos de Alex, y Alex nunca lo rellena por ti.
-- **Las respuestas a preguntas sensibles tampoco se guardan.** Cuando Alex reconoce que una pregunta pide tu национальность, tu servicio militar, tus antecedentes penales u otro de estos datos, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
+- **Creamos Alex para que no guarde nunca números de identificación ni fechas de nacimiento.** Alex reconoce un СНИЛС y un ИНН personal por sus dígitos de control en cualquier respuesta que des, y un número de pasaporte junto a su nombre, y nunca los guarda. Lo que Alex nunca guarda no puede filtrarse de los datos de Alex, y Alex nunca lo rellena por ti.
+- **Lo mismo vale para las respuestas a preguntas sensibles.** Cuando Alex reconoce que una pregunta pide tu национальность, tu servicio militar, tus antecedentes penales u otro de estos datos, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de EE. UU. se quedan en los formularios de EE. UU.** Si guardaste respuestas a las preguntas voluntarias de autoidentificación de EE. UU., Alex solo las usa en formularios de empleos que sitúa en Estados Unidos. La pregunta de un formulario ruso sobre tu género o tu национальность siempre la respondes tú.
 
 Los datos que Alex sí guarda se quedan en tu computadora, en una base de datos cifrada cuando tu sistema lo permite. Los modelos de IA ven marcadores como `{{phone.primary}}` en lugar de tus datos de contacto y tus direcciones, y Alex pone los valores reales en tu computadora. La [página de privacidad por diseño](/privacy-by-design) explica cómo funciona.

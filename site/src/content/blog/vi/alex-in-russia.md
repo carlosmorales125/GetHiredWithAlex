@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-russia
 translatedFrom:
   language: en
-  hash: 3e052bb275919055
+  hash: 291c6563a2af52de
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi lần nào cũng điền? Vì đây chính là những thông tin bạn ít muốn bị lộ nhất, và cũng dễ điền sai nhất mà bạn không để ý:
 
-- **Số giấy tờ và ngày sinh không bao giờ được lưu.** Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp hay ngày sinh, và điều đó không thay đổi với Nga. Alex nhận ra СНИЛС và ИНН cá nhân qua chữ số kiểm tra trong bất kỳ câu trả lời nào của bạn, và số hộ chiếu khi nó đứng cạnh tên gọi của nó, và không bao giờ lưu chúng. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex không bao giờ điền chúng thay bạn.
-- **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi đang hỏi về национальность, nghĩa vụ quân sự, tiền án của bạn hoặc một điều tương tự, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
+- **Alex được xây dựng để không bao giờ lưu số giấy tờ tùy thân hay ngày sinh.** Alex nhận ra СНИЛС và ИНН cá nhân qua chữ số kiểm tra trong bất kỳ câu trả lời nào của bạn, và số hộ chiếu khi nó đứng cạnh tên gọi của nó, và không bao giờ lưu chúng. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex không bao giờ điền chúng thay bạn.
+- **Câu trả lời cho các câu hỏi nhạy cảm cũng vậy.** Khi Alex nhận ra một câu hỏi đang hỏi về национальность, nghĩa vụ quân sự, tiền án của bạn hoặc một điều tương tự, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự khai tự nguyện của Mỹ, Alex chỉ dùng chúng trên biểu mẫu của những công việc mà Alex xác định là ở Mỹ. Câu hỏi về giới tính hay национальность trên biểu mẫu Nga luôn do bạn tự trả lời.
 
 Những thông tin Alex lưu vẫn nằm trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa khi hệ thống của bạn hỗ trợ. Mô hình AI chỉ thấy các chỗ giữ chỗ như `{{phone.primary}}` thay cho thông tin liên hệ và địa chỉ của bạn, và Alex điền giá trị thật trên máy tính của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách hoạt động.

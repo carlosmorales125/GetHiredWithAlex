@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-austria
 translatedFrom:
   language: en
-  hash: b389c938ea4b0043
+  hash: 74eeb4c1008025a6
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Quando um formulário faz qualquer uma dessas perguntas, Alex deixa o campo vazi
 
 Por que não salvar tudo isso uma vez e preencher sempre? Porque são exatamente os dados que você menos gostaria de ver vazados, e os mais fáceis de sair errados sem que você perceba:
 
-- **Números de documentos, dados bancários e datas de nascimento nunca são guardados.** Criamos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento, e isso não mudou nesta versão. Alex reconhece seu SV-Nummer, um IBAN e os números de carteiras de identidade e passaportes pelo formato, pelos dígitos verificadores ou pelo nome ao lado, e nunca os guarda. O que Alex nunca guarda não pode vazar dos dados de Alex, e Alex nunca os preenche por você.
-- **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece que uma pergunta quer saber sua nacionalidade, seu estado civil, sua religião ou outro desses dados, Alex nunca salva sua resposta e nunca pede a um modelo de IA que a redija.
+- **Criamos Alex para nunca guardar números de documentos, dados bancários nem datas de nascimento.** Alex reconhece seu SV-Nummer, um IBAN e os números de carteiras de identidade e passaportes pelo formato, pelos dígitos verificadores ou pelo nome ao lado, e nunca os guarda. O que Alex nunca guarda não pode vazar dos dados de Alex, e Alex nunca os preenche por você.
+- **O mesmo vale para as respostas a perguntas sensíveis.** Quando Alex reconhece que uma pergunta quer saber sua nacionalidade, seu estado civil, sua religião ou outro desses dados, Alex nunca salva sua resposta e nunca pede a um modelo de IA que a redija.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se você salvou respostas às perguntas de autoidentificação voluntária dos EUA, Alex só as usa em formulários de vagas que situa nos Estados Unidos. Quem responde a uma pergunta sobre seu gênero ou sua origem étnica num formulário na Áustria é sempre você.
 
 Os dados que Alex guarda ficam no seu computador, num banco de dados criptografado quando o seu sistema permite. Os modelos de IA veem marcadores como `{{phone.primary}}` no lugar dos seus dados de contato e endereços, e Alex coloca os valores reais no seu computador. A [página de privacidade desde a concepção](/privacy-by-design) explica como isso funciona.

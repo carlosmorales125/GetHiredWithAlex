@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-austria
 translatedFrom:
   language: en
-  hash: b389c938ea4b0043
+  hash: 74eeb4c1008025a6
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Fragt ein Formular nach einem dieser Punkte, lässt Alex das Feld leer und führ
 
 Warum nicht einmal speichern und jedes Mal ausfüllen? Weil es genau die Angaben sind, die Sie am wenigsten gern preisgegeben sähen, und die, die man am leichtesten unbemerkt falsch angibt:
 
-- **Ausweisnummern, Bankdaten und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente, Zahlungsdaten und Geburtsdaten nie zu speichern, und das ändert sich mit dieser Version nicht. Alex erkennt Ihre SV-Nummer, eine IBAN und die Nummern von Ausweisen und Reisepässen an ihrer Form, ihren Prüfziffern oder dem Namen daneben und speichert sie nie. Was Alex nie speichert, kann nicht aus den Daten von Alex abfließen, und Alex füllt es auch nie für Sie aus.
-- **Auch Antworten auf sensible Fragen werden nie gespeichert.** Erkennt Alex eine Frage als Frage nach Ihrer Staatsangehörigkeit, Ihrem Familienstand, Ihrer Religion oder etwas Ähnlichem, speichert Alex Ihre Antwort nie und lässt auch nie ein KI-Modell eine entwerfen.
+- **Alex ist darauf ausgelegt, Ausweisnummern, Bankdaten und Geburtsdaten nie zu speichern.** Alex erkennt Ihre SV-Nummer, eine IBAN und die Nummern von Ausweisen und Reisepässen an ihrer Form, ihren Prüfziffern oder dem Namen daneben und speichert sie nie. Was Alex nie speichert, kann nicht aus den Daten von Alex abfließen, und Alex füllt es auch nie für Sie aus.
+- **Dasselbe gilt für Antworten auf sensible Fragen.** Erkennt Alex eine Frage als Frage nach Ihrer Staatsangehörigkeit, Ihrem Familienstand, Ihrer Religion oder etwas Ähnlichem, speichert Alex Ihre Antwort nie und lässt auch nie ein KI-Modell eine entwerfen.
 - **Antworten zur Chancengleichheit in den USA bleiben auf US-Formularen.** Wenn Sie Antworten auf die freiwilligen Fragen zur Selbstauskunft in den USA gespeichert haben, verwendet Alex sie nur bei Stellen, die es in den USA verortet. Eine Frage nach Geschlecht oder ethnischer Herkunft in einem Formular in Österreich beantworten immer Sie selbst.
 
 Die Angaben, die Alex speichert, bleiben auf Ihrem Computer, in einer verschlüsselten Datenbank, sofern Ihr System das unterstützt. KI-Modelle sehen statt Ihrer Kontaktdaten und Adressen nur Platzhalter wie `{{phone.primary}}`, und Alex setzt die echten Werte auf Ihrem Computer ein. Die [Seite zum Datenschutz durch Technikgestaltung](/privacy-by-design) erklärt, wie das funktioniert.

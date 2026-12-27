@@ -52,9 +52,9 @@ Alex没有遥测，也不做任何追踪。Alex只连接你选择的AI服务、�
 如果你对技术感兴趣，下面是Alex的内部构成：
 
 - **[Electron](https://www.electronjs.org)**、**React**和**TypeScript**用于桌面应用，同一套代码可在Windows、macOS和Linux上运行。
-- **[LangGraph.js](https://langchain-ai.github.io/langgraphjs/)**用于AI工作。每个职位都作为一个明确的步骤图来运行，每完成一步就保存到磁盘，因此Alex可以暂停下来问你问题，稍后再继续，即使重启之后也可以。
+- **[LangGraph.js](https://langchain-ai.github.io/langgraphjs/)** 用于AI工作。每个职位都作为一个明确的步骤图来运行，每完成一步就保存到磁盘，因此Alex可以暂停下来问你问题，稍后再继续，即使重启之后也可以。
 - **SQLite**，经过加密，用来存放你的数据和那些保存下来的步骤。
-- **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**用于在真实的浏览器中填写表格，背后有一道代码检查，会拦下每一次可能发送申请的点击。
+- **[Playwright MCP](https://github.com/microsoft/playwright-mcp)** 用于在真实的浏览器中填写表格，背后有一道代码检查，会拦下每一次可能发送申请的点击。
 - **OpenRouter、Ollama和LM Studio**作为可互换的AI提供方：每项功能都可以用其中任何一个，或者混合使用。
 - **Astro**用于本网站，网站同样支持18种语言，由Cloudflare Pages提供服务。更新从GitHub Releases下载。
 

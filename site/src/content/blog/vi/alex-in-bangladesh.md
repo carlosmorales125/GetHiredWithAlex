@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
-  hash: eec98444e2fee103
+  hash: 994b5429f2334c8d
 draft: false
 ---
 
@@ -47,8 +47,8 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi để Alex tự động điền mỗi lần? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất, và cũng là những thông tin dễ bị điền sai nhất mà bạn không nhận ra:
 
-- **Số giấy tờ tùy thân và ngày sinh không bao giờ được lưu.** Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp hay ngày sinh, và điều đó không thay đổi với Bangladesh. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex không bao giờ điền chúng thay bạn.
-- **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi đang hỏi tên cha, huyện quê, tôn giáo của bạn hay một điều tương tự, Alex không bao giờ lưu câu trả lời và không bao giờ nhờ mô hình AI soạn câu trả lời.
+- **Alex được xây dựng để không bao giờ lưu số giấy tờ tùy thân hay ngày sinh.** Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex không bao giờ điền chúng thay bạn.
+- **Câu trả lời cho các câu hỏi nhạy cảm cũng vậy.** Khi Alex nhận ra một câu hỏi đang hỏi tên cha, huyện quê, tôn giáo của bạn hay một điều tương tự, Alex không bao giờ lưu câu trả lời và không bao giờ nhờ mô hình AI soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự nguyện khai báo nhân thân của Mỹ, Alex chỉ dùng chúng trên biểu mẫu của những công việc mà Alex xác định là ở Hoa Kỳ. Câu hỏi về giới tính trên biểu mẫu Bangladesh luôn do bạn tự trả lời.
 
 Những thông tin Alex lưu vẫn nằm trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa nếu hệ thống của bạn hỗ trợ. Các mô hình AI chỉ thấy ký hiệu giữ chỗ như `{{phone.primary}}` thay cho thông tin liên hệ và địa chỉ của bạn, và Alex điền giá trị thật vào ngay trên máy tính của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách hoạt động.

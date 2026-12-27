@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: e6f01821f5bb5b99
+  hash: a9b88f014e7b84d8
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados:
 
-- **Os números de identificação e as datas de nascimento nunca são guardados.** O seu ИИН é [um número único de doze algarismos](https://www.gov.kz/article/648?lang=ru) impresso no seu cartão de identificação e no seu passaporte. Alex reconhece-o pelo [seu algarismo de controlo](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) em qualquer resposta que der, e um número de cartão de identificação ou de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
-- **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece uma pergunta sobre a sua национальность, o seu serviço militar ou o seu registo criminal, Alex nunca guarda a sua resposta nem pede a um modelo de IA que redija uma.
+- **Criámos Alex para nunca guardar números de identificação nem datas de nascimento.** O seu ИИН é [um número único de doze algarismos](https://www.gov.kz/article/648?lang=ru) impresso no seu cartão de identificação e no seu passaporte. Alex reconhece-o pelo [seu algarismo de controlo](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) em qualquer resposta que der, e um número de cartão de identificação ou de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
+- **O mesmo se aplica às respostas a perguntas sensíveis.** Quando Alex reconhece uma pergunta sobre a sua национальность, o seu serviço militar ou o seu registo criminal, Alex nunca guarda a sua resposta nem pede a um modelo de IA que redija uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** A pergunta de um formulário cazaque sobre o seu género ou a sua национальность é sempre respondida por si.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados encriptada quando o seu sistema o permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus contactos e moradas. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.

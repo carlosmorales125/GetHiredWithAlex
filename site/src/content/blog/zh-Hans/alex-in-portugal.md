@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 1e89d750137b8c29
+  hash: dce70862542008ab
 draft: false
 ---
 
@@ -49,8 +49,8 @@ draft: false
 
 为什么不保存一次、每次自动填写呢？因为这些恰恰是你最不希望泄露的信息：
 
-- **证件号码、银行信息和出生日期从不保存。** Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期，对葡萄牙也是如此。Alex 通过[校验位](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx)识别 NIF，通过 Cartão de Cidadão 号码自己的校验规则识别该号码（前提是号码的版本部分含有字母；否则凭旁边写着的名称识别），通过旁边写着的名称识别 NISS 或 utente 号码，而且一个都不保存。在葡萄牙职位的电话栏中，按电话格式书写的号码（例如“+351 213 456 702”）会被当作电话号码；而与某个 NIF 吻合的连续九位数字则不会。Alex 从不保存的内容，就不可能从 Alex 的数据中泄露，Alex 也从不替你填写这些栏位。
-- **敏感问题的答案同样从不保存。** 当 Alex 识别出某个问题是在问你的国籍、婚姻状况、宗教或其他此类信息时，绝不会保存你的答案，也不会请任何 AI 模型起草答案。
+- **Alex 的设计就是绝不保存证件号码、银行信息或出生日期。** Alex 通过[校验位](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx)识别 NIF，通过 Cartão de Cidadão 号码自己的校验规则识别该号码（前提是号码的版本部分含有字母；否则凭旁边写着的名称识别），通过旁边写着的名称识别 NISS 或 utente 号码，而且一个都不保存。在葡萄牙职位的电话栏中，按电话格式书写的号码（例如“+351 213 456 702”）会被当作电话号码；而与某个 NIF 吻合的连续九位数字则不会。Alex 从不保存的内容，就不可能从 Alex 的数据中泄露，Alex 也从不替你填写这些栏位。
+- **敏感问题的答案也是如此。** 当 Alex 识别出某个问题是在问你的国籍、婚姻状况、宗教或其他此类信息时，绝不会保存你的答案，也不会请任何 AI 模型起草答案。
 - **美国的平等机会答案只用于美国的表格。** 如果你保存过美国自愿身份申报问题的答案，Alex 只会在判定位于美国的职位表格中使用它们。葡萄牙表格中关于你的性别或族裔的问题，始终由你自己回答。
 
 Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密的数据库中。AI 模型看到的是 `{{phone.primary}}` 这样的占位符，而不是你的联系方式和地址，真实的值由 Alex 在你的电脑上填入。[隐私设计页面](/privacy-by-design)介绍了具体的做法。

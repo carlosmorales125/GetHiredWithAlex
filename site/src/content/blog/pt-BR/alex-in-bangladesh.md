@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
-  hash: eec98444e2fee103
+  hash: 994b5429f2334c8d
 draft: false
 ---
 
@@ -47,8 +47,8 @@ Quando um formulário pergunta qualquer uma dessas coisas, o Alex deixa o campo 
 
 Por que não salvar essas respostas uma vez e preencher sempre? Porque são exatamente os dados que você menos gostaria de ver vazados, e os mais fáceis de sair errados sem você perceber:
 
-- **Números de identificação e datas de nascimento nunca são guardados.** Criamos Alex para nunca guardar números de documentos oficiais nem datas de nascimento, e isso não mudou para Bangladesh. O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca preenche essas informações por você.
-- **Respostas a perguntas sensíveis também nunca são guardadas.** Quando o Alex reconhece que uma pergunta pede o nome do seu pai, o seu distrito de origem, a sua religião ou outro desses dados, o Alex nunca salva a sua resposta e nunca pede a um modelo de IA que escreva um rascunho.
+- **Criamos Alex para nunca guardar números de documentos nem datas de nascimento.** O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca preenche essas informações por você.
+- **O mesmo vale para as respostas a perguntas sensíveis.** Quando o Alex reconhece que uma pergunta pede o nome do seu pai, o seu distrito de origem, a sua religião ou outro desses dados, o Alex nunca salva a sua resposta e nunca pede a um modelo de IA que escreva um rascunho.
 - **Respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se você salvou respostas às perguntas de autoidentificação voluntária dos EUA, o Alex só as usa em formulários de vagas que o Alex identifica como sendo nos Estados Unidos. A pergunta sobre gênero de um formulário de Bangladesh é sempre você quem responde.
 
 Os dados que o Alex guarda ficam no seu computador, em um banco de dados criptografado quando o seu sistema permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus dados de contato e dos seus endereços, e o Alex coloca os valores reais no seu computador. A [página de privacidade desde a concepção](/privacy-by-design) explica como isso funciona.

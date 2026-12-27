@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 1e89d750137b8c29
+  hash: dce70862542008ab
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são precisamente os dados que menos gostaria de ver divulgados:
 
-- **Números de identificação, dados bancários e datas de nascimento nunca são guardados.** Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento, e isso mantém-se em Portugal. Alex reconhece um NIF pelo [dígito de controlo](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), um número do Cartão de Cidadão pela respetiva verificação (quando a versão do cartão inclui uma letra; caso contrário, quando surge ao lado do nome), e um NISS ou número de utente quando surge ao lado do nome, e nunca os guarda. Num campo de telefone de uma vaga em Portugal, um número escrito como telefone, por exemplo «+351 213 456 702», é tratado como telefone; nove algarismos seguidos que correspondam a um NIF, não. O que Alex nunca guarda não pode vazar dos dados de Alex, e Alex também nunca preenche esses campos por si.
-- **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece que uma pergunta pede a nacionalidade, o estado civil, a religião ou outro destes dados, nunca guarda a resposta nem pede a um modelo de IA que a redija.
+- **Criámos Alex para nunca guardar números de identificação, dados bancários nem datas de nascimento.** Alex reconhece um NIF pelo [dígito de controlo](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), um número do Cartão de Cidadão pela respetiva verificação (quando a versão do cartão inclui uma letra; caso contrário, quando surge ao lado do nome), e um NISS ou número de utente quando surge ao lado do nome, e nunca os guarda. Num campo de telefone de uma vaga em Portugal, um número escrito como telefone, por exemplo «+351 213 456 702», é tratado como telefone; nove algarismos seguidos que correspondam a um NIF, não. O que Alex nunca guarda não pode vazar dos dados de Alex, e Alex também nunca preenche esses campos por si.
+- **O mesmo se aplica às respostas a perguntas sensíveis.** Quando Alex reconhece que uma pergunta pede a nacionalidade, o estado civil, a religião ou outro destes dados, nunca guarda a resposta nem pede a um modelo de IA que a redija.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se guardou respostas às perguntas voluntárias de autoidentificação dos EUA, Alex só as usa em formulários de vagas que situa nos Estados Unidos. Num formulário português, a pergunta sobre o género ou a origem étnica é sempre sua para responder.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados cifrada sempre que o sistema o permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus contactos e moradas, e Alex coloca os valores reais no seu computador. A [página de privacidade desde a conceção](/privacy-by-design) explica como funciona.

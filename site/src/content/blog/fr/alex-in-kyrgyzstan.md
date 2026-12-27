@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 2d0df40b56b25ad9
+  hash: fd9381cdfa8aad11
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations dont vous voudriez le moins qu’elles fuient :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Votre ПИН compte quatorze chiffres : [un chiffre pour le sexe, votre date de naissance, une marque d’enregistrement, un numéro de série et un chiffre de contrôle](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex le reconnaît à cette forme dans toute réponse que vous donnez, et un numéro de carte d’identité ou de passeport à côté de son nom, et ne conserve jamais ni l’un ni l’autre.
-- **Les réponses aux questions sensibles ne sont jamais conservées non plus.** Quand Alex reconnaît une question sur votre национальность, votre service militaire ou votre casier judiciaire, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
+- **Nous avons conçu Alex pour ne jamais conserver de numéros d’identité ni de dates de naissance.** Votre ПИН compte quatorze chiffres : [un chiffre pour le sexe, votre date de naissance, une marque d’enregistrement, un numéro de série et un chiffre de contrôle](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex le reconnaît à cette forme dans toute réponse que vous donnez, et un numéro de carte d’identité ou de passeport à côté de son nom, et ne conserve jamais ni l’un ni l’autre.
+- **Il en va de même pour les réponses aux questions sensibles.** Quand Alex reconnaît une question sur votre национальность, votre service militaire ou votre casier judiciaire, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** La question d’un formulaire kirghiz sur votre genre ou votre национальность reste toujours à vous.
 
 Les informations qu’Alex conserve restent sur votre ordinateur, dans une base de données chiffrée quand votre système le permet. Les modèles d’IA voient des espaces réservés comme `{{phone.primary}}` au lieu de vos coordonnées et de vos adresses. La [page Confidentialité dès la conception](/privacy-by-design) explique comment cela fonctionne.

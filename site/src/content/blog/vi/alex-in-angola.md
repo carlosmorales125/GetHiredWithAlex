@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-angola
 translatedFrom:
   language: en
-  hash: d7ec77d17fa451c9
+  hash: 21bd4e7104917558
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi lần nào cũng tự điền? Vì đây chính là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ tùy thân, thông tin ngân hàng và ngày sinh không bao giờ được lưu.** Alex được xây dựng để không bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh, và điều đó không thay đổi với Angola. Số BI của bạn gồm mười bốn ký tự: chín chữ số, hai chữ cái và ba chữ số, ví dụ «004512345LA042», như [Lei n.º 3/21 (điều 9)](https://lex.ao/docs/assembleia-nacional/2021/lei-n-o-3-21-de-25-de-janeiro/) quy định. Với công dân Angola, số này cũng chính là NIF, theo [Decreto Presidencial n.º 245/21 (điều 5)](https://lex.ao/docs/presidente-da-republica/2021/decreto-presidencial-n-o-245-21-de-04-de-outubro/). Công thức tính chữ số kiểm tra của số này chưa được công bố, nên Alex chỉ dựa vào hình dạng: một số viết theo cách đó, liền một mạch hay có dấu cách hoặc gạch nối giữa các phần, đều không bao giờ được lưu, dù bạn gõ ở đâu. NIF của người nước ngoài và số thẻ cư trú không có hình dạng được công bố, nên Alex chỉ từ chối lưu chúng khi tên của chúng đứng ngay bên cạnh. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex cũng không bao giờ điền thay bạn những ô như vậy.
-- **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về tên cha mẹ (filiação), tình trạng hôn nhân, tôn giáo hoặc điều tương tự, câu trả lời của bạn không bao giờ được lưu, và không mô hình AI nào được nhờ soạn câu trả lời.
+- **Alex được xây dựng để không bao giờ lưu số giấy tờ tùy thân, thông tin ngân hàng hay ngày sinh.** Số BI của bạn gồm mười bốn ký tự: chín chữ số, hai chữ cái và ba chữ số, ví dụ «004512345LA042», như [Lei n.º 3/21 (điều 9)](https://lex.ao/docs/assembleia-nacional/2021/lei-n-o-3-21-de-25-de-janeiro/) quy định. Với công dân Angola, số này cũng chính là NIF, theo [Decreto Presidencial n.º 245/21 (điều 5)](https://lex.ao/docs/presidente-da-republica/2021/decreto-presidencial-n-o-245-21-de-04-de-outubro/). Công thức tính chữ số kiểm tra của số này chưa được công bố, nên Alex chỉ dựa vào hình dạng: một số viết theo cách đó, liền một mạch hay có dấu cách hoặc gạch nối giữa các phần, đều không bao giờ được lưu, dù bạn gõ ở đâu. NIF của người nước ngoài và số thẻ cư trú không có hình dạng được công bố, nên Alex chỉ từ chối lưu chúng khi tên của chúng đứng ngay bên cạnh. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex cũng không bao giờ điền thay bạn những ô như vậy.
+- **Câu trả lời cho các câu hỏi nhạy cảm cũng vậy.** Khi Alex nhận ra một câu hỏi về tên cha mẹ (filiação), tình trạng hôn nhân, tôn giáo hoặc điều tương tự, câu trả lời của bạn không bao giờ được lưu, và không mô hình AI nào được nhờ soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự khai tự nguyện của Mỹ, Alex chỉ dùng chúng trên biểu mẫu của những công việc ở Hoa Kỳ. Câu hỏi về giới tính hay nguồn gốc dân tộc trên biểu mẫu Angola luôn do bạn tự trả lời.
 
 Những thông tin Alex lưu đều nằm trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa nếu hệ thống của bạn hỗ trợ, và mô hình AI chỉ thấy các ký hiệu giữ chỗ như `{{phone.primary}}` thay cho thông tin liên hệ và địa chỉ của bạn. [Trang riêng tư từ thiết kế](/privacy-by-design) giải thích cách làm này.

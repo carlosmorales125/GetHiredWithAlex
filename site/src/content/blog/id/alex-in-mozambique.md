@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mozambique
 translatedFrom:
   language: en
-  hash: 391b33ef1158dd7e
+  hash: e0c29c39ab6fb05c
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Kalau formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencant
 
 Kenapa tidak disimpan supaya bisa diisi otomatis setiap kali? Sebab inilah data yang paling merugikan Anda bila bocor:
 
-- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir, dan Mozambik bukan pengecualian. Yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex juga tidak pernah mengisinya atas nama Anda.
-- **Jawaban atas pertanyaan sensitif pun tidak pernah disimpan.** Bila Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang kewarganegaraan, estado civil, agama, atau hal sejenis, jawaban Anda tidak disimpan, dan tidak ada model AI yang diminta menyusun draf jawabannya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas, data bank, atau tanggal lahir.** Yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex juga tidak pernah mengisinya atas nama Anda.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Bila Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang kewarganegaraan, estado civil, agama, atau hal sejenis, jawaban Anda tidak disimpan, dan tidak ada model AI yang diminta menyusun draf jawabannya.
 - **Jawaban kesetaraan kesempatan AS hanya untuk formulir AS.** Jawaban yang pernah Anda simpan untuk pertanyaan identifikasi diri sukarela AS hanya Alex pakai di formulir lowongan yang berada di Amerika Serikat. Pertanyaan formulir Mozambik tentang gender atau asal etnis Anda selalu menjadi bagian Anda untuk dijawab.
 
 Data yang disimpan Alex tetap ada di komputer Anda, dalam basis data terenkripsi bila sistem Anda mendukungnya, dan model AI hanya melihat penanda seperti `{{phone.primary}}` sebagai ganti kontak dan alamat Anda. Penjelasannya ada di [halaman privasi sejak rancangan](/privacy-by-design).

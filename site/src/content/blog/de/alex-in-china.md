@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-china
 translatedFrom:
   language: en
-  hash: 8661ac6eb29a34b2
+  hash: 092daf142443b474
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Fragt ein Formular nach einem dieser Punkte, lässt Alex das Feld leer und führ
 
 Warum sie nicht einmal speichern und jedes Mal ausfüllen? Weil genau das die Angaben sind, von denen Sie am wenigsten möchten, dass sie nach außen gelangen, und die man am leichtesten unbemerkt falsch einträgt:
 
-- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Alex ist darauf ausgelegt, Nummern amtlicher Dokumente und Geburtsdaten nie zu speichern, und daran ändert sich für China nichts. Was Alex nie speichert, kann aus den Daten von Alex nicht nach außen gelangen, und Alex füllt es nie für Sie aus.
-- **Antworten auf sensible Fragen werden ebenfalls nie gespeichert.** Wenn Alex erkennt, dass eine Frage nach Ihrer ethnischen Zugehörigkeit, Ihrer politischen Zugehörigkeit, dem Herkunftsort Ihrer Familie oder etwas anderem davon fragt, speichert Alex Ihre Antwort nie und lässt nie ein KI-Modell eine entwerfen.
+- **Alex ist darauf ausgelegt, Ausweisnummern und Geburtsdaten nie zu speichern.** Was Alex nie speichert, kann aus den Daten von Alex nicht nach außen gelangen, und Alex füllt es nie für Sie aus.
+- **Dasselbe gilt für Antworten auf sensible Fragen.** Wenn Alex erkennt, dass eine Frage nach Ihrer ethnischen Zugehörigkeit, Ihrer politischen Zugehörigkeit, dem Herkunftsort Ihrer Familie oder etwas anderem davon fragt, speichert Alex Ihre Antwort nie und lässt nie ein KI-Modell eine entwerfen.
 - **US-Antworten zur Chancengleichheit bleiben auf US-Formularen.** Wenn Sie Antworten auf die freiwilligen US-Fragen zur Selbstauskunft gespeichert haben, verwendet Alex sie nur auf Formularen für Stellen, die Alex in den USA verortet. Die Frage nach 民族 oder Geschlecht auf einem chinesischen Formular beantworten immer Sie.
 
 Die Angaben, die Alex speichert, bleiben auf Ihrem Computer, in einer verschlüsselten Datenbank, wo Ihr System das unterstützt. KI-Modelle sehen Platzhalter wie `{{phone.primary}}` statt Ihrer Kontaktdaten und Adressen, und Alex setzt die echten Werte auf Ihrem Computer ein. Die Seite [Datenschutz von Grund auf](/privacy-by-design) erklärt, wie das funktioniert.

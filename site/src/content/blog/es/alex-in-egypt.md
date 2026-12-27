@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-egypt
 translatedFrom:
   language: en
-  hash: 4ffcf261dbd72888
+  hash: 87fecb720a06cd55
 draft: false
 ---
 
@@ -43,8 +43,8 @@ Cuando un formulario pregunta cualquiera de estas cosas, Alex deja el campo vac�
 
 ¿Por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías ver filtrados, y los más fáciles de poner mal sin que te des cuenta:
 
-- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Creamos Alex para que no guarde nunca números de documentos oficiales ni fechas de nacimiento, y eso no cambia con Egipto. Lo que Alex nunca guarda no puede filtrarse desde los datos de Alex, y Alex nunca los rellena por ti.
-- **Las respuestas a preguntas delicadas tampoco se guardan.** Cuando Alex reconoce que una pregunta pide tu religión, tu situación respecto al servicio militar, el nombre de tu padre u otro de estos datos, nunca guarda tu respuesta y nunca pide a un modelo de IA que redacte una.
+- **Creamos Alex para que no guarde nunca números de identificación ni fechas de nacimiento.** Lo que Alex nunca guarda no puede filtrarse desde los datos de Alex, y Alex nunca los rellena por ti.
+- **Lo mismo vale para las respuestas a preguntas delicadas.** Cuando Alex reconoce que una pregunta pide tu religión, tu situación respecto al servicio militar, el nombre de tu padre u otro de estos datos, nunca guarda tu respuesta y nunca pide a un modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de Estados Unidos se quedan en formularios de Estados Unidos.** Si guardaste respuestas a las preguntas voluntarias de autoidentificación de Estados Unidos, Alex las usa solo en formularios de empleos que sitúa en Estados Unidos. La pregunta de género de un formulario egipcio siempre la respondes tú.
 
 Los datos que Alex sí guarda se quedan en tu computadora, en una base de datos cifrada si tu sistema lo permite. Los modelos de IA ven marcadores como `{{phone.primary}}` en lugar de tus datos de contacto y tu dirección, y Alex pone los valores reales en tu computadora. La [página de privacidad por diseño](/privacy-by-design) explica cómo funciona.

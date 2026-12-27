@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
-  hash: 314e524d31dd2eeb
+  hash: cb2e43a571bbacac
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Quando um formulário faz qualquer uma destas perguntas, Alex deixa o campo vazi
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados, e aqueles em que é mais fácil haver um erro sem que dê por isso:
 
-- **Números de documentos, dados bancários e datas de nascimento nunca são guardados.** Criámos Alex para nunca guardar números de documentos oficiais, dados de pagamento nem datas de nascimento, e isso não mudou nesta versão. Alex reconhece o seu Matricule, um IBAN e os números de cartões de cidadão e passaportes pelo formato, pelos algarismos de controlo ou pelo nome ao lado, e nunca os guarda. O que Alex nunca guarda não pode ser divulgado a partir dos dados de Alex, e Alex nunca os preenche por si.
-- **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece que uma pergunta quer saber a sua nacionalidade, o seu estado civil, a sua religião ou outro destes dados, Alex nunca guarda a sua resposta e nunca pede a um modelo de IA que a redija.
+- **Criámos Alex para nunca guardar números de identificação, dados bancários nem datas de nascimento.** Alex reconhece o seu Matricule, um IBAN e os números de cartões de cidadão e passaportes pelo formato, pelos algarismos de controlo ou pelo nome ao lado, e nunca os guarda. O que Alex nunca guarda não pode ser divulgado a partir dos dados de Alex, e Alex nunca os preenche por si.
+- **O mesmo se aplica às respostas a perguntas sensíveis.** Quando Alex reconhece que uma pergunta quer saber a sua nacionalidade, o seu estado civil, a sua religião ou outro destes dados, Alex nunca guarda a sua resposta e nunca pede a um modelo de IA que a redija.
 - **As respostas sobre igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se guardou respostas às perguntas de autoidentificação voluntária dos EUA, Alex só as usa em formulários de ofertas que situa nos Estados Unidos. Uma pergunta sobre o seu género ou a sua origem étnica num formulário no Luxemburgo é sempre sua para responder.
 
 Os dados que Alex guarda ficam no seu computador, numa base de dados encriptada quando o seu sistema o permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus contactos e moradas, e Alex coloca os valores reais no seu computador. A [página de privacidade desde a conceção](/privacy-by-design) explica como isto funciona.

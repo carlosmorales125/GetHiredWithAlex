@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-pakistan
 translatedFrom:
   language: en
-  hash: b0e75b2b1989d1f7
+  hash: bdfbafcede097b8d
 draft: false
 ---
 
@@ -47,8 +47,8 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas simplement les enregistrer une fois et les remplir à chaque fois ? Parce que ce sont justement les informations que vous voudriez le moins voir fuiter, et celles qu’il est le plus facile de mal saisir sans s’en rendre compte :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais enregistrés.** Nous avons conçu Alex pour ne jamais conserver de numéros de pièces officielles ni de dates de naissance, et cela ne change pas pour le Pakistan. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
-- **Les réponses aux questions sensibles ne sont jamais enregistrées non plus.** Quand Alex reconnaît qu’une question demande le nom de votre père, votre domicile, votre religion ou une autre de ces informations, Alex n’enregistre jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
+- **Nous avons conçu Alex pour ne jamais conserver de numéros d’identité ni de dates de naissance.** Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
+- **Il en va de même pour les réponses aux questions sensibles.** Quand Alex reconnaît qu’une question demande le nom de votre père, votre domicile, votre religion ou une autre de ces informations, Alex n’enregistre jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions américaines d’auto-identification volontaire, Alex ne les utilise que sur les formulaires d’offres qu’Alex situe aux États-Unis. La question sur le genre d’un formulaire pakistanais, c’est toujours à vous d’y répondre.
 
 Les informations qu’Alex conserve restent sur votre ordinateur, dans une base de données chiffrée si votre système le permet. Les modèles d’IA voient des marqueurs comme `{{phone.primary}}` au lieu de vos coordonnées et de vos adresses, et Alex insère les vraies valeurs sur votre ordinateur. La [page Confidentialité dès la conception](/privacy-by-design) explique comment cela fonctionne.

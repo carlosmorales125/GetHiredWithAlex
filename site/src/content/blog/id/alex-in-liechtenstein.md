@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: 110de5f031fa50a1
+  hash: 922f9e64bbc1ddb8
 draft: false
 ---
 
@@ -49,8 +49,8 @@ Bila formulir menanyakan salah satunya, Alex membiarkan kolomnya kosong dan menc
 
 Mengapa tidak disimpan sekali lalu diisi setiap kali? Karena itulah data yang paling tidak ingin Anda lihat bocor, dan yang paling mudah keliru tanpa Anda sadari:
 
-- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi, data pembayaran, atau tanggal lahir, dan itu tidak berubah dengan rilis ini. Alex mengenali AHV-Nummer Anda, IBAN, serta nomor kartu identitas dan paspor dari bentuknya, angka pemeriksanya, atau nama di sebelahnya, dan tidak pernah menyimpannya. Yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex juga tidak pernah mengisinya untuk Anda.
-- **Jawaban untuk pertanyaan sensitif juga tidak pernah disimpan.** Bila Alex mengenali pertanyaan tentang kewarganegaraan, status perkawinan, agama, atau hal sensitif lain, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuatkannya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas, data bank, atau tanggal lahir.** Alex mengenali AHV-Nummer Anda, IBAN, serta nomor kartu identitas dan paspor dari bentuknya, angka pemeriksanya, atau nama di sebelahnya, dan tidak pernah menyimpannya. Yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex juga tidak pernah mengisinya untuk Anda.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Bila Alex mengenali pertanyaan tentang kewarganegaraan, status perkawinan, agama, atau hal sensitif lain, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuatkannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Bila Anda menyimpan jawaban untuk pertanyaan identifikasi diri sukarela di AS, Alex hanya memakainya di formulir lowongan yang Alex tempatkan di Amerika Serikat. Pertanyaan tentang jenis kelamin atau asal etnis Anda di formulir di Liechtenstein selalu Anda jawab sendiri.
 
 Data yang Alex simpan tetap di komputer Anda, dalam basis data terenkripsi bila sistem Anda mendukungnya. Model AI hanya melihat penampung seperti `{{phone.primary}}` sebagai ganti kontak dan alamat Anda, dan Alex memasukkan nilai sebenarnya di komputer Anda. [Halaman privasi sejak desain](/privacy-by-design) menjelaskan cara kerjanya.

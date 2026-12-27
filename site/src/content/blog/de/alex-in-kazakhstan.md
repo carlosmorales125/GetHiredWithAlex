@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: e6f01821f5bb5b99
+  hash: a9b88f014e7b84d8
 draft: false
 ---
 
@@ -50,8 +50,8 @@ Wenn ein Formular nach einer dieser Angaben fragt, lässt Alex das Feld leer und
 
 Warum sie nicht einmal speichern und jedes Mal ausfüllen? Weil genau das die Angaben sind, von denen Sie am wenigsten möchten, dass sie nach außen gelangen:
 
-- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Ihre ИИН ist [eine eindeutige zwölfstellige Nummer](https://www.gov.kz/article/648?lang=ru), die auf Ihrem Personalausweis und Ihrem Pass steht. Alex erkennt sie an [ihrer Prüfziffer](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер), in jeder Antwort, die Sie geben, und eine Ausweis- oder Passnummer neben ihrer Bezeichnung, und speichert keine von beiden.
-- **Antworten auf sensible Fragen werden ebenfalls nie gespeichert.** Wenn Alex eine Frage nach Ihrer национальность, Ihrem Wehrdienst oder Ihren Vorstrafen erkennt, speichert Alex Ihre Antwort nie und lässt nie ein KI-Modell eine entwerfen.
+- **Alex ist darauf ausgelegt, Ausweisnummern und Geburtsdaten nie zu speichern.** Ihre ИИН ist [eine eindeutige zwölfstellige Nummer](https://www.gov.kz/article/648?lang=ru), die auf Ihrem Personalausweis und Ihrem Pass steht. Alex erkennt sie an [ihrer Prüfziffer](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер), in jeder Antwort, die Sie geben, und eine Ausweis- oder Passnummer neben ihrer Bezeichnung, und speichert keine von beiden.
+- **Dasselbe gilt für Antworten auf sensible Fragen.** Wenn Alex eine Frage nach Ihrer национальность, Ihrem Wehrdienst oder Ihren Vorstrafen erkennt, speichert Alex Ihre Antwort nie und lässt nie ein KI-Modell eine entwerfen.
 - **US-Antworten zur Chancengleichheit bleiben auf US-Formularen.** Die Frage nach Ihrem Geschlecht oder Ihrer национальность auf einem kasachischen Formular beantworten immer Sie.
 
 Die Angaben, die Alex speichert, bleiben auf Ihrem Computer, in einer verschlüsselten Datenbank, wo Ihr System das unterstützt. KI-Modelle sehen Platzhalter wie `{{phone.primary}}` statt Ihrer Kontaktdaten und Adressen. Die Seite [Datenschutz von Grund auf](/privacy-by-design) erklärt, wie das funktioniert.

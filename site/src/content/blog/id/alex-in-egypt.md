@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-egypt
 translatedFrom:
   language: en
-  hash: 4ffcf261dbd72888
+  hash: 87fecb720a06cd55
 draft: false
 ---
 
@@ -43,8 +43,8 @@ Jika formulir menanyakan salah satu hal ini, Alex membiarkan kolomnya kosong dan
 
 Mengapa tidak disimpan sekali saja lalu diisi setiap kali? Karena justru data inilah yang paling tidak ingin Anda bocorkan, dan yang paling mudah salah tanpa Anda sadari:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex dirancang agar tidak pernah menyimpan nomor identitas resmi atau tanggal lahir, dan hal itu tidak berubah untuk Mesir. Apa yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
-- **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Jika Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang agama, status wajib militer, nama ayah Anda, atau hal lain semacam itu, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat drafnya.
+- **Alex dirancang agar tidak pernah menyimpan nomor identitas atau tanggal lahir.** Apa yang tidak pernah disimpan Alex tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisinya untuk Anda.
+- **Hal yang sama berlaku untuk jawaban atas pertanyaan sensitif.** Jika Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang agama, status wajib militer, nama ayah Anda, atau hal lain semacam itu, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI membuat drafnya.
 - **Jawaban kesempatan kerja setara AS hanya dipakai di formulir AS.** Jika Anda menyimpan jawaban untuk pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya di formulir untuk pekerjaan yang ditempatkan Alex di Amerika Serikat. Pertanyaan jenis kelamin di formulir Mesir selalu Anda jawab sendiri.
 
 Data yang memang disimpan Alex tetap ada di komputer Anda, dalam database terenkripsi jika sistem Anda mendukungnya. Model AI melihat placeholder seperti `{{phone.primary}}`, bukan detail kontak dan alamat Anda, dan Alex memasukkan nilai sebenarnya di komputer Anda. [Halaman privasi sejak rancangan](/privacy-by-design) menjelaskan cara kerjanya.

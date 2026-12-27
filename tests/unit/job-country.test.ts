@@ -712,7 +712,6 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
   it('reads a city word followed or preceded by a street word as a street', () => {
     for (const place of [
       'Essen Road, Dublin',
-      'Bern Street, Sydney',
       'Basel Street London',
       'Linz Ave',
       'Graz Lane',
@@ -728,6 +727,7 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
       expect(['DE', 'CH', 'AT', 'BE']).not.toContain(of(place));
       expect(of(place), place).toBeNull();
     }
+    expect(of('Bern Street, Sydney')).toBe('AU');
     expect(of('Bern')).toBe('CH');
     expect(of('Bern, Switzerland')).toBe('CH');
   });

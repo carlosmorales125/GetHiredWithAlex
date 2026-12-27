@@ -4,6 +4,14 @@ import { COUNTRY_PACKS } from '@shared/countries';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA, guineasApart } from '@shared/countries/names';
 import type { CountryCode } from '@shared/countries/schema';
 import { LANGUAGE_COUNTRIES } from '@shared/countries/targets';
+import {
+  AUSTRALASIAN_SHARED_NAMES,
+  AUSTRALIAN_CITIES,
+  fromAustralasia,
+  NAMED_AFTER_AUSTRALASIA,
+  NEW_ZEALAND_CITIES,
+  NEW_ZEALAND_TOWN_AND_REGION,
+} from './australasia';
 
 const normalize = (text: string) =>
   text
@@ -18,6 +26,8 @@ const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script
 
 /** Well-known cities of countries with a pack that regions alone don't name. */
 const CITIES: Record<CountryCode, string[]> = {
+  AU: AUSTRALIAN_CITIES,
+  NZ: NEW_ZEALAND_CITIES,
   IN: [
     'Bengaluru',
     'Bangalore',
@@ -2794,6 +2804,7 @@ const PLACES: Record<CountryCode, string[]> = {
  * Paraguay, "Valera, Trujillo" Venezuela. The town comes first, and the region is the last part.
  */
 const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<string> }> = {
+  NZ: NEW_ZEALAND_TOWN_AND_REGION,
   PY: {
     towns: new Set(
       [
@@ -3036,6 +3047,8 @@ const SHARED_WITH_INDIA = new Set(['punjab']);
  * job's site is the other's ("Freiburg" on jobs.ch is Fribourg; "Luxembourg" on vdab.be is Belgium).
  */
 const SHARED_NAMES: Record<string, CountryCode[]> = {
+  // Australia's and New Zealand's, with the countries of their namesakes.
+  ...AUSTRALASIAN_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
   niger: ['NE', 'NG'],
   luxembourg: ['LU', 'BE'],
@@ -3115,7 +3128,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   'porto novo': ['BJ', 'CV'],
   kara: ['TG'],
   // Seychelles' capital, on its own site: also a town of Canada, a state of Australia and others.
-  victoria: ['SC'],
+  victoria: ['SC', 'AU', 'CA'],
   mahe: ['SC', 'IN'],
   // Places of both Burundi and Rwanda, and of one that share their name with another, on their own sites.
   nyanza: ['BI', 'RW'],
@@ -3147,6 +3160,9 @@ const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira', 'nice', 'tou
  */
 const AMBIGUOUS_PLACES = new Set(
   [
+    // A state of Australia, and its capital territory's "ACT", a word (`australasia.ts`).
+    'victoria',
+    'act',
     'santiago',
     'gaza',
     'são vicente',
@@ -3670,6 +3686,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(/\bsan salvador\b/gi, ' ')
     .replace(NAMED_AFTER, ' ')
     .replace(NAMED_AFTER_CANADA, ' ')
+    .replace(NAMED_AFTER_AUSTRALASIA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4070,6 +4087,13 @@ function inBothCanadaAndUs(input: JobCountryInput): boolean {
   return found.has('US') && (found.has('CA') || places.some(isTownBeforeCa));
 }
 
+/** Whether a text is a listed city of a country other than Australia and New Zealand. */
+const isListedElsewhere = (text: string) =>
+  Object.entries(CITIES).some(
+    ([code, cities]) =>
+      code !== 'AU' && code !== 'NZ' && cities.some((city) => normalize(city) === normalize(text)),
+  );
+
 /** The country of a location with no Ukrainian or disputed place in it. */
 function placeOf(input: JobCountryInput): CountryCode | null {
   const language = singleCountryTag(input.formLanguage);
@@ -4086,6 +4110,13 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   if (shared?.includes('SC') && /\.sc$/i.test(URL.parse(input.url)?.hostname ?? '')) return 'SC';
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   if (inBothCanadaAndUs(input)) return null;
+  const australasia = fromAustralasia(
+    input.location,
+    (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+    codeOf,
+    isListedElsewhere,
+  );
+  if (australasia !== undefined) return australasia;
   const canada = fromCanada(input.location, host === 'CA' || isTaggedCanadian(input.formLanguage));
   if (canada !== undefined) return canada;
   // "Arlon, Luxembourg": a Belgian place with the province's name after it.
@@ -4150,7 +4181,13 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
+  // A posting tagged as Australian or New Zealand English.
+  const tagged = /^en[-_](AU|NZ)$/i.exec(input.formLanguage)?.[1]?.toUpperCase() ?? null;
   return (
-    fromHost(input.url) ?? canadian ?? (countries.length === 1 ? countries[0]! : null) ?? input.home
+    fromHost(input.url) ??
+    canadian ??
+    tagged ??
+    (countries.length === 1 ? countries[0]! : null) ??
+    input.home
   );
 }

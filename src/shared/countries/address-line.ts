@@ -57,6 +57,8 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'BF',
   // The regulator's own: "4638, Boulevard Eyadema".
   'TG',
+  // The UN's own, in Kigali: "4 KN 67St".
+  'RW',
   // UPU: "12, rue Kakamoueka".
   'CG',
   // UPU: "1 AVENUE DE L HERMITAGE".

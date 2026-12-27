@@ -206,7 +206,44 @@ const SEYCHELLOIS_ISLANDS: readonly (readonly string[])[] = [
   ['Praslin', 'Praslin Island', 'Île de Praslin'],
   ['La Digue', 'La Digue Island', 'Île de La Digue'],
 ];
+/**
+ * Burundi's five provinces since 2025 (the UN's names group, read 2026-12-27). There were eighteen, two of
+ * which have the name of a new one, for a smaller place: Gitega and, in two parts, Bujumbura.
+ */
+const BURUNDIAN_PROVINCES: readonly (readonly string[])[] = [
+  ['Buhumuza'],
+  ['Bujumbura'],
+  ['Burunga'],
+  ['Butanyerera'],
+  ['Gitega'],
+];
+/** The provinces of before 2025 that are none now: a list that names one is an old list. */
+const OLD_BURUNDIAN_PROVINCES: ReadonlySet<string> = new Set([
+  ...['bubanza', 'bujumbura mairie', 'bujumbura rural', 'mairie de bujumbura', 'bururi'],
+  ...['cankuzo', 'cibitoke', 'karusi', 'karuzi', 'kayanza', 'kirundo', 'makamba', 'muramvya'],
+  ...['muyinga', 'mwaro', 'ngozi', 'rumonge', 'rutana', 'ruyigi'],
+]);
+/**
+ * Rwanda's four provinces and the City of Kigali: the English name, the French one, then other ways to
+ * write it, the Kinyarwanda name last (Wikipedia in English and French, read 2026-12-27).
+ */
+const RWANDAN_PROVINCES: readonly (readonly [string, string, ...string[]])[] = [
+  ['Eastern Province', "Province de l'Est", 'East', 'Iburasirazuba'],
+  [
+    'Kigali City',
+    'Ville de Kigali',
+    'City of Kigali',
+    'Kigali',
+    'Mairie de la Ville de Kigali',
+    'Umujyi wa Kigali',
+  ],
+  ['Northern Province', 'Province du Nord', 'North', 'Amajyaruguru'],
+  ['Southern Province', 'Province du Sud', 'South', 'Amajyepfo'],
+  ['Western Province', "Province de l'Ouest", 'West', 'Iburengerazuba'],
+];
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
+  BI: BURUNDIAN_PROVINCES,
+  RW: RWANDAN_PROVINCES,
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
@@ -236,8 +273,8 @@ const foldRegion = (text: string) =>
     .replace(/^(?:ولايه|مدينه) /, '');
 
 /**
- * The names of a saved région of Cameroon or Guinea, province of Gabon or préfecture of the Central
- * African Republic, or null when it isn't one. Their
+ * The names of a saved région of Cameroon or Guinea, province of Gabon, Burundi or Rwanda or
+ * préfecture of the Central African Republic, or null when it isn't one. Their
  * names hold each other ("Nord", "Extrême-Nord", "Nord-Ouest"), so a list's option counts only when
  * it is one of them whole (`regionOption`), never when it only holds or shares a word.
  */
@@ -254,7 +291,8 @@ function centralAfricanRegion(country: string, region: string): readonly string[
 /**
  * The one option that names such a saved région, province or préfecture ("North West" or
  * "Nord-Ouest / North West" for "Nord-Ouest"), null when none does or several do. Undefined for any
- * other country, whose options are matched as usual.
+ * other country, whose options are matched as usual. Null too for one of Burundi's five provinces in a
+ * list of the old ones, where "Gitega" is a smaller place.
  */
 export function regionOption(
   country: string,
@@ -262,9 +300,14 @@ export function regionOption(
   options: readonly string[],
 ): string | null | undefined {
   if (!Object.hasOwn(CENTRAL_AFRICAN_REGIONS, country)) return undefined;
-  const wanted = new Set(
-    (centralAfricanRegion(country, region) ?? [region]).map((name) => foldRegion(name)),
-  );
+  const known = centralAfricanRegion(country, region);
+  if (
+    country === 'BI' &&
+    known &&
+    options.some((option) => OLD_BURUNDIAN_PROVINCES.has(foldRegion(option)))
+  )
+    return null;
+  const wanted = new Set((known ?? [region]).map((name) => foldRegion(name)));
   const found = options.filter((option) => {
     const names = option
       .split(/[/(),;|]/)
@@ -518,6 +561,22 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     f: '%N%n%O%n%A%n%C%n%S',
     s: 'province',
     k: VANUATU_PROVINCES.map((names) => [...names]),
+  },
+  // Burundi: no bundled layout and no postcode (UPU). The avenue, the quartier, the town and one of the five
+  // provinces.
+  BI: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'province',
+    k: BURUNDIAN_PROVINCES.map((names) => [...names]),
+  },
+  // Rwanda: no bundled layout and no postcode (UPU) either. Forms ask the province and the district, which
+  // is kept as the area; the sector, cell and village below it are asked.
+  RW: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'district',
+    s: 'province',
+    k: RWANDAN_PROVINCES.map((names) => [...names]),
   },
   // The Democratic Republic of the Congo: forms ask the avenue, the quartier, the commune, the town and
   // the province (26 since 2015); the postcode is seven digits (UPU), rarely written.
@@ -973,8 +1032,8 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 /**
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
- * name on a French form, a Cameroonian région's French or English name, and a Chadian province's
- * Arabic name on an Arabic form; otherwise as saved.
+ * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and a
+ * Chadian province's Arabic name on an Arabic form; otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
   if (country === 'CA') {
@@ -986,6 +1045,11 @@ export function regionIn(country: string, region: string, language: string): str
     const names = centralAfricanRegion(country, region);
     if (!names) return region;
     return language === 'fr' ? names[0]! : language === 'en' ? names[1]! : region;
+  }
+  if (country === 'RW') {
+    const names = centralAfricanRegion(country, region);
+    if (!names) return region;
+    return language === 'en' ? names[0]! : language === 'fr' ? names[1]! : region;
   }
   if (country === 'TD') {
     const names = centralAfricanRegion(country, region);

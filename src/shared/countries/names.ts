@@ -107,6 +107,20 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'republique de vanuatu': 'VU',
   'république du vanuatu': 'VU',
   'republique du vanuatu': 'VU',
+  'république du burundi': 'BI',
+  'republique du burundi': 'BI',
+  'republic of burundi': 'BI',
+  // In Kirundi and Kinyarwanda, as the countries write their own names.
+  'republika y’uburundi': 'BI',
+  "republika y'uburundi": 'BI',
+  uburundi: 'BI',
+  'république du rwanda': 'RW',
+  'republique du rwanda': 'RW',
+  'république rwandaise': 'RW',
+  'republique rwandaise': 'RW',
+  'republic of rwanda': 'RW',
+  "repubulika y'u rwanda": 'RW',
+  'repubulika y’u rwanda': 'RW',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.
@@ -268,10 +282,12 @@ export function countryCodeOf(text: string): CountryCode | null {
 /**
  * The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. Vanuatu is
  * here too, though it lies in the Pacific: its forms, in English and French, ask the same things apart (the
- * PO box, the landline, the island), and its leave to work and its money are its own.
+ * PO box, the landline, the island), and its leave to work and its money are its own. Rwanda's are mostly
+ * in English, but its French ones and its questions about leave to work follow the same rules.
  */
 export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'BF',
+  'BI',
   'BJ',
   'CD',
   'CF',
@@ -283,6 +299,7 @@ export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'MG',
   'ML',
   'NE',
+  'RW',
   'SC',
   'SN',
   'TG',

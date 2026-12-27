@@ -1205,6 +1205,29 @@ describe('jobCountryOf, Madagascar, Seychelles and Vanuatu', () => {
   });
 });
 
+describe('jobCountryOf, Burundi and Rwanda', () => {
+  it.each<[string, string | null]>([
+    ['Bujumbura', 'BI'],
+    ['Gitega', 'BI'],
+    ['Ngozi, Burundi', 'BI'],
+    ['Nyanza, Burundi', 'BI'],
+    ['Kigali', 'RW'],
+    ['Gitega, Kigali', 'RW'],
+    ['Musanze, Northern Province', 'RW'],
+    ['Nyanza, Southern Province', 'RW'],
+    ['Nyanza', null],
+    ['Eastern Province', null],
+    ['Remote - BI', null],
+    ['Remote, RW', null],
+    ['Biella (BI)', 'IT'],
+    ['Bielefeld, BI', 'DE'],
+    ['Kigali / Bujumbura', null],
+    ['Rue du Rwanda, Bruxelles', 'BE'],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Guinea and the Central African Republic', () => {
   it.each<[string, string | null]>([
     ['Conakry, Guinée', 'GN'],

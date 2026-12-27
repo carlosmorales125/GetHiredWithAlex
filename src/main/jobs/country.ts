@@ -3601,8 +3601,8 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
     // "Atlanta, GA / Libreville": the code is Georgia's.
     if (codes.size > 1 && (!codes.has('US') || codes.has('GA'))) return null;
   }
-  // "Kinshasa and Brazzaville", "Libreville, Gabon or Douala".
-  const joined = input.location.split(/ (?:and|or|et|ou|&) /i);
+  // "Kinshasa and Brazzaville", "Libreville, Gabon or Douala", "Conakry - Bangui".
+  const joined = input.location.split(/ (?:and|or|et|ou|&|[-–—]) /i);
   if (joined.length > 1) {
     const codes = joined.map((location) =>
       placeOf({ location, url: '', formLanguage: '', home: null }),

@@ -45,6 +45,7 @@ import { MC_PACK } from './mc';
 import { ML_PACK } from './ml';
 import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
+import { NE_PACK } from './ne';
 import { NI_PACK } from './ni';
 import { PA_PACK } from './pa';
 import { PE_PACK } from './pe';
@@ -59,6 +60,7 @@ import { SN_PACK } from './sn';
 import { ST_PACK } from './st';
 import { SV_PACK } from './sv';
 import { TG_PACK } from './tg';
+import { TD_PACK } from './td';
 import { TL_PACK } from './tl';
 import { US_PACK } from './us';
 import { UY_PACK } from './uy';
@@ -113,6 +115,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ML: countryPackSchema.parse(ML_PACK),
   MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
+  NE: countryPackSchema.parse(NE_PACK),
   NI: countryPackSchema.parse(NI_PACK),
   PA: countryPackSchema.parse(PA_PACK),
   PE: countryPackSchema.parse(PE_PACK),
@@ -127,6 +130,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ST: countryPackSchema.parse(ST_PACK),
   SV: countryPackSchema.parse(SV_PACK),
   TG: countryPackSchema.parse(TG_PACK),
+  TD: countryPackSchema.parse(TD_PACK),
   TL: countryPackSchema.parse(TL_PACK),
   US: countryPackSchema.parse(US_PACK),
   UY: countryPackSchema.parse(UY_PACK),

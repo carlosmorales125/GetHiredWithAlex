@@ -82,6 +82,16 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'centrafricaine (république)': 'CF',
   'centrafricaine (republique)': 'CF',
   'central african (republic)': 'CF',
+  // French and Arabic long names of Niger and Chad.
+  'république du niger': 'NE',
+  'republique du niger': 'NE',
+  'republic of niger': 'NE',
+  'republic of the niger': 'NE',
+  'جمهورية النيجر': 'NE',
+  'république du tchad': 'TD',
+  'republique du tchad': 'TD',
+  'republic of chad': 'TD',
+  'جمهورية تشاد': 'TD',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.
@@ -252,6 +262,8 @@ export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'GA',
   'GN',
   'ML',
+  'NE',
   'SN',
   'TG',
+  'TD',
 ]);

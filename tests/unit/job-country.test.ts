@@ -1207,6 +1207,79 @@ describe('jobCountryOf, Guinea and the Central African Republic', () => {
   });
 });
 
+describe('jobCountryOf, Niger and Chad', () => {
+  it.each<[string, string | null]>([
+    // Never Nigeria or its Niger State.
+    ['Niger', 'NE'],
+    ['Niamey', 'NE'],
+    ['Niamey, Niger', 'NE'],
+    ['Niamey, NE', 'NE'],
+    ['Zinder', 'NE'],
+    ['Gaya, Niger', 'NE'],
+    ['République du Niger', 'NE'],
+    ['Remote (Niger)', 'NE'],
+    ['النيجر', 'NE'],
+    ['Niger State', 'NG'],
+    ['Niger, Nigeria', 'NG'],
+    ['Minna, Niger', 'NG'],
+    ['Minna, Niger State', 'NG'],
+    ['Niger Delta', 'NG'],
+    ['Lagos, Nigeria', 'NG'],
+    // Nebraska.
+    ['Omaha, NE', 'US'],
+    ['Remote, NE', 'US'],
+    ['NE', null],
+    // The river, and Mali's part of it.
+    ['Boucle du Niger', null],
+    ['Office du Niger, Ségou', 'ML'],
+    ['Avenue du Niger, Bamako', 'ML'],
+    ["N'Djamena", 'TD'],
+    ['N’Djamena', 'TD'],
+    ['Nʼdjaména', 'TD'],
+    ['N`Djamena', 'TD'],
+    ['NDJAMENA', 'TD'],
+    ['N Djamena', 'TD'],
+    ['Moundou, Tchad', 'TD'],
+    ['Abéché', 'TD'],
+    ['Logone Oriental', 'TD'],
+    ['Moundou, TD', 'TD'],
+    ['Mao, Tchad', 'TD'],
+    ['Lac, Tchad', 'TD'],
+    ['Remote, Chad', 'TD'],
+    ['انجمينا', 'TD'],
+    ['أنجمينا، تشاد', 'TD'],
+    ['ولاية كانم', 'TD'],
+    // A bank, a lake, and names others share.
+    ['TD', null],
+    ['TD Bank', null],
+    ['Remote, TD', null],
+    ['TD Bank, Toronto, ON', 'CA'],
+    ['Lac', null],
+    ['Lake Chad', null],
+    ['Fond du Lac, WI', 'US'],
+    ['Lac-Mégantic, QC', 'CA'],
+    ['Mao', null],
+    ['Sila', null],
+    ['Fada', null],
+    ['Fada, BF', 'BF'],
+    ['Rue du Tchad, Paris', 'FR'],
+    ['Kousseri', 'CM'],
+    ["Niamey / N'Djamena", null],
+    ['Niger or Chad', null],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+
+  it('reads "Niger" on a Nigerian site as the state', () => {
+    const site = (location: string, url: string) =>
+      jobCountryOf({ location, url, formLanguage: 'en', home: null });
+    expect(site('Niger', 'https://jobs.example.ng/1')).toBe('NG');
+    expect(site('Niger', 'https://jobs.example.ne/1')).toBe('NE');
+    expect(site('Remote', 'https://jobs.example.ne/1')).toBe('NE');
+    expect(site('Remote', 'https://jobs.example.td/1')).toBe('TD');
+  });
+});
+
 describe('jobCountryOf, the two Congos', () => {
   it.each<[string, string | null]>([
     ['Kinshasa', 'CD'],

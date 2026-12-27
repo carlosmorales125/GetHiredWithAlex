@@ -1,5 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
+import { chadianKey, holdsArabic } from './chad';
 import { CONGOS, namesPostNom } from './congo';
 import { normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
@@ -299,6 +300,21 @@ const PREFECTURE =
   /^(?:(?:votre|quelle est votre|your) )?pr[ée]fecture(?: (?:de (?:votre )?(?:r[ée]sidence|domicile)|o[ùu] vous (?:habitez|r[ée]sidez|vivez)|actuelle|of residence))?$/u;
 
 /**
+ * The same on Nigerien and Chadian forms: the canton, the plot ("Concession", "Lot", and N'Djamena's
+ * "Carré"), the "porte", and "Adresse au Niger". Niger's urban communities are asked too, and its forms
+ * have no province: the région is the level Your details keep. Chad's provinces were régions until 2018,
+ * so both words are read there.
+ */
+const SAHEL_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  CANTON_ASKED,
+  french('concessions?|lots?|carr[ée]s?|secteurs?|sectors?'),
+  /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
+  french('adresse au'),
+];
+const NIGER_ASKED = [...SAHEL_ASKED, french('provinces?|communaut[ée]s? urbaines?')];
+
+/**
  * A name in French that isn't the one the person goes by now ("Nom de naissance", "Nom de jeune
  * fille"), or of something else ("Nom du poste", "Nom d'utilisateur"): "Nom de famille" is their own.
  */
@@ -394,6 +410,7 @@ const FRANCE_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
+ * - Niger and Chad: `SAHEL_ASKED`; Chad's labels in Arabic: `fill/chad.ts`.
  * - The two Congos: `CONGO_ASKED`, and a province or département that isn't the home's.
  * - Canada: the région administrative; Haiti: the section communale. Both: names in French other than
  *   the person's own now, and a company's department.
@@ -421,6 +438,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   MC: FRANCE_ASKED,
   ML: MALI_ASKED,
+  NE: NIGER_ASKED,
   NI: [
     /(?<![\p{L}\p{N}])(?:distritos?|districts?)(?![\p{L}\p{N}])/u,
     /(?<![\p{L}\p{N}])(?:municipio.*departamento|departamento.*municipio)(?![\p{L}\p{N}])/u,
@@ -437,6 +455,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   SN: FRENCH_AFRICA_ASKED,
   SV: [RURAL_ASKED.SV!],
   TG: TOGO_ASKED,
+  TD: SAHEL_ASKED,
   VE: VENEZUELA_ASKED,
 };
 
@@ -447,6 +466,8 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
 export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): boolean {
   if (namesPostNom(label)) return true;
   if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
+  // Chadian labels in Arabic are read whole or asked, never placed by a model.
+  if (jobCountry === 'TD' && holdsArabic(label)) return countryKey(null, label, 'TD') === null;
   const text = normalizeLabel(label);
   return (
     UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
@@ -559,8 +580,10 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'GA',
   'GN',
   'ML',
+  'NE',
   'SN',
   'TG',
+  'TD',
 ]);
 
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */
@@ -603,6 +626,8 @@ export function countryKey(
   // "Provincia, cantón y distrito" asks for all three, never one of them.
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
+  if (jobCountry === 'TD' && holdsArabic(label))
+    return chadianKey(label, (french, half) => countryKey(french, half, 'TD'));
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
   if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';

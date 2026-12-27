@@ -54,7 +54,22 @@ describe('places in Ivory Coast and Senegal', () => {
   });
 });
 
-const AFRICA = ['BF', 'BJ', 'CD', 'CG', 'CI', 'CM', 'GA', 'ML', 'SN', 'TG'] as const;
+const AFRICA = [
+  'BF',
+  'BJ',
+  'CD',
+  'CF',
+  'CG',
+  'CI',
+  'CM',
+  'GA',
+  'GN',
+  'ML',
+  'NE',
+  'SN',
+  'TD',
+  'TG',
+] as const;
 const keyOn = (label: string, language: 'en' | 'fr', country: string) =>
   countryKey(labelKey(label, language), label, country);
 

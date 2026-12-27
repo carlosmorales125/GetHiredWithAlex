@@ -130,11 +130,42 @@ const CENTRAL_AFRICAN_PREFECTURES: readonly (readonly string[])[] = [
   ['Sangha-Mbaéré'],
   ['Vakaga'],
 ];
+/**
+ * Chad's twenty-three provinces: the French name, the Arabic one, then other ways to write it. The
+ * Arabic names are the British government's factfile's (PCGN), which writes لوغون and لوقون both;
+ * the forms ending in ية are Arabic Wikipedia's (both read 2026-12-27).
+ */
+const CHADIAN_PROVINCES: readonly (readonly [string, string, ...string[]])[] = [
+  ['Barh El-Gazel', 'بحر الغزال', 'Barh el Gazal', 'Bahr el-Gazel', 'Bahr el-Ghazal'],
+  ['Batha', 'البطحاء'],
+  ['Borkou', 'بوركو'],
+  ['Chari-Baguirmi', 'شاري باقرمي'],
+  ['Ennedi-Est', 'إنيدي الشرقي', 'إنيدي الشرقية'],
+  ['Ennedi-Ouest', 'إنيدي الغربي', 'إنيدي الغربية'],
+  ['Guéra', 'قيرا'],
+  ['Hadjer-Lamis', 'حجر لميس'],
+  ['Kanem', 'كانم'],
+  ['Lac', 'البحيرة'],
+  ['Logone Occidental', 'لوغون الغربي', 'لوقون الغربي', 'لوغون الغربية'],
+  ['Logone Oriental', 'لوغون الشرقي', 'لوقون الشرقي', 'لوغون الشرقية'],
+  ['Mandoul', 'ماندول'],
+  ['Mayo-Kebbi Est', 'مايو كيبي الشرقي', 'مايو كيبي الشرقية'],
+  ['Mayo-Kebbi Ouest', 'مايو كيبي الغربي', 'مايو كيبي الغربية'],
+  ['Moyen-Chari', 'شاري الأوسط'],
+  ["N'Djamena", 'أنجمينا', 'N’Djamena', 'Ndjamena', "N'Djaména", 'انجمينا'],
+  ['Ouaddaï', 'ودّاي', 'Ouaddai', 'وداي'],
+  ['Salamat', 'سلامات'],
+  ['Sila', 'سيلا', 'Dar Sila'],
+  ['Tandjilé', 'تانجيلي'],
+  ['Tibesti', 'تبستي'],
+  ['Wadi Fira', 'وادي فيراء', 'وادي فيرا'],
+];
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
   CF: CENTRAL_AFRICAN_PREFECTURES,
+  TD: CHADIAN_PROVINCES,
 };
 
 /** "Région du Nord-Ouest", "NORTH-WEST REGION" and "north west" as one: no accents or hyphens. */
@@ -149,7 +180,10 @@ const foldRegion = (text: string) =>
       /^(?:region administrative|region|province|prefecture) (?:de l['’]|du |de la |de )?/,
       '',
     )
-    .replace(/ (?:region|province|prefecture)$/, '');
+    .replace(/ (?:region|province|prefecture)$/, '')
+    // Chad's in Arabic: "ولاية كانم", and a final taa marbuta written as haa.
+    .replace(/ة/g, 'ه')
+    .replace(/^(?:ولايه|مدينه) /, '');
 
 /**
  * The names of a saved région of Cameroon or Guinea, province of Gabon or préfecture of the Central
@@ -212,6 +246,31 @@ export function provinceNames(country: string, region: string): readonly string[
 const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // Canada: the bundled provinces with their French names, as forms in Quebec list them.
   CA: { k: CANADIAN_PROVINCES.map((names) => [...names]) },
+  // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
+  // régions and the urban community of Niamey).
+  NE: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: [
+      ['Agadez'],
+      ['Diffa'],
+      ['Dosso'],
+      ['Maradi'],
+      ['Niamey'],
+      ['Tahoua'],
+      ['Tillabéri', 'Tillabery', 'Tillaberi'],
+      ['Zinder'],
+    ],
+  },
+  // Chad: no postcode; forms ask the quartier and the province, which the bundled layout leaves out.
+  TD: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'province',
+    r: 'AC',
+    k: CHADIAN_PROVINCES.map((names) => [...names]),
+  },
   // Haiti: the postcode is written with its HT ("HT6120", UPU) and kept either way; forms ask for
   // the quartier and the département too.
   HT: {
@@ -848,7 +907,8 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 /**
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
- * name on a French form, and a Cameroonian région's French or English name; otherwise as saved.
+ * name on a French form, a Cameroonian région's French or English name, and a Chadian province's
+ * Arabic name on an Arabic form; otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
   if (country === 'CA') {
@@ -860,6 +920,11 @@ export function regionIn(country: string, region: string, language: string): str
     const names = centralAfricanRegion(country, region);
     if (!names) return region;
     return language === 'fr' ? names[0]! : language === 'en' ? names[1]! : region;
+  }
+  if (country === 'TD') {
+    const names = centralAfricanRegion(country, region);
+    if (!names) return region;
+    return language === 'ar' ? names[1]! : names[0]!;
   }
   if (language !== 'ru') return region;
   const names = Object.hasOwn(RUSSIAN_REGIONS, country) ? RUSSIAN_REGIONS[country]! : {};

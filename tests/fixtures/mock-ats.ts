@@ -1638,6 +1638,65 @@ const NEW_ZEALAND_FIELDS = [
 ];
 
 /**
+ * United Kingdom: labels of two councils' forms (Forename(s), Post Code, NI Number, care leaver, referees),
+ * with the county and Northern Ireland's community background.
+ */
+const BRITISH_FIELDS = [
+  select('title', 'Title', ['Mr', 'Mrs', 'Miss', 'Ms', 'Mx', 'Dr']),
+  text('surname', 'Surname', 'text', true),
+  text('forenames', 'Forename(s)', 'text', true),
+  text('previousName', 'Previous names (if any)'),
+  text('dob', 'Date of birth', 'date'),
+  text('ni', 'NI Number'),
+  text('email', 'Email address', 'email', true),
+  text('mobile', 'Mobile telephone number', 'tel'),
+  text('homePhone', 'Home telephone number', 'tel'),
+  text('address1', 'Address line 1'),
+  text('address2', 'Address line 2'),
+  text('address3', 'Address line 3'),
+  text('town', 'Town/City'),
+  text('county', 'County (optional)'),
+  text('postcode', 'Post Code'),
+  text('expected', 'Salary expectations (£)'),
+  text('current', 'Current salary'),
+  select('careLeaver', 'Are you a care leaver?', ['Yes', 'No', 'Prefer not to say']),
+  select('community', 'Please indicate your community background', [
+    'I have a Protestant community background',
+    'I have a Roman Catholic community background',
+    'I have neither a Protestant nor a Roman Catholic community background',
+  ]),
+  select('unspent', 'Do you have any unspent convictions?', ['Yes', 'No']),
+  text('referee', 'Referee 1 name'),
+  text('refereeEmail', 'Referee 1 email address', 'email'),
+];
+
+/**
+ * Ireland: labels of the health service's and a county council's forms (Known As, Eircode, PPS Number, EEA
+ * National, a second telephone number), with the county in a list.
+ */
+const IRISH_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('email', 'E-mail Address', 'email', true),
+  text('mobile', 'Mobile Telephone (mandatory)', 'tel'),
+  text('phone2', 'Contact Telephone No. 2', 'tel'),
+  text('address', 'Postal Address for Correspondence'),
+  text('town', 'Town/City'),
+  select('county', 'County', ['Carlow', 'Cork', 'Dublin', 'Galway', 'Meath', 'Westmeath']),
+  text('eircode', 'Eircode'),
+  select('country', 'Country', ['Ireland', 'Northern Ireland', 'United Kingdom', 'Other']),
+  text('pps', 'PPS Number (mandatory)'),
+  select('eea', 'Are you an EEA National?', ['Yes', 'No']),
+  text('stamp', 'Which immigration stamp do you hold?'),
+  text('dob', 'Date of Birth', 'date'),
+  select('traveller', 'Are you a member of the Traveller community?', ['Yes', 'No']),
+  text('civil', 'Civil status'),
+  text('expected', 'Salary expectations (€)'),
+  text('current', 'Current salary'),
+  text('referee', 'Name of referee'),
+];
+
+/**
  * Seychelles: labels of the public service's and a school's application forms (Surname at Birth, First
  * Names, National Identity Number, Next of Kin), with the district and the island.
  */
@@ -2425,6 +2484,20 @@ const COUNTRY_FORMS = {
     fields: NEW_ZEALAND_FIELDS,
     submit: 'Submit application',
   },
+  gb: {
+    lang: 'en-GB',
+    title: 'Application – Acme UK',
+    heading: 'Senior Engineer',
+    fields: BRITISH_FIELDS,
+    submit: 'Submit application',
+  },
+  ie: {
+    lang: 'en-IE',
+    title: 'Application – Acme Ireland',
+    heading: 'Senior Engineer',
+    fields: IRISH_FIELDS,
+    submit: 'Submit application',
+  },
   sc: {
     lang: 'en',
     title: 'Application – Acme Seychelles',
@@ -2683,6 +2756,8 @@ export async function startMockAts(
       mg: {},
       au: {},
       nz: {},
+      gb: {},
+      ie: {},
       sc: {},
       vu: {},
       bi: {},
@@ -2924,7 +2999,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2976,6 +3051,8 @@ export async function startMockAts(
             mg: ['Madagascar', 'Antananarivo'],
             au: ['Australia', 'Parramatta NSW 2150'],
             nz: ['Aotearoa', 'Christchurch, Canterbury'],
+            gb: ['UK', 'Manchester, England'],
+            ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
             vu: ['Vanuatu', 'Port Vila'],
             bi: ['Burundi', 'Bujumbura'],
@@ -3041,6 +3118,8 @@ export async function startMockAts(
             | 'mg'
             | 'au'
             | 'nz'
+            | 'gb'
+            | 'ie'
             | 'sc'
             | 'vu'
             | 'bi'
@@ -3103,7 +3182,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

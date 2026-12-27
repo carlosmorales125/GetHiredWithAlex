@@ -778,7 +778,7 @@ describe('the country of a job', () => {
       'RW',
       'Remote - BI',
       'Remote, RW',
-      'Power BI, London',
+      'Power BI, Newcastle',
       'Nyanza',
       'Kisumu, Nyanza',
       'Muhanga',

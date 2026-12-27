@@ -153,24 +153,67 @@ const each = (first: readonly string[], second: readonly string[]) =>
   first.flatMap((one) => second.map((other) => [one, other]));
 /**
  * How a form asks what the person is, never what they worked on or whom they helped: "Are you deaf?",
- * "Do you consider yourself to be disabled?", "Do you identify as LGBTQ+?".
+ * "I am a carer", "Do you consider yourself to be disabled?", "Do you identify as LGBTQ+?".
  */
-const asked = (traits: readonly string[]) =>
-  traits.flatMap((trait) =>
+const BEING = [
+  'are you',
+  'you are',
+  'i am',
+  "i'm",
+  'yourself',
+  'yourself to be',
+  'yourself as',
+  'yourself as being',
+  'myself',
+  'myself to be',
+  'myself as',
+  'identify as',
+  'identify as being',
+].flatMap((frame) => ['', ' a', ' an', ' from a', ' from an'].map((article) => frame + article));
+export const askedOfTraits = (traits: readonly string[]): string[] =>
+  traits.flatMap((trait) => BEING.map((frame) => `${frame} ${trait}`));
+
+/** How a form asks for something the person has: "What is your ancestry?", "Do you have an impairment?". */
+const HAVING = [
+  ...['your', 'my', 'you have', 'you have a', 'you have an', 'you have any', 'you hold any'],
+  ...['i have', 'i have a', 'i have an'],
+];
+/** For words that essays use too ("Tell us about your faith in our mission", "your health and safety"). */
+const HAVING_PLAINLY = [
+  ...['is your', 'are your', 'is my', 'are my', 'state your', 'indicate your', 'select your'],
+  ...['you have a', 'you have any', 'you hold any', 'i have a', 'follow a'],
+];
+const askedOfNouns = (nouns: readonly string[], frames: readonly string[]) =>
+  nouns.flatMap((noun) => frames.map((frame) => `${frame} ${noun}`));
+
+/**
+ * A question of the monitoring: phrases; what the person is (`traits`) and has (`nouns`; `plain` for words
+ * essays use too), which count as the whole label and wherever the form asks them of the person; and
+ * whole labels only (`exact`).
+ */
+const monitoring = (
+  id: string,
+  labels: readonly string[],
+  more: {
+    traits?: readonly string[];
+    nouns?: readonly string[];
+    plain?: readonly string[];
+    exact?: readonly string[];
+    words?: readonly (readonly string[])[];
+  } = {},
+): Questions[number] => {
+  const { traits = [], nouns = [], plain = [], exact = [], words } = more;
+  return there(
+    id,
     [
-      'Are you',
-      'Are you a',
-      'Are you an',
-      'Consider yourself',
-      'Consider yourself to be',
-      'Consider yourself a',
-      'Identify as',
-      'Identify as being',
-      'Identify as a',
-      'Identify yourself as',
-      'Describe yourself as',
-    ].map((question) => `${question} ${trait}`),
+      ...labels,
+      ...askedOfTraits(traits),
+      ...askedOfNouns(nouns, HAVING),
+      ...askedOfNouns(plain, HAVING_PLAINLY),
+    ],
+    { exact: [...traits, ...nouns, ...plain, ...exact], ...(words ? { words } : {}) },
   );
+};
 
 /**
  * English words of the equality monitoring questions and of the questions around them, as forms in the
@@ -181,7 +224,7 @@ const asked = (traits: readonly string[]) =>
  * as the whole label.
  */
 const MONITORING: Questions = [
-  there(
+  monitoring(
     'english-age',
     [
       'What is your age',
@@ -194,120 +237,137 @@ const MONITORING: Questions = [
       'Which age range do you',
       'Which age band',
       'What is your age group',
-      'Your age group',
-      'Your age range',
+      'I am aged',
+      'Which age category',
     ],
-    { exact: ['Age group', 'Age range', 'Age band', 'Age bracket', 'Age category'] },
+    { nouns: ['Age group', 'Age range', 'Age band', 'Age bracket', 'Age category'] },
   ),
-  there(
+  monitoring(
     'english-gender',
     [
       'Trans status',
       'Trans history',
       'Gender reassignment',
-      'Are you trans',
-      'Are you transgender',
-      'Do you identify as trans',
-      'Do you identify as transgender',
-      'Your pronouns',
       'Preferred pronouns',
       'Personal pronouns',
       'What pronouns do you',
       'Which pronouns do you',
+      'What pronouns should',
+      'Which pronouns should',
       'Intersex',
     ],
-    { exact: ['Pronouns', 'Pronoun', 'Trans', 'Transgender', 'Non-binary'] },
+    { traits: ['Trans', 'Transgender', 'Non-binary'], nouns: ['Pronouns', 'Pronoun'] },
   ),
-  there(
+  monitoring(
     'english-ethnicity',
     [
       'Ethnicity',
-      'Your ethnic background',
-      'What is your ethnic background',
-      'Your ethnic origin',
-      'Your racial group',
-      'From an ethnic minority background',
-      'Are you from an ethnic minority',
-      'Member of the Traveller community',
-      'Membership of the Traveller community',
-      ...asked(['ethnic minority', 'Traveller', 'Irish Traveller', 'person of colour']),
+      'From an ethnic minority',
+      'Member of an ethnic minority',
+      'Member of an ethnic group',
+      'Belong to an ethnic',
+      'Ethnic group do you',
     ],
     {
-      exact: [
+      traits: ['Ethnic minority', 'Person of colour'],
+      nouns: [
         'Ethnic background',
         'Ethnic origin',
         'Ethnic heritage',
-        'Ethnic minority',
         'Racial group',
         'Racial origin',
-        'Traveller community',
-        'Traveller',
         'Ancestry',
         'Cultural background',
         'Cultural identity',
       ],
     },
   ),
-  there(
+  {
+    // Any mention of the communities, unless the label speaks only of work with them or of others
+    // (`COMMUNITIES_OF_OTHERS` in `fill/yourself.ts`). Where the job's country is unknown too.
+    ...monitoring(
+      'english-communities',
+      [
+        'Traveller community',
+        'Traveller communities',
+        'Travelling community',
+        'Travelling communities',
+        'Roma community',
+        'Roma communities',
+        'Gypsy community',
+        'Irish Traveller',
+        'Irish Travellers',
+      ],
+      {
+        traits: ['Traveller', 'Roma', 'Gypsy'],
+        words: [
+          ...each(['gypsy', 'gypsies'], ['traveller', 'travellers', 'roma']),
+          ...each(['roma'], ['traveller', 'travellers']),
+        ],
+      },
+    ),
+    onlyOn: 'country-or-unknown',
+  },
+  monitoring(
     'english-belief',
     [
-      'Your religious beliefs',
-      'Your religious belief',
-      'Your philosophical beliefs',
-      'What is your faith',
-      'Your religious affiliation',
+      'What church do you',
+      'Which church do you',
+      'Hold any religious',
+      'Religious or philosophical belief',
+      'Religious or philosophical beliefs',
     ],
     {
-      exact: [
+      nouns: [
         'Religious belief',
         'Religious beliefs',
         'Religious affiliation',
         'Religious background',
         'Philosophical belief',
         'Philosophical beliefs',
-        'Belief',
-        'Beliefs',
-        'Faith',
-        'Church',
         'Denomination',
       ],
+      plain: ['Belief', 'Beliefs', 'Faith', 'Church'],
     },
   ),
-  there(
+  monitoring(
     'english-orientation',
     [
       'Sexual orientation',
-      'Your sexuality',
-      'What is your sexuality',
-      ...asked(['LGBT', 'LGBTQ', 'LGBTQIA', 'LGBTI', 'LGB', 'gay', 'lesbian', 'bisexual']),
+      'Member of the LGBT',
+      'Member of the LGBTQ',
+      'Member of the LGBTQIA',
+      'Member of the LGBTI',
     ],
-    { exact: ['Sexuality', 'Sexual identity', 'Orientation', 'LGBT', 'LGBTQ', 'LGBTQIA'] },
+    {
+      traits: ['LGBT', 'LGBTQ', 'LGBTQIA', 'LGBTI', 'LGB', 'gay', 'lesbian', 'bisexual'],
+      nouns: ['Sexuality', 'Sexual identity'],
+      plain: ['Orientation'],
+    },
   ),
-  there(
+  monitoring(
     'english-partnership',
     [
       'Civil partnership status',
       'In a civil partnership',
       'Marriage and civil partnership',
       'Marriage or civil partnership',
-      'Are you married',
+      'Are you in a relationship',
       'Your marital or civil',
     ],
-    { exact: ['Civil partnership', 'Civil status', 'Relationship status', 'Married', 'Marriage'] },
+    {
+      traits: ['Married'],
+      nouns: ['Civil partnership', 'Civil status', 'Relationship status'],
+      exact: ['Marriage'],
+    },
   ),
-  there(
+  monitoring(
     'english-family',
     [
-      'Do you have caring responsibilities',
-      'Do you have any caring responsibilities',
-      'Do you have caregiving responsibilities',
       'Do you have any caregiving responsibilities',
-      'Your caring responsibilities',
-      'Are you a carer',
-      'Are you a primary carer',
-      'Are you the primary carer',
-      'Are you a parent',
-      'Do you have parental responsibilities',
+      'Do you care for a dependant',
+      'Do you care for a dependent',
+      'Do you care for any dependants',
       'Do you have dependants',
       'Do you have dependents',
       'Do you have any dependants',
@@ -316,9 +376,12 @@ const MONITORING: Questions = [
       'Number of dependents',
       'Number of children',
       'Look after or give any help or support',
+      'Are you on maternity leave',
+      'Are you on parental leave',
     ],
     {
-      exact: [
+      traits: ['Carer', 'Primary carer', 'Parent', 'Single parent', 'Lone parent'],
+      nouns: [
         'Caring responsibilities',
         'Caregiving responsibilities',
         "Carer's responsibilities",
@@ -328,81 +391,73 @@ const MONITORING: Questions = [
         'Childcare responsibilities',
         'Family status',
         'Parental status',
-        'Carer',
         'Carer status',
-        'Maternity',
       ],
+      exact: ['Maternity'],
     },
   ),
-  there(
+  monitoring(
     'english-disability',
     [
-      'Do you have any disabilities',
-      'Do you have disabilities',
-      'Your disabilities',
       'Guaranteed Interview Scheme',
-      ...asked([
-        'disabled',
-        'neurodivergent',
-        'neurodiverse',
-        'deaf',
-        'D/deaf',
-        'blind',
-        'autistic',
-        'dyslexic',
-      ]),
+      'Physical or mental impairment',
+      'Physical impairment',
+      'Sensory impairment',
     ],
     {
-      exact: [
+      traits: [
         'Disabled',
-        'Disabilities',
+        'Registered disabled',
         'Neurodivergent',
         'Neurodiverse',
-        'Neurodiversity',
-        'Neurodivergence',
-        'Impairment',
         'Deaf',
+        'D/deaf',
+        'blind',
+        'hard of hearing',
+        'autistic',
+        'dyslexic',
       ],
+      nouns: ['Disabilities', 'Impairment', 'Neurodiversity', 'Neurodivergence'],
     },
   ),
-  there(
+  monitoring(
     'english-health',
     [
-      'Do you have a health condition',
-      'Do you have any health conditions',
-      'Do you have a long-term health condition',
-      'Do you have a long-term condition',
-      'Do you have any long-term health conditions',
-      'Do you have a medical condition',
-      'Do you have any illness',
-      'Do you have any injuries',
-      'Your medical history',
-      'Your health conditions',
-      'Your state of health',
       'Your general health',
+      'Your state of health',
       'Are you in good health',
       'Are you currently receiving medical treatment',
       'Are you taking any medication',
+      'Physical or mental health condition',
+      'Physical or mental health conditions',
+      'Long-standing illness',
+      'How is your health',
     ],
     {
-      exact: [
-        'Health',
+      nouns: [
         'Health condition',
         'Health conditions',
         'Long-term health condition',
         'Long-term health conditions',
         'Long-term condition',
+        'Long-term conditions',
         'Medical condition',
         'Medical conditions',
         'Medical history',
+        'Sickness record',
+        'Illness',
+        'Illnesses',
+        'Injuries',
+        'Pre-existing conditions',
+        'Pre-existing injuries',
+      ],
+      exact: [
+        'Health',
         'State of health',
         'Sickness absence',
         'Sickness absences',
-        'Sickness record',
         'Sickness',
         'Sick leave',
-        'Pre-existing conditions',
-        'Pre-existing injuries',
       ],
       words: [
         ['how many', 'sickness'],
@@ -412,21 +467,20 @@ const MONITORING: Questions = [
         ['your', 'sickness absence'],
         ['do you have', 'pre-existing'],
         ['do you suffer', 'condition'],
+        ['do you suffer', 'illness'],
       ],
     },
   ),
   // Telling what one needs tells the disability. The words are ordinary on US forms ("Can you do the
   // job with or without reasonable accommodation?"), so they count nowhere else at all.
-  there('english-adjustments', ['Any reasonable adjustments'], {
-    exact: [
+  monitoring('english-adjustments', ['Any reasonable adjustments'], {
+    nouns: [
       'Reasonable adjustments',
       'Reasonable adjustment',
-      'Adjustments',
       'Workplace adjustments',
       'Interview adjustments',
       'Reasonable accommodation',
       'Reasonable accommodations',
-      'Accommodations',
       'Access requirements',
       'Access needs',
       'Accessibility requirements',
@@ -434,6 +488,7 @@ const MONITORING: Questions = [
       'Special requirements',
       'Special needs',
     ],
+    plain: ['Adjustments', 'Accommodations'],
     words: each(
       [
         'you require',
@@ -442,6 +497,8 @@ const MONITORING: Questions = [
         'you will require',
         'you may require',
         'you may need',
+        'i need',
+        'i require',
       ],
       [
         'adjustments',
@@ -452,29 +509,25 @@ const MONITORING: Questions = [
         'access needs',
         'accessibility requirements',
         'accessibility needs',
+        'special requirements',
+        'accommodations',
       ],
     ),
   }),
-  there(
+  monitoring(
     'english-nationality',
     [
       'Nationalities',
       'Country of citizenship',
       'Country of nationality',
-      'Your citizenship',
-      'What is your citizenship',
       'Citizenships',
-      'Your national identity',
+      'I am a citizen of',
     ],
-    { exact: ['Citizenship', 'National identity', 'National origin', 'Country of origin'] },
+    { nouns: ['Citizenship', 'National identity', 'National origin', 'Country of origin'] },
   ),
-  there(
+  monitoring(
     'english-social-background',
     [
-      'Your socio-economic background',
-      'Your socioeconomic background',
-      'Your social background',
-      'Your social class',
       'Main household earner',
       'Highest household earner',
       'Highest income earner',
@@ -489,16 +542,19 @@ const MONITORING: Questions = [
       "Your parent's occupation",
     ],
     {
-      exact: [
-        'Free school meals',
-        'Eligibility for free school meals',
-        'Eligible for free school meals',
+      traits: ['Working class', 'Middle class'],
+      nouns: [
         'Socio-economic background',
         'Socioeconomic background',
         'Socio-economic group',
         'Socio-economic status',
         'Social background',
         'Social class',
+      ],
+      exact: [
+        'Free school meals',
+        'Eligibility for free school meals',
+        'Eligible for free school meals',
         'Social mobility',
         'Parental occupation',
         'Parental education',
@@ -512,6 +568,8 @@ const MONITORING: Questions = [
         ...each(
           [
             'you eligible',
+            'i was eligible',
+            'i received',
             'you entitled',
             'you receive',
             'you claim',
@@ -526,32 +584,35 @@ const MONITORING: Questions = [
       ],
     },
   ),
-  there(
+  monitoring(
     'english-politics',
     [
-      'Are you a member of a trade union',
-      'Are you a member of any trade union',
-      'Are you a member of a union',
+      'Member of a trade union',
+      'Member of any trade union',
+      'Member of a union',
+      'Member of a political party',
+      'Member of any political party',
+      'Membership of a trade union',
+      'Membership of any trade union',
       'Do you belong to a trade union',
-      'Your trade union',
-      'Your political beliefs',
-      'Your political views',
-      'Your political opinions',
-      'Your political activities',
+      'Do you belong to a union',
+      'Do you belong to any trade union',
+      'Do you belong to a political party',
     ],
     {
-      exact: [
+      traits: ['Union member', 'Trade union member'],
+      nouns: [
         'Trade union',
-        'Trade unions',
-        'Union',
-        'Union member',
+        'Trade union membership',
+        'Union membership',
         'Political opinion',
         'Political opinions',
         'Political beliefs',
         'Political views',
         'Political activities',
-        'Politics',
+        'Political affiliation',
       ],
+      exact: ['Trade unions', 'Union', 'Politics', 'Political party'],
     },
   ),
 ];
@@ -575,6 +636,8 @@ const MORE_OF_THE_ISLANDS: Questions = [
       'Family name at birth',
       'Previously known as',
       'Any other names',
+      'Have you ever changed your name',
+      'Have you changed your name',
       'Any other name',
     ],
     { exact: ['Other names', 'Other name', 'Other name(s)', 'Also known as', 'Alias', 'Aliases'] },
@@ -582,6 +645,7 @@ const MORE_OF_THE_ISLANDS: Questions = [
   there('honorific', ['Preferred title'], {
     exact: [
       'Your title',
+      'What is your title',
       'Title/Salutation',
       'Name title',
       'Name prefix',
@@ -605,6 +669,8 @@ const MORE_OF_THE_ISLANDS: Questions = [
       'Conditional caution',
       'Conditional cautions',
       'Police caution',
+      'Do you have any cautions',
+      'Have you any cautions',
       'Criminal record',
       'Criminal history',
       'Criminal charges',

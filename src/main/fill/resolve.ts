@@ -20,7 +20,7 @@ import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
-import { asksEveryGivenName, englishPay, readsEnglishForms } from './english';
+import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
@@ -632,6 +632,12 @@ function lookUp(
       return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
     }
     case 'postalCode':
+      if (
+        address &&
+        countryCodeOf(address.data.country) !== 'IE' &&
+        asksEircode(label, profile.jobCountry ?? null)
+      )
+        return null;
       return text(address?.data.postalCode, address);
     case 'country': {
       const found =

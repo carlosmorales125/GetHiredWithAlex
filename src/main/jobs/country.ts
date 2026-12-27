@@ -12,6 +12,7 @@ import {
   NEW_ZEALAND_CITIES,
   NEW_ZEALAND_TOWN_AND_REGION,
 } from './australasia';
+import { BRITISH_CITIES, fromBritishIsles, IRISH_CITIES } from './british-isles';
 
 const normalize = (text: string) =>
   text
@@ -28,6 +29,8 @@ const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script
 const CITIES: Record<CountryCode, string[]> = {
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
+  GB: BRITISH_CITIES,
+  IE: IRISH_CITIES,
   IN: [
     'Bengaluru',
     'Bangalore',
@@ -3919,6 +3922,8 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
     location: withoutCommunes(guineasApart(posting.location).replace(/\bCI ?\/ ?CD\b/gi, ' '))
       // A word that names no place, so the location isn't read as empty.
       .replace(/(?:inland|inner) niger delta/giu, 'basin')
+      // Six states of the US, not England.
+      .replace(/(?<!\p{L})new england(?!\p{L})/giu, 'basin')
       .replace(NIGER_STATE, 'Nigeria')
       // A town in Israel, and one in India: neither Vanuatu's province nor Seychelles' island.
       .replace(/shefa[-' ’]+amr/giu, 'basin')
@@ -3936,6 +3941,8 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
         .map((location) => placeOf({ location, url: '', formLanguage: '', home: null }))
         .filter((code) => code !== null),
     );
+    // "Toronto / London" may be London in Ontario: `fromBritishIsles` reads it.
+    if (codes.has('CA')) codes.delete('GB');
     // "Atlanta, GA / Libreville": the code is Georgia's.
     if (codes.size > 1 && (!codes.has('US') || codes.has('GA'))) return null;
   }
@@ -4094,8 +4101,22 @@ const isListedElsewhere = (text: string) =>
       code !== 'AU' && code !== 'NZ' && cities.some((city) => normalize(city) === normalize(text)),
   );
 
+/** Whether a text is a listed city of a country other than the United Kingdom and Ireland. */
+const isListedOutsideBritishIsles = (text: string) =>
+  Object.entries(CITIES).some(
+    ([code, cities]) =>
+      code !== 'GB' && code !== 'IE' && cities.some((city) => normalize(city) === normalize(text)),
+  );
+
+/** A state of the US or a province of Canada, by its code in capitals or its name. */
+const isStateOrProvince = (text: string) =>
+  US_STATES.has(text) ||
+  PROVINCE_CODES.has(text) ||
+  US_STATE_NAMES.has(normalize(text)) ||
+  PROVINCE_NAMES.has(normalize(text));
+
 /** The country of a location with no Ukrainian or disputed place in it. */
-function placeOf(input: JobCountryInput): CountryCode | null {
+function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode | null {
   const language = singleCountryTag(input.formLanguage);
   const countries = language ? LANGUAGE_COUNTRIES[language] : [];
   const brazilHint =
@@ -4110,6 +4131,21 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   if (shared?.includes('SC') && /\.sc$/i.test(URL.parse(input.url)?.hostname ?? '')) return 'SC';
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   if (inBothCanadaAndUs(input)) return null;
+  const canadianHint = host === 'CA' || isTaggedCanadian(input.formLanguage);
+  const british = readsBritishIsles
+    ? fromBritishIsles(input.location, {
+        place: (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+        named: codeOf,
+        isCity: isListedOutsideBritishIsles,
+        isState: isStateOrProvince,
+        isCanadianTown,
+        host,
+        canadian: canadianHint,
+      })
+    : undefined;
+  // A list with the United States in it is read as it always was, or as no country.
+  if (british === 'beside-us') return placeOf(input, false) === 'US' ? 'US' : null;
+  if (british !== undefined) return british;
   const australasia = fromAustralasia(
     input.location,
     (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
@@ -4117,7 +4153,7 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     isListedElsewhere,
   );
   if (australasia !== undefined) return australasia;
-  const canada = fromCanada(input.location, host === 'CA' || isTaggedCanadian(input.formLanguage));
+  const canada = fromCanada(input.location, canadianHint);
   if (canada !== undefined) return canada;
   // "Arlon, Luxembourg": a Belgian place with the province's name after it.
   const named = parts(input.location);
@@ -4181,8 +4217,8 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
-  // A posting tagged as Australian or New Zealand English.
-  const tagged = /^en[-_](AU|NZ)$/i.exec(input.formLanguage)?.[1]?.toUpperCase() ?? null;
+  // A posting tagged as Australian, New Zealand, British or Irish English.
+  const tagged = /^en[-_](AU|NZ|GB|IE)$/i.exec(input.formLanguage)?.[1]?.toUpperCase() ?? null;
   return (
     fromHost(input.url) ??
     canadian ??

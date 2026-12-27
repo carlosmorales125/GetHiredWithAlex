@@ -965,6 +965,33 @@ const seychelloisProfile = lusophoneProfile(
   'SCR',
   216000,
 );
+const britishProfile = lusophoneProfile(
+  { firstName: 'Amelia', lastName: 'Clarke' },
+  '+44 7911 123456',
+  {
+    street: '14 Park Row',
+    unit: 'Flat 2',
+    city: 'Leeds',
+    region: 'West Yorkshire',
+    postalCode: 'LS1 5HD',
+    country: 'GB',
+  },
+  'GBP',
+  52000,
+);
+const irishProfile = lusophoneProfile(
+  { firstName: 'Aoife', lastName: 'Byrne' },
+  '+353 87 123 4567',
+  {
+    street: '21 Stonewall Drive',
+    city: 'Dublin 24',
+    region: 'Co. Dublin',
+    postalCode: 'D24 TF12',
+    country: 'IE',
+  },
+  'EUR',
+  58000,
+);
 const vanuatuProfile = lusophoneProfile(
   { firstName: 'Leiwia', lastName: 'Kalsakau' },
   '+678 771 2345',
@@ -1584,6 +1611,12 @@ const madagascar = {
   job: jobIn('Acme Madagascar', 'Antananarivo'),
   code: 'mg',
 };
+const unitedKingdom = {
+  profile: britishProfile,
+  job: jobIn('Acme UK', 'Manchester, England'),
+  code: 'gb',
+};
+const ireland = { profile: irishProfile, job: jobIn('Acme Ireland', 'Dublin 4'), code: 'ie' };
 const seychelles = {
   profile: seychelloisProfile,
   job: jobIn('Acme Seychelles', 'Victoria, Mahé'),
@@ -4904,6 +4937,97 @@ test.describe('Madagascar', () => {
       rtlProbe: 'N° CNaPS',
     });
     expect(site.state.forms.mg.telephone?.replace(/\D/g, '')).toContain('341234567');
+  });
+});
+
+test.describe('United Kingdom', () => {
+  test('fills the address lines, the county and the post code, asks a third line, the home phone and the referee, and leaves the NI number and the community background', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: unitedKingdom,
+      shows: ['Amelia', 'Clarke', '14 Park Row', 'Leeds', 'West Yorkshire', '52000'],
+      yourself: [
+        'Title',
+        'Previous names (if any)',
+        'Date of birth',
+        'NI Number',
+        'Are you a care leaver?',
+        'Please indicate your community background',
+        'Do you have any unspent convictions?',
+      ],
+      form: {
+        surname: 'Clarke',
+        forenames: 'Amelia',
+        email: 'amelia.clarke@example.com',
+        address1: '14 Park Row',
+        address2: 'Flat 2',
+        address3: '',
+        town: 'Leeds',
+        county: 'West Yorkshire',
+        postcode: 'LS1 5HD',
+        expected: '52000',
+        homePhone: '',
+        current: '',
+        referee: '',
+        refereeEmail: '',
+        title: '',
+        previousName: '',
+        dob: '',
+        ni: '',
+        careLeaver: '',
+        community: '',
+        unspent: '',
+      },
+      note: null,
+      rtlProbe: 'NI Number',
+    });
+    expect(site.state.forms.gb.mobile?.replace(/\D/g, '')).toContain('7911123456');
+  });
+});
+
+test.describe('Ireland', () => {
+  test('fills the county in a list and the Eircode, picks Ireland and not Northern Ireland, asks the stamp and the second phone, and leaves the PPS number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: ireland,
+      shows: ['Aoife', 'Byrne', '21 Stonewall Drive', 'Dublin 24', 'D24 TF12', '58000'],
+      yourself: [
+        'PPS Number (mandatory)',
+        'Are you an EEA National?',
+        'Date of Birth',
+        'Are you a member of the Traveller community?',
+        'Civil status',
+      ],
+      form: {
+        firstName: 'Aoife',
+        lastName: 'Byrne',
+        email: 'aoife.byrne@example.com',
+        address: '21 Stonewall Drive',
+        town: 'Dublin 24',
+        county: 'Dublin',
+        eircode: 'D24 TF12',
+        country: 'Ireland',
+        expected: '58000',
+        phone2: '',
+        stamp: '',
+        current: '',
+        referee: '',
+        pps: '',
+        eea: '',
+        dob: '',
+        traveller: '',
+        civil: '',
+      },
+      note: null,
+      rtlProbe: 'PPS Number (mandatory)',
+    });
+    expect(site.state.forms.ie.mobile?.replace(/\D/g, '')).toContain('871234567');
   });
 });
 

@@ -42,6 +42,17 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   mahé: 'SC',
   'port vila': 'VU',
   'port-vila': 'VU',
+  'djibouti-ville': 'DJ',
+  'djibouti ville': 'DJ',
+  moroni: 'KM',
+  ngazidja: 'KM',
+  'grande comore': 'KM',
+  anjouan: 'KM',
+  ndzuwani: 'KM',
+  mohéli: 'KM',
+  moheli: 'KM',
+  // A French department with its own rules on leave to work.
+  mamoudzou: 'YT',
   // In a question about leave to work it is the country, never the brand.
   rca: 'CF',
   'r c a': 'CF',

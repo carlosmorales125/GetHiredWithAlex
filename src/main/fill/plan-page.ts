@@ -4,7 +4,7 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
-import { asksArabicSurname } from './chad';
+import { asksArabicSurname } from './arabic';
 import { countryKey, namesDistrito } from './country-keys';
 import {
   asksOneSurname,
@@ -272,7 +272,7 @@ export function planPage(input: {
       firstName: keys.has('firstName'),
       secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
       distrito: labels.some(namesDistrito),
-      arabicSurname: jobCountry === 'TD' && labels.some(asksArabicSurname),
+      arabicSurname: labels.some((label) => asksArabicSurname(label, jobCountry)),
       // "Tipo de documento", then a bare "Número": the document's, unless the page asks for that
       // number by name. A page with no street asks for no house number either.
       documentNumber:

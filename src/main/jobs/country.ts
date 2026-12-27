@@ -1384,6 +1384,46 @@ const CITIES: Record<CountryCode, string[]> = {
     'Bilma',
     'نيامي',
   ],
+  // Djibouti and the Comoros. The country's own name is also its capital's; short names others share are
+  // in PLACES.
+  DJ: [
+    'Djibouti-ville',
+    'Balbala',
+    'Ali Sabieh',
+    'Ali-Sabieh',
+    'Dikhil',
+    'Tadjourah',
+    'Obock',
+    'Holhol',
+    'Holl-Holl',
+    'Damerjog',
+    'Doraleh',
+    'Yoboki',
+    'علي صبيح',
+    'أوبوك',
+    'بلبالا',
+  ],
+  KM: [
+    'Moroni',
+    'Grande Comore',
+    'Ngazidja',
+    'Anjouan',
+    'Ndzuwani',
+    'Mohéli',
+    'Moheli',
+    'Mutsamudu',
+    'Moutsamoudou',
+    'Fomboni',
+    'Mitsamiouli',
+    'Foumbouni',
+    'Itsandra',
+    'Ntsoudjini',
+    'Nioumachoua',
+    'موروني',
+    'القمر الكبرى',
+    'أنجوان',
+    'موهيلي',
+  ],
   TD: [
     "N'Djamena",
     'Ndjamena',
@@ -2402,6 +2442,8 @@ const WORLD_TLDS = new Set([
   'vu',
   // The Central African Republic's, given away the same way; `.gouv.cf` is its government's.
   'cf',
+  // Djibouti's, sold to disc jockeys; `.gouv.dj` is its government's.
+  'dj',
 ]);
 
 /** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
@@ -2625,6 +2667,9 @@ const PLACES: Record<CountryCode, string[]> = {
     'Batha',
     'Komé',
   ],
+  // Arta is also a town of Greece, "Tadjoura" a spelling, and "تاجورة" nearly Libya's Tajoura.
+  DJ: ['Arta', 'Tadjoura', 'As Eyla', 'Ambouli', 'Boulaos', 'عرتا', 'تاجورة', 'دخيل'],
+  KM: ['Domoni', 'Ouani', 'Iconi', 'Mbéni', 'Mbeni', 'Sima', 'Mwali', 'Mirontsy', 'Mitsoudjé'],
   CD: ['Équateur', 'Equateur', 'Tanganyika', 'Beni', 'Boma', 'Moanda', 'Masina', 'Lemba', 'Kivu'],
   CG: ['Oyo', 'Loango', 'Ewo', 'Pool', 'Cuvette', 'Plateaux', 'Sangha'],
   // "Mali" is also a town of Guinea, and "Matam" a commune of Conakry.
@@ -2850,6 +2895,7 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // Amsterdam.
 // "BI" is business intelligence and Biella's and Bielefeld's code, and "RW" a part of an Indonesian
 // address.
+// "DJ" is a disc jockey, and "KM" kilometres.
 // "CF" is Cardiff's postcode and a chief's or a carbon fibre's letters, and "GN" a general notice's.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BF',
@@ -2860,8 +2906,10 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'CG',
   'CI',
   'CM',
+  'DJ',
   'GA',
   'GN',
+  'KM',
   'MC',
   'MG',
   'ML',
@@ -2955,7 +3003,7 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad|b[ée]nin|togo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine|madagascar|seychelles|vanuatu|mah[ée] de la bourdonnais|burundi|rwanda)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|des|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad|b[ée]nin|togo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine|madagascar|seychelles|vanuatu|mah[ée] de la bourdonnais|burundi|rwanda|djibouti|comores)(?![\p{L}\p{N}])/giu;
 
 /** Streets named after Guinea in English ("Guinea Street, London"), and the bird and the animal. */
 const GUINEA_STREET =
@@ -3273,6 +3321,9 @@ const AMBIGUOUS_PLACES = new Set(
     'سيلا',
     'salamat',
     'سلامات',
+    // Djibouti's Arta is also a town of Greece, and دخيل an ordinary word.
+    'arta',
+    'دخيل',
     'batha',
     'البطحاء',
     'bahr el-ghazal',
@@ -3721,6 +3772,7 @@ function fromHost(url: string): CountryCode | null {
   if (host && /(?:^|\.)gouv\.cf$/.test(host)) return 'CF';
   if (host && /(?:^|\.)gov\.sc$/.test(host)) return 'SC';
   if (host && /(?:^|\.)gov\.vu$/.test(host)) return 'VU';
+  if (host && /(?:^|\.)gouv\.dj$/.test(host)) return 'DJ';
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -3774,6 +3826,19 @@ function besideCongo(location: string, found: CountryCode | null): CountryCode |
     return found && saysCongo(location) && !fromStateCode(location) ? null : found;
   const other = found === 'CD' ? 'CG' : 'CD';
   return parts(location).some(({ text }) => fromRegion(text, true) === other) ? null : found;
+}
+
+/** Mayotte, which France governs, its towns, and its name in the Comoros' constitution. */
+const MAYOTTE = /(?<![\p{L}\p{N}])(?:mayotte|mamoudzou|dzaoudzi|maor[ée]|مايوت)(?![\p{L}\p{N}])/iu;
+
+/**
+ * A place in Mayotte is Mayotte's own (`YT`), however the archipelago is named beside it ("Mayotte,
+ * Comores"), and with a place of the three other islands it is neither. Mayotte has no pack, so its
+ * forms are never read as Comorian ones.
+ */
+function besideMayotte(location: string, found: CountryCode | null): CountryCode | null {
+  if ((found !== 'KM' && found !== 'YT') || !MAYOTTE.test(location)) return found;
+  return parts(location).some(({ text }) => fromRegion(text, true) === 'KM') ? null : 'YT';
 }
 
 /** Towns that tell which Guinea a location means, beside each country's own places. */
@@ -4077,7 +4142,8 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     fromRegion(input.location) ??
     fromStateCode(input.location) ??
     fromCountryName(input.location);
-  if (placed) return besideGuinea(input, besideCongo(input.location, placed));
+  if (placed)
+    return besideMayotte(input.location, besideGuinea(input, besideCongo(input.location, placed)));
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;

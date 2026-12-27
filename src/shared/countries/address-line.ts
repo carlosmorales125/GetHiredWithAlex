@@ -32,8 +32,12 @@ const GENERIC = '%A%n%C, %S %Z';
 /**
  * Guinea: the bundled format puts the street between the postcode and the town, meant for a PO box
  * ("001 BP 457 CONAKRY"). People write a street on its own ("Rue KA 007 - Boulbinet, Conakry").
+ * Djibouti: no bundled format; the postcode comes before the town (UPU: "77101 DJIBOUTI VILLE").
  */
-const OWN_FORMATS: Readonly<Record<CountryCode, string>> = { GN: '%A%n%D%n%Z %C' };
+const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
+  DJ: '%A%n%D%n%Z %C',
+  GN: '%A%n%D%n%Z %C',
+};
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
 const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([

@@ -241,6 +241,30 @@ const RWANDAN_PROVINCES: readonly (readonly [string, string, ...string[]])[] = [
   ['Southern Province', 'Province du Sud', 'South', 'Amajyepfo'],
   ['Western Province', "Province de l'Ouest", 'West', 'Iburengerazuba'],
 ];
+/**
+ * Djibouti's five régions and the city of Djibouti: the French name, the Arabic one, then other ways to
+ * write it (PCGN's factfile, French and Arabic Wikipedia, all read 2026-12-27).
+ */
+const DJIBOUTIAN_REGIONS: readonly (readonly [string, string, ...string[]])[] = [
+  ['Ali Sabieh', 'علي صبيح', 'Ali-Sabieh', 'على صبيح'],
+  ['Arta', 'عرتا'],
+  ['Dikhil', 'دخيل'],
+  ['Djibouti', 'جيبوتي', 'Djibouti-ville', 'Djibouti Ville', 'Ville de Djibouti'],
+  ['Obock', 'أوبوك', 'أوبوخ', 'أبخ'],
+  ['Tadjourah', 'تاجورة', 'Tadjoura', 'تجرة', 'تجوراء'],
+];
+/**
+ * The three islands of the Comoros: the French name, the Arabic one (Arabic Wikipedia), then the
+ * constitution's Comorian one and other spellings of it.
+ */
+const COMORIAN_ISLANDS: readonly (readonly [string, string, ...string[]])[] = [
+  ['Grande Comore', 'القمر الكبرى', 'Ngazidja', 'Grande-Comore', "N'Gazidja"],
+  ['Anjouan', 'أنجوان', 'Ndzuwani', 'Nzwani', 'Ndzwani', 'Ndzouani'],
+  ['Mohéli', 'موهيلي', 'Mwali', 'Moheli'],
+];
+/** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
+const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
+  names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   BI: BURUNDIAN_PROVINCES,
   RW: RWANDAN_PROVINCES,
@@ -253,6 +277,15 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   // Its districts too are matched whole (`regionOption`), with or without their accents.
   SC: SEYCHELLOIS_ISLANDS,
   VU: VANUATU_PROVINCES,
+  // `foldRegion` takes "région" and "région de" away, but not the "d'" of "Région d'Arta".
+  DJ: withWords(DJIBOUTIAN_REGIONS, ["d'", 'd’', 'إقليم ', 'منطقة ']),
+  KM: withWords(COMORIAN_ISLANDS, [
+    ...['Île ', 'Île autonome '].flatMap((ile) =>
+      ['', 'de ', 'de la ', "d'", 'd’'].map((de) => `${ile}${de}`),
+    ),
+    'Island of ',
+    'جزيرة ',
+  ]),
 };
 
 /** "Région du Nord-Ouest", "NORTH-WEST REGION" and "north west" as one: no accents or hyphens. */
@@ -273,8 +306,8 @@ const foldRegion = (text: string) =>
     .replace(/^(?:ولايه|مدينه) /, '');
 
 /**
- * The names of a saved région of Cameroon or Guinea, province of Gabon, Burundi or Rwanda or
- * préfecture of the Central African Republic, or null when it isn't one. Their
+ * The names of a saved région, province, préfecture or island of a country of
+ * `CENTRAL_AFRICAN_REGIONS`, or null when it isn't one. Their
  * names hold each other ("Nord", "Extrême-Nord", "Nord-Ouest"), so a list's option counts only when
  * it is one of them whole (`regionOption`), never when it only holds or shares a word.
  */
@@ -363,6 +396,24 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'province',
     r: 'AC',
     k: CHADIAN_PROVINCES.map((names) => [...names]),
+  },
+  // Djibouti: a five-digit postcode before the town (UPU), which few people use; forms ask the quartier
+  // and the région, which the bundled layout leaves out.
+  DJ: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    z: '\\d{5}',
+    r: 'AC',
+    k: DJIBOUTIAN_REGIONS.map((names) => [...names]),
+  },
+  // The Comoros: no postcode; the island is the region.
+  KM: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'island',
+    r: 'AC',
+    k: COMORIAN_ISLANDS.map((names) => [...names]),
   },
   // Haiti: the postcode is written with its HT ("HT6120", UPU) and kept either way; forms ask for
   // the quartier and the département too.
@@ -1032,8 +1083,9 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 /**
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
- * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and a
- * Chadian province's Arabic name on an Arabic form; otherwise as saved.
+ * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and the
+ * Arabic name of a Chadian province, a Djiboutian région or a Comorian island on an Arabic form;
+ * otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
   if (country === 'CA') {
@@ -1051,7 +1103,7 @@ export function regionIn(country: string, region: string, language: string): str
     if (!names) return region;
     return language === 'en' ? names[0]! : language === 'fr' ? names[1]! : region;
   }
-  if (country === 'TD') {
+  if (country === 'TD' || country === 'DJ' || country === 'KM') {
     const names = centralAfricanRegion(country, region);
     if (!names) return region;
     return language === 'ar' ? names[1]! : names[0]!;

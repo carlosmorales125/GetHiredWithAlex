@@ -1050,6 +1050,32 @@ const chadianProfile = lusophoneProfile(
   'XAF',
   9000000,
 );
+const djiboutianProfile = lusophoneProfile(
+  { firstName: 'Hodan', lastName: 'Abdillahi' },
+  '+253 77 81 29 04',
+  {
+    street: 'Rue de Bender',
+    area: 'Quartier 2',
+    city: 'Ali Sabieh',
+    region: 'Ali Sabieh',
+    country: 'DJ',
+  },
+  'DJF',
+  3600000,
+);
+const comorianProfile = lusophoneProfile(
+  { firstName: 'Zaïnaba', lastName: 'Soilihi' },
+  '+269 321 23 45',
+  {
+    street: 'Rue de la Corniche',
+    area: 'Badjanani',
+    city: 'Moroni',
+    region: 'Grande Comore',
+    country: 'KM',
+  },
+  'KMF',
+  3000000,
+);
 const kinshasaProfile = lusophoneProfile(
   { firstName: 'Grace', lastName: 'Ilunga' },
   '+243 81 234 5678',
@@ -1579,6 +1605,17 @@ const centralAfricanRepublic = {
 const niger = { profile: nigerienProfile, job: jobIn('Acme Niamey', 'Niamey, Niger'), code: 'ne' };
 const chad = { profile: chadianProfile, job: jobIn('Acme Tchad', 'Moundou'), code: 'td' };
 const arabicChad = { profile: chadianProfile, job: jobIn('Acme Tchad', "N'Djamena"), code: 'tdar' };
+const djibouti = {
+  profile: djiboutianProfile,
+  job: jobIn('Acme Djibouti', 'Djibouti-ville'),
+  code: 'dj',
+};
+const arabicDjibouti = {
+  profile: djiboutianProfile,
+  job: jobIn('Acme Djibouti', 'Ali Sabieh'),
+  code: 'djar',
+};
+const comoros = { profile: comorianProfile, job: jobIn('Acme Comores', 'Moroni'), code: 'km' };
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -5273,6 +5310,142 @@ test.describe('Chad', () => {
       rtlProbe: 'الرقم الوطني',
     });
     expect(site.state.forms.tdar.phone?.replace(/\D/g, '')).toContain('66123456');
+  });
+});
+
+test.describe('Djibouti', () => {
+  test('fills a French form with the quartier and région, asks the commune, home phone and current pay, and leaves the CNI, CNSS, ANEFIP and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: djibouti,
+      shows: ['Hodan', 'Abdillahi', 'Rue de Bender', 'Quartier 2', 'Ali Sabieh', '3600000'],
+      yourself: [
+        'Nom de jeune fille',
+        'Date de naissance',
+        'Lieu de naissance',
+        'Nationalité',
+        'Situation familiale',
+        "N° de la carte nationale d'identité",
+        'N° CNSS',
+        'N° ANEFIP',
+        "Personne à contacter en cas d'urgence",
+      ],
+      form: {
+        nom: 'Abdillahi',
+        prenom: 'Hodan',
+        email: 'hodan.abdillahi@example.com',
+        fixe: '',
+        adresse: 'Rue de Bender',
+        quartier: 'Quartier 2',
+        commune: '',
+        ville: 'Ali Sabieh',
+        region: 'Ali Sabieh',
+        pays: 'Djibouti',
+        actuel: '',
+        pretentions: '3600000',
+        jeuneFille: '',
+        dob: '',
+        lieu: '',
+        nationalite: '',
+        familiale: '',
+        cni: '',
+        cnss: '',
+        anefip: '',
+        urgence: '',
+      },
+      note: GERMAN_NOTE('Djibouti'),
+      rtlProbe: 'N° CNSS',
+    });
+    expect(site.state.forms.dj.telephone?.replace(/\D/g, '')).toContain('77812904');
+  });
+
+  test('fills an Arabic form, some of its labels in French too, with the region in Arabic, and leaves the identity card, tribe and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicDjibouti,
+      shows: ['Hodan', 'Abdillahi', 'Rue de Bender', 'Quartier 2', 'علي صبيح', '3600000'],
+      yourself: [
+        'رقم بطاقة الهوية',
+        'تاريخ الميلاد',
+        'الجنسية / Nationalité',
+        'الحالة الاجتماعية',
+        'القبيلة',
+      ],
+      form: {
+        nom: 'Abdillahi',
+        prenom: 'Hodan',
+        email: 'hodan.abdillahi@example.com',
+        address: 'Rue de Bender',
+        area: 'Quartier 2',
+        commune: '',
+        city: 'Ali Sabieh',
+        region: 'علي صبيح',
+        currentPay: '',
+        pay: '3600000',
+        id: '',
+        dob: '',
+        nationality: '',
+        marital: '',
+        tribe: '',
+      },
+      note: GERMAN_NOTE('Djibouti'),
+      rtlProbe: 'رقم بطاقة الهوية',
+    });
+    expect(site.state.forms.djar.phone?.replace(/\D/g, '')).toContain('77812904');
+  });
+});
+
+test.describe('Comoros', () => {
+  test('fills the names, quartier and island, asks the commune, préfecture and island wanted, and leaves the national number, CNSPS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: comoros,
+      shows: ['Zaïnaba', 'Soilihi', 'Rue de la Corniche', 'Badjanani', 'Moroni', '3000000'],
+      yourself: [
+        'Genre',
+        'Date de naissance',
+        'Lieu de naissance',
+        'Nationalité',
+        "Île d'origine",
+        "Numéro national d'identité",
+        'N° CNSPS',
+        'Nom du père',
+      ],
+      form: {
+        nom: 'Soilihi',
+        prenoms: 'Zaïnaba',
+        email: 'zainaba.soilihi@example.com',
+        adresse: 'Rue de la Corniche',
+        quartier: 'Badjanani',
+        ville: 'Moroni',
+        commune: '',
+        prefecture: '',
+        ile: 'Ngazidja (Grande Comore)',
+        ileSouhaitee: '',
+        pretentions: '3000000',
+        genre: '',
+        dob: '',
+        lieu: '',
+        nationalite: '',
+        origine: '',
+        identite: '',
+        cnsps: '',
+        pere: '',
+      },
+      // No reputable source says employers there expect a photo or date of birth: no note.
+      note: null,
+      rtlProbe: 'N° CNSPS',
+    });
+    expect(site.state.forms.km.telephone?.replace(/\D/g, '')).toContain('3212345');
   });
 });
 

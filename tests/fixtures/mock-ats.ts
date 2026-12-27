@@ -1758,6 +1758,90 @@ const CHADIAN_ARABIC_FIELDS = [
 ];
 
 /**
+ * Djibouti, in French: no real application form was found. The names and personal questions are a school's
+ * enrolment form's there, the numbers the CNSS's and the job office's (ANEFIP).
+ */
+const DJIBOUTIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenom', 'Prénom', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('dob', 'Date de naissance', 'date'),
+  text('lieu', 'Lieu de naissance'),
+  text('nationalite', 'Nationalité'),
+  select('familiale', 'Situation familiale', ['Célibataire', 'Marié(e)', 'Divorcé(e)', 'Veuf(ve)']),
+  text('cni', "N° de la carte nationale d'identité"),
+  text('cnss', 'N° CNSS'),
+  text('anefip', 'N° ANEFIP'),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone portable', 'tel'),
+  text('fixe', 'Téléphone domicile'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('commune', 'Commune'),
+  text('ville', 'Ville'),
+  select('region', 'Région', ['Ali Sabieh', 'Arta', 'Dikhil', 'Djibouti', 'Obock', 'Tadjourah']),
+  select('pays', 'Pays de résidence', ['Djibouti', 'Éthiopie', 'Somalie', 'Yémen']),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales (FDJ)'),
+  text('urgence', "Personne à contacter en cas d'urgence"),
+];
+
+/**
+ * Djibouti, in Arabic (right to left), some labels in French too. No real one was found: إقليم is the
+ * region, the rest ordinary Modern Standard Arabic.
+ */
+const DJIBOUTIAN_ARABIC_FIELDS = [
+  text('nom', 'Nom / اللقب', 'text', true),
+  text('prenom', 'Prénom / الاسم', 'text', true),
+  text('id', 'رقم بطاقة الهوية'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('nationality', 'الجنسية / Nationalité'),
+  select('marital', 'الحالة الاجتماعية', ['أعزب', 'متزوج', 'أرمل']),
+  text('tribe', 'القبيلة'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('address', 'العنوان'),
+  text('area', 'الحي'),
+  text('commune', 'البلدية'),
+  text('city', 'المدينة'),
+  select('region', 'الإقليم', ['عرتا', 'علي صبيح', 'دخيل', 'جيبوتي']),
+  text('currentPay', 'الراتب الحالي'),
+  text('pay', 'الراتب المتوقع بالفرنك الجيبوتي'),
+];
+
+/**
+ * The Comoros, in French: no company's form was found. The names and contact details are those of the
+ * European Union's delegation's form in Moroni, the islands the constitution's, the numbers the identity
+ * card law's and the CNSPS's.
+ */
+const COMORIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  select('genre', 'Genre', ['Féminin', 'Masculin']),
+  text('dob', 'Date de naissance', 'date'),
+  text('lieu', 'Lieu de naissance'),
+  text('nationalite', 'Nationalité'),
+  text('origine', "Île d'origine"),
+  text('identite', "Numéro national d'identité"),
+  text('cnsps', 'N° CNSPS'),
+  text('email', 'Courriel', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('ville', 'Ville'),
+  text('commune', 'Commune'),
+  text('prefecture', 'Préfecture'),
+  select('ile', 'Île de résidence', [
+    'Mwali (Mohéli)',
+    'Ndzuwani (Anjouan)',
+    'Ngazidja (Grande Comore)',
+  ]),
+  text('ileSouhaitee', 'Île souhaitée'),
+  text('pretentions', 'Prétentions salariales (KMF)'),
+  text('pere', 'Nom du père'),
+];
+
+/**
  * The Democratic Republic of the Congo: no real application form was found. The address is the ONEM's
  * yearly form's (Province, Ville, Commune, Quartier, Avenue, n°), the names and the origin the voter
  * card's.
@@ -2315,6 +2399,28 @@ const COUNTRY_FORMS = {
     fields: CHADIAN_ARABIC_FIELDS,
     submit: 'إرسال الطلب',
   },
+  dj: {
+    lang: 'fr',
+    title: 'Candidature – Acme Djibouti',
+    heading: 'Ingénieur senior',
+    fields: DJIBOUTIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  djar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Djibouti',
+    heading: 'مهندس أول',
+    fields: DJIBOUTIAN_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
+  km: {
+    lang: 'fr',
+    title: 'Candidature – Acme Comores',
+    heading: 'Ingénieur senior',
+    fields: COMORIAN_FIELDS,
+    submit: 'Soumettre ma candidature',
+  },
   cd: {
     lang: 'fr',
     title: 'Candidature – Acme Kinshasa',
@@ -2428,7 +2534,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -2494,6 +2600,9 @@ export async function startMockAts(
       ne: {},
       td: {},
       tdar: {},
+      dj: {},
+      djar: {},
+      km: {},
       cd: {},
       cg: {},
       es: {},
@@ -2723,7 +2832,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|sc|vu|gn|cf|ne|td|tdar|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2782,6 +2891,9 @@ export async function startMockAts(
             ne: ['Niamey', 'Niamey, Niger'],
             td: ['Tchad', 'Moundou'],
             tdar: ['Tchad', "N'Djamena"],
+            dj: ['Djibouti', 'Djibouti-ville'],
+            djar: ['Djibouti', 'Ali Sabieh'],
+            km: ['Comores', 'Moroni'],
             cd: ['Kinshasa', 'Kinshasa, RDC'],
             cg: ['Brazzaville', 'Brazzaville, Congo'],
             es: ['España', 'Madrid'],
@@ -2842,6 +2954,9 @@ export async function startMockAts(
             | 'ne'
             | 'td'
             | 'tdar'
+            | 'dj'
+            | 'djar'
+            | 'km'
             | 'cd'
             | 'cg'
             | 'es'
@@ -2892,7 +3007,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|sc|vu|gn|cf|ne|td|tdar|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

@@ -17,7 +17,7 @@ import {
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
-import { arabicPayFits, chadianHalf, isBareArabicName } from './chad';
+import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
@@ -160,7 +160,7 @@ export interface PageParts {
    */
   distrito?: boolean;
   /**
-   * The family name in a field of its own in Arabic ("اللقب"): on a Chadian form a bare "الاسم" beside it
+   * The family name in a field of its own in Arabic ("اللقب"): on a form in Chad, Djibouti or the Comoros a bare "الاسم" beside it
    * may be the given name alone, so it is asked. A page without the field reads it as false.
    */
   arabicSurname?: boolean;
@@ -254,6 +254,9 @@ const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc)
 /** Those of Burundi and Rwanda, read only on their own forms: "EAC" is something else in other places. */
 const EAST_AFRICAN_ZONE =
   /(?<!\p{L})(?:eac|comesa|sadc|cepgl|east african|afrique de l['’]est)(?!\p{L})/iu;
+/** The zones Djibouti and the Comoros belong to, or border on; read on their forms only. */
+const EASTERN_ZONE =
+  /(?<!\p{L})(?:comesa|igad|sadc|eac|coi|cen-?sad|ligue arabe|arab league|oc[ée]an indien|indian ocean|corne de l['’]afrique|horn of africa|الكوميسا|إيغاد|جامعة الدول العربية)(?!\p{L})/iu;
 
 function authorizationFor(
   items: readonly PersonalItem[],
@@ -265,6 +268,8 @@ function authorizationFor(
   if ((jobCountry === 'BI' || jobCountry === 'RW') && EAST_AFRICAN_ZONE.test(written))
     return undefined;
   if (jobCountry === 'CA' || jobCountry === 'HT' || FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '')) {
+    if ((jobCountry === 'DJ' || jobCountry === 'KM') && EASTERN_ZONE.test(written))
+      return undefined;
     const read = namedPlaces(written);
     // "Congo" alone is the job's own country where the job is in one of the two.
     const own = read.eitherCongo && CONGOS.has(jobCountry!);
@@ -667,7 +672,11 @@ function lookUp(
         !anyPayPeriodFits(written, availability.data)
       )
         return null;
-      if (availability && profile.jobCountry === 'TD' && !arabicPayFits(written, availability.data))
+      if (
+        availability &&
+        profile.jobCountry &&
+        !arabicPayFits(written, availability.data, profile.jobCountry)
+      )
         return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
@@ -809,7 +818,7 @@ const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonl
 };
 
 const IN_THOUSANDS =
-  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|bif|rwf|frw|f ?bu|fg|fc)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|bif|rwf|frw|f ?bu|xof|xaf|euros?|dollars?))(?!\p{L})|(?<!\d[ .,'’]?)000 ?(?:bif|rwf|frw|f ?bu)(?!\p{L})/iu;
+  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|bif|rwf|frw|f ?bu|fg|fc|djf|fdj|fd|kmf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|bif|rwf|frw|f ?bu|xof|xaf|djf|fdj|kmf|euros?|dollars?))(?!\p{L})|(?<!\d[ .,'’]?)000 ?(?:bif|rwf|frw|f ?bu)(?!\p{L})/iu;
 /** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
 const PER_HOUR =
   /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/(?: ?(?:hour|heure)|hr?)(?!\p{L})/iu;
@@ -1330,14 +1339,15 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.page,
     profile.jobCountry,
   );
-  const inChad = profile.jobCountry === 'TD';
-  if (key && !(inChad && profile.page?.arabicSurname && isBareArabicName(field.label))) {
-    // A Chadian label in French and Arabic is answered as its first half asks.
-    const half = inChad ? chadianHalf(field.label, key) : null;
+  // Chad, Djibouti and the Comoros.
+  const both = hasArabicForms(profile.jobCountry) ? profile.jobCountry! : null;
+  if (key && !(both && profile.page?.arabicSurname && isBareArabicName(field.label, both))) {
+    // A label in French and Arabic is answered as its first half asks.
+    const half = both ? arabicFormHalf(field.label, both, key) : null;
     const read = half?.language ?? language;
     // Its lists may be in either language, whichever the label is in.
     const languages = new Set<FormLanguage>(
-      inChad && CHOICES.has(field.type) ? [read, 'fr', 'ar'] : [read],
+      both && CHOICES.has(field.type) ? [read, 'fr', 'ar'] : [read],
     );
     let result: Resolution | null = null;
     for (const one of languages) {

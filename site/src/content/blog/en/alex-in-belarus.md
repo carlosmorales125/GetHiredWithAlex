@@ -68,7 +68,7 @@ That is why Your details shows a note when Belarus is your home country: "These 
 
 ## What's next
 
-Belarus is the thirteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore and Russia. Kazakhstan and Kyrgyzstan arrive at the same time. With them, the countries we planned for forms in Russian are done. Alex now also works for job applications in [Germany](/blog/alex-in-germany), Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Since Alex 2.3.0, France, Monaco, Canada, Haiti, Ivory Coast and Senegal work too, and more French-speaking countries are on the way.
+Belarus is the thirteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore and Russia. Kazakhstan and Kyrgyzstan arrive at the same time. With them, the countries we planned for forms in Russian are done. Alex now also works for job applications in [Germany](/blog/alex-in-germany), Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Since Alex 2.3.0, France, Monaco, Canada, Haiti, Ivory Coast and Senegal work too, and more French-speaking countries have followed.
 
 ## In short
 

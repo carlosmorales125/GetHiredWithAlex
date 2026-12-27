@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-madagascar'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Madagascar was still up to you. Those forms can ask for your nom and prénoms, your lot, quartier, fokontany and région, your CIN with the date it was issued, and often your situation matrimoniale or a "personne à prévenir".
@@ -60,7 +60,7 @@ That is why Your details shows a note when Madagascar is your home country, with
 
 ## What's next
 
-This release also adds [Seychelles](/blog/alex-in-seychelles) and [Vanuatu](/blog/alex-in-vanuatu). Alex already works in many French-speaking countries, such as [Ivory Coast](/blog/alex-in-ivory-coast), [Senegal](/blog/alex-in-senegal) and [Cameroon](/blog/alex-in-cameroon).
+This release also adds [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), [Djibouti](/blog/alex-in-djibouti) and [the Comoros](/blog/alex-in-comoros). Alex already works in many French-speaking countries, such as [Ivory Coast](/blog/alex-in-ivory-coast), [Senegal](/blog/alex-in-senegal) and [Cameroon](/blog/alex-in-cameroon).
 
 ## In short
 

@@ -58,7 +58,7 @@ That is why Your details shows a note when France is your home country, with a *
 
 ## What's next
 
-This release also adds [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal). Alex already read French forms in [Switzerland](/blog/alex-in-switzerland), [Belgium](/blog/alex-in-belgium) and [Luxembourg](/blog/alex-in-luxembourg). Other French-speaking countries come next.
+This release also adds [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal). Alex already read French forms in [Switzerland](/blog/alex-in-switzerland), [Belgium](/blog/alex-in-belgium) and [Luxembourg](/blog/alex-in-luxembourg). Other countries come next.
 
 ## In short
 

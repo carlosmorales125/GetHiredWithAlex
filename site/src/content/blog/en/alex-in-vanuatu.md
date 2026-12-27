@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-vanuatu'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter in English or French, but filling in an application form in Vanuatu was still up to you. Those forms can ask for your last name and first name, your address, your home island and village, your VNPF number, and often your marital status, your religion or your children.
@@ -60,7 +60,7 @@ That is why Your details shows a note when Vanuatu is your home country, with a 
 
 ## What's next
 
-This release also adds [Madagascar](/blog/alex-in-madagascar) and [Seychelles](/blog/alex-in-seychelles). Vanuatu is the first country in the Pacific islands that Alex works in.
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), [Djibouti](/blog/alex-in-djibouti) and [the Comoros](/blog/alex-in-comoros). Vanuatu is the first country in the Pacific islands that Alex works in.
 
 ## In short
 

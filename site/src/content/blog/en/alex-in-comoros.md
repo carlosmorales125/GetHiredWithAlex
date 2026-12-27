@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-comoros'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 A form in the Comoros can ask for your quartier, your commune, your préfecture and your island. It can call that island Grande Comore or Ngazidja, and ask in French or in Arabic. Alex could already write your CV and cover letter in both languages, but filling in the form was still up to you.
@@ -58,7 +58,7 @@ That is why Your details shows a note when the Comoros is your home country, wit
 
 ## What's next
 
-This release also adds [Djibouti](/blog/alex-in-djibouti). Alex already works in [France](/blog/alex-in-france) and [Chad](/blog/alex-in-chad), and other countries come next.
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) and [Djibouti](/blog/alex-in-djibouti). Alex already works in [France](/blog/alex-in-france) and [Chad](/blog/alex-in-chad), and other countries come next.
 
 ## In short
 

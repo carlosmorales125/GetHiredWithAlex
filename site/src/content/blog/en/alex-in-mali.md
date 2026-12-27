@@ -56,7 +56,7 @@ That is why Your details shows a note when Mali is your home country, with a **R
 
 ## What's next
 
-This release also adds [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [the Republic of the Congo](/blog/alex-in-republic-of-the-congo) and [Burkina Faso](/blog/alex-in-burkina-faso). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal), and other French-speaking countries come next.
+This release also adds [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [the Republic of the Congo](/blog/alex-in-republic-of-the-congo) and [Burkina Faso](/blog/alex-in-burkina-faso). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal), and other countries come next.
 
 ## In short
 

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-seychelles'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter in English or French, but filling in an application form in Seychelles was still up to you. Those forms can ask for your surname and first names, your residential address, your National Identity Number, and often your nationality, your marital status or your next of kin.
@@ -60,7 +60,7 @@ That is why Your details shows a note when Seychelles is your home country, with
 
 ## What's next
 
-This release also adds [Madagascar](/blog/alex-in-madagascar) and [Vanuatu](/blog/alex-in-vanuatu). Alex already works in other countries whose forms come in English and French, such as [Cameroon](/blog/alex-in-cameroon) and [Canada](/blog/alex-in-canada).
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), [Djibouti](/blog/alex-in-djibouti) and [the Comoros](/blog/alex-in-comoros). Alex already works in other countries whose forms come in English and French, such as [Cameroon](/blog/alex-in-cameroon) and [Canada](/blog/alex-in-canada).
 
 ## In short
 

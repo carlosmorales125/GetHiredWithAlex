@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-djibouti'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Djibouti has [two official languages, Arabic and French](https://mjp.univ-perp.fr/constit/dj2010.htm), and a form there can come in either one, or with both in the same label: "Nom / اللقب". Alex could already write your CV and cover letter in both languages, but filling in the form was still up to you.
@@ -58,7 +58,7 @@ That is why Your details shows a note when Djibouti is your home country, with a
 
 ## What's next
 
-This release also adds [the Comoros](/blog/alex-in-comoros). Alex already works in [Chad](/blog/alex-in-chad) and [Egypt](/blog/alex-in-egypt), and other countries come next.
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) and [the Comoros](/blog/alex-in-comoros). Alex already works in [Chad](/blog/alex-in-chad) and [Egypt](/blog/alex-in-egypt), and other countries come next.
 
 ## In short
 

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-rwanda'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter in English or French, but filling in an application form in Rwanda was still up to you. Those forms can ask for your names, your province, district, sector and cell, your national ID or RSSB number, and sometimes your father's and mother's names.
@@ -58,7 +58,7 @@ That is why Your details shows a note when Rwanda is your home country, with a *
 
 ## What's next
 
-This release also adds [Burundi](/blog/alex-in-burundi), [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Djibouti](/blog/alex-in-djibouti) and [the Comoros](/blog/alex-in-comoros). Alex already works across the border in the [Democratic Republic of the Congo](/blog/alex-in-dr-congo).
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Djibouti](/blog/alex-in-djibouti) and [the Comoros](/blog/alex-in-comoros). Alex already works across the border in the [Democratic Republic of the Congo](/blog/alex-in-dr-congo).
 
 ## In short
 

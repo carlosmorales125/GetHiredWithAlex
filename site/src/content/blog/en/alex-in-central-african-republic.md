@@ -56,7 +56,7 @@ That is why Your details shows a note when the Central African Republic is your 
 
 ## What's next
 
-This release also adds [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) and [Guinea](/blog/alex-in-guinea). Alex already works in the neighboring countries of [Cameroon](/blog/alex-in-cameroon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo) and [the Republic of the Congo](/blog/alex-in-republic-of-the-congo), and other French-speaking countries come next.
+This release also adds [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) and [Guinea](/blog/alex-in-guinea). Alex already works in the neighboring countries of [Cameroon](/blog/alex-in-cameroon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo) and [the Republic of the Congo](/blog/alex-in-republic-of-the-congo), and other countries come next.
 
 ## In short
 

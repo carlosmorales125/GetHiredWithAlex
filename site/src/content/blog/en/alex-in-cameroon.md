@@ -57,7 +57,7 @@ That is why Your details shows a note when Cameroon is your home country, with a
 
 ## What's next
 
-This release also adds [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [the Republic of the Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) and [Burkina Faso](/blog/alex-in-burkina-faso). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal), and other French-speaking countries come next.
+This release also adds [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [the Republic of the Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) and [Burkina Faso](/blog/alex-in-burkina-faso). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal), and other countries come next.
 
 ## In short
 

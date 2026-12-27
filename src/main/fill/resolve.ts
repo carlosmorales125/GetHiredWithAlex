@@ -19,6 +19,7 @@ import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicPayFits, chadianHalf, isBareArabicName } from './chad';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
+import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
@@ -249,7 +250,7 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
  * country counts only for a question that names none. Elsewhere the only one saved is taken too,
  * but never for another country than its own.
  */
-const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu)(?!\p{L})/iu;
+const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc)(?!\p{L})/iu;
 
 function authorizationFor(
   items: readonly PersonalItem[],
@@ -450,7 +451,8 @@ function lookUp(
       return text(
         nameIn(
           (language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)) ||
-            (language === 'fr' && FRENCH_GIVEN_NAMES.test(label))
+            (language === 'fr' && FRENCH_GIVEN_NAMES.test(label)) ||
+            asksGivenNames(label, profile.jobCountry ?? null)
             ? givenNames(person?.data)
             : person?.data.firstName,
         ),
@@ -554,12 +556,24 @@ function lookUp(
       const registered = ofKind(items, 'address').find(({ data }) => data.registered);
       return registered ? text(addressLine(registered.data, language), registered) : null;
     }
-    case 'area':
+    case 'area': {
+      // A list of Seychelles' districts has the saved one whole, with or without its accent
+      // ("Roche Caiman").
+      const district = text(address?.data.area, address);
+      const inSeychelles = countryCodeOf(address?.data.country ?? '') === 'SC';
+      // Another country's quarter is no district of Seychelles.
+      if (!inSeychelles && seychelloisPart(label, profile.jobCountry ?? null)) return null;
+      if (inSeychelles && profile.jobCountry === 'SC' && district?.kind === 'text')
+        return {
+          ...district,
+          option: (options) => regionOption('SC', district.value, options) ?? null,
+        };
       // A Chilean address keeps its comuna as the area: it fills only "Comuna", never "Barrio",
       // and "Comuna" takes no other country's area.
       return (countryCodeOf(address?.data.country ?? '') === 'CL') === asksComuna(label)
-        ? text(address?.data.area, address)
+        ? district
         : null;
+    }
     case 'city':
       return text(address?.data.city, address);
     case 'region': {
@@ -567,6 +581,8 @@ function lookUp(
       // Canadian province's French name.
       if (!address) return null;
       const country = countryCodeOf(address.data.country) ?? '';
+      // "Island" there: a region of another country is none of its islands.
+      if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
       const found = text(regionIn(country, address.data.region, language), address);
       // "Extrême-Nord" is never the option "Nord".
       const saved = address.data.region;
@@ -642,6 +658,7 @@ function lookUp(
         return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
+      if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
       if (
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
         asksOtherCurrency(

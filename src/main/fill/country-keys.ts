@@ -3,6 +3,16 @@ import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { chadianKey, holdsArabic } from './chad';
 import { CONGOS, namesPostNom } from './congo';
 import { normalizeLabel, type FieldKey } from './field-labels';
+import {
+  asksGivenNames,
+  holdsGivenNames,
+  ISLAND_MONEY,
+  MALAGASY_ASKED,
+  PLAIN_RIGHT_TO_WORK,
+  SEYCHELLOIS_ASKED,
+  seychelloisPart,
+  VANUATU_ASKED,
+} from './islands';
 import { namedPlaces } from './named-countries';
 
 /**
@@ -128,9 +138,9 @@ const french = (words: string) =>
  * - "Adresse à Dakar" (a second address), and where the person comes from ("Région d'origine").
  * - Past and present pay in the plural, which no word list reads.
  */
-const frenchAfricaAsked = (divisions: string) => [
+const frenchAfricaAsked = (divisions: string, district = '|districts?') => [
   /^(?!.*(?<![\p{L}\p{N}])ville(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])communes?(?![\p{L}\p{N}])/u,
-  french(`${divisions}|districts?|arrondissements?|sous-pr[ée]fectures?|villages?`),
+  french(`${divisions}${district}|arrondissements?|sous-pr[ée]fectures?|villages?`),
   french("lieu (?:de r[ée]sidence|d'habitation|de domicile)"),
   french('bo[îi]te postale|b ?p|adresse postale'),
   french('adresse [àa]'),
@@ -195,19 +205,25 @@ export const asksAvenueAndNumber = (label: string): boolean => {
 const CANTON_ASKED = french('cantons?');
 
 /**
- * The same on Cameroonian forms in English: the division (département) and sub-division, the council,
- * the place of residence, the PO box and the postal address, the name at
+ * The same on forms in English: the place of residence, the PO box and the postal address, the name at
  * birth or by marriage, and pay that doesn't say it is the pay wanted.
  */
-const CAMEROON_ASKED = [
-  ...FRENCH_AFRICA_ASKED,
-  CANTON_ASKED,
-  french('(?:sub[ -]?)?divisions?|councils?'),
+const ENGLISH_ASKED = [
   french('place of (?:residence|abode)'),
   /^(?:current )?residence$/u,
   french('p ?o box|post(?:al)? box|(?:postal|mailing|permanent) address|domicile permanent'),
   french('(?:maiden|married|birth) name|name at birth|surname at birth'),
   /^(?!.*(?:expect|desired|wanted|requir)).*(?<!\p{L})(?:salary|salaries|remuneration|pay|wages?|compensation)(?!\p{L})/u,
+];
+
+/**
+ * The same on Cameroonian forms in English: the division (département) and sub-division, the council.
+ */
+const CAMEROON_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  CANTON_ASKED,
+  french('(?:sub[ -]?)?divisions?|councils?'),
+  ...ENGLISH_ASKED,
 ];
 
 /**
@@ -437,6 +453,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   HN: [RURAL_ASKED.HN!],
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   MC: FRANCE_ASKED,
+  MG: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED, ...MALAGASY_ASKED],
   ML: MALI_ASKED,
   NE: NIGER_ASKED,
   NI: [
@@ -452,11 +469,14 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
     COMARCA,
   ],
   PY: PARAGUAY_ASKED,
+  // The district is kept there (`seychelloisPart`).
+  SC: [...frenchAfricaAsked('d[ée]partements?', ''), ...ENGLISH_ASKED, ...SEYCHELLOIS_ASKED],
   SN: FRENCH_AFRICA_ASKED,
   SV: [RURAL_ASKED.SV!],
   TG: TOGO_ASKED,
   TD: SAHEL_ASKED,
   VE: VENEZUELA_ASKED,
+  VU: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED, ...VANUATU_ASKED],
 };
 
 /**
@@ -471,6 +491,7 @@ export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): b
   const text = normalizeLabel(label);
   return (
     UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
+    seychelloisPart(text, jobCountry) === 'asked' ||
     (DEPARTMENT_OR_PROVINCE.has(jobCountry) &&
       CONGO_REGION.test(text) &&
       !CONGO_HOME_REGION.test(text))
@@ -579,11 +600,14 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'CM',
   'GA',
   'GN',
+  'MG',
   'ML',
   'NE',
+  'SC',
   'SN',
   'TG',
   'TD',
+  'VU',
 ]);
 
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */
@@ -630,6 +654,14 @@ export function countryKey(
     return chadianKey(label, (french, half) => countryKey(french, half, 'TD'));
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
+  const inSeychelles = seychelloisPart(normalizeLabel(label), jobCountry);
+  if (inSeychelles === 'area' || inSeychelles === 'region') return inSeychelles;
+  if (jobCountry !== null && Object.hasOwn(ISLAND_MONEY, jobCountry)) {
+    if (asksGivenNames(normalizeLabel(label), jobCountry)) return 'firstName';
+    if (key === 'fullName' && holdsGivenNames.test(normalizeLabel(label))) return null;
+    if ((key === null || key === 'country') && PLAIN_RIGHT_TO_WORK.test(namedPlaces(label).plain))
+      return 'authorized';
+  }
   if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
     if (jobCountry === 'CM' && key === null && NEIGHBOURHOOD.CM!.test(normalizeLabel(label)))

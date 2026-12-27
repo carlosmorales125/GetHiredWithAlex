@@ -42,6 +42,7 @@ import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
 import { MC_PACK } from './mc';
+import { MG_PACK } from './mg';
 import { ML_PACK } from './ml';
 import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
@@ -55,6 +56,7 @@ import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
 import { PY_PACK } from './py';
 import { RU_PACK } from './ru';
+import { SC_PACK } from './sc';
 import { SG_PACK } from './sg';
 import { SN_PACK } from './sn';
 import { ST_PACK } from './st';
@@ -66,6 +68,7 @@ import { US_PACK } from './us';
 import { UY_PACK } from './uy';
 import { VE_PACK } from './ve';
 import { VN_PACK } from './vn';
+import { VU_PACK } from './vu';
 
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 export { LANGUAGE_COUNTRIES } from './targets';
@@ -112,6 +115,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   LI: countryPackSchema.parse(LI_PACK),
   LU: countryPackSchema.parse(LU_PACK),
   MC: countryPackSchema.parse(MC_PACK),
+  MG: countryPackSchema.parse(MG_PACK),
   ML: countryPackSchema.parse(ML_PACK),
   MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
@@ -125,6 +129,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   PT: countryPackSchema.parse(PT_PACK),
   PY: countryPackSchema.parse(PY_PACK),
   RU: countryPackSchema.parse(RU_PACK),
+  SC: countryPackSchema.parse(SC_PACK),
   SG: countryPackSchema.parse(SG_PACK),
   SN: countryPackSchema.parse(SN_PACK),
   ST: countryPackSchema.parse(ST_PACK),
@@ -136,6 +141,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   UY: countryPackSchema.parse(UY_PACK),
   VE: countryPackSchema.parse(VE_PACK),
   VN: countryPackSchema.parse(VN_PACK),
+  VU: countryPackSchema.parse(VU_PACK),
 });
 
 export function packFor(code: CountryCode): CountryPack | null {

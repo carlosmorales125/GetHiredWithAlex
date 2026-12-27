@@ -937,6 +937,41 @@ const togoleseProfile = lusophoneProfile(
   'XOF',
   7500000,
 );
+const malagasyProfile = lusophoneProfile(
+  { firstName: 'Voahangy', lastName: 'Rakotomalala' },
+  '+261 34 12 345 67',
+  {
+    street: 'Lot IVL 41 Ter B',
+    area: 'Andohatapenaka',
+    city: 'Antananarivo',
+    region: 'Analamanga',
+    postalCode: '101',
+    country: 'MG',
+  },
+  'MGA',
+  18000000,
+);
+/** The district is kept with its accent, so a list without it shows whether it is found there. */
+const seychelloisProfile = lusophoneProfile(
+  { firstName: 'Marie', lastName: 'Hoareau' },
+  '+248 2 512 345',
+  {
+    street: '207 Lari Vavang',
+    area: 'Roche Caïman',
+    city: 'Victoria',
+    region: 'Mahé',
+    country: 'SC',
+  },
+  'SCR',
+  216000,
+);
+const vanuatuProfile = lusophoneProfile(
+  { firstName: 'Leiwia', lastName: 'Kalsakau' },
+  '+678 771 2345',
+  { street: 'Rue de Paris', city: 'Port Vila', region: 'Shefa', country: 'VU' },
+  'VUV',
+  1200000,
+);
 const guineanProfile = lusophoneProfile(
   { firstName: 'Fatoumata', lastName: 'Diallo' },
   '+224 621 23 45 67',
@@ -1492,6 +1527,17 @@ const burkinaFaso = {
 };
 const benin = { profile: benineseProfile, job: jobIn('Acme Bénin', 'Cotonou'), code: 'bj' };
 const togo = { profile: togoleseProfile, job: jobIn('Acme Togo', 'Lomé'), code: 'tg' };
+const madagascar = {
+  profile: malagasyProfile,
+  job: jobIn('Acme Madagascar', 'Antananarivo'),
+  code: 'mg',
+};
+const seychelles = {
+  profile: seychelloisProfile,
+  job: jobIn('Acme Seychelles', 'Victoria, Mahé'),
+  code: 'sc',
+};
+const vanuatu = { profile: vanuatuProfile, job: jobIn('Acme Vanuatu', 'Port Vila'), code: 'vu' };
 const guinea = {
   profile: guineanProfile,
   job: jobIn('Acme Guinée', 'Conakry, Guinée'),
@@ -4750,6 +4796,136 @@ test.describe('Togo', () => {
       rtlProbe: 'N° Assurance',
     });
     expect(site.state.forms.tg.telephone?.replace(/\D/g, '')).toContain('90123456');
+  });
+});
+
+test.describe('Madagascar', () => {
+  test('fills the lot, quartier, postcode and région, asks the fokontany, commune, landline and current pay, and leaves the CIN, CNaPS number and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: madagascar,
+      shows: ['Voahangy', 'Rakotomalala', 'Lot IVL 41 Ter B', 'Andohatapenaka', '18000000'],
+      yourself: [
+        'Date et lieu de naissance',
+        'Situation matrimoniale',
+        'CIN n°',
+        'CIN délivrée le',
+        'N° CNaPS',
+      ],
+      form: {
+        nom: 'Rakotomalala',
+        prenoms: 'Voahangy',
+        email: 'voahangy.rakotomalala@example.com',
+        adresse: 'Lot IVL 41 Ter B',
+        quartier: 'Andohatapenaka',
+        ville: 'Antananarivo',
+        cp: '101',
+        region: 'Analamanga',
+        pretentions: '18000000',
+        fixe: '',
+        fokontany: '',
+        commune: '',
+        actuel: '',
+        dob: '',
+        matrimoniale: '',
+        cin: '',
+        delivree: '',
+        cnaps: '',
+      },
+      note: GERMAN_NOTE('Madagascar'),
+      rtlProbe: 'N° CNaPS',
+    });
+    expect(site.state.forms.mg.telephone?.replace(/\D/g, '')).toContain('341234567');
+  });
+});
+
+test.describe('Seychelles', () => {
+  test('fills the district and the island, asks the home phone and the pay now, and leaves the title, NIN, birth name and next of kin', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: seychelles,
+      shows: ['Marie', 'Hoareau', '207 Lari Vavang', 'Roche Caiman', 'Mahé', '216000'],
+      yourself: [
+        'Title',
+        'Surname at Birth',
+        'National Identity Number',
+        'Date of Birth',
+        'Nationality',
+        'Marital Status',
+        'Next of Kin',
+      ],
+      form: {
+        surname: 'Hoareau',
+        firstNames: 'Marie',
+        email: 'marie.hoareau@example.com',
+        address: '207 Lari Vavang',
+        district: 'Roche Caiman',
+        island: 'Mahé',
+        expected: '216000',
+        homePhone: '',
+        current: '',
+        title: '',
+        birthName: '',
+        nin: '',
+        dob: '',
+        nationality: '',
+        marital: '',
+        kin: '',
+      },
+      note: null,
+      rtlProbe: 'Surname at Birth',
+    });
+    expect(site.state.forms.sc.phone?.replace(/\D/g, '')).toContain('2512345');
+  });
+});
+
+test.describe('Vanuatu', () => {
+  test('fills the town and the province, asks the village, mailing address and pay per fortnight, and leaves the VNPF number, home island and religion', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: vanuatu,
+      shows: ['Leiwia', 'Kalsakau', 'Rue de Paris', 'Port Vila', 'Shefa', '1200000'],
+      yourself: [
+        'Any other name you are known as',
+        'Date of birth',
+        'Home Island',
+        'VNPF #',
+        'National ID #',
+        'Marital Status',
+        'Religion',
+      ],
+      form: {
+        lastName: 'Kalsakau',
+        firstName: 'Leiwia',
+        email: 'leiwia.kalsakau@example.com',
+        address: 'Rue de Paris',
+        town: 'Port Vila',
+        province: 'Shefa',
+        expected: '1200000',
+        village: '',
+        mailing: '',
+        fortnight: '',
+        otherName: '',
+        dob: '',
+        homeIsland: '',
+        vnpf: '',
+        nationalId: '',
+        marital: '',
+        religion: '',
+      },
+      note: null,
+      rtlProbe: 'Home Island',
+    });
+    expect(site.state.forms.vu.phone?.replace(/\D/g, '')).toContain('7712345');
   });
 });
 

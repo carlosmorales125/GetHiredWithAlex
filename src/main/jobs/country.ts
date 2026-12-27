@@ -1543,6 +1543,123 @@ const CITIES: Record<CountryCode, string[]> = {
     'Adétikopé',
     'Adidogomé',
   ],
+  // Madagascar, Seychelles and Vanuatu. Left out, since they are also words, names or other countries'
+  // places (`PLACES`): Tana, Diana, Sofia, Sava, Sainte-Marie; Victoria, Mahe (in India), La Digue (a dike), Beau Vallon,
+  // Takamaka; Santo, Tanna, Pentecost, Epi, Sola, Torba, Vila.
+  MG: [
+    'Antananarivo',
+    'Tananarive',
+    'Toamasina',
+    'Tamatave',
+    'Mahajanga',
+    'Majunga',
+    'Fianarantsoa',
+    'Antsiranana',
+    'Diego-Suarez',
+    'Diégo-Suarez',
+    'Toliara',
+    'Toliary',
+    'Tuléar',
+    'Tulear',
+    'Antsirabe',
+    'Nosy Be',
+    'Nosy Bé',
+    'Nosybe',
+    'Nosy Boraha',
+    'Sambava',
+    'Antalaha',
+    'Vohémar',
+    'Vohemar',
+    'Morondava',
+    'Manakara',
+    'Mananjary',
+    'Farafangana',
+    'Ambositra',
+    'Ambatondrazaka',
+    'Moramanga',
+    'Ambanja',
+    'Ambilobe',
+    'Tolagnaro',
+    'Tôlanaro',
+    'Taolagnaro',
+    'Fort-Dauphin',
+    'Ihosy',
+    'Maintirano',
+    'Miarinarivo',
+    'Tsiroanomandidy',
+    'Maevatanana',
+    'Antsohihy',
+    'Arivonimamo',
+    'Ambohidratrimo',
+    'Ambatolampy',
+    'Fenoarivo Atsinanana',
+    'Fénérive-Est',
+    'Maroantsetra',
+    'Ambovombe',
+    'Betioky',
+    'Ivato',
+    'Ankorondrano',
+    'Andraharo',
+    'Alaotra-Mangoro',
+    'Ambatosoa',
+    "Amoron'i Mania",
+    'Analamanga',
+    'Analanjirofo',
+    'Atsimo-Andrefana',
+    'Atsimo-Atsinanana',
+    'Atsinanana',
+    'Betsiboka',
+    'Boeny',
+    'Bongolava',
+    'Fitovinany',
+    'Haute Matsiatra',
+    'Ihorombe',
+    'Itasy',
+    'Vakinankaratra',
+    'Vatovavy',
+  ],
+  SC: [
+    'Mahé',
+    'Praslin',
+    'Anse Royale',
+    'Anse Boileau',
+    'Anse aux Pins',
+    'Anse Etoile',
+    'Anse Étoile',
+    'Baie Lazare',
+    'Baie Sainte Anne',
+    'Baie Ste Anne',
+    'Port Glaud',
+    'Roche Caïman',
+    'Roche Caiman',
+    'Mont Buxton',
+    'Pointe La Rue',
+    'Pointe Larue',
+  ],
+  VU: [
+    'Port Vila',
+    'Port-Vila',
+    'Portvila',
+    'Luganville',
+    'Efate',
+    'Éfaté',
+    'Malakula',
+    'Malekula',
+    'Mallicolo',
+    'Ambae',
+    'Ambrym',
+    'Erromango',
+    'Lenakel',
+    'Lakatoro',
+    'Norsup',
+    'Isangel',
+    'Saratamata',
+    'Shefa',
+    'Tafea',
+    'Malampa',
+    'Penama',
+    'Sanma',
+  ],
   // Guinea and the Central African Republic, whose régions and préfectures come from `FORM_OVERRIDES`.
   // Left out, since they are also words, names or other countries' places (`PLACES`): Mali, Matam, Fria,
   // Pita, Lola, Boffa, Labe, Boke, Timbo; Bimbo, Carnot, Bria, Nola, Obo, Damara, Ippy.
@@ -2245,6 +2362,10 @@ const WORLD_TLDS = new Set([
   'st',
   // Mali's, given away to anyone for years; `.gouv.ml` is its government's (`fromHost`).
   'ml',
+  // Seychelles' and Vanuatu's, sold as vanity domains (Scotland, South Carolina, "déjà vu"); `.gov.sc` and
+  // `.gov.vu` are their governments'.
+  'sc',
+  'vu',
   // The Central African Republic's, given away the same way; `.gouv.cf` is its government's.
   'cf',
 ]);
@@ -2478,6 +2599,22 @@ const PLACES: Record<CountryCode, string[]> = {
     ...['Sanoyah', 'Manéah', 'Doko', 'Kouankan', 'Sinko'],
   ],
   CF: [...CENTRAL_AFRICAN_TOWNS, 'Kémo', 'Kemo'],
+  MG: [
+    ...['Tana', 'Diana', 'Sofia', 'Sava', 'Androy', 'Anosy', 'Melaky', 'Menabe', 'Sainte-Marie'],
+    ...['Mampikony', 'Diego', 'Diégo', 'Ampanihy'],
+  ],
+  // Not Victoria, which "SC" after it leaves to South Carolina as before.
+  SC: [
+    'La Digue',
+    'Mont Fleuri',
+    'Mahe',
+    'Beau Vallon',
+    'Bel Ombre',
+    'Takamaka',
+    'Eden Island',
+    "Grand'Anse Praslin",
+  ],
+  VU: ['Santo', 'Espiritu Santo', 'Tanna', 'Pentecost', 'Epi', 'Sola', 'Torba', 'Vila', 'Aneityum'],
   // "SV" is Savona's code too, and "HN" Hanoi's.
   SV: [
     'San Salvador',
@@ -2581,6 +2718,22 @@ const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<st
     ),
     regions: new Set(['Central', 'Alto Paraná', 'Alto Parana', 'Itapúa', 'Itapua'].map(normalize)),
   },
+  // Mahe without its accent is also a town of India.
+  SC: {
+    towns: new Set(
+      [
+        'Victoria',
+        'Beau Vallon',
+        'Bel Ombre',
+        'Takamaka',
+        'Cascade',
+        'Glacis',
+        'Au Cap',
+        'La Passe',
+      ].map(normalize),
+    ),
+    regions: new Set(['Mahe', 'Mahe Island', 'La Digue'].map(normalize)),
+  },
   // Oyo is also a state of Nigeria.
   CG: {
     towns: new Set(['Oyo', 'Ewo', 'Loango'].map(normalize)),
@@ -2632,6 +2785,8 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // machine learning, "NE" Nebraska and the north east, "TD" a bank, "BF" Black Friday,
 // "CD" continuous delivery and "CG" Chhattisgarh. "BJ" is
 // Beijing, and "TG" the canton of Thurgau and Telangana.
+// "MG" is Minas Gerais in Brazil, "SC" South Carolina and Santa Catarina, and "VU" a university in
+// Amsterdam.
 // "CF" is Cardiff's postcode and a chief's or a carbon fibre's letters, and "GN" a general notice's.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BF',
@@ -2644,21 +2799,25 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'GA',
   'GN',
   'MC',
+  'MG',
   'ML',
   'NE',
   'NI',
   'PA',
+  'SC',
   'SN',
   'TG',
   'TD',
+  'VU',
 ]);
 
 /**
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
- * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime"): read as
- * places only before the country's code (`PLACES`).
+ * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime";
+ * Madagascar's "Sofia" and "Diana", and Vanuatu's "Torba"): read as places only before the country's
+ * code (`PLACES`).
  */
-const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['BJ', 'CM', 'TG']);
+const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set(['BJ', 'CM', 'MG', 'TG', 'VU']);
 
 /** Nigeria's Benin City and its university, and the bay: none is in the country. */
 const BENIN_ELSEWHERE =
@@ -2724,7 +2883,7 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad|b[ée]nin|togo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon|congo|niger|tchad|chad|b[ée]nin|togo|guinea(?:-bissau)?|equatorial guinea|centrafrique|r[ée]publique centrafricaine|madagascar|seychelles|vanuatu|mah[ée] de la bourdonnais)(?![\p{L}\p{N}])/giu;
 
 /** Streets named after Guinea in English ("Guinea Street, London"), and the bird and the animal. */
 const GUINEA_STREET =
@@ -2835,6 +2994,9 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   // Benin's capital and a town of Togo, on their own sites.
   'porto novo': ['BJ', 'CV'],
   kara: ['TG'],
+  // Seychelles' capital, on its own site: also a town of Canada, a state of Australia and others.
+  victoria: ['SC'],
+  mahe: ['SC', 'IN'],
   barcelona: ['VE'],
   trujillo: ['PE', 'VE'],
   'ciudad bolívar': ['VE'],
@@ -3336,6 +3498,8 @@ function fromLastPart(
           before.some(({ text }) => INDONESIAN_WORDS.test(normalize(text)));
         return indonesian ? 'ID' : 'US';
       }
+      // Minas Gerais, where a place or a sign of Madagascar says nothing else.
+      if (last.text === 'MG') return brazil ? 'BR' : null;
       if (US_STATES.has(last.text)) {
         return named && before.some(({ text }) => isPlaceOf(text, named)) ? named : 'US';
       }
@@ -3473,6 +3637,8 @@ function fromHost(url: string): CountryCode | null {
   // ".ml" was given away worldwide, but only Mali's government uses ".gouv.ml".
   if (host && /(?:^|\.)gouv\.ml$/.test(host)) return 'ML';
   if (host && /(?:^|\.)gouv\.cf$/.test(host)) return 'CF';
+  if (host && /(?:^|\.)gov\.sc$/.test(host)) return 'SC';
+  if (host && /(?:^|\.)gov\.vu$/.test(host)) return 'VU';
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -3766,6 +3932,8 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   const host = fromHost(input.url);
   const shared = Object.hasOwn(SHARED_NAMES, own) ? SHARED_NAMES[own] : undefined;
   if (Array.isArray(shared) && host && shared.includes(host)) return host;
+  // "Victoria" or "Mahe" on a .sc site, a domain that alone says nothing (`WORLD_TLDS`).
+  if (shared?.includes('SC') && /\.sc$/i.test(URL.parse(input.url)?.hostname ?? '')) return 'SC';
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   if (inBothCanadaAndUs(input)) return null;
   const canada = fromCanada(input.location, host === 'CA' || isTaggedCanadian(input.formLanguage));

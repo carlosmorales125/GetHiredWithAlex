@@ -1,5 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import { normalizeLabel } from './field-labels';
+import { asksOtherIslandMoney } from './islands';
 import { namedPlaces } from './named-countries';
 
 /**
@@ -84,13 +85,16 @@ const CURRENCIES: readonly (readonly [words: RegExp, codes: readonly string[]])[
 /**
  * Whether a pay label names a currency and not the saved one ("Prétentions salariales en FC" with pay
  * saved in dollars), or several: the saved number would be thousands of times off. In a country of
- * `OWN_MONEY` a label that names none asks for the country's own.
+ * `OWN_MONEY` a label that names none asks for the country's own. Madagascar, Seychelles and Vanuatu have
+ * their own list (`islands.ts`).
  */
 export function asksOtherCurrency(
   label: string,
   saved: string,
   jobCountry: CountryCode | null = null,
 ): boolean {
+  const onIsland = asksOtherIslandMoney(label, saved, jobCountry);
+  if (onIsland !== null) return onIsland;
   const text = label.normalize('NFKC').toLowerCase();
   const named = CURRENCIES.filter(([words]) => words.test(text));
   const own = jobCountry !== null && Object.hasOwn(OWN_MONEY, jobCountry) && OWN_MONEY[jobCountry]!;

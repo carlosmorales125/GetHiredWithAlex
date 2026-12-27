@@ -1475,6 +1475,81 @@ const TOGOLESE_FIELDS = [
 ];
 
 /**
+ * Madagascar: the CIN with its date and place, the lot, the fokontany and the région, and the CNaPS number.
+ * No employer's form was found; the labels are those of the state's papers and of the UPU's address.
+ */
+const MALAGASY_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('dob', 'Date et lieu de naissance'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('cin', 'CIN n°'),
+  text('delivree', 'CIN délivrée le'),
+  text('cnaps', 'N° CNaPS'),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('fixe', 'Téléphone fixe', 'tel'),
+  text('adresse', 'Adresse'),
+  text('fokontany', 'Fokontany'),
+  text('quartier', 'Quartier'),
+  text('commune', 'Commune'),
+  text('ville', 'Ville'),
+  text('cp', 'Code postal'),
+  select('region', 'Région', ['Analamanga', 'Atsinanana', 'Boeny', 'Diana', 'Vakinankaratra']),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales (Ar)'),
+];
+
+/**
+ * Seychelles: labels of the public service's and a school's application forms (Surname at Birth, First
+ * Names, National Identity Number, Next of Kin), with the district and the island.
+ */
+const SEYCHELLOIS_FIELDS = [
+  select('title', 'Title', ['Dr', 'Mr', 'Mrs', 'Ms']),
+  text('surname', 'Surname', 'text', true),
+  text('birthName', 'Surname at Birth'),
+  text('firstNames', 'First Names', 'text', true),
+  text('nin', 'National Identity Number'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  select('marital', 'Marital Status', ['Single', 'Married', 'Divorced', 'Widowed']),
+  text('email', 'Email Address', 'email', true),
+  text('phone', 'Mobile Number', 'tel'),
+  text('homePhone', 'Home Telephone Number', 'tel'),
+  text('address', 'Residential Address'),
+  select('district', 'District', ['Anse Royale', 'Beau Vallon', 'Bel Ombre', 'Roche Caiman']),
+  select('island', 'Island', ['Mahé', 'Praslin', 'La Digue']),
+  text('kin', 'Next of Kin'),
+  text('current', 'Gross Salary/Year'),
+  text('expected', 'Expected Salary (SCR)'),
+];
+
+/**
+ * Vanuatu: labels of a hotel's application form in Port Vila and of the Public Service Commission's (Home
+ * Island, Village, VNPF, Mailing address).
+ */
+const VANUATU_FIELDS = [
+  text('lastName', 'Last Name', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('otherName', 'Any other name you are known as'),
+  text('dob', 'Date of birth', 'date'),
+  text('homeIsland', 'Home Island'),
+  text('village', 'Village'),
+  text('vnpf', 'VNPF #'),
+  text('nationalId', 'National ID #'),
+  select('marital', 'Marital Status', ['Single', 'Married', 'Widowed']),
+  text('religion', 'Religion'),
+  text('email', 'Email', 'email', true),
+  text('phone', 'Phone', 'tel'),
+  text('address', 'Address'),
+  text('mailing', 'Mailing Address'),
+  text('town', 'Town'),
+  select('province', 'Province', ['Malampa', 'Penama', 'Sanma', 'Shefa', 'Tafea', 'Torba']),
+  text('fortnight', 'Expected salary per fortnight'),
+  text('expected', 'Expected salary (VT)'),
+];
+
+/**
  * Guinea: no real application form was found. The levels of the address are those of the law on
  * identification (Région, Préfecture, Sous-préfecture, Commune, Quartier, Secteur), with the NPI and the
  * CNSS number, and a list of countries that holds three Guineas.
@@ -2108,6 +2183,27 @@ const COUNTRY_FORMS = {
     fields: TOGOLESE_FIELDS,
     submit: 'Soumettre ma candidature',
   },
+  mg: {
+    lang: 'fr',
+    title: 'Candidature – Acme Madagascar',
+    heading: 'Ingénieur senior',
+    fields: MALAGASY_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  sc: {
+    lang: 'en',
+    title: 'Application – Acme Seychelles',
+    heading: 'Senior Engineer',
+    fields: SEYCHELLOIS_FIELDS,
+    submit: 'Submit application',
+  },
+  vu: {
+    lang: 'en',
+    title: 'Application – Acme Vanuatu',
+    heading: 'Senior Engineer',
+    fields: VANUATU_FIELDS,
+    submit: 'Send application',
+  },
   gn: {
     lang: 'fr',
     title: 'Candidature – Acme Guinée',
@@ -2313,6 +2409,9 @@ export async function startMockAts(
       bf: {},
       bj: {},
       tg: {},
+      mg: {},
+      sc: {},
+      vu: {},
       gn: {},
       cf: {},
       ne: {},
@@ -2547,7 +2646,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|gn|cf|ne|td|tdar|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|mg|sc|vu|gn|cf|ne|td|tdar|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2596,6 +2695,9 @@ export async function startMockAts(
             bf: ['Burkina', 'Ouagadougou'],
             bj: ['Bénin', 'Cotonou'],
             tg: ['Togo', 'Lomé'],
+            mg: ['Madagascar', 'Antananarivo'],
+            sc: ['Seychelles', 'Victoria, Mahé'],
+            vu: ['Vanuatu', 'Port Vila'],
             gn: ['Guinée', 'Conakry, Guinée'],
             cf: ['Bangui', 'Bangui, RCA'],
             ne: ['Niamey', 'Niamey, Niger'],
@@ -2651,6 +2753,9 @@ export async function startMockAts(
             | 'bf'
             | 'bj'
             | 'tg'
+            | 'mg'
+            | 'sc'
+            | 'vu'
             | 'gn'
             | 'cf'
             | 'ne'
@@ -2706,7 +2811,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|gn|cf|ne|td|tdar|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|mg|sc|vu|gn|cf|ne|td|tdar|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

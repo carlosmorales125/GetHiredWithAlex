@@ -594,6 +594,8 @@ describe('leave to work', () => {
         ],
         ...[
           'Are you entitled to work in Australia?',
+          'Are you authorized to work in the Pacific?',
+          'Are you entitled to work in Fiji?',
           'Do you have the right to work in Mauritius?',
         ],
         ...[
@@ -607,7 +609,13 @@ describe('leave to work', () => {
       ])
         expect(['ask', 'yourself'], `${code} ${label}`).toContain(fill(yesNo(label), on));
       const french = profileOf(code, 'fr', code, [permit(code)]);
-      for (const zone of ['zone COI', "l'océan Indien", 'la SADC', 'la zone COMESA'])
+      for (const zone of [
+        'zone COI',
+        "l'océan Indien",
+        'la SADC',
+        'la zone COMESA',
+        'le Pacifique',
+      ])
         expect(
           fill(yesNo(`Êtes-vous autorisé(e) à travailler dans ${zone} ?`, 'fr'), french),
           zone,

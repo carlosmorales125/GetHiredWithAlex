@@ -52,7 +52,7 @@ const LONGEST_NAME = 6;
 const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');
 const ELSEWHERE = word(
   'eu|e u|ue|u e|eea|eee|europe|european|europ[ée]enne?|schengen|(?:north|south|latin|central) america|' +
-    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc|(?:zone |(?:in|within) (?:the |an? )?|dans (?:la |le |l.)?)(?:de la )?(?:eac|coi|ioc)|oc[ée]an indien|indian ocean|pacific islands?|pacific region|r[ée]gion pacifique|melanesia\\p{L}*|m[ée]lan[ée]si\\p{L}*|zone franc|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
+    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc|(?:zone |(?:in|within) (?:the |an? )?|dans (?:la |le |l.)?)(?:de la )?(?:eac|coi|ioc)|oc[ée]an indien|indian ocean|pacific islands?|pacific region|(?:in|across) the pacific(?! (?:north|time|coast))|(?:r[ée]gion|dans le) pacifique|melanesia\\p{L}*|m[ée]lan[ée]si\\p{L}*|zone franc|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
     '(?:any|an)?other|autres?|any country|tout pays',
 );
 /** "The US", never the pronoun in "tell us". In capitals ("in the US") it is found in the raw label. */

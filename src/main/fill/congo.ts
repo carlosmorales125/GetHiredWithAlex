@@ -47,7 +47,7 @@ export function congoOption(country: CountryCode, options: readonly string[]): s
 }
 
 const FRANCS =
-  /(?<![\p{L}\p{N}])(?<!guinean )francs?(?! ?(?:cfa|congolais|guin[ée]en))(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?<!guinean )francs?(?! ?(?:cfa|congolais|guin[ée]en|djiboutien|de djibouti|comorien))(?![\p{L}\p{N}])/u;
 
 /**
  * The money of a country, which a pay label there means when it names none or says only "francs".
@@ -56,6 +56,8 @@ const FRANCS =
  */
 const OWN_MONEY: Readonly<Record<CountryCode, readonly string[]>> = {
   GN: ['GNF'],
+  DJ: ['DJF'],
+  KM: ['KMF'],
   ...Object.fromEntries(
     ['BF', 'BJ', 'CF', 'CG', 'CI', 'CM', 'GA', 'ML', 'NE', 'SN', 'TD', 'TG'].map((code) => [
       code,
@@ -71,6 +73,11 @@ const CURRENCIES: readonly (readonly [words: RegExp, codes: readonly string[]])[
     ['GNF'],
   ],
   [
+    /(?<![\p{L}\p{N}])(?:djf|fdj|francs? (?:djiboutiens?|de djibouti)|djiboutian francs?)(?![\p{L}\p{N}])/u,
+    ['DJF'],
+  ],
+  [/(?<![\p{L}\p{N}])(?:kmf|francs? comoriens?|comorian francs?)(?![\p{L}\p{N}])/u, ['KMF']],
+  [
     /(?<![\p{L}\p{N}])(?:f\.? ?c\.?|cdf|francs? congolais|congolese francs?)(?![\p{L}\p{N}])/u,
     ['CDF'],
   ],
@@ -82,6 +89,16 @@ const CURRENCIES: readonly (readonly [words: RegExp, codes: readonly string[]])[
 ];
 
 /**
+ * Letters that are one country's money there and another's elsewhere: "FC" is the Comorian franc in the
+ * Comoros (the identity card law writes "5000 FC"), and "FD" the Djiboutian one.
+ */
+const LOCAL_LETTERS: Readonly<Record<CountryCode, readonly [letters: RegExp, code: string]>> = {
+  DJ: [/(?<![\p{L}\p{N}])f\.? ?d\.?(?: ?j\.?)?(?![\p{L}\p{N}])/gu, 'djf'],
+  // Not the start of "F.C.F.A.".
+  KM: [/(?<![\p{L}\p{N}])f\.? ?c\.?(?![\p{L}\p{N}])(?![. ]*f)/gu, 'kmf'],
+};
+
+/**
  * Whether a pay label names a currency and not the saved one ("Prétentions salariales en FC" with pay
  * saved in dollars), or several: the saved number would be thousands of times off. In a country of
  * `OWN_MONEY` a label that names none asks for the country's own.
@@ -91,7 +108,11 @@ export function asksOtherCurrency(
   saved: string,
   jobCountry: CountryCode | null = null,
 ): boolean {
-  const text = label.normalize('NFKC').toLowerCase();
+  let text = label.normalize('NFKC').toLowerCase();
+  if (jobCountry !== null && Object.hasOwn(LOCAL_LETTERS, jobCountry)) {
+    const [letters, code] = LOCAL_LETTERS[jobCountry]!;
+    text = text.replace(letters, code);
+  }
   const named = CURRENCIES.filter(([words]) => words.test(text));
   const own = jobCountry !== null && Object.hasOwn(OWN_MONEY, jobCountry) && OWN_MONEY[jobCountry]!;
   if (own && saved.trim() && (named.length === 0 || (named.length === 1 && FRANCS.test(text))))

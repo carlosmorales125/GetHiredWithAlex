@@ -250,6 +250,9 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
  * but never for another country than its own.
  */
 const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu)(?!\p{L})/iu;
+/** The zones Djibouti and the Comoros belong to, or border on; read on their forms only. */
+const EASTERN_ZONE =
+  /(?<!\p{L})(?:comesa|igad|sadc|eac|coi|cen-?sad|ligue arabe|arab league|oc[ée]an indien|indian ocean|corne de l['’]afrique|horn of africa|الكوميسا|إيغاد|جامعة الدول العربية)(?!\p{L})/iu;
 
 function authorizationFor(
   items: readonly PersonalItem[],
@@ -259,6 +262,8 @@ function authorizationFor(
 ) {
   const all = ofKind(items, 'authorization');
   if (jobCountry === 'CA' || jobCountry === 'HT' || FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '')) {
+    if ((jobCountry === 'DJ' || jobCountry === 'KM') && EASTERN_ZONE.test(written))
+      return undefined;
     const read = namedPlaces(written);
     // "Congo" alone is the job's own country where the job is in one of the two.
     const own = read.eitherCongo && CONGOS.has(jobCountry!);
@@ -783,7 +788,7 @@ const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonl
 };
 
 const IN_THOUSANDS =
-  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|fg|fc)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|xof|xaf|euros?|dollars?))(?!\p{L})/iu;
+  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf|f ?cfa|xof|xaf|gnf|cdf|fg|fc|djf|fdj|kmf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers|(?:in|en) millions?|millions? (?:de |d['’]|of )?(?:f ?cfa|francs?|gnf|xof|xaf|djf|fdj|kmf|euros?|dollars?))(?!\p{L})/iu;
 /** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
 const PER_HOUR =
   /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/(?: ?(?:hour|heure)|hr?)(?!\p{L})/iu;

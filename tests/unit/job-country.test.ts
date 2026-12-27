@@ -1207,6 +1207,79 @@ describe('jobCountryOf, Guinea and the Central African Republic', () => {
   });
 });
 
+describe('jobCountryOf, Djibouti and the Comoros', () => {
+  it.each<[string, string | null]>([
+    ['Djibouti', 'DJ'],
+    ['Djibouti, Djibouti', 'DJ'],
+    ['Djibouti-ville', 'DJ'],
+    ['Djibouti (République de)', 'DJ'],
+    ['Djibouti, DJ', 'DJ'],
+    ['Balbala', 'DJ'],
+    ['Ali Sabieh', 'DJ'],
+    ['Arta, Djibouti', 'DJ'],
+    ['Arta, DJ', 'DJ'],
+    ['PK 12, Djibouti', 'DJ'],
+    ['جيبوتي', 'DJ'],
+    ['جمهورية جيبوتي', 'DJ'],
+    ['إقليم عرتا', 'DJ'],
+    // A disc jockey, a street in Paris, and places elsewhere.
+    ['DJ', null],
+    ['Club DJ', null],
+    ['Remote, DJ', null],
+    ['Remote - DJ', null],
+    ['DJ, Paris', 'FR'],
+    ['Rue de Djibouti, Paris', 'FR'],
+    ['Arta', null],
+    ['Arta, Greece', 'GR'],
+    ['دخيل', null],
+    ['Tajoura, Libya', 'LY'],
+    ['Djibouti ou Éthiopie', null],
+    ['Moroni', 'KM'],
+    ['Moroni, Comores', 'KM'],
+    ['Moroni, KM', 'KM'],
+    ['Mutsamudu, Anjouan', 'KM'],
+    ['Grande Comore', 'KM'],
+    ['Mwali, KM', 'KM'],
+    ['Domoni, Comores', 'KM'],
+    ['Union des Comores', 'KM'],
+    ['Comores (Union des)', 'KM'],
+    ['Remote (Comoros)', 'KM'],
+    ['جزر القمر', 'KM'],
+    ['موروني', 'KM'],
+    // Kilometres, a town of Utah, the moon, and a street in Marseille.
+    ['KM', null],
+    ['5 KM', null],
+    ['Remote, KM', null],
+    ['KM 5, Bangui', 'CF'],
+    ['Marseille, 13 KM', 'FR'],
+    ['Moroni, UT', 'US'],
+    ['Moroni, Utah', 'US'],
+    ['Domoni', null],
+    ['Domoni, Fiji', 'FJ'],
+    ['القمر', null],
+    ['Avenue des Comores, Marseille', 'FR'],
+    ['Paris / Moroni', null],
+    // Mayotte is its own, and with another island it is neither.
+    ['Mayotte', 'YT'],
+    ['Mayotte, Comores', 'YT'],
+    ['Dzaoudzi, Comores', 'YT'],
+    ['Archipel des Comores, Mayotte', 'YT'],
+    ['مايوت، جزر القمر', 'YT'],
+    ['Moroni, Mayotte', null],
+    ['Mayotte, Anjouan', null],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+
+  it("reads Djibouti's government's sites, never the disc jockeys' ones", () => {
+    const site = (url: string) =>
+      jobCountryOf({ location: 'Remote', url, formLanguage: 'fr', home: null });
+    expect(site('https://emploi.gouv.dj/1')).toBe('DJ');
+    expect(site('https://mix.dj/1')).toBeNull();
+    expect(site('https://jobs.example.km/1')).toBe('KM');
+  });
+});
+
 describe('jobCountryOf, Niger and Chad', () => {
   it.each<[string, string | null]>([
     // Never Nigeria or its Niger State.

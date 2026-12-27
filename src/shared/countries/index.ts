@@ -60,6 +60,8 @@ import { SN_PACK } from './sn';
 import { ST_PACK } from './st';
 import { SV_PACK } from './sv';
 import { TG_PACK } from './tg';
+import { DJ_PACK } from './dj';
+import { KM_PACK } from './km';
 import { TD_PACK } from './td';
 import { TL_PACK } from './tl';
 import { US_PACK } from './us';
@@ -131,6 +133,8 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   SV: countryPackSchema.parse(SV_PACK),
   TG: countryPackSchema.parse(TG_PACK),
   TD: countryPackSchema.parse(TD_PACK),
+  DJ: countryPackSchema.parse(DJ_PACK),
+  KM: countryPackSchema.parse(KM_PACK),
   TL: countryPackSchema.parse(TL_PACK),
   US: countryPackSchema.parse(US_PACK),
   UY: countryPackSchema.parse(UY_PACK),

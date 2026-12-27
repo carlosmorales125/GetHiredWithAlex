@@ -19,6 +19,7 @@ import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
+import { asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
@@ -245,7 +246,7 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
 
 /**
  * The work permission for the country a question names, or the only one there is. For a job in
- * Canada or Haiti only one saved for the country the question names (`namedPlaces`), or for the
+ * Canada, Haiti or an English-speaking country (`ENGLISH_FORMS`) only one saved for the country the question names (`namedPlaces`), or for the
  * job's where it names none: leave to work in Canada says nothing about the UK. One saved with no
  * country counts only for a question that names none. Elsewhere the only one saved is taken too,
  * but never for another country than its own.
@@ -267,7 +268,12 @@ function authorizationFor(
   const all = ofKind(items, 'authorization');
   if ((jobCountry === 'BI' || jobCountry === 'RW') && EAST_AFRICAN_ZONE.test(written))
     return undefined;
-  if (jobCountry === 'CA' || jobCountry === 'HT' || FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '')) {
+  if (
+    jobCountry === 'CA' ||
+    jobCountry === 'HT' ||
+    FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '') ||
+    readsEnglishForms(jobCountry)
+  ) {
     if ((jobCountry === 'DJ' || jobCountry === 'KM') && EASTERN_ZONE.test(written))
       return undefined;
     const read = namedPlaces(written);
@@ -469,7 +475,8 @@ function lookUp(
         nameIn(
           (language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)) ||
             (language === 'fr' && FRENCH_GIVEN_NAMES.test(label)) ||
-            asksGivenNames(label, profile.jobCountry ?? null)
+            asksGivenNames(label, profile.jobCountry ?? null) ||
+            asksEveryGivenName(written, profile.jobCountry)
             ? givenNames(person?.data)
             : person?.data.firstName,
         ),
@@ -682,6 +689,10 @@ function lookUp(
       if (IN_THOUSANDS.test(written)) return null;
       if (BY_WEEK.test(written)) return null;
       if (namesOtherCurrency(written, availability?.data.salaryCurrency ?? '')) return null;
+      if (availability) {
+        const pay = englishPay(written, availability.data, profile.jobCountry);
+        if (pay !== undefined) return pay === null ? null : text(String(pay), availability);
+      }
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
       if (
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
@@ -716,7 +727,20 @@ function lookUp(
  * drawn salary"), which Your details don't hold: they hold the pay the person wants.
  */
 const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
-  en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
+  en: [
+    'current',
+    'present',
+    'existing',
+    'last drawn',
+    'drawn',
+    'previous',
+    'last',
+    // The pay when a job ended, and pay given up for a benefit.
+    'final salary',
+    'leaving salary',
+    'ending salary',
+    'salary sacrifice',
+  ],
   es: [
     'actual',
     'actuales',

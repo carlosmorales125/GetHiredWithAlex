@@ -25,6 +25,13 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'états unis': 'US',
   'etats unis': 'US',
   'royaume uni': 'GB',
+  // Before "Ireland" and "Wales" are read in them.
+  'northern ireland': 'GB',
+  'great britain and northern ireland': 'GB',
+  scotland: 'GB',
+  wales: 'GB',
+  'new south wales': 'AU',
+  'republic of ireland': 'IE',
   haiti: 'HT',
   // The city in Nigeria, not Benin.
   'benin city': 'NG',

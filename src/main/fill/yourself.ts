@@ -1,5 +1,6 @@
 import { isPrivateTopic, namesConvictions } from '../personal/private-topics';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
+import { ENGLISH_QUESTION_IDS } from '@shared/countries/en-questions';
 import type { FormLanguage } from '@shared/languages';
 import {
   asksCardAddress,
@@ -51,7 +52,9 @@ type Use = 'fill' | 'place' | 'keep' | 'draft';
  * - the bare names of Madagascar's, Seychelles' and Vanuatu's funds and papers (STAT, CNaPS, SPF),
  *   elsewhere statistics, employers or sun protection, and the bare "Title", "Children", "Citizen" and
  *   "Home island" there. Labels that name the number or the account stand in other entries, and are never
- *   kept.
+ *   kept;
+ * - the equality monitoring questions of the English-speaking countries (`en-questions.ts`), whose
+ *   answers US forms keep and use as before.
  */
 const ORDINARY_ELSEWHERE = new Set([
   'cameroon-origin',
@@ -72,7 +75,13 @@ const ORDINARY_ELSEWHERE = new Set([
   'children-and-health',
   'citizen',
   'home-island',
+  ...ENGLISH_QUESTION_IDS,
 ]);
+/**
+ * Words that change nothing at all on other countries' forms, drafts included: US forms ask for
+ * reasonable accommodation all the time, and a teacher writes about giving it.
+ */
+const ONLY_THERE = new Set(['english-adjustments']);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
  * youth", work at Ancestry or ONA, direct deposit payroll). They count unless the label clearly
@@ -131,7 +140,7 @@ const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
     : fields.filter(
         (field) =>
           !field.onlyOn ||
-          ((use === 'draft' || !ORDINARY_ELSEWHERE.has(field.id)) &&
+          ((use === 'draft' ? !ONLY_THERE.has(field.id) : !ORDINARY_ELSEWHERE.has(field.id)) &&
             !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field))),
       );
 

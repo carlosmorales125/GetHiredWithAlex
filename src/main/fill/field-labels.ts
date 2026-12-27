@@ -76,7 +76,7 @@ type Labels = Record<Exclude<FieldKey, OptionalKey>, readonly string[]> &
  * address" is the email and not the street address.
  */
 const en: Labels = {
-  firstName: ['first name', 'given name', 'forename', 'legal first name'],
+  firstName: ['first name', 'given name', 'forename', 'christian name', 'legal first name'],
   lastName: ['last name', 'family name', 'surname', 'legal last name'],
   // A middle name, its initial (`asksInitial`) or a patronymic.
   middleName: ['middle name', 'middle names', 'middle initial', 'patronymic', 'patronymic name'],
@@ -2995,6 +2995,7 @@ export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey
   }
   if (key === 'phone' && language === 'en' && asksFrenchMobility(text)) return null;
   if (key && NAME_KEYS.has(key) && language === 'en' && OTHER_ENGLISH_NAME.test(text)) return null;
+  if (key && language === 'en' && ENGLISH_ANOTHER[key]?.test(text)) return null;
   // "Nombre de usuario" isn't the person's name. Only here: for the guards it stays a name.
   if (key && NAME_KEYS.has(key) && SPANISH_THING_NAME.test(text)) return null;
   // "Company name", "Reference email", "Spouse's phone": never the person's own.
@@ -3005,7 +3006,22 @@ export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey
  * "Maiden name", "Your birth name", "Name at birth": a name Your details don't keep. Not "Full name
  * (including maiden name)", which asks for the person's own.
  */
-const OTHER_ENGLISH_NAME = /^(?:[^ ]+ )?(?:maiden|married name|birth name|name at birth)(?!\p{L})/u;
+const OTHER_ENGLISH_NAME =
+  /^(?:[^ ]+ )?(?:maiden|married name|birth name|(?:sur|(?:last|family|full) )?name at birth)(?!\p{L})|^(?:(?:your|any|all|the|other|please|enter|state|list|give|provide) ){0,4}(?:former|previous|prior|past)(?: (?:first|last|family|legal|full|sur|or|and|other|maiden)| ?\/ ?(?:former|maiden|other)){0,4} ?(?:sur)?names?(?!\p{L})/u;
+
+/**
+ * English labels that hold a word of a field Alex fills but ask for something else, on every form: an
+ * house's number or name, an address the person had or has only for a while, the third line of an address, and a question about
+ * school that takes no school's name ("Did your parents attend university?", "Did you receive free
+ * school meals?", "Type of school").
+ */
+const ENGLISH_ANOTHER: Partial<Record<FieldKey, RegExp>> = {
+  fullName: /^(?:(?:house|building|property) )?(?:number|no) ?(?:\/|or) ?name$/u,
+  street:
+    /(?<!\p{L})(?:(?:previous|former|prior|past|term[- ]?time) (?:(?:home|residential|street|mailing|postal) )?address(?:es)?(?!\p{L})|address (?:line )?[3-9](?!\p{N}))/u,
+  school:
+    /^(?:did|do|does|were|was|are|is|have|has|had) |(?<!\p{L})(?:(?:type|kind) of (?:school|college|university)|school type|school meals|parents?|guardians?|carers?)(?!\p{L})/u,
+};
 
 /**
  * Whether a label asks for a detail of someone to reach in an emergency: a word for an emergency,
@@ -3030,6 +3046,7 @@ export function asksEmergencyDetail(label: string): boolean {
  * word for a person's name, so they never were one.
  */
 const THING_WORDS = [
+  'house',
   'building',
   'buildings',
   'condo',
@@ -3049,6 +3066,7 @@ const THING_WORDS = [
   'team',
   'department',
   'bank',
+  'fund',
   'hotel',
 ];
 const THING_NAME = new RegExp(

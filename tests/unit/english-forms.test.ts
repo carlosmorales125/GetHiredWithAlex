@@ -93,6 +93,12 @@ const answer = (
   );
   return result.kind === 'fill' ? result.value : result.kind;
 };
+const on = (country: CountryCode | null) => ({
+  items: profile(country),
+  bank: () => null,
+  language: 'en' as const,
+  jobCountry: country,
+});
 const yesNo = { type: 'radio', options: ['Yes', 'No'] } as const;
 
 describe('what forms in English ask about the person', () => {
@@ -154,6 +160,203 @@ describe('what forms in English ask about the person', () => {
       expect(yourselfReason(label, 'en', country, { packs }), label).toBe('sensitive');
   });
 
+  const COMMUNITIES = [
+    'Do you consider yourself a member of the Traveller community?',
+    'Do you consider yourself to be a member of the Traveller community?',
+    'Do you identify as a member of the Traveller community?',
+    'I am a member of the Traveller community',
+    'Are you an Irish Traveller or a member of the Traveller community?',
+    'Are you a member of the Travelling community?',
+    'Do you consider yourself to be a member of the Travelling community?',
+    'I am a member of the Roma community',
+    'Do you identify as a member of the Roma community?',
+    'Are you Gypsy, Roma or Traveller?',
+    'Do you identify as Gypsy, Roma or Traveller?',
+    'I am from a Gypsy, Roma or Traveller background',
+    'Gypsy or Irish Traveller',
+    'Are you from the Traveller community?',
+    'Member of the Traveller community',
+    'Membership of the Traveller community',
+    'Do you belong to the Roma community?',
+    'I identify as a Traveller',
+  ];
+  it.each([...COUNTRIES, null])(
+    'asks whether they are Travellers, Roma or Gypsies, in any words, in %s',
+    (country) => {
+      for (const label of COMMUNITIES)
+        for (const field of [undefined, yesNo])
+          expect(
+            yourselfReason(label, 'en', country, { packs, ...(field && { field }) }),
+            label,
+          ).toBe('sensitive');
+    },
+  );
+
+  it.each([...COUNTRIES, null, 'US', 'CA'])('but not about work with them, in %s', (country) => {
+    for (const label of [
+      'Describe your experience supporting members of the Traveller community',
+      'Describe your experience working with members of the Travelling community',
+      'Tell us about a time you supported a member of the Traveller community',
+      'Tell us about your work with the Roma community',
+      'Describe your work with Gypsy, Roma and Traveller families',
+      'How would you support Gypsy, Roma or Traveller pupils?',
+      'How have you engaged with the Traveller community?',
+      'Do you have experience working with the Traveller community?',
+      'Can you explain the traveller experience on our booking site?',
+    ]) {
+      expect(yourselfReason(label, 'en', country, { packs }), label).toBeNull();
+      expect(resolveField({ label, type: 'textarea' }, on(country)).kind, label).toBe('draft');
+    }
+  });
+
+  it('leaves a label that asks about both, or unclearly, to the person', () => {
+    for (const label of [
+      'Describe your work with us as a member of the Traveller community',
+      'Do you have experience of living in the Traveller community?',
+      'Do you work with the Traveller community, or are you a member of it?',
+      'Do you support our Roma community group? Are you Roma?',
+      'What support do you need as a member of the Traveller community?',
+      'What is your connection to the Traveller community?',
+    ])
+      expect(yourselfReason(label, 'en', 'GB', { packs }), label).toBe('sensitive');
+  });
+
+  it('is the person’s in the first person, and however the question is put', () => {
+    for (const label of [
+      'I identify as transgender',
+      'I am trans',
+      'Do you consider yourself to be trans?',
+      'Do you consider yourself to be transgender?',
+      'Do you identify as a trans person?',
+      'Would you describe yourself as transgender?',
+      'Is your gender identity the same as the sex you were assigned at birth?',
+      'I am from an ethnic minority background',
+      'Do you consider yourself to be from an ethnic minority?',
+      'Do you identify as being from an ethnic minority background?',
+      'Are you a member of an ethnic minority?',
+      'Do you belong to an ethnic minority group?',
+      'How would you describe your ethnicity?',
+      'How would you describe your ethnic background?',
+      'What is your cultural background?',
+      'What is your ancestry?',
+      'What is your racial origin?',
+      'What is your ethnic heritage?',
+      'Which ethnic group do you belong to?',
+      'What are your religious beliefs?',
+      'Do you have a religious belief?',
+      'Do you hold any religious or philosophical beliefs?',
+      'What church do you belong to?',
+      'What is your belief?',
+      'Do you follow a faith?',
+      'How would you describe your religious belief?',
+      'How would you describe your sexuality?',
+      'I identify as LGBTQ+',
+      'I am gay',
+      'I am bisexual',
+      'Do you consider yourself to be LGBTQIA+?',
+      'Are you a member of the LGBTQ+ community?',
+      'Do you identify as a member of the LGBT community?',
+      'What is your sexual identity?',
+      'What is your orientation?',
+      'I am married',
+      'Are you married or in a civil partnership?',
+      'Are you in a relationship?',
+      'What is your relationship status?',
+      'What is your civil status?',
+      'I am a carer',
+      'Do you consider yourself to be a carer?',
+      'Do you have childcare responsibilities?',
+      'Do you have family responsibilities?',
+      'Do you have any parental responsibilities?',
+      'What are your caring responsibilities?',
+      'Do you care for a dependant?',
+      'Are you a single parent?',
+      'What is your family status?',
+      'Are you on maternity leave?',
+      'I am disabled',
+      'I have a disability',
+      'I consider myself to be disabled',
+      'Do you consider yourself to be a disabled person?',
+      'Are you a disabled person?',
+      'Are you registered disabled?',
+      'Do you consider yourself disabled under the Equality Act 2010?',
+      'I consider myself disabled',
+      'Do you have an impairment?',
+      'I am neurodivergent',
+      'Do you identify as a neurodivergent person?',
+      'Do you have a physical or mental impairment?',
+      'Are you hard of hearing?',
+      'I am deaf',
+      'Are you deaf or hard of hearing?',
+      'Do you consider yourself to be deaf?',
+      'I have a health condition',
+      'I have a long-term health condition',
+      'Do you have any medical conditions?',
+      'Do you have any long-term conditions?',
+      'Do you have any physical or mental health conditions?',
+      'Do you have a long-standing illness?',
+      'Do you suffer from any illness?',
+      'What is your medical history?',
+      'How is your health?',
+      'Do you have any pre-existing injuries?',
+      'I need reasonable adjustments',
+      'Do you need any special requirements?',
+      'What are your access requirements?',
+      'What are your access needs?',
+      'Please tell us your accessibility needs',
+      'Would you like us to make any reasonable adjustments?',
+      'Please list any adjustments you need for the interview',
+      'What accommodations do you need?',
+      'Do you have any special needs?',
+      'What is your country of origin?',
+      'What is your national origin?',
+      'How would you describe your national identity?',
+      'What is your national identity?',
+      'I am a citizen of',
+      'How would you describe your social class?',
+      'Do you consider yourself to be working class?',
+      'Do you identify as working class?',
+      'Were you eligible for free school meals?',
+      'Did you receive free school meals at school?',
+      'I was eligible for free school meals',
+      "What was your parents' occupation?",
+      'Did either of your parents attend university?',
+      'What type of school did you attend?',
+      'What was the occupation of your main household earner?',
+      'I am a member of a trade union',
+      'Do you hold membership of a trade union?',
+      'Trade union membership',
+      'Union membership',
+      'Are you a union member?',
+      'Do you belong to a union?',
+      'Are you or have you been a member of a trade union?',
+      'Do you hold any political opinions?',
+      'Are you a member of a political party?',
+      'What is your political opinion?',
+      'Political party',
+      'What is your age range?',
+      'I am aged',
+      'Please select your age group',
+      'Please indicate your age band',
+      'Which age category do you fall into?',
+      'Please state your sexual orientation',
+      'Please indicate your pronouns',
+      'What pronouns should we use?',
+      'My pronouns are',
+      'Have you ever changed your name?',
+      'Have you been known by any other name?',
+      'Please give any previous names',
+      'What was your previous name?',
+      'What is your title?',
+      'Have you any convictions?',
+      'Do you have any cautions?',
+      'Do you have any criminal convictions?',
+      'Have you ever been convicted of an offence?',
+      'I have an unspent conviction',
+    ])
+      expect(yourselfReason(label, 'en', 'GB', { packs }), label).toBe('sensitive');
+  });
+
   it('is an ordinary question when it asks about work or about others', () => {
     for (const label of [
       'Job title',
@@ -167,12 +370,27 @@ describe('what forms in English ask about the person', () => {
       'What adjustments did you make when a project changed?',
       'Name of your last school',
       'What pronoun rules does the style guide set?',
+      'Describe your experience working with deaf children',
+      'Have you worked with trade unions?',
+      'How would you promote equality for ethnic minority staff?',
+      'Describe your experience supporting carers',
+      'How have you supported neurodivergent colleagues?',
+      'How have you improved accessibility for blind users?',
+      'What is your experience of political campaigning?',
+      'Describe your experience in church music',
     ])
       expect(yourselfReason(label, 'en', 'GB', { packs }), label).toBeNull();
   });
 
   it('is read in a very long label within a second', () => {
-    for (const part of ['are you a ', 'your parents ', 'do you have ', 'Mr/Mrs/', 'you require ']) {
+    for (const part of [
+      'are you a ',
+      'your parents ',
+      'do you have ',
+      'Mr/Mrs/',
+      'you require ',
+      'support, roma ',
+    ]) {
       const label = part.repeat(30_000 / part.length);
       const start = performance.now();
       yourselfReason(label, 'en', 'GB', { packs });

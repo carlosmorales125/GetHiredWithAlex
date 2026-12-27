@@ -1421,6 +1421,88 @@ const BURKINABE_FIELDS = [
 ];
 
 /**
+ * Niger: labels of the EU delegation's form in Niamey (Nom de famille (en majuscule), Prénom(s),
+ * Certificat médical), with the CNSS and NIF, and the département and the arrondissement communal
+ * beside the région.
+ */
+const NIGERIEN_FIELDS = [
+  text('nom', 'Nom de famille (en majuscule)', 'text', true),
+  text('prenoms', 'Prénom(s)', 'text', true),
+  text('cni', "N° de la carte nationale d'identité"),
+  text('cnss', 'N° CNSS'),
+  text('nif', 'NIF'),
+  text('dob', 'Date de naissance', 'date'),
+  text('nationalite', 'Nationalité'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('ethnie', 'Ethnie'),
+  text('email', 'Adresse e-mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('arrondissement', 'Arrondissement communal'),
+  text('ville', 'Ville'),
+  text('departement', 'Département'),
+  select('region', 'Région', ['Agadez', 'Maradi', 'Niamey', 'Tahoua', 'Zinder']),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+  text('contact', "Personne à contacter en cas d'urgence"),
+];
+
+/**
+ * Chad, in French: the names of the French embassy's form, the places of the census (Département, Canton,
+ * Carré), with the NNI and CNPS.
+ */
+const CHADIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenoms', 'Prénoms', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('nni', 'NNI'),
+  text('cnps', 'N° CNPS'),
+  text('dob', 'Date de naissance', 'date'),
+  text('lieu', 'Lieu de naissance'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Veuf(ve)']),
+  text('religion', 'Religion'),
+  text('ethnie', 'Ethnie'),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('carre', 'Carré'),
+  text('ville', 'Ville'),
+  text('departement', 'Département'),
+  text('canton', 'Canton'),
+  select('province', 'Province', ['Logone Occidental', 'Logone Oriental', 'Mandoul']),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+  text('contact', 'Personne à contacter'),
+];
+
+/**
+ * Chad, in Arabic (right to left), some labels in French too. No real one was found: the places are the
+ * factfile's words (ولاية the province, محافظة the département, بلدية the commune), the rest ordinary
+ * Modern Standard Arabic.
+ */
+const CHADIAN_ARABIC_FIELDS = [
+  text('nom', 'Nom / اللقب', 'text', true),
+  text('prenom', 'Prénom / الاسم', 'text', true),
+  text('nni', 'الرقم الوطني'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('nationality', 'الجنسية / Nationalité'),
+  select('marital', 'الحالة الاجتماعية', ['أعزب', 'متزوج', 'أرمل']),
+  text('religion', 'الديانة'),
+  text('tribe', 'القبيلة'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('address', 'العنوان'),
+  text('area', 'الحي'),
+  text('city', 'المدينة'),
+  text('commune', 'البلدية'),
+  text('department', 'المحافظة'),
+  select('province', 'الولاية', ['كانم', 'لوغون الشرقي', 'لوغون الغربي']),
+  text('currentPay', 'الراتب الحالي'),
+  text('pay', 'الراتب المتوقع'),
+];
+
+/**
  * The Democratic Republic of the Congo: no real application form was found. The address is the ONEM's
  * yearly form's (Province, Ville, Commune, Quartier, Avenue, n°), the names and the origin the voter
  * card's.
@@ -1893,6 +1975,28 @@ const COUNTRY_FORMS = {
     fields: BURKINABE_FIELDS,
     submit: 'Déposer ma candidature',
   },
+  ne: {
+    lang: 'fr',
+    title: 'Candidature – Acme Niamey',
+    heading: 'Ingénieur senior',
+    fields: NIGERIEN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  td: {
+    lang: 'fr',
+    title: 'Candidature – Acme Tchad',
+    heading: 'Ingénieur senior',
+    fields: CHADIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  tdar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Tchad',
+    heading: 'مهندس أول',
+    fields: CHADIAN_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
   cd: {
     lang: 'fr',
     title: 'Candidature – Acme Kinshasa',
@@ -2006,7 +2110,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `ne`, `td`, `tdar`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -2060,6 +2164,9 @@ export async function startMockAts(
       ga: {},
       ml: {},
       bf: {},
+      ne: {},
+      td: {},
+      tdar: {},
       cd: {},
       cg: {},
       es: {},
@@ -2289,7 +2396,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|ne|td|tdar|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2336,6 +2443,9 @@ export async function startMockAts(
             ga: ['Gabon', 'Libreville'],
             ml: ['Mali', 'Bamako'],
             bf: ['Burkina', 'Ouagadougou'],
+            ne: ['Niamey', 'Niamey, Niger'],
+            td: ['Tchad', 'Moundou'],
+            tdar: ['Tchad', "N'Djamena"],
             cd: ['Kinshasa', 'Kinshasa, RDC'],
             cg: ['Brazzaville', 'Brazzaville, Congo'],
             es: ['España', 'Madrid'],
@@ -2384,6 +2494,9 @@ export async function startMockAts(
             | 'ga'
             | 'ml'
             | 'bf'
+            | 'ne'
+            | 'td'
+            | 'tdar'
             | 'cd'
             | 'cg'
             | 'es'
@@ -2434,7 +2547,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|ne|td|tdar|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

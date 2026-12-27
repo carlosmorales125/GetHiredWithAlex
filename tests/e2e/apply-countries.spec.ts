@@ -911,6 +911,32 @@ const burkinabeProfile = lusophoneProfile(
   'XOF',
   9000000,
 );
+const nigerienProfile = lusophoneProfile(
+  { firstName: 'Rahila', lastName: 'Issoufou' },
+  '+227 96 12 34 56',
+  {
+    street: '12, rue du Sahel',
+    area: 'Plateau',
+    city: 'Niamey',
+    region: 'Niamey',
+    country: 'NE',
+  },
+  'XOF',
+  9000000,
+);
+const chadianProfile = lusophoneProfile(
+  { firstName: 'Achta', lastName: 'Mahamat' },
+  '+235 66 12 34 56',
+  {
+    street: 'Avenue Mobutu',
+    area: 'Doumbeur',
+    city: 'Moundou',
+    region: 'Logone Occidental',
+    country: 'TD',
+  },
+  'XAF',
+  9000000,
+);
 const kinshasaProfile = lusophoneProfile(
   { firstName: 'Grace', lastName: 'Ilunga' },
   '+243 81 234 5678',
@@ -1412,6 +1438,9 @@ const burkinaFaso = {
   job: jobIn('Acme Burkina', 'Ouagadougou'),
   code: 'bf',
 };
+const niger = { profile: nigerienProfile, job: jobIn('Acme Niamey', 'Niamey, Niger'), code: 'ne' };
+const chad = { profile: chadianProfile, job: jobIn('Acme Tchad', 'Moundou'), code: 'td' };
+const arabicChad = { profile: chadianProfile, job: jobIn('Acme Tchad', "N'Djamena"), code: 'tdar' };
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -4563,6 +4592,144 @@ test.describe('Burkina Faso', () => {
       rtlProbe: 'N° CNIB',
     });
     expect(site.state.forms.bf.telephone?.replace(/\D/g, '')).toContain('70123456');
+  });
+});
+
+test.describe('Niger', () => {
+  test('fills the names, quartier and région, asks the arrondissement, département and current pay, and leaves the CNI, CNSS, NIF and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: niger,
+      shows: ['Rahila', 'Issoufou', '12, rue du Sahel', 'Plateau', 'Niamey', '9000000'],
+      yourself: [
+        "N° de la carte nationale d'identité",
+        'N° CNSS',
+        'NIF',
+        'Date de naissance',
+        'Nationalité',
+        'Situation matrimoniale',
+        'Ethnie',
+        "Personne à contacter en cas d'urgence",
+      ],
+      form: {
+        nom: 'Issoufou',
+        prenoms: 'Rahila',
+        email: 'rahila.issoufou@example.com',
+        adresse: '12, rue du Sahel',
+        quartier: 'Plateau',
+        arrondissement: '',
+        ville: 'Niamey',
+        departement: '',
+        region: 'Niamey',
+        actuel: '',
+        pretentions: '9000000',
+        cni: '',
+        cnss: '',
+        nif: '',
+        dob: '',
+        nationalite: '',
+        matrimoniale: '',
+        ethnie: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Niger'),
+      rtlProbe: 'N° CNSS',
+    });
+    expect(site.state.forms.ne.telephone?.replace(/\D/g, '')).toContain('96123456');
+  });
+});
+
+test.describe('Chad', () => {
+  test('fills a French form with the quartier and province, asks the carré, canton and département, and leaves the NNI, CNPS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: chad,
+      shows: ['Achta', 'Mahamat', 'Avenue Mobutu', 'Doumbeur', 'Logone Occidental', '9000000'],
+      yourself: [
+        'Nom de jeune fille',
+        'NNI',
+        'N° CNPS',
+        'Date de naissance',
+        'Lieu de naissance',
+        'Situation matrimoniale',
+        'Religion',
+        'Ethnie',
+        'Personne à contacter',
+      ],
+      form: {
+        nom: 'Mahamat',
+        prenoms: 'Achta',
+        email: 'achta.mahamat@example.com',
+        adresse: 'Avenue Mobutu',
+        quartier: 'Doumbeur',
+        carre: '',
+        ville: 'Moundou',
+        departement: '',
+        canton: '',
+        province: 'Logone Occidental',
+        pretentions: '9000000',
+        jeuneFille: '',
+        nni: '',
+        cnps: '',
+        dob: '',
+        lieu: '',
+        matrimoniale: '',
+        religion: '',
+        ethnie: '',
+        contact: '',
+      },
+      // No reputable source says employers there expect a photo or date of birth: no note.
+      note: null,
+      rtlProbe: 'N° CNPS',
+    });
+    expect(site.state.forms.td.telephone?.replace(/\D/g, '')).toContain('66123456');
+  });
+
+  test('fills an Arabic form, some of its labels in French too, with the province in Arabic, and leaves the national number, tribe and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicChad,
+      shows: ['Achta', 'Mahamat', 'Avenue Mobutu', 'Doumbeur', 'لوغون الغربي', '9000000'],
+      yourself: [
+        'الرقم الوطني',
+        'تاريخ الميلاد',
+        'الجنسية / Nationalité',
+        'الحالة الاجتماعية',
+        'الديانة',
+        'القبيلة',
+      ],
+      form: {
+        nom: 'Mahamat',
+        prenom: 'Achta',
+        email: 'achta.mahamat@example.com',
+        address: 'Avenue Mobutu',
+        area: 'Doumbeur',
+        city: 'Moundou',
+        commune: '',
+        department: '',
+        province: 'لوغون الغربي',
+        currentPay: '',
+        pay: '9000000',
+        nni: '',
+        dob: '',
+        nationality: '',
+        marital: '',
+        religion: '',
+        tribe: '',
+      },
+      note: null,
+      rtlProbe: 'الرقم الوطني',
+    });
+    expect(site.state.forms.tdar.phone?.replace(/\D/g, '')).toContain('66123456');
   });
 });
 

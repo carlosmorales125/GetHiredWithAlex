@@ -343,7 +343,7 @@ export type IdNaming = {
   account?: true;
   common?: 'word' | 'heading';
   written?: RegExp;
-  value?: RegExp;
+  value?: Shape;
   form?: RegExp;
 };
 const SEVEN_OR_MORE = /^\d{7,}$/;

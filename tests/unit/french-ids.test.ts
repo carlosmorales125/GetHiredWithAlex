@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CountryCode } from '../../src/shared/countries';
-import { isSensitiveLabel } from '../../src/main/fill/yourself';
+import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import {
   isNeverKept,
   namesForbidden,
@@ -112,6 +112,33 @@ const PHONES: [CountryCode, string, string, string[], number, number[][]][] = [
   ['CG', '242', '', ['04', '05', '06', '22'], 7, [[2, 3, 2, 2]]],
   ['ML', '223', '', ['20', '44', '65', '76', '90', '83'], 6, [[2, 2, 2, 2]]],
   ['BF', '226', '', ['01', '07', '25', '51', '64', '70', '78'], 6, [[2, 2, 2, 2]]],
+  [
+    'BJ',
+    '229',
+    '',
+    ['0197', '0195', '0190', '0121', '0142', '0161'],
+    6,
+    [
+      [2, 2, 2, 2, 2],
+      [4, 2, 2, 2],
+    ],
+  ],
+  ['BJ', '229', '', ['97', '95', '61', '21'], 6, [[2, 2, 2, 2]]],
+  ['TG', '228', '', ['90', '93', '97', '70', '79', '22', '26'], 6, [[2, 2, 2, 2]]],
+  ['NE', '227', '', ['90', '96', '98', '80', '20', '21'], 6, [[2, 2, 2, 2]]],
+  ['TD', '235', '', ['60', '66', '77', '95', '22'], 6, [[2, 2, 2, 2]]],
+  [
+    'GN',
+    '224',
+    '',
+    ['62', '65', '66', '30'],
+    7,
+    [
+      [3, 2, 2, 2],
+      [3, 3, 3],
+    ],
+  ],
+  ['CF', '236', '', ['70', '72', '75', '77', '21', '22'], 6, [[2, 2, 2, 2]]],
   ['FR', '33', '0', ['1', '2', '3', '4', '5', '6', '7', '9'], 8, [[1, 2, 2, 2, 2]]],
   ['MC', '377', '', ['93', '97', '99', '61', '45'], 6, [[2, 2, 2, 2]]],
   ['CA', '1', '', ['4162', '5145', '6043', '4389', '9026'], 6, [[3, 3, 4]]],
@@ -294,4 +321,23 @@ describe("Monaco's residence card", () => {
     ])
       expect(removeForbidden(`Awa Koné\n${line}\nVentes`), line).not.toContain('123456');
   });
+});
+
+describe('the NPI, an ID in Benin and Guinea and a public number in the US', () => {
+  it('is an ID by its French names on every form, also where the country is unknown', () => {
+    for (const label of ['N° NPI', 'Numéro NPI', "Numéro personnel d'identification"])
+      for (const country of ['BJ', 'GN', 'FR', 'US', null] as const)
+        expect(yourselfReason(label, 'fr', country), `${label} ${country}`).toBe('id');
+  });
+
+  it("refuses Guinea's eighteen signs whatever the question, and keeps a US nurse's number", () => {
+    for (const question of ['NPI', 'NPI number', 'N° NPI'])
+      expect(never(question, '190030010204A7C945'), question).toBe(true);
+    expect(never('NPI number', '1234567893', ['US'])).toBe(false);
+    expect(removeForbidden('RN\nNPI number: 1234567893\nBoston')).toContain('1234567893');
+  });
+});
+
+it('takes the ethnic origin out of a resume in Arabic', () => {
+  expect(removeForbidden('الأصل العرقي: قرعان')).not.toContain('قرعان');
 });

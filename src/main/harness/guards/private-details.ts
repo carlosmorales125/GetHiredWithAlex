@@ -152,6 +152,7 @@ const FORBIDDEN: readonly string[] = [
   'الديانة',
   'الجنسية',
   'رقم الهوية',
+  'الأصل العرقي',
   'الرقم القومي',
   'جواز السفر',
   // French
@@ -1096,10 +1097,16 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [FRENCH_SHAPES.bf, '226'],
   [FRENCH_SHAPES.cd, '243'],
   [FRENCH_SHAPES.cg, '242'],
+  [FRENCH_SHAPES.bj, '229'],
+  [FRENCH_SHAPES.tg, '228'],
+  [FRENCH_SHAPES.ne, '227'],
+  [FRENCH_SHAPES.td, '235'],
+  [FRENCH_SHAPES.gn, '224'],
+  [FRENCH_SHAPES.cf, '236'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
-  /^00(?:33|377|225|221|509|237|241|223|226|243|242)[ .-]/.test(text) &&
+  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236)[ .-]/.test(text) &&
   Object.values(FRENCH_SHAPES).some(([shape]) => shape.test(digitsOf(text).slice(2)));
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
@@ -1367,7 +1374,7 @@ const FRENCH_ID_WORD =
   /(?<![\p{L}\p{N}])(?:pi[èe]ce d['’]identit[ée]|s[ée]curit[ée] sociale|(?:n[°o]|num[ée]ro) (?:de )?s[ée]cu|carte vitale|(?:num[ée]ro|n[°o]|matricule) fiscale?|assurance (?:sociale|maladie)|social insurance|health card|compte contribuable|titre de s[ée]jour)(?![\p{L}\p{N}])/iu;
 /** In capitals only: "sin" is Spanish and "nas" Portuguese. */
 const FRENCH_ID_CAPS =
-  /(?<![\p{L}\p{N}])(?:NNI|CNPS|CNSS|CNAMGS|INPS|INPP|ONEM|CAMU|CANAM|NINA|CNIB|IFU|NIU|NIP|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?:NNI|NPI|INAM|RAMU|CNPS|CNSS|CNAMGS|INPS|INPP|ONEM|CAMU|CANAM|NINA|CNIB|IFU|NIU|NIP|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
 const namesAnId = (text: string) =>
   FRENCH_ID_WORD.test(text) ||
   FRENCH_ID_CAPS.test(text) ||
@@ -2944,13 +2951,14 @@ export function isNeverKept(
   // form ("+49 170 73141211") is the phone, whatever its digits pass.
   // Nor is one the whole answer to a phone question in the job's or the person's own country's
   // form ("00244 923 123 456", fourteen digits, one in ten of which passes Luhn's check); no card
-  // number starts with 0, nor is one written with 225 apart, as an Ivorian phone is.
+  // number starts with 0, nor is one written with 225 or 229 apart, as an Ivorian or Beninese
+  // phone is.
   return [...value.matchAll(CARD)].some(({ 0: found, index }) => {
     const digits = found.replace(/\D/g, '');
     if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
     if (isFrenchPhoneAfter00(found.trim())) return false;
     if (
-      (digits.startsWith('0') || /^225[ .-]/.test(found)) &&
+      (digits.startsWith('0') || /^22[59][ .-]/.test(found)) &&
       ownCountryPhone(
         { text: found, digits, start: index },
         value,

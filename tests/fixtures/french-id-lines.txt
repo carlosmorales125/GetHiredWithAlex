@@ -1029,3 +1029,407 @@ Agent de l'ONEM, 2015-2018
 CNI, 677 12 34 56
 CNPS, 677 12 34 56
 CNPS 250 000 salariés suivis
+
+## bj-catch
+NPI : 1234567890
+N° NPI 4820 193 756
+NPI n° 4820193756 délivré par l'ANIP
+Numéro personnel d'identification : 4820193756
+Numéro NPI\n4820193756
+CIP n° 4820193756
+CIP / NPI : 4820193756
+Certificat d'identification personnelle n° 4820193756
+IFU : 1201910123456
+N° IFU 1 2019 1012345 6
+IFU 0202110987654
+Identifiant fiscal unique : 2201500456789
+Mon IFU est 2201500456789
+N° CNSS : 28507000123456
+CNSS 2 85 07 000123 456
+Matricule CNSS : 1 90 11 004567 210
+Numéro de sécurité sociale : 19011004567210
+CNI n° 012345678
+Carte nationale d'identité : 0123456789
+CNIB n° 4820193756
+Passeport n° B0123456
+Permis de conduire n° 123456/2015
+Carte d'électeur n° 12345678901
+Carte LEPI : 12345678901
+IBAN BJ66BJ0610100100144390000769
+IBAN : BJ66 BJ06 1010 0100 1443 9000 0769
+RIB : BJ061 01001 001443900007 69
+Compte MTN MoMo : 01 97 12 34 56
+Celtiis Cash : 01 40 12 34 56
+
+## bj-keep
+Téléphone : 01 97 12 34 56
+Tél. +229 01 97 12 34 56
+Tél : +229 97 12 34 56
+0197123456
+CNSS, Cotonou, 2015 - 2019
+Déclarations CNSS et IFU de 120 salariés
+CNSS : déclaration de 1 250 employés en 2021
+IFU de 350 fournisseurs vérifiés en 2022
+Agent d'enrôlement NPI, ANIP, 2021 - 2023
+Délivrance de 4 500 CIP en 2022
+CIP Incoterms 2020, 12 conteneurs
+Projet ARCH, 2019 - 2022
+01 BP 2028 Cotonou
+10 BP 648 Cotonou
+Lot 1234, parcelle H, Cadjehoun
+Carré 7040, Les Cocotiers
+Îlot 2156, Fidjrossè, Cotonou
+Rue 12.345, Akpakpa
+Chiffre d'affaires : 125 000 000 FCFA
+Budget de 1 200 000 000 FCFA géré en 2020
+MTN Bénin, 2018 - 2021
+Lancement de MoMo Pay auprès de 3 500 marchands
+Loi n° 2017-20 du 20 avril 2018
+Décret n° 2020-099
+Permis B, 2015
+NPI Number: 1234567893
+N° CIP : codification de 3 000 médicaments
+Certified IRB Professional (CIP), 2019
+
+## tg-catch
+NIU : 123456789012
+N° NIU 1234 5678 9012
+Numéro d'identification unique : 123456789012
+NIU\n123456789012
+NIF : 1002100285
+N° NIF 1000123456
+NIF n° 1 000 123 456
+Numéro d'identification fiscale : 1001234567
+N° CNSS : 123456789
+CNSS n° 1234567
+N° Assurance : 1234567 (CNSS)
+Matricule CNSS 1234567
+Numéro de sécurité sociale : 123456789
+N° INAM : 12345678
+Matricule INAM 0012345678
+N° AMU 0012345678
+CNI n° 0123-456-7890
+Carte nationale d'identité : 01234567890
+Carte d'électeur n° 1234567890
+Passeport n° EB123456
+Permis de conduire n° 123456
+IBAN TG53TG0090604310346500400070
+IBAN : TG53 TG00 9060 4310 3465 0040 0070
+RIB : TG009 06043 103465004000 70
+Compte Flooz : 96 12 34 56
+T-Money : 90 12 34 56
+Mixx by Yas : 90 12 34 56
+
+## tg-keep
+Téléphone : 90 12 34 56
+Tél. +228 90 12 34 56
+Tél : (+228) 22 21 20 19
+90123456
+CNSS, Lomé, 2015 - 2019
+Déclarations CNSS et INAM de 85 salariés
+Agent d'enrôlement NIU, ANID, 2023 - 2025
+Enregistrement de 12 000 personnes pour le NIU
+NIU, Northern Illinois University, 2012 - 2016
+Formation AMU, 2024
+Aide médicale urgente (AMU), 2 500 interventions
+NIF de 350 fournisseurs vérifiés en 2022
+B.P. 526 Lomé
+01 BP 1234 Lomé 01
+4638, Boulevard Eyadema, Lomé
+Rue 244 BKK, Bè-Klikamé
+Moov Africa Togo (Flooz), 2019 - 2022
+Déploiement de T-Money dans 450 agences
+Mixx by Yas, 2024 - 2026
+Chiffre d'affaires : 125 000 000 FCFA
+Port de Lomé, 1 200 000 conteneurs en 2023
+Loi n° 2021-012 du 18 juin 2021
+Assurance automobile, 2 500 contrats par an
+Permis B, 2015
+N° d'assuré : contrôle de 2 500 dossiers
+
+## gn-catch
+NPI 190030010204A7C945
+N° NPI : 1 90 03 001 02 04 7A3C 45
+NPI : 190030010204A7C945
+Numéro personnel d’identification : 190030010204A7C945
+Mon NPI est 290110250103K4M721
+N° d’identification personnel 290110250103K4M721
+Identifiant national unique : 123456789012345
+Identifiant unique national 123 456 789 012 345
+Carte biométrique n° 123456789012345
+Carte nationale d’identité n° 123456789012345
+CNI : 123456789
+Passeport n° O00123456
+Passeport : R0123456
+NIF 693-770-885
+NIF : 693770885
+N° NIF : 693 770 885
+Numéro d’identification fiscale 693770885
+N° CNSS 123456789
+CNSS : 12 345 678
+Matricule CNSS n° 1234567
+Numéro de sécurité sociale : 1234567890
+N° d’immatriculation CNSS 1234567
+Carte d’électeur n° 1234567890
+Permis de conduire n° 12345/GN
+RIB 012 001 0123456789 45
+Compte Orange Money 622123456
+NPI | Téléphone\n190030010204A7C945 | 622 12 34 56
+Numéro NPI\n190030010204A7C945
+N° CNSS\n1234567
+Né le 12/03/1990 à Kindia
+
+## gn-keep
+Tél. : +224 622 12 34 56
++224 657 98 76 54
+00224 664 12 34 56
+Tél : 622 12 34 56 / 657 98 76 54
+622123456
+30 41 12 345
+001 BP 457 Conakry
+BP 6292, Conakry
+Rue KA 007, Boulbinet, Kaloum
+Comptable, CNSS, 2016-2020
+CNSS Conakry, 03/2019 - 07/2023
+Déclarations CNSS de 120 salariés
+NIF et RCCM de 40 entreprises en 2022
+Budget de 45 000 000 GNF
+Salaire de 8 000 000 FG par mois
+Portefeuille de 693 770 885 GNF
+Production de 14 000 000 tonnes de bauxite
+Projet Simandou, 622 km de rail
+Voie ferrée de 650 km, 2 000 agents
+CBG Kamsar, 2015-2021
+Appui à 10 régions et 44 préfectures
+Enrôlement de 1 200 000 électeurs
+BEPC 2006, BAC SM 2010
+Licence, UGANC, 2011-2014
+Référence : M. Bah, 664 12 34 56
+Permis B, 2015
+NPI scores in 2021
+ISO 9001:2015
+Riposte Ebola 2014-2016
+CNSS, 2019-2021
+
+## cf-catch
+CNI n° 1234567
+N° CNI : 12345678
+N° de CNI ou passeport : 01234567
+Carte nationale d’identité n° 123456/2019
+Passeport n° O0123456
+Passeport : E00123456
+N° CNSS 1234567
+CNSS : 123 456 789
+Matricule CNSS 12345678
+Numéro de sécurité sociale : 1234567
+N° d’immatriculation CNSS 1234567
+NIF 1234567890
+NIF : 123 456 789
+N° NIF P012345678901
+NIU : M123456789012A
+N° NIU 1234567890123
+Numéro d’identification fiscale : 123456789
+Carte d’électeur n° 1234567890
+N° d’électeur : 123456789
+Permis de conduire n° 12345/BG
+RIB 20001 00001 01200696700 160
+IBAN CF42 2000 1000 0101 2006 9700 160
+CF4220001000010120069700160
+Compte Orange Money 72123456
+Compte Mobile Money 75123456
+CNI | Téléphone\n12345678 | 72 12 34 56
+N° CNSS\n1234567
+Né le 12/03/1990 à Berbérati
+
+## cf-keep
+Tél. : +236 72 12 34 56
++236 75 98 76 54
+00236 72 12 34 56
+(236) 724 210 24
+Tél : 72 12 34 56 / 75 98 76 54
+72123456
+21 61 32 22
+BP 729 Bangui
+Avenue Boganda, Lakouanga, Bangui
+Comptable, CNSS, 2016-2020
+CNSS Bangui, 03/2019 - 07/2023
+Déclarations CNSS de 120 salariés
+NIF et quitus fiscal de 40 entreprises
+Budget de 45 000 000 FCFA
+Portefeuille de 1 250 000 F CFA
+MINUSCA, Bangui, 2014-2023
+Appui à 20 préfectures et 84 sous-préfectures
+Distribution de vivres à 12 500 ménages
+BEPC 2006, BAC D 2010
+Licence, Université de Bangui, 2011-2014
+Référence : Mme Yakité, 75 98 76 54
+Permis B, 2015
+Permis de conduire catégories B et C
+RCA 2014-2016, coordinateur terrain
+Route nationale 3, 610 km
+Vaccination de 320 000 enfants en 2022
+ISO 9001:2015
+CNSS, 2019-2021
+PK 12, Bangui
+Projet LONDO 2015-2020
+
+## ne-catch
+CNI n° 1234567
+Carte nationale d'identité n° 1234567
+Carte nationale d’identité : 1 234 567
+Carte nationale d'identité\n1234567
+N° CNI 1234567/NY
+Pièce d'identité n° 1234567 délivrée le 12/03/2021
+Carte AES n° 123456789
+CIB-AES : 123 456 789
+N° CNSS 1234567
+CNSS : 123 456 789
+Matricule CNSS n° 123456
+Matricule CNSS 12345-A
+Numéro de sécurité sociale : 12345678
+NIF 12345
+NIF : 12345/S
+N° NIF 1429
+Numéro d'identification fiscale 12345/R
+ANPE n° 12345/2021
+Carte ANPE n° 1234567
+Numéro ANPE : 123 456
+Passeport n° 10PC12345
+Passeport : A1234567
+Permis de conduire n° 12345/NY/2015
+IBAN NE58 NE03 8010 0100 1303 0500 0268
+NE58NE0380100100130305000268
+RIB NE038 01001 001303050002 68
+Compte Airtel Money 96123456
+Mobile Money : 90 12 34 56
+CNI | Téléphone\n1234567 | 96 12 34 56
+Né le 12/03/1990 à Zinder
+
+## ne-keep
+Tél. : +227 96 12 34 56
++227 90 12 34 56
+00227 96 12 34 56
+Tél : 96 12 34 56 / 90 65 43 21
+96123456
+20 73 12 34
+BP 502 Niamey
+8001 Niamey
+12, rue du Sahel, Plateau, Niamey
+Quartier Koira Kano, rue KK-45, porte 123
+Agent, CNSS, 2016-2020
+CNSS Niamey, 03/2019 - 07/2023
+Déclarations CNSS de 120 salariés
+Conseiller à l'ANPE, Maradi, 2015-2018
+ANPE Niger : 12 000 demandeurs accompagnés
+NIF et RCCM de 40 entreprises en 2022
+Enrôlement CNI de 45 000 personnes
+Budget de 45 000 000 FCFA
+Portefeuille de 1 250 000 F CFA
+Appui à 8 régions et 63 départements
+SOMAÏR, Arlit, 2015-2021
+Production de 2 900 tonnes d'uranium
+BEPC 2006, BAC D 2010
+Licence, Université Abdou Moumouni, 2011-2014
+Référence : Mme Issoufou, 90 65 43 21
+Permis B, 2015
+AES-256, TLS 1.3
+ISO 14001:2015
+Omaha, NE 68102
+HCi3N, 2019-2021
+
+## td-catch
+NNI 1234567890
+NNI : 123 456 7890
+N° NNI : 12345678901234
+Numéro national d'identification : 1234567890
+Numéro NNI\n1234567890
+الرقم الوطني: 1234567890
+الرقم الوطني (NNI) 1234567890
+رقم الهوية ١٢٣٤٥٦٧٨٩٠
+بطاقة التعريف الوطنية رقم 1234567
+CNI n° 1234567
+Carte nationale d'identité n° 1234567 délivrée à N'Djamena
+N° CNPS 1234567
+CNPS : 123 456 789
+Matricule CNPS 123456-A
+رقم الضمان الاجتماعي 1234567
+NIF 6001234 A
+NIF : 600012345
+الرقم الضريبي 600012345
+Carte ONAPE n° 12345/2021
+N° ONAPE : 123456
+Passeport n° R0123456
+رقم جواز السفر R0123456
+Permis de conduire n° 12345/ND
+IBAN TD89 6000 2000 0102 7109 1600 153
+TD8960002000010271091600153
+RIB 60002 00001 02710916001 53
+رقم الحساب البنكي 02710916001
+Compte Airtel Money 66123456
+NNI | Téléphone\n1234567890 | 66 12 34 56
+Né le 12/03/1990 à Moundou
+تاريخ الميلاد: 12/03/1990
+
+## td-keep
+Tél. : +235 66 12 34 56
++235 99 87 65 43
+00235 66 12 34 56
+Tél : 66 12 34 56 / 95 65 43 21
+66123456
+الهاتف: 66 12 34 56
+رقم الهاتف +235 66 12 34 56
+22 52 15 17
+BP 4148 N'Djamena
+Avenue Mobutu, carré 12, Moursal, N'Djamena
+Rue 3045, porte 210
+Agent, CNPS, 2016-2020
+CNPS N'Djamena, 03/2019 - 07/2023
+Déclarations CNPS de 120 salariés
+Conseiller, ONAPE, 2015-2018
+ONAPE : 12 000 demandeurs inscrits
+NIF et RCCM de 40 entreprises en 2022
+Enrôlement NNI de 45 000 personnes
+Budget de 45 000 000 FCFA
+ميزانية 45 000 000 فرنك
+Appui à 23 provinces et 120 départements
+Projet Doba, 2003-2012
+Oléoduc Tchad-Cameroun, 1 070 km
+BEF 2006, BAC D 2010
+Licence, Université de N'Djamena, 2011-2014
+ليسانس، جامعة الملك فيصل، 2011-2014
+Référence : M. Mahamat, 95 65 43 21
+Permis B, 2015
+TD Bank, Toronto, 2018-2021
+TD n° 3 : algorithmique, 24 h
+خبرة 12 سنة
+
+## td-catch
+N° INAM 1234567
+INAM : 1234567
+N° RAMU 1234567
+RAMU n° 12345678
+N° ARCH 1234567
+CNSS : 28507000123456
+CNSS 28507000123456
+الرقم الوطني\n1234567890
+بطاقة الهوية رقم ١٢٣٤٥٦٧٨٩٠
+N° ONAPE 1234567890
+CIB-AES 1234567890
+NIF 12345/S
+
+## td-keep
+تحليل البيانات المصرفية: تقارير شهرية
+فتح الحساب البنكي للعملاء: 300 عميل
+تصميم الهوية البصرية: 12 علامة تجارية
+مشروع بطاقة الهوية الوطنية: تسجيل 45000 شخص
+موبايل موني: وكيل مبيعات، 2019-2021
+محاسب، الصندوق الوطني للضمان الاجتماعي، 2016-2020
+RN, NPI 1234567893
+NPI: 1245319599
+NPI (Net Promoter Index) de 45 points en 2021
+Orange Money : 250 000 clients en 2021
+Airtel Money : 2019-2021
+Flooz : 12 50 agences
+NIF 12345 entreprises suivies
+NIF 2021
+Projet ARCH, 45 000 ménages

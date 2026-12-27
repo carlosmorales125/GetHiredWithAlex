@@ -66,7 +66,7 @@ export const GN_PACK: CountryPack = {
   idFields: [
     ...FRENCH_AFRICAN_ID_FIELDS,
     {
-      id: 'npi',
+      id: 'personal-identification-number',
       labels: {
         fr: [
           "Numéro personnel d'identification",
@@ -81,11 +81,12 @@ export const GN_PACK: CountryPack = {
       },
     },
     {
-      // "NPI number" on a US form is a nurse's or a doctor's (`ORDINARY_ELSEWHERE`).
+      // "NPI number" on a US form is a nurse's or a doctor's (`ORDINARY_ELSEWHERE`). "Numéro NPI" is an ID
+      // on every country's form (Benin's pack).
       id: 'guinean-npi',
       onlyOn: 'country',
       formOnly: true,
-      labels: { fr: numberOf('NPI'), en: ['NPI number'] },
+      labels: { en: ['NPI number'] },
       exact: { fr: ['NPI'], en: ['NPI'] },
     },
     {

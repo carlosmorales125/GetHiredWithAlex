@@ -34,6 +34,11 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   brazzaville: 'CG',
   conakry: 'GN',
   bangui: 'CF',
+  antananarivo: 'MG',
+  tananarive: 'MG',
+  mahé: 'SC',
+  'port vila': 'VU',
+  'port-vila': 'VU',
   // In a question about leave to work it is the country, never the brand.
   rca: 'CF',
   'r c a': 'CF',
@@ -47,7 +52,7 @@ const LONGEST_NAME = 6;
 const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');
 const ELSEWHERE = word(
   'eu|e u|ue|u e|eea|eee|europe|european|europ[ée]enne?|schengen|(?:north|south|latin|central) america|' +
-    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|zone franc|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
+    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc|(?:zone |(?:in|within) (?:the |an? )?|dans (?:la |le |l.)?)(?:de la )?(?:eac|coi|ioc)|oc[ée]an indien|indian ocean|pacific islands?|pacific region|r[ée]gion pacifique|melanesia\\p{L}*|m[ée]lan[ée]si\\p{L}*|zone franc|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
     '(?:any|an)?other|autres?|any country|tout pays',
 );
 /** "The US", never the pronoun in "tell us". In capitals ("in the US") it is found in the raw label. */

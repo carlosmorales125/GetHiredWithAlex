@@ -92,6 +92,21 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'republique du tchad': 'TD',
   'republic of chad': 'TD',
   'جمهورية تشاد': 'TD',
+  'république de madagascar': 'MG',
+  'republique de madagascar': 'MG',
+  'republic of madagascar': 'MG',
+  madagasikara: 'MG',
+  'republic of seychelles': 'SC',
+  'république des seychelles': 'SC',
+  'republique des seychelles': 'SC',
+  'the seychelles': 'SC',
+  'les seychelles': 'SC',
+  sesel: 'SC',
+  'republic of vanuatu': 'VU',
+  'république de vanuatu': 'VU',
+  'republique de vanuatu': 'VU',
+  'république du vanuatu': 'VU',
+  'republique du vanuatu': 'VU',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.
@@ -250,7 +265,11 @@ export function countryCodeOf(text: string): CountryCode | null {
   return allNames().get(key) ?? allNames().get(guineasApart(key).toLowerCase()) ?? null;
 }
 
-/** The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. */
+/**
+ * The French-speaking African countries with a pack: `frenchAfricaKey` reads their forms. Vanuatu is
+ * here too, though it lies in the Pacific: its forms, in English and French, ask the same things apart (the
+ * PO box, the landline, the island), and its leave to work and its money are its own.
+ */
 export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'BF',
   'BJ',
@@ -261,9 +280,12 @@ export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set([
   'CM',
   'GA',
   'GN',
+  'MG',
   'ML',
   'NE',
+  'SC',
   'SN',
   'TG',
   'TD',
+  'VU',
 ]);

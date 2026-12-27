@@ -47,7 +47,10 @@ type Use = 'fill' | 'place' | 'keep' | 'draft';
  * - the village or region a person's family comes from in Cameroon (`cameroon-origin`), the name at
  *   birth and the person to contact in Cameroon and Gabon: "Village" is a part of an address in India;
  * - Benin's NPI, in the US the number of a doctor or a nurse, and Togo's
- *   "N° Assurance" and "N° pièce", elsewhere a car's insurance or an invoice.
+ *   "N° Assurance" and "N° pièce", elsewhere a car's insurance or an invoice;
+ * - Madagascar's CNaPS, in France the office that licenses security guards, and its medical certificate,
+ *   and the title, children and health questions of Seychelles and Vanuatu (`en-islands.ts`): a
+ *   "Title" elsewhere is a job's.
  */
 const ORDINARY_ELSEWHERE = new Set([
   'cameroon-origin',
@@ -61,6 +64,16 @@ const ORDINARY_ELSEWHERE = new Set([
   'residency-status',
   'record-of-offences',
   'police-record',
+  'malagasy-funds',
+  'medical-certificate',
+  'stat-number',
+  'honorific',
+  'family-and-health',
+  'seychellois-numbers',
+  'seychellois-citizen',
+  'vanuatu-numbers',
+  'home-island',
+  'ni-vanuatu',
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

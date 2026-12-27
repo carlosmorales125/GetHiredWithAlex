@@ -1181,6 +1181,30 @@ describe('jobCountryOf, Benin and Togo', () => {
   });
 });
 
+describe('jobCountryOf, Madagascar, Seychelles and Vanuatu', () => {
+  it.each<[string, string | null]>([
+    ['Antananarivo', 'MG'],
+    ['Sofia, Madagascar', 'MG'],
+    ['Nosy Be', 'MG'],
+    ['Belo Horizonte, MG', 'BR'],
+    ['Varginha, MG', null],
+    ['Victoria, Mahé', 'SC'],
+    ['Praslin', 'SC'],
+    ['Victoria', 'AU'],
+    ['Charleston, SC', 'US'],
+    ['Greenville, SC', 'US'],
+    ['Florianópolis, SC', 'BR'],
+    ['Mahe, India', 'IN'],
+    ['Port Vila', 'VU'],
+    ['Santo, Vanuatu', 'VU'],
+    ['Santo Domingo', 'DO'],
+    ['Vila Velha, ES', 'BR'],
+    ['Paris / Antananarivo', null],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'en', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Guinea and the Central African Republic', () => {
   it.each<[string, string | null]>([
     ['Conakry, Guinée', 'GN'],

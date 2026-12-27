@@ -160,12 +160,62 @@ const CHADIAN_PROVINCES: readonly (readonly [string, string, ...string[]])[] = [
   ['Tibesti', 'تبستي'],
   ['Wadi Fira', 'وادي فيراء', 'وادي فيرا'],
 ];
+/**
+ * Madagascar's 24 régions (fr.wikipedia "Régions de Madagascar", read 2026-12-27; Ambatosoa was a part
+ * of Analanjirofo until 2023, and Vatovavy and Fitovinany one région until 2021). "Atsimo-Atsinanana" is
+ * never "Atsinanana".
+ */
+const MALAGASY_REGIONS: readonly (readonly string[])[] = [
+  ['Alaotra-Mangoro'],
+  ['Ambatosoa'],
+  ["Amoron'i Mania", 'Amoron i Mania'],
+  ['Analamanga'],
+  ['Analanjirofo'],
+  ['Androy'],
+  ['Anosy', 'Anôsy'],
+  ['Atsimo-Andrefana'],
+  ['Atsimo-Atsinanana'],
+  ['Atsinanana'],
+  ['Betsiboka'],
+  ['Boeny'],
+  ['Bongolava'],
+  ['Diana'],
+  ['Fitovinany'],
+  ['Haute Matsiatra', 'Matsiatra Ambony'],
+  ['Ihorombe'],
+  ['Itasy'],
+  ['Melaky'],
+  ['Menabe'],
+  ['Sava'],
+  ['Sofia'],
+  ['Vakinankaratra'],
+  ['Vatovavy'],
+];
+/** Vanuatu's six provinces (en.wikipedia "Provinces of Vanuatu", read 2026-12-27). */
+const VANUATU_PROVINCES: readonly (readonly string[])[] = [
+  ['Malampa'],
+  ['Penama'],
+  ['Sanma'],
+  ['Shefa'],
+  ['Tafea'],
+  ['Torba'],
+];
+/** The islands of Seychelles where nearly everyone lives, as lists write them. */
+const SEYCHELLOIS_ISLANDS: readonly (readonly string[])[] = [
+  ['Mahé', 'Mahé Island', 'Île de Mahé'],
+  ['Praslin', 'Praslin Island', 'Île de Praslin'],
+  ['La Digue', 'La Digue Island', 'Île de La Digue'],
+];
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
   CF: CENTRAL_AFRICAN_PREFECTURES,
   TD: CHADIAN_PROVINCES,
+  MG: MALAGASY_REGIONS,
+  // Its districts too are matched whole (`regionOption`), with or without their accents.
+  SC: SEYCHELLOIS_ISLANDS,
+  VU: VANUATU_PROVINCES,
 };
 
 /** "Région du Nord-Ouest", "NORTH-WEST REGION" and "north west" as one: no accents or hyphens. */
@@ -452,6 +502,22 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Plateaux'],
       ['Savanes'],
     ],
+  },
+  // Madagascar: the lot, the quarter, the three-digit postcode and the town (UPU, 2011), and the région.
+  MG: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: MALAGASY_REGIONS.map((names) => [...names]),
+  },
+  // Seychelles: the street, the district (the locality), and the island (UPU, 2023). The bundled layout
+  // has no place for a district beside the town.
+  SC: { f: '%N%n%O%n%A%n%D%n%C%n%S', a: 'district', s: 'island' },
+  // Vanuatu: no postcode (UPU, 2005), and one of six provinces.
+  VU: {
+    f: '%N%n%O%n%A%n%C%n%S',
+    s: 'province',
+    k: VANUATU_PROVINCES.map((names) => [...names]),
   },
   // The Democratic Republic of the Congo: forms ask the avenue, the quartier, the commune, the town and
   // the province (26 since 2015); the postcode is seven digits (UPU), rarely written.

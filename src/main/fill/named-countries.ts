@@ -95,6 +95,14 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'malta and gozo': 'MT',
   'malta or gozo': 'MT',
   'malta / gozo': 'MT',
+  antigua: 'AG',
+  // Before "Antigua" is read in it.
+  'antigua guatemala': 'GT',
+  'la antigua': 'GT',
+  basseterre: 'KN',
+  'nevis island': 'KN',
+  castries: 'LC',
+  'gros islet': 'LC',
   // Zanzibar isn't here: it gives work permits of its own, so a question about it is asked.
   bangui: 'CF',
   antananarivo: 'MG',

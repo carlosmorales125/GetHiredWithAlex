@@ -52,6 +52,12 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   // Sierra Leone and The Gambia: no bundled format and no postcode (UPU: "7A Ross Road Cline", then the town).
   SL: '%A%n%D%n%C',
   GM: '%A%n%D%n%C',
+  // Antigua and Barbuda and Dominica: street and town, no postcode. Saint Kitts and Nevis: the island, then the
+  // postcode; Saint Lucia: the postcode after the town (UPU: "CASTRIES, LC04 101").
+  AG: '%A%n%C',
+  DM: '%A%n%C',
+  KN: '%A%n%C%n%S%n%Z',
+  LC: '%A%n%C, %Z',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -103,6 +109,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'GM',
   'MT',
   'LR',
+  // UPU: "2 Fern Street" in Saint Kitts; the other three's sheets show no house number: taken to be the same.
+  'AG',
+  'DM',
+  'KN',
+  'LC',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

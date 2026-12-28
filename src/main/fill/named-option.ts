@@ -13,6 +13,8 @@ export const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG'
 export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...GUINEAS,
   ...['CF', 'KM', 'IE', 'SD', 'SS', 'SZ'],
+  // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
+  ...['AG', 'DM', 'KN', 'LC'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */

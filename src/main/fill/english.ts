@@ -12,6 +12,12 @@ import {
   SUDANS_PAY,
   sudansKey,
 } from './lesotho-eswatini-sudans';
+import {
+  asksIslandKey,
+  EASTERN_CARIBBEAN_MONEY,
+  EASTERN_CARIBBEAN_PAY,
+  kittitianKey,
+} from './antigua-dominica-kitts-lucia';
 import { namedPlaces } from './named-countries';
 import {
   gambianKey,
@@ -97,6 +103,21 @@ const southCentral = (
   places: { state: 'asked', county: 'asked', territory: 'asked', region: 'asked', ...places },
   own: southCentralKey,
   payOtherwise: PAY_IN_THE_FOUR,
+});
+
+/** A row of Antigua and Barbuda, Dominica, Saint Kitts and Nevis, or Saint Lucia. */
+const easternCaribbean = (
+  own: NonNullable<EnglishForms['own']>,
+  places: Readonly<Record<string, Place>>,
+): EnglishForms => ({
+  money: 'XCD',
+  currencies: EASTERN_CARIBBEAN_MONEY,
+  places: {
+    ...{ region: 'asked', county: 'asked', state: 'asked', province: 'asked', territory: 'asked' },
+    ...places,
+  },
+  own,
+  payOtherwise: EASTERN_CARIBBEAN_PAY,
 });
 
 /**
@@ -236,6 +257,11 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
     own: malteseKey,
     payOtherwise: PAY_THERE,
   },
+  // Which part of the address each of the four keeps: `antigua-dominica-kitts-lucia.ts`.
+  AG: easternCaribbean(asksIslandKey, { parish: 'region' }),
+  DM: easternCaribbean(asksIslandKey, { parish: 'region' }),
+  KN: easternCaribbean(kittitianKey, {}),
+  LC: easternCaribbean(asksIslandKey, { district: 'region' }),
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -569,7 +595,7 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   ],
   // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
   [
-    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?)(?!\p{L})/u,
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?|xcd|(?:east(?:ern)?[- ])?caribbean dollars?)(?!\p{L})/u,
     'other',
   ],
   // "C$", "S$", "HK$".

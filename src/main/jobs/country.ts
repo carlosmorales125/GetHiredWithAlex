@@ -55,6 +55,17 @@ import {
   NAMED_AFTER_LIBERIA_TO_MALTA,
 } from './liberia-sierra-leone-gambia-malta';
 import {
+  ANTIGUA_ELSEWHERE,
+  ANTIGUA_TO_LUCIA,
+  ANTIGUA_TO_LUCIA_SHARED_NAMES,
+  ANTIGUAN_TO_LUCIAN_CITIES,
+  ANTIGUAN_TO_LUCIAN_TOWNS,
+  CITIES_BESIDE_THE_FOUR,
+  IN_A_CARIBBEAN_LIST,
+  inCaribbeanNames,
+  NAMED_AFTER_ANTIGUA_TO_LUCIA,
+} from './antigua-dominica-kitts-lucia';
+import {
   AFTER_LAGUNA,
   AMBIGUOUS_THERE,
   fromNigeriaGhanaPhilippines,
@@ -86,6 +97,8 @@ const CITIES: Record<CountryCode, string[]> = {
   ...LESOTHO_ESWATINI_SUDANS_CITIES,
   // Liberia's, Sierra Leone's, The Gambia's and Malta's (`liberia-sierra-leone-gambia-malta.ts`).
   ...LIBERIAN_TO_MALTESE_CITIES,
+  // Antigua and Barbuda's, Dominica's, Saint Kitts and Nevis's and Saint Lucia's.
+  ...ANTIGUAN_TO_LUCIAN_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2518,6 +2531,11 @@ const WORLD_TLDS = new Set([
   // `.gov.vu` are their governments'.
   'sc',
   'vu',
+  // Antigua and Barbuda's, sold to German companies (AG), and Dominica's and Saint Lucia's, sold as vanity
+  // domains; `.gov.ag`, `.gov.dm` and `.gov.lc` are their governments'.
+  'ag',
+  'dm',
+  'lc',
   // The Central African Republic's, given away the same way; `.gouv.cf` is its government's.
   'cf',
   // Djibouti's, sold to disc jockeys; `.gouv.dj` is its government's.
@@ -2621,6 +2639,7 @@ const CENTRAL_AFRICAN_TOWNS = [
 const PLACES: Record<CountryCode, string[]> = {
   ...LESOTHO_ESWATINI_SUDANS_TOWNS,
   ...LIBERIAN_TO_MALTESE_TOWNS,
+  ...ANTIGUAN_TO_LUCIAN_TOWNS,
   DE: [
     'Berlin',
     'Hamburg',
@@ -2982,7 +3001,13 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // "NA" is "not applicable" and North America, and "BW" Baden-Württemberg.
 // "SD" is South Dakota and San Diego, "SS" Sassari, "SZ" Schwyz and Shenzhen, and "LS" Leeds' postcode.
 // "MT" is Montana, Mato Grosso and Matera, "LR" La Rochelle, "SL" Saarland and "GM" a general manager.
+// "AG" is Aargau and a German company's form, "DM" a direct message, "KN" Konstanz's plates and "LC" Lecco
+// and a letter of credit.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
+  'AG',
+  'DM',
+  'KN',
+  'LC',
   'GM',
   'LR',
   'MT',
@@ -3028,6 +3053,10 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
  * code (`PLACES`), or by the lists of `east-africa.ts`.
  */
 const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
+  // Parishes named after saints, and Saint Lucia's "Canaries" and "Soufrière".
+  'AG',
+  'DM',
+  'LC',
   'GM',
   'LR',
   'SL',
@@ -3159,6 +3188,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...LESOTHO_ESWATINI_SUDANS_SHARED_NAMES,
   // Liberia's, Sierra Leone's, The Gambia's and Malta's.
   ...LIBERIA_TO_MALTA_SHARED_NAMES,
+  ...ANTIGUA_TO_LUCIA_SHARED_NAMES,
   // Nigeria's, Ghana's and the Philippines'.
   ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
@@ -3811,6 +3841,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_SOUTH_CENTRAL_AFRICA, ' ')
     .replace(NAMED_AFTER_LESOTHO_ESWATINI_SUDANS, ' ')
     .replace(NAMED_AFTER_LIBERIA_TO_MALTA, ' ')
+    .replace(NAMED_AFTER_ANTIGUA_TO_LUCIA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -3918,6 +3949,8 @@ function fromHost(url: string): CountryCode | null {
   if (host && /(?:^|\.)gov\.sc$/.test(host)) return 'SC';
   if (host && /(?:^|\.)gov\.vu$/.test(host)) return 'VU';
   if (host && /(?:^|\.)gouv\.dj$/.test(host)) return 'DJ';
+  const caribbean = /(?:^|\.)(?:gov|edu)\.(ag|dm|lc)$/.exec(host ?? '')?.[1];
+  if (caribbean) return caribbean.toUpperCase();
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -4259,7 +4292,12 @@ const isStateOrProvince = (text: string) =>
 
 /** The country of a location with no Ukrainian or disputed place in it. */
 function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode | null {
-  const input = { ...asked, location: withoutNamesakes(asked.location) };
+  const english =
+    /^en(?![a-z])/i.test(asked.formLanguage) && !/^(?:GT|ES)$/.test(fromHost(asked.url) ?? '');
+  const input = {
+    ...asked,
+    location: inCaribbeanNames(withoutNamesakes(asked.location), english),
+  };
   const language = singleCountryTag(input.formLanguage);
   const countries = language ? LANGUAGE_COUNTRIES[language] : [];
   const brazilHint =
@@ -4328,6 +4366,23 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
       (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
       // "Bo" is a city of Sierra Leone, not Bolivia's code.
       (text) => (text === 'Bo' ? null : codeOf(text)),
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
+  if (
+    besideNeighbors(
+      {
+        here: ANTIGUA_TO_LUCIA,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE, ...CITIES_BESIDE_THE_FOUR },
+        inList: IN_A_CARIBBEAN_LIST,
+        namesakes: ANTIGUA_ELSEWHERE,
+      },
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      // Saint Lucia's name in Spanish is a town's in Uruguay and elsewhere.
+      (text) => (/^santa l[uú]c[ií]a$/iu.test(text) ? null : codeOf(text)),
       listedCityOf,
       isStateOrProvince,
     ) === null
@@ -4429,7 +4484,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|AG|DM|KN|LC)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

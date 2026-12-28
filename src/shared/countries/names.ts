@@ -162,6 +162,28 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'gambia (the)': 'GM',
   'republic of malta': 'MT',
   'malta (gozo)': 'MT',
+  // Antigua and Barbuda, Dominica, Saint Kitts and Nevis, and Saint Lucia.
+  'antigua and barbuda': 'AG',
+  'antigua & barbuda': 'AG',
+  'antigua/barbuda': 'AG',
+  'antigua barbuda': 'AG',
+  barbuda: 'AG',
+  'commonwealth of dominica': 'DM',
+  'the commonwealth of dominica': 'DM',
+  'dominica commonwealth of': 'DM',
+  'dominica (commonwealth of)': 'DM',
+  ...Object.fromEntries(
+    ['saint', 'st'].flatMap((saint) => [
+      ...['kitts', 'christopher'].flatMap((one) =>
+        [' and ', ' & ', '-', '/', ' '].map((link) => [`${saint} ${one}${link}nevis`, 'KN']),
+      ),
+      [`${saint} kitts`, 'KN'],
+      [`${saint} lucia`, 'LC'],
+    ]),
+  ),
+  'federation of saint kitts and nevis': 'KN',
+  'federation of st kitts and nevis': 'KN',
+  nevis: 'KN',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.

@@ -1,4 +1,5 @@
 import type { FormLanguage } from '@shared/languages';
+import { namesCaribbeanZone } from './antigua-dominica-kitts-lucia';
 import {
   COUNTRY_PACKS,
   LANGUAGE_COUNTRIES,
@@ -94,9 +95,10 @@ import {
   type YourselfReason,
 } from './yourself';
 
-/** Countries whose forms take a region only from an address there: Zambia to Malta, and Kenya's counties. */
+/** Countries whose forms take a region only from an address there: Zambia to Malta, Kenya's counties and the Eastern Caribbean. */
 const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
+  ...['AG', 'DM', 'KN', 'LC'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);
@@ -311,7 +313,8 @@ function authorizationFor(
   written: string,
 ) {
   const all = ofKind(items, 'authorization');
-  if (namesZoneThere(written, jobCountry)) return undefined;
+  if (namesZoneThere(written, jobCountry) || namesCaribbeanZone(written, jobCountry))
+    return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
     return undefined;
   if (

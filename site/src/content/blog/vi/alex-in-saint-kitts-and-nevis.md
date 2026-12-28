@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi St. Kitts và Nevis là quốc gia bạn sống, Thông tin của
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Antigua và Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica), [St. Lucia](/blog/alex-in-saint-lucia) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Antigua và Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica), [St. Lucia](/blog/alex-in-saint-lucia) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

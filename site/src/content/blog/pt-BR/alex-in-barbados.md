@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-barbados
 translatedFrom:
   language: en
-  hash: 2c395ce5c4bdca71
+  hash: f78adde70e366861
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando Barbados é seu país de residência
 
 ## O que vem por aí
 
-Esta versão também adiciona [Trinidad e Tobago](/blog/alex-in-trinidad-and-tobago), [Granada](/blog/alex-in-grenada) e [São Vicente e Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), além de outros oito países de língua inglesa do Caribe. Alex já funciona no [Reino Unido](/blog/alex-in-the-uk) e no [Canadá](/blog/alex-in-canada), e outros países de língua inglesa estão planejados.
+Esta versão também adiciona [Trinidad e Tobago](/blog/alex-in-trinidad-and-tobago), [Granada](/blog/alex-in-grenada) e [São Vicente e Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), além de outros oito países de língua inglesa do Caribe. Alex já funciona no [Reino Unido](/blog/alex-in-the-uk) e no [Canadá](/blog/alex-in-canada), e outros países estão planejados.
 
 ## Resumindo
 

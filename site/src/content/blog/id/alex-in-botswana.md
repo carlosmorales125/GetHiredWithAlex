@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-botswana
 translatedFrom:
   language: en
-  hash: 0e76959b85300647
+  hash: f9d67fa13b20feb1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Botswana adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk), [Rwanda](/blog/alex-in-rwanda), dan [Australia](/blog/alex-in-australia), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk), [Rwanda](/blog/alex-in-rwanda), dan [Australia](/blog/alex-in-australia), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

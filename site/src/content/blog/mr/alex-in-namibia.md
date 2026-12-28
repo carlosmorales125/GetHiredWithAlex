@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-namibia
 translatedFrom:
   language: en
-  hash: 649117f7d576eba5
+  hash: 137a519340241e97
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [बोट्सवाना](/blog/alex-in-botswana), [नायजेरिया](/blog/alex-in-nigeria), [घाना](/blog/alex-in-ghana), [फिलिपिन्स](/blog/alex-in-the-philippines), [केनिया](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) आणि [टांझानिया](/blog/alex-in-tanzania) या देशांचीही भर पडली आहे. Alex [युनायटेड किंगडम](/blog/alex-in-the-uk), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [अंगोलामध्ये](/blog/alex-in-angola) आधीपासूनच काम करते, आणि आणखी इंग्रजी भाषिक देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [बोट्सवाना](/blog/alex-in-botswana), [नायजेरिया](/blog/alex-in-nigeria), [घाना](/blog/alex-in-ghana), [फिलिपिन्स](/blog/alex-in-the-philippines), [केनिया](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) आणि [टांझानिया](/blog/alex-in-tanzania) या देशांचीही भर पडली आहे. Alex [युनायटेड किंगडम](/blog/alex-in-the-uk), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [अंगोलामध्ये](/blog/alex-in-angola) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
 
 ## थोडक्यात
 

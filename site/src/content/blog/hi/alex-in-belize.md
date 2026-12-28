@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: 7b08759d0f5fce0d
+  hash: b11b4ecbc17f2473
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-इस रिलीज़ में [जमैका](/blog/alex-in-jamaica), [बहामास](/blog/alex-in-the-bahamas) और [गुयाना](/blog/alex-in-guyana) भी जुड़े हैं, और कैरिबियाई इलाके के अंग्रेज़ी बोलने वाले आठ और देश भी। Alex अमेरिका, [कनाडा](/blog/alex-in-canada), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [मॉरीशस](/blog/alex-in-mauritius) में पहले से काम करता है, और अंग्रेज़ी बोलने वाले और देश जोड़ने की योजना है।
+इस रिलीज़ में [जमैका](/blog/alex-in-jamaica), [बहामास](/blog/alex-in-the-bahamas) और [गुयाना](/blog/alex-in-guyana) भी जुड़े हैं, और कैरिबियाई इलाके के अंग्रेज़ी बोलने वाले आठ और देश भी। Alex अमेरिका, [कनाडा](/blog/alex-in-canada), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [मॉरीशस](/blog/alex-in-mauritius) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
 
 ## संक्षेप में
 

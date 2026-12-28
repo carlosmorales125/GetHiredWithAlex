@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: e1a208962f8637c5
+  hash: 2618536463cfea2b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [بربادوس](/blog/alex-in-barbados) و[جرينادا](/blog/alex-in-grenada) و[سانت فنسنت وجزر جرينادين](/blog/alex-in-saint-vincent-and-the-grenadines)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في [المملكة المتحدة](/blog/alex-in-the-uk) و[كندا](/blog/alex-in-canada)، ومخططين نضيف بلاد تانية بتتكلم إنجليزي.
+الإصدار ده بيضيف كمان [بربادوس](/blog/alex-in-barbados) و[جرينادا](/blog/alex-in-grenada) و[سانت فنسنت وجزر جرينادين](/blog/alex-in-saint-vincent-and-the-grenadines)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في [المملكة المتحدة](/blog/alex-in-the-uk) و[كندا](/blog/alex-in-canada)، ومخططين نضيف بلاد تانية.
 
 ## باختصار
 

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-fiji'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Fiji, but the application form was still up to you. Forms there can ask a lot before they get to your work. [McDonald's Fiji's application form](https://mcdonaldsfiji.com/wp-content/uploads/2021/06/2021-New-Application-Form.pdf), for example, asks for your FNPF and TIN numbers, your date of birth and whether you have had a serious illness.

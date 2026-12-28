@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-africa
 translatedFrom:
   language: en
-  hash: 2dd327139a6cd302
+  hash: 4a7ff9be83892bbf
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand l’Afrique du Sud es
 
 ## La suite
 
-Cette version ajoute aussi la [Namibie](/blog/alex-in-namibia), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk), en [Australie](/blog/alex-in-australia) et en [Nouvelle-Zélande](/blog/alex-in-new-zealand), et d’autres pays anglophones sont prévus.
+Cette version ajoute aussi la [Namibie](/blog/alex-in-namibia), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk), en [Australie](/blog/alex-in-australia) et en [Nouvelle-Zélande](/blog/alex-in-new-zealand), et d’autres pays sont prévus.
 
 ## En bref
 

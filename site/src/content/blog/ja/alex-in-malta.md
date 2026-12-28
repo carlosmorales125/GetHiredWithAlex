@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-malta
 translatedFrom:
   language: en
-  hash: d45a27ab1e43ae62
+  hash: f51201d9a0d71631
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex はマルタ語のフォームを読み取りません。読み取れない
 
 ## 今後の予定
 
-今回のリリースでは、[ザンビア](/blog/alex-in-zambia)、[ジンバブエ](/blog/alex-in-zimbabwe)、[マラウイ](/blog/alex-in-malawi)、[モーリシャス](/blog/alex-in-mauritius)、[レソト](/blog/alex-in-lesotho)、[エスワティニ](/blog/alex-in-eswatini)、[南スーダン](/blog/alex-in-south-sudan)、[スーダン](/blog/alex-in-sudan)、[リベリア](/blog/alex-in-liberia)、[シエラレオネ](/blog/alex-in-sierra-leone)、[ガンビア](/blog/alex-in-the-gambia)にも対応しました。Alex は[アイルランド](/blog/alex-in-ireland)、[イギリス](/blog/alex-in-the-uk)、[スペイン](/blog/alex-in-spain)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[ザンビア](/blog/alex-in-zambia)、[ジンバブエ](/blog/alex-in-zimbabwe)、[マラウイ](/blog/alex-in-malawi)、[モーリシャス](/blog/alex-in-mauritius)、[レソト](/blog/alex-in-lesotho)、[エスワティニ](/blog/alex-in-eswatini)、[南スーダン](/blog/alex-in-south-sudan)、[スーダン](/blog/alex-in-sudan)、[リベリア](/blog/alex-in-liberia)、[シエラレオネ](/blog/alex-in-sierra-leone)、[ガンビア](/blog/alex-in-the-gambia)にも対応しました。Alex は[アイルランド](/blog/alex-in-ireland)、[イギリス](/blog/alex-in-the-uk)、[スペイン](/blog/alex-in-spain)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: fe4524c676b5670b
+  hash: 30345ef0e9cbd539
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [आयरलैंड](/blog/alex-in-ireland), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) भी जुड़े हैं। Alex [कनाडा](/blog/alex-in-canada) और [सिंगापुर](/blog/alex-in-singapore) में पहले से काम करता है, और अंग्रेज़ी बोलने वाले और देश जोड़ने की योजना है।
+इस रिलीज़ में [आयरलैंड](/blog/alex-in-ireland), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) भी जुड़े हैं। Alex [कनाडा](/blog/alex-in-canada) और [सिंगापुर](/blog/alex-in-singapore) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
 
 ## संक्षेप में
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ireland
 translatedFrom:
   language: en
-  hash: c7591cadf29cfa3d
+  hash: 7745f4161d821eda
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand l’Irlande est votre
 
 ## La suite
 
-Cette version ajoute aussi le [Royaume-Uni](/blog/alex-in-the-uk), l’[Australie](/blog/alex-in-australia) et la [Nouvelle-Zélande](/blog/alex-in-new-zealand). Alex fonctionne déjà au [Canada](/blog/alex-in-canada) et à [Singapour](/blog/alex-in-singapore), et d’autres pays anglophones sont prévus.
+Cette version ajoute aussi le [Royaume-Uni](/blog/alex-in-the-uk), l’[Australie](/blog/alex-in-australia) et la [Nouvelle-Zélande](/blog/alex-in-new-zealand). Alex fonctionne déjà au [Canada](/blog/alex-in-canada) et à [Singapour](/blog/alex-in-singapore), et d’autres pays sont prévus.
 
 ## En bref
 

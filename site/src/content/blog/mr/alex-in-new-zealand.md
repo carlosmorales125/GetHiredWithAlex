@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-new-zealand
 translatedFrom:
   language: en
-  hash: 2fb7e5e097bfd764
+  hash: 88f7ba4812bffb7d
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [ऑस्ट्रेलिया](/blog/alex-in-australia), [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [आयर्लंड](/blog/alex-in-ireland) या देशांचीही भर पडली आहे. Alex [कॅनडा](/blog/alex-in-canada) आणि [सिंगापूरमध्ये](/blog/alex-in-singapore) आधीपासूनच काम करते, आणि आणखी इंग्रजी भाषिक देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [ऑस्ट्रेलिया](/blog/alex-in-australia), [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [आयर्लंड](/blog/alex-in-ireland) या देशांचीही भर पडली आहे. Alex [कॅनडा](/blog/alex-in-canada) आणि [सिंगापूरमध्ये](/blog/alex-in-singapore) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
 
 ## थोडक्यात
 

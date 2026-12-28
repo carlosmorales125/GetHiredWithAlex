@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sudan
 translatedFrom:
   language: en
-  hash: 3ca3436256a64f05
+  hash: 225af8ca02eaa8df
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [ज़ाम्बिया](/blog/alex-in-zambia), [ज़िम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [मॉरीशस](/blog/alex-in-mauritius), [लेसोथो](/blog/alex-in-lesotho), [एस्वाटिनी](/blog/alex-in-eswatini), [दक्षिण सूडान](/blog/alex-in-south-sudan), [लाइबेरिया](/blog/alex-in-liberia), [सिएरा लियोन](/blog/alex-in-sierra-leone), [गाम्बिया](/blog/alex-in-the-gambia) और [माल्टा](/blog/alex-in-malta) भी जुड़े हैं। Alex [मिस्र](/blog/alex-in-egypt), [चाड](/blog/alex-in-chad) और [केन्या](/blog/alex-in-kenya) में पहले से काम करता है, और अंग्रेज़ी बोलने वाले और देश जोड़ने की योजना है।
+इस रिलीज़ में [ज़ाम्बिया](/blog/alex-in-zambia), [ज़िम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [मॉरीशस](/blog/alex-in-mauritius), [लेसोथो](/blog/alex-in-lesotho), [एस्वाटिनी](/blog/alex-in-eswatini), [दक्षिण सूडान](/blog/alex-in-south-sudan), [लाइबेरिया](/blog/alex-in-liberia), [सिएरा लियोन](/blog/alex-in-sierra-leone), [गाम्बिया](/blog/alex-in-the-gambia) और [माल्टा](/blog/alex-in-malta) भी जुड़े हैं। Alex [मिस्र](/blog/alex-in-egypt), [चाड](/blog/alex-in-chad) और [केन्या](/blog/alex-in-kenya) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
 
 ## संक्षेप में
 

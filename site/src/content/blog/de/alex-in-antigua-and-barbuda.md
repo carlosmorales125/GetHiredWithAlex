@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 56fbe84612ac9e20
+  hash: 0d5303ccc6eeef66
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Antigua und Barbuda Ihr Wohnland
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Dominica](/blog/alex-in-dominica), [St. Kitts und Nevis](/blog/alex-in-saint-kitts-and-nevis) und [St. Lucia](/blog/alex-in-saint-lucia) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und in der [Dominikanischen Republik](/blog/alex-in-dominican-republic) funktioniert Alex bereits, und weitere englischsprachige Länder sind geplant.
+Mit dieser Version kommen außerdem [Dominica](/blog/alex-in-dominica), [St. Kitts und Nevis](/blog/alex-in-saint-kitts-and-nevis) und [St. Lucia](/blog/alex-in-saint-lucia) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und in der [Dominikanischen Republik](/blog/alex-in-dominican-republic) funktioniert Alex bereits, und weitere Länder sind geplant.
 
 ## Kurz gesagt
 

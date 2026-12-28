@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-vincent-and-the-grenadines
 translatedFrom:
   language: en
-  hash: 0b6c7e9f27e90136
+  hash: ea45c25282c0b4d3
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Saint Vincent dan Grenadine ada
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Trinidad dan Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Trinidad dan Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

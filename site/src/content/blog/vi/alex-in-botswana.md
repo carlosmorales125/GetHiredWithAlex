@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-botswana
 translatedFrom:
   language: en
-  hash: 0e76959b85300647
+  hash: f9d67fa13b20feb1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Botswana là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk), [Rwanda](/blog/alex-in-rwanda) và [Úc](/blog/alex-in-australia), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk), [Rwanda](/blog/alex-in-rwanda) và [Úc](/blog/alex-in-australia), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

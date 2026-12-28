@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 56fbe84612ac9e20
+  hash: 0d5303ccc6eeef66
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [డొమినికా](/blog/alex-in-dominica), [సెయింట్ కిట్స్ మరియు నెవిస్](/blog/alex-in-saint-kitts-and-nevis), [సెయింట్ లూసియా](/blog/alex-in-saint-lucia), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) దేశాల్లో పనిచేస్తుంది, ఇంగ్లీష్ మాట్లాడే మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [డొమినికా](/blog/alex-in-dominica), [సెయింట్ కిట్స్ మరియు నెవిస్](/blog/alex-in-saint-kitts-and-nevis), [సెయింట్ లూసియా](/blog/alex-in-saint-lucia), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
 
 ## సంక్షిప్తంగా
 

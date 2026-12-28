@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 68bea9c0b5ef7fdd
+  hash: 616d3172e9afbf3d
 draft: false
 ---
 
@@ -65,7 +65,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[بوتسوانا](/blog/alex-in-botswana) و[نيجيريا](/blog/alex-in-nigeria) و[غانا](/blog/alex-in-ghana) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya) و[تنزانيا](/blog/alex-in-tanzania). وAlex شغال من قبل كده في [رواندا](/blog/alex-in-rwanda) و[بوروندي](/blog/alex-in-burundi) و[المملكة المتحدة](/blog/alex-in-the-uk)، ومخططين نضيف بلاد تانية بتتكلم إنجليزي.
+الإصدار ده بيضيف كمان [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[بوتسوانا](/blog/alex-in-botswana) و[نيجيريا](/blog/alex-in-nigeria) و[غانا](/blog/alex-in-ghana) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya) و[تنزانيا](/blog/alex-in-tanzania). وAlex شغال من قبل كده في [رواندا](/blog/alex-in-rwanda) و[بوروندي](/blog/alex-in-burundi) و[المملكة المتحدة](/blog/alex-in-the-uk)، ومخططين نضيف بلاد تانية.
 
 ## باختصار
 

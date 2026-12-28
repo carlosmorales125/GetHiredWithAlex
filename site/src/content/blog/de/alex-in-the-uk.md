@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: fe4524c676b5670b
+  hash: 30345ef0e9cbd539
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn das Vereinigte Königreich Ihr W
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Irland](/blog/alex-in-ireland), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) hinzu. In [Kanada](/blog/alex-in-canada) und [Singapur](/blog/alex-in-singapore) funktioniert Alex bereits, und weitere englischsprachige Länder sind geplant.
+Mit dieser Version kommen außerdem [Irland](/blog/alex-in-ireland), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) hinzu. In [Kanada](/blog/alex-in-canada) und [Singapur](/blog/alex-in-singapore) funktioniert Alex bereits, und weitere Länder sind geplant.
 
 ## Kurz gesagt
 

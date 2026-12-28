@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-kiribati'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Kiribati, but the application form was still up to you. Forms there can ask personal things. [A form of the public service](https://www.pso.gov.ki/wp-content/uploads/2025/12/Application-Form-ministries-soes.pdf), for study awards, asks for your date of birth, your marital status and your national ID card, and the public service's rules speak of a person's home island.

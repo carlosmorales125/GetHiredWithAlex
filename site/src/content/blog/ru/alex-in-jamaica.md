@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: 146b04d8cef13c10
+  hash: af67914ad2f7fc6e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Багамы](/blog/alex-in-the-bahamas), [Белиз](/blog/alex-in-belize) и [Гайана](/blog/alex-in-guyana), а также ещё восемь англоязычных стран Карибского региона. Alex уже работает в США, [Канаде](/blog/alex-in-canada), [Великобритании](/blog/alex-in-the-uk) и на [Маврикии](/blog/alex-in-mauritius), и в планах — другие англоязычные страны.
+В этой же версии появились [Багамы](/blog/alex-in-the-bahamas), [Белиз](/blog/alex-in-belize) и [Гайана](/blog/alex-in-guyana), а также ещё восемь англоязычных стран Карибского региона. Alex уже работает в США, [Канаде](/blog/alex-in-canada), [Великобритании](/blog/alex-in-the-uk) и на [Маврикии](/blog/alex-in-mauritius), и в планах — другие страны.
 
 ## Коротко
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: 901ef7d084b5b97e
+  hash: b4d359366db5ef4e
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [أنتيجوا وبربودا](/blog/alex-in-antigua-and-barbuda) و[سانت كيتس ونيفيس](/blog/alex-in-saint-kitts-and-nevis) و[سانت لوسيا](/blog/alex-in-saint-lucia)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في [كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ومخططين نضيف بلاد تانية بتتكلم إنجليزي.
+الإصدار ده بيضيف كمان [أنتيجوا وبربودا](/blog/alex-in-antigua-and-barbuda) و[سانت كيتس ونيفيس](/blog/alex-in-saint-kitts-and-nevis) و[سانت لوسيا](/blog/alex-in-saint-lucia)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في [كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ومخططين نضيف بلاد تانية.
 
 ## باختصار
 

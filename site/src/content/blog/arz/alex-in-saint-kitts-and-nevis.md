@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [أنتيجوا وبربودا](/blog/alex-in-antigua-and-barbuda) و[دومينيكا](/blog/alex-in-dominica) و[سانت لوسيا](/blog/alex-in-saint-lucia)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في [كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ومخططين نضيف بلاد تانية بتتكلم إنجليزي.
+الإصدار ده بيضيف كمان [أنتيجوا وبربودا](/blog/alex-in-antigua-and-barbuda) و[دومينيكا](/blog/alex-in-dominica) و[سانت لوسيا](/blog/alex-in-saint-lucia)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في [كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ومخططين نضيف بلاد تانية.
 
 ## باختصار
 

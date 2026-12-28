@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: e1a208962f8637c5
+  hash: 2618536463cfea2b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [বার্বাডোজ](/blog/alex-in-barbados), [গ্রেনাডা](/blog/alex-in-grenada) আর [সেন্ট ভিনসেন্ট ও গ্রেনাডিনস](/blog/alex-in-saint-vincent-and-the-grenadines)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [কানাডায়](/blog/alex-in-canada) কাজ করে, আর আরও ইংরেজিভাষী দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [বার্বাডোজ](/blog/alex-in-barbados), [গ্রেনাডা](/blog/alex-in-grenada) আর [সেন্ট ভিনসেন্ট ও গ্রেনাডিনস](/blog/alex-in-saint-vincent-and-the-grenadines)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [কানাডায়](/blog/alex-in-canada) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
 
 ## সংক্ষেপে
 

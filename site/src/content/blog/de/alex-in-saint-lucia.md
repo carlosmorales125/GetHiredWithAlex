@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: b389d35b0e6318ae
+  hash: 0292b9e90772b008
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn St. Lucia Ihr Wohnland ist, mit 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Antigua und Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) und [St. Kitts und Nevis](/blog/alex-in-saint-kitts-and-nevis) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und in der [Dominikanischen Republik](/blog/alex-in-dominican-republic) funktioniert Alex bereits, und weitere englischsprachige Länder sind geplant.
+Mit dieser Version kommen außerdem [Antigua und Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) und [St. Kitts und Nevis](/blog/alex-in-saint-kitts-and-nevis) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und in der [Dominikanischen Republik](/blog/alex-in-dominican-republic) funktioniert Alex bereits, und weitere Länder sind geplant.
 
 ## Kurz gesagt
 

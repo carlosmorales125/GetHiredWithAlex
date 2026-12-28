@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c3e37cb53c6a9b45
+  hash: c7359018fefdc711
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Guyana adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Jamaika](/blog/alex-in-jamaica), [Bahama](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Jamaika](/blog/alex-in-jamaica), [Bahama](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-samoa'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Samoa, but the application form was still up to you. Forms there can ask personal things beside your work history. [The government's application form](https://mcit.gov.ws/wp-content/uploads/2026/06/Principal-DT-Officer-Application-Form.pdf), for example, asks for your National Provident Fund (NPF) number, your mother tongue, any discipline record and whether you hold positions such as matai titles.

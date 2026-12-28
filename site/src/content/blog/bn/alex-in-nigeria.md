@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nigeria
 translatedFrom:
   language: en
-  hash: 687c6d6617ba0fe2
+  hash: 81bd3fcd1dc4a8c6
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [নামিবিয়া](/blog/alex-in-namibia), [বতসোয়ানা](/blog/alex-in-botswana), [ঘানা](/blog/alex-in-ghana), [ফিলিপাইন](/blog/alex-in-the-philippines), [কেনিয়া](/blog/alex-in-kenya), [উগান্ডা](/blog/alex-in-uganda) আর [তাঞ্জানিয়া](/blog/alex-in-tanzania)-ও যোগ হয়েছে। Alex আগে থেকেই [ক্যামেরুন](/blog/alex-in-cameroon) আর [যুক্তরাজ্যে](/blog/alex-in-the-uk) কাজ করে, আর আরও ইংরেজিভাষী দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [নামিবিয়া](/blog/alex-in-namibia), [বতসোয়ানা](/blog/alex-in-botswana), [ঘানা](/blog/alex-in-ghana), [ফিলিপাইন](/blog/alex-in-the-philippines), [কেনিয়া](/blog/alex-in-kenya), [উগান্ডা](/blog/alex-in-uganda) আর [তাঞ্জানিয়া](/blog/alex-in-tanzania)-ও যোগ হয়েছে। Alex আগে থেকেই [ক্যামেরুন](/blog/alex-in-cameroon) আর [যুক্তরাজ্যে](/blog/alex-in-the-uk) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
 
 ## সংক্ষেপে
 

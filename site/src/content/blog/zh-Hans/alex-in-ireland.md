@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ireland
 translatedFrom:
   language: en
-  hash: c7591cadf29cfa3d
+  hash: 7745f4161d821eda
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[英国](/blog/alex-in-the-uk)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)和[新加坡](/blog/alex-in-singapore)，并计划支持更多英语国家。
+这次更新还新增了对[英国](/blog/alex-in-the-uk)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)和[新加坡](/blog/alex-in-singapore)，并计划支持更多国家。
 
 ## 简而言之
 

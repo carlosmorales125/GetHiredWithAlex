@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-malta
 translatedFrom:
   language: en
-  hash: d45a27ab1e43ae62
+  hash: f51201d9a0d71631
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Malta adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [eSwatini](/blog/alex-in-eswatini), [Sudan Selatan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), dan [Gambia](/blog/alex-in-the-gambia). Alex sudah berfungsi di [Irlandia](/blog/alex-in-ireland), [Inggris Raya](/blog/alex-in-the-uk), dan [Spanyol](/blog/alex-in-spain), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [eSwatini](/blog/alex-in-eswatini), [Sudan Selatan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), dan [Gambia](/blog/alex-in-the-gambia). Alex sudah berfungsi di [Irlandia](/blog/alex-in-ireland), [Inggris Raya](/blog/alex-in-the-uk), dan [Spanyol](/blog/alex-in-spain), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

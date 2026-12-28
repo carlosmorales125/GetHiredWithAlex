@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-botswana
 translatedFrom:
   language: en
-  hash: 0e76959b85300647
+  hash: f9d67fa13b20feb1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [నైజీరియా](/blog/alex-in-nigeria), [ఘనా](/blog/alex-in-ghana), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [రువాండా](/blog/alex-in-rwanda), [ఆస్ట్రేలియా](/blog/alex-in-australia) దేశాల్లో పనిచేస్తుంది, ఇంగ్లీష్ మాట్లాడే మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [నైజీరియా](/blog/alex-in-nigeria), [ఘనా](/blog/alex-in-ghana), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [రువాండా](/blog/alex-in-rwanda), [ఆస్ట్రేలియా](/blog/alex-in-australia) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
 
 ## సంక్షిప్తంగా
 

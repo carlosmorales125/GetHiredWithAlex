@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: fe4524c676b5670b
+  hash: 30345ef0e9cbd539
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando el Reino Unido es tu país de residenc
 
 ## Lo que viene
 
-Esta versión también añade [Irlanda](/blog/alex-in-ireland), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand). Alex ya funciona en [Canadá](/blog/alex-in-canada) y [Singapur](/blog/alex-in-singapore), y hay más países de habla inglesa previstos.
+Esta versión también añade [Irlanda](/blog/alex-in-ireland), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand). Alex ya funciona en [Canadá](/blog/alex-in-canada) y [Singapur](/blog/alex-in-singapore), y hay más países previstos.
 
 ## En resumen
 

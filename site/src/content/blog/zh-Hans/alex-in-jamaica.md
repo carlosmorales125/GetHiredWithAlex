@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: 146b04d8cef13c10
+  hash: af67914ad2f7fc6e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[巴哈马](/blog/alex-in-the-bahamas)、[伯利兹](/blog/alex-in-belize)和[圭亚那](/blog/alex-in-guyana)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持美国、[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[毛里求斯](/blog/alex-in-mauritius)，并计划支持更多英语国家。
+这次更新还新增了对[巴哈马](/blog/alex-in-the-bahamas)、[伯利兹](/blog/alex-in-belize)和[圭亚那](/blog/alex-in-guyana)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持美国、[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[毛里求斯](/blog/alex-in-mauritius)，并计划支持更多国家。
 
 ## 简而言之
 

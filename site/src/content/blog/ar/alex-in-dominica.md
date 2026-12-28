@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: 901ef7d084b5b97e
+  hash: b4d359366db5ef4e
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [أنتيغوا وبربودا](/blog/alex-in-antigua-and-barbuda) و[سانت كيتس ونيفيس](/blog/alex-in-saint-kitts-and-nevis) و[سانت لوسيا](/blog/alex-in-saint-lucia)، إضافة إلى ثمانية بلدان أخرى ناطقة بالإنجليزية في منطقة الكاريبي. ويعمل Alex من قبل في [كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ومن المخطط إضافة مزيد من البلدان الناطقة بالإنجليزية.
+يضيف هذا الإصدار أيضًا [أنتيغوا وبربودا](/blog/alex-in-antigua-and-barbuda) و[سانت كيتس ونيفيس](/blog/alex-in-saint-kitts-and-nevis) و[سانت لوسيا](/blog/alex-in-saint-lucia)، إضافة إلى ثمانية بلدان أخرى ناطقة بالإنجليزية في منطقة الكاريبي. ويعمل Alex من قبل في [كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ومن المخطط إضافة مزيد من البلدان.
 
 ## باختصار
 

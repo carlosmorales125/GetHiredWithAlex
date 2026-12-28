@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sudan
 translatedFrom:
   language: en
-  hash: 3ca3436256a64f05
+  hash: 225af8ca02eaa8df
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[赞比亚](/blog/alex-in-zambia)、[津巴布韦](/blog/alex-in-zimbabwe)、[马拉维](/blog/alex-in-malawi)、[毛里求斯](/blog/alex-in-mauritius)、[莱索托](/blog/alex-in-lesotho)、[斯威士兰](/blog/alex-in-eswatini)、[南苏丹](/blog/alex-in-south-sudan)、[利比里亚](/blog/alex-in-liberia)、[塞拉利昂](/blog/alex-in-sierra-leone)、[冈比亚](/blog/alex-in-the-gambia)和[马耳他](/blog/alex-in-malta)的支持。Alex 此前已经支持[埃及](/blog/alex-in-egypt)、[乍得](/blog/alex-in-chad)和[肯尼亚](/blog/alex-in-kenya)，并计划支持更多英语国家。
+这次更新还新增了对[赞比亚](/blog/alex-in-zambia)、[津巴布韦](/blog/alex-in-zimbabwe)、[马拉维](/blog/alex-in-malawi)、[毛里求斯](/blog/alex-in-mauritius)、[莱索托](/blog/alex-in-lesotho)、[斯威士兰](/blog/alex-in-eswatini)、[南苏丹](/blog/alex-in-south-sudan)、[利比里亚](/blog/alex-in-liberia)、[塞拉利昂](/blog/alex-in-sierra-leone)、[冈比亚](/blog/alex-in-the-gambia)和[马耳他](/blog/alex-in-malta)的支持。Alex 此前已经支持[埃及](/blog/alex-in-egypt)、[乍得](/blog/alex-in-chad)和[肯尼亚](/blog/alex-in-kenya)，并计划支持更多国家。
 
 ## 简而言之
 

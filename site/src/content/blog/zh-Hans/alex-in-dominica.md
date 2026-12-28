@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: 901ef7d084b5b97e
+  hash: b4d359366db5ef4e
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 不读克威约尔语（Kwéyòl）的表格。遇到读不懂的标签，A
 
 ## 接下来
 
-这次更新还新增了对[安提瓜和巴布达](/blog/alex-in-antigua-and-barbuda)、[圣基茨和尼维斯](/blog/alex-in-saint-kitts-and-nevis)和[圣卢西亚](/blog/alex-in-saint-lucia)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[多米尼加共和国](/blog/alex-in-dominican-republic)，并计划支持更多英语国家。
+这次更新还新增了对[安提瓜和巴布达](/blog/alex-in-antigua-and-barbuda)、[圣基茨和尼维斯](/blog/alex-in-saint-kitts-and-nevis)和[圣卢西亚](/blog/alex-in-saint-lucia)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[多米尼加共和国](/blog/alex-in-dominican-republic)，并计划支持更多国家。
 
 ## 简而言之
 

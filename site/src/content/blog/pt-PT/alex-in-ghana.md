@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Este suporte foi construído a partir de fontes públicas, como a Labour Act, o 
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), o [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), as [Filipinas](/blog/alex-in-the-philippines), o [Quénia](/blog/alex-in-kenya), o [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Togo](/blog/alex-in-togo), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), o [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), as [Filipinas](/blog/alex-in-the-philippines), o [Quénia](/blog/alex-in-kenya), o [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Togo](/blog/alex-in-togo), e estão previstos mais países.
 
 ## Em resumo
 

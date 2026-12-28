@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: d8596b702cd24d11
+  hash: 27eebf8be42cc5fe
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [న్యూజిలాండ్](/blog/alex-in-new-zealand), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [ఐర్లాండ్](/blog/alex-in-ireland) కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [సింగపూర్](/blog/alex-in-singapore) దేశాల్లో పనిచేస్తుంది, ఇంగ్లీష్ మాట్లాడే మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [న్యూజిలాండ్](/blog/alex-in-new-zealand), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [ఐర్లాండ్](/blog/alex-in-ireland) కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [సింగపూర్](/blog/alex-in-singapore) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
 
 ## సంక్షిప్తంగా
 

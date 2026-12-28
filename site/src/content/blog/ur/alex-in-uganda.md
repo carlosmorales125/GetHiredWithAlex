@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 68bea9c0b5ef7fdd
+  hash: 616d3172e9afbf3d
 draft: false
 ---
 
@@ -65,7 +65,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [گھانا](/blog/alex-in-ghana)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [روانڈا](/blog/alex-in-rwanda)، [برونڈی](/blog/alex-in-burundi) اور [سلطنت متحدہ](/blog/alex-in-the-uk) میں Alex پہلے سے کام کرتی ہے، اور انگریزی بولنے والے مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [گھانا](/blog/alex-in-ghana)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [روانڈا](/blog/alex-in-rwanda)، [برونڈی](/blog/alex-in-burundi) اور [سلطنت متحدہ](/blog/alex-in-the-uk) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
 
 ## مختصراً
 

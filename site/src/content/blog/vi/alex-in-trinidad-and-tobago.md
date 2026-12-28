@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: e1a208962f8637c5
+  hash: 2618536463cfea2b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Trinidad và Tobago là quốc gia bạn sống, Thông tin của
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada), [St. Vincent và Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada), [St. Vincent và Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [బోట్స్వానా](/blog/alex-in-botswana), [నైజీరియా](/blog/alex-in-nigeria), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [టోగో](/blog/alex-in-togo) దేశాల్లో పనిచేస్తుంది, ఇంగ్లీష్ మాట్లాడే మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [బోట్స్వానా](/blog/alex-in-botswana), [నైజీరియా](/blog/alex-in-nigeria), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [టోగో](/blog/alex-in-togo) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
 
 ## సంక్షిప్తంగా
 

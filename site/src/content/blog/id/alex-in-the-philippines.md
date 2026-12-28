@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: b6b229d3843a52d5
+  hash: 3c89887dc541cb7e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Filipina adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Singapura](/blog/alex-in-singapore) dan [Vietnam](/blog/alex-in-vietnam), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Singapura](/blog/alex-in-singapore) dan [Vietnam](/blog/alex-in-vietnam), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

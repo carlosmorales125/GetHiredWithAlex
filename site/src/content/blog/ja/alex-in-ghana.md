@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)、[ウガンダ](/blog/alex-in-uganda)、[タンザニア](/blog/alex-in-tanzania)にも対応しました。Alex は[コートジボワール](/blog/alex-in-ivory-coast)と[トーゴ](/blog/alex-in-togo)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)、[ウガンダ](/blog/alex-in-uganda)、[タンザニア](/blog/alex-in-tanzania)にも対応しました。Alex は[コートジボワール](/blog/alex-in-ivory-coast)と[トーゴ](/blog/alex-in-togo)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

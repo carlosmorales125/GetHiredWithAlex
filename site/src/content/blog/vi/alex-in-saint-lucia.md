@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: b389d35b0e6318ae
+  hash: 0292b9e90772b008
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi St. Lucia là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Antigua và Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica), [St. Kitts và Nevis](/blog/alex-in-saint-kitts-and-nevis) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Antigua và Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica), [St. Kitts và Nevis](/blog/alex-in-saint-kitts-and-nevis) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

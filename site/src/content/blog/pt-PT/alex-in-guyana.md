@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c3e37cb53c6a9b45
+  hash: c7359018fefdc711
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Este suporte foi construído a partir de fontes públicas: dois formulários de 
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Jamaica](/blog/alex-in-jamaica), as [Baamas](/blog/alex-in-the-bahamas) e o [Belize](/blog/alex-in-belize), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [Maurícia](/blog/alex-in-mauritius), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também a [Jamaica](/blog/alex-in-jamaica), as [Baamas](/blog/alex-in-the-bahamas) e o [Belize](/blog/alex-in-belize), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [Maurícia](/blog/alex-in-mauritius), e estão previstos mais países.
 
 ## Em resumo
 

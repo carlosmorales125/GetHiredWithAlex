@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: 901ef7d084b5b97e
+  hash: b4d359366db5ef4e
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex क्वेयोल (Kwéyòl) भाषेतील फॉर्म व�
 
 ## पुढे काय
 
-या रिलीझमध्ये [अँटिग्वा आणि बर्बुडा](/blog/alex-in-antigua-and-barbuda), [सेंट किट्स आणि नेव्हिस](/blog/alex-in-saint-kitts-and-nevis) आणि [सेंट ल्यूसिया](/blog/alex-in-saint-lucia) या देशांचीही भर पडली आहे, आणि कॅरिबियनमधील आणखी आठ इंग्रजी भाषिक देशांचीही. Alex [कॅनडा](/blog/alex-in-canada), [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [डोमिनिकन प्रजासत्ताकमध्ये](/blog/alex-in-dominican-republic) आधीपासूनच काम करते, आणि आणखी इंग्रजी भाषिक देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [अँटिग्वा आणि बर्बुडा](/blog/alex-in-antigua-and-barbuda), [सेंट किट्स आणि नेव्हिस](/blog/alex-in-saint-kitts-and-nevis) आणि [सेंट ल्यूसिया](/blog/alex-in-saint-lucia) या देशांचीही भर पडली आहे, आणि कॅरिबियनमधील आणखी आठ इंग्रजी भाषिक देशांचीही. Alex [कॅनडा](/blog/alex-in-canada), [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [डोमिनिकन प्रजासत्ताकमध्ये](/blog/alex-in-dominican-republic) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
 
 ## थोडक्यात
 

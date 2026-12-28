@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: b6b229d3843a52d5
+  hash: 3c89887dc541cb7e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando as Filipinas são seu país de resid
 
 ## O que vem por aí
 
-Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), o [Quênia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona em [Singapura](/blog/alex-in-singapore) e no [Vietnã](/blog/alex-in-vietnam), e outros países de língua inglesa estão planejados.
+Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), o [Quênia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona em [Singapura](/blog/alex-in-singapore) e no [Vietnã](/blog/alex-in-vietnam), e outros países estão planejados.
 
 ## Resumindo
 

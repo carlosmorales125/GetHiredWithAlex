@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: b6b229d3843a52d5
+  hash: 3c89887dc541cb7e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[ガーナ](/blog/alex-in-ghana)、[ケニア](/blog/alex-in-kenya)、[ウガンダ](/blog/alex-in-uganda)、[タンザニア](/blog/alex-in-tanzania)にも対応しました。Alex は[シンガポール](/blog/alex-in-singapore)と[ベトナム](/blog/alex-in-vietnam)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[ガーナ](/blog/alex-in-ghana)、[ケニア](/blog/alex-in-kenya)、[ウガンダ](/blog/alex-in-uganda)、[タンザニア](/blog/alex-in-tanzania)にも対応しました。Alex は[シンガポール](/blog/alex-in-singapore)と[ベトナム](/blog/alex-in-vietnam)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

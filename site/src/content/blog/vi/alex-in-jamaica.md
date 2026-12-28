@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: 146b04d8cef13c10
+  hash: af67914ad2f7fc6e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Jamaica là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

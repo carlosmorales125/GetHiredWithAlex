@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఆంటిగ్వా మరియు బార్బుడా](/blog/alex-in-antigua-and-barbuda), [డొమినికా](/blog/alex-in-dominica), [సెయింట్ లూసియా](/blog/alex-in-saint-lucia), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) దేశాల్లో పనిచేస్తుంది, ఇంగ్లీష్ మాట్లాడే మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [ఆంటిగ్వా మరియు బార్బుడా](/blog/alex-in-antigua-and-barbuda), [డొమినికా](/blog/alex-in-dominica), [సెయింట్ లూసియా](/blog/alex-in-saint-lucia), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
 
 ## సంక్షిప్తంగా
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-new-zealand
 translatedFrom:
   language: en
-  hash: 2fb7e5e097bfd764
+  hash: 88f7ba4812bffb7d
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[オーストラリア](/blog/alex-in-australia)、[イギリス](/blog/alex-in-the-uk)、[アイルランド](/blog/alex-in-ireland)にも対応しました。Alex は[カナダ](/blog/alex-in-canada)と[シンガポール](/blog/alex-in-singapore)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[オーストラリア](/blog/alex-in-australia)、[イギリス](/blog/alex-in-the-uk)、[アイルランド](/blog/alex-in-ireland)にも対応しました。Alex は[カナダ](/blog/alex-in-canada)と[シンガポール](/blog/alex-in-singapore)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

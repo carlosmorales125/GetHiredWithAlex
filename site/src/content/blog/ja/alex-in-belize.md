@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: 7b08759d0f5fce0d
+  hash: b11b4ecbc17f2473
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex は、ベリーズの応募フォームを英語で読み取ります。現
 
 ## 今後の予定
 
-今回のリリースでは、[ジャマイカ](/blog/alex-in-jamaica)、[バハマ](/blog/alex-in-the-bahamas)、[ガイアナ](/blog/alex-in-guyana)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex はアメリカ合衆国、[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[モーリシャス](/blog/alex-in-mauritius)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[ジャマイカ](/blog/alex-in-jamaica)、[バハマ](/blog/alex-in-the-bahamas)、[ガイアナ](/blog/alex-in-guyana)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex はアメリカ合衆国、[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[モーリシャス](/blog/alex-in-mauritius)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

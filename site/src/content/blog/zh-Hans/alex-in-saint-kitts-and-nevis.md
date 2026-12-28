@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[安提瓜和巴布达](/blog/alex-in-antigua-and-barbuda)、[多米尼克](/blog/alex-in-dominica)和[圣卢西亚](/blog/alex-in-saint-lucia)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[多米尼加共和国](/blog/alex-in-dominican-republic)，并计划支持更多英语国家。
+这次更新还新增了对[安提瓜和巴布达](/blog/alex-in-antigua-and-barbuda)、[多米尼克](/blog/alex-in-dominica)和[圣卢西亚](/blog/alex-in-saint-lucia)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[多米尼加共和国](/blog/alex-in-dominican-republic)，并计划支持更多国家。
 
 ## 简而言之
 

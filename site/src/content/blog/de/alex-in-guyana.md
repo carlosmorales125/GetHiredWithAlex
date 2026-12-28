@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c3e37cb53c6a9b45
+  hash: c7359018fefdc711
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Guyana Ihr Wohnland ist, mit dem
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Jamaika](/blog/alex-in-jamaica), [die Bahamas](/blog/alex-in-the-bahamas) und [Belize](/blog/alex-in-belize) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In den Vereinigten Staaten, in [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und auf [Mauritius](/blog/alex-in-mauritius) funktioniert Alex bereits, und weitere englischsprachige Länder sind geplant.
+Mit dieser Version kommen außerdem [Jamaika](/blog/alex-in-jamaica), [die Bahamas](/blog/alex-in-the-bahamas) und [Belize](/blog/alex-in-belize) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In den Vereinigten Staaten, in [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und auf [Mauritius](/blog/alex-in-mauritius) funktioniert Alex bereits, und weitere Länder sind geplant.
 
 ## Kurz gesagt
 

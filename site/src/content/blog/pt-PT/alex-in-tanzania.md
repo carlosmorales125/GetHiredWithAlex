@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 9bf400f4cdb826ef
+  hash: 114875fd5fdee91b
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex não lê formulários em suaíli. Reconhece algumas perguntas pessoais, com
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), o [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), o [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quénia](/blog/alex-in-kenya) e o [Uganda](/blog/alex-in-uganda). Alex já funciona no [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), o [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), o [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quénia](/blog/alex-in-kenya) e o [Uganda](/blog/alex-in-uganda). Alex já funciona no [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e estão previstos mais países.
 
 ## Em resumo
 

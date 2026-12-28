@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-zimbabwe
 translatedFrom:
   language: en
-  hash: 2137e2bae5041856
+  hash: 7e87e6fca3fe1bd3
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Por eso Tus datos muestra una nota cuando Zimbabue es tu país de residencia, co
 
 ## Lo que viene
 
-Esta versión también añade [Zambia](/blog/alex-in-zambia), [Malaui](/blog/alex-in-malawi), [Mauricio](/blog/alex-in-mauritius), [Lesoto](/blog/alex-in-lesotho), [Esuatini](/blog/alex-in-eswatini), [Sudán del Sur](/blog/alex-in-south-sudan), [Sudán](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leona](/blog/alex-in-sierra-leone), [Gambia](/blog/alex-in-the-gambia) y [Malta](/blog/alex-in-malta). Alex ya funciona en [Botsuana](/blog/alex-in-botswana), [Sudáfrica](/blog/alex-in-south-africa) y [Tanzania](/blog/alex-in-tanzania), y hay más países de habla inglesa previstos.
+Esta versión también añade [Zambia](/blog/alex-in-zambia), [Malaui](/blog/alex-in-malawi), [Mauricio](/blog/alex-in-mauritius), [Lesoto](/blog/alex-in-lesotho), [Esuatini](/blog/alex-in-eswatini), [Sudán del Sur](/blog/alex-in-south-sudan), [Sudán](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leona](/blog/alex-in-sierra-leone), [Gambia](/blog/alex-in-the-gambia) y [Malta](/blog/alex-in-malta). Alex ya funciona en [Botsuana](/blog/alex-in-botswana), [Sudáfrica](/blog/alex-in-south-africa) y [Tanzania](/blog/alex-in-tanzania), y hay más países previstos.
 
 ## En resumen
 

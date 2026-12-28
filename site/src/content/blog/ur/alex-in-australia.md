@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: d8596b702cd24d11
+  hash: 27eebf8be42cc5fe
 draft: false
 ---
 
@@ -61,7 +61,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [نیوزی لینڈ](/blog/alex-in-new-zealand)، [سلطنت متحدہ](/blog/alex-in-the-uk) اور [آئرلینڈ](/blog/alex-in-ireland) بھی شامل ہوئے ہیں۔ [کینیڈا](/blog/alex-in-canada) اور [سنگاپور](/blog/alex-in-singapore) میں Alex پہلے سے کام کرتی ہے، اور انگریزی بولنے والے مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [نیوزی لینڈ](/blog/alex-in-new-zealand)، [سلطنت متحدہ](/blog/alex-in-the-uk) اور [آئرلینڈ](/blog/alex-in-ireland) بھی شامل ہوئے ہیں۔ [کینیڈا](/blog/alex-in-canada) اور [سنگاپور](/blog/alex-in-singapore) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
 
 ## مختصراً
 

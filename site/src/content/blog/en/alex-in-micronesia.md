@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-micronesia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in the Federated States of Micronesia, but the application form was still up to you. Forms there can be very personal. [The national government's application, form 3002](https://mail.fsmsupremecourt.org/pdf/forms/Job_Application.pdf), asks for your age, height, weight and marital status, and whether you ever had a nervous breakdown or tuberculosis.

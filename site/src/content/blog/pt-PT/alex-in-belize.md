@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: 7b08759d0f5fce0d
+  hash: b11b4ecbc17f2473
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex lê os formulários de emprego do Belize em inglês. Não encontrámos nenh
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Jamaica](/blog/alex-in-jamaica), as [Baamas](/blog/alex-in-the-bahamas) e a [Guiana](/blog/alex-in-guyana), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [Maurícia](/blog/alex-in-mauritius), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também a [Jamaica](/blog/alex-in-jamaica), as [Baamas](/blog/alex-in-the-bahamas) e a [Guiana](/blog/alex-in-guyana), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [Maurícia](/blog/alex-in-mauritius), e estão previstos mais países.
 
 ## Em resumo
 

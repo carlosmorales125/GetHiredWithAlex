@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando San Cristóbal y Nieves es tu país de
 
 ## Lo que viene
 
-Esta versión también añade [Antigua y Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) y [Santa Lucía](/blog/alex-in-saint-lucia), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [República Dominicana](/blog/alex-in-dominican-republic), y hay más países de habla inglesa previstos.
+Esta versión también añade [Antigua y Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) y [Santa Lucía](/blog/alex-in-saint-lucia), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [República Dominicana](/blog/alex-in-dominican-republic), y hay más países previstos.
 
 ## En resumen
 

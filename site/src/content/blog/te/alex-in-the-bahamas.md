@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: cdfc84929db15877
+  hash: 495fec0d5ff2a45a
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [జమైకా](/blog/alex-in-jamaica), [బెలిజ్](/blog/alex-in-belize), [గయానా](/blog/alex-in-guyana), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే అమెరికా, [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [మారిషస్](/blog/alex-in-mauritius) దేశాల్లో పనిచేస్తుంది, ఇంగ్లీష్ మాట్లాడే మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [జమైకా](/blog/alex-in-jamaica), [బెలిజ్](/blog/alex-in-belize), [గయానా](/blog/alex-in-guyana), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే అమెరికా, [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [మారిషస్](/blog/alex-in-mauritius) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
 
 ## సంక్షిప్తంగా
 

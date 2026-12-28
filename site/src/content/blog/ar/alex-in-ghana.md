@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[بوتسوانا](/blog/alex-in-botswana) و[نيجيريا](/blog/alex-in-nigeria) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya) و[أوغندا](/blog/alex-in-uganda) و[تنزانيا](/blog/alex-in-tanzania). ويعمل Alex من قبل في [ساحل العاج](/blog/alex-in-ivory-coast) و[توغو](/blog/alex-in-togo)، ومن المخطط إضافة مزيد من البلدان الناطقة بالإنجليزية.
+يضيف هذا الإصدار أيضًا [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[بوتسوانا](/blog/alex-in-botswana) و[نيجيريا](/blog/alex-in-nigeria) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya) و[أوغندا](/blog/alex-in-uganda) و[تنزانيا](/blog/alex-in-tanzania). ويعمل Alex من قبل في [ساحل العاج](/blog/alex-in-ivory-coast) و[توغو](/blog/alex-in-togo)، ومن المخطط إضافة مزيد من البلدان.
 
 ## باختصار
 

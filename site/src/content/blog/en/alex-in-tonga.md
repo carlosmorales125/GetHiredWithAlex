@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-tonga'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Tonga, but the application form was still up to you. Forms there can ask personal things before they get to your work. [The form of the Tonga Family Health Association](https://matangitonga.to/sites/default/files/APPENDIX%203-B.pdf), for example, asks for a photograph, your nationality at birth, your state of health and your family commitments.

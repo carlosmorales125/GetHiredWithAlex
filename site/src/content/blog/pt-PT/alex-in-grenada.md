@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 21beb5481df3e779
+  hash: 40c166439a11c4e5
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Não encontrámos publicado nenhum formulário de candidatura próprio de um emp
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Trindade e Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) e [São Vicente e Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Reino Unido](/blog/alex-in-the-uk) e no [Canadá](/blog/alex-in-canada), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também [Trindade e Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) e [São Vicente e Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Reino Unido](/blog/alex-in-the-uk) e no [Canadá](/blog/alex-in-canada), e estão previstos mais países.
 
 ## Em resumo
 

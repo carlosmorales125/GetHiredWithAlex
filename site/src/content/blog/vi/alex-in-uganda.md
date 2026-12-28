@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 68bea9c0b5ef7fdd
+  hash: 616d3172e9afbf3d
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Vì vậy, khi Uganda là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) và [Vương quốc Anh](/blog/alex-in-the-uk), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) và [Vương quốc Anh](/blog/alex-in-the-uk), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

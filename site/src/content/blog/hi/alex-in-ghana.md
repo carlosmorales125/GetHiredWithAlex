@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [दक्षिण अफ़्रीका](/blog/alex-in-south-africa), [नामीबिया](/blog/alex-in-namibia), [बोत्स्वाना](/blog/alex-in-botswana), [नाइजीरिया](/blog/alex-in-nigeria), [फ़िलिपींस](/blog/alex-in-the-philippines), [केन्या](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) और [तंज़ानिया](/blog/alex-in-tanzania) भी जुड़े हैं। Alex [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [टोगो](/blog/alex-in-togo) में पहले से काम करता है, और अंग्रेज़ी बोलने वाले और देश जोड़ने की योजना है।
+इस रिलीज़ में [दक्षिण अफ़्रीका](/blog/alex-in-south-africa), [नामीबिया](/blog/alex-in-namibia), [बोत्स्वाना](/blog/alex-in-botswana), [नाइजीरिया](/blog/alex-in-nigeria), [फ़िलिपींस](/blog/alex-in-the-philippines), [केन्या](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) और [तंज़ानिया](/blog/alex-in-tanzania) भी जुड़े हैं। Alex [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [टोगो](/blog/alex-in-togo) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
 
 ## संक्षेप में
 

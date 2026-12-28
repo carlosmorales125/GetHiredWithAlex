@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [नामिबिया](/blog/alex-in-namibia), [बोट्सवाना](/blog/alex-in-botswana), [नायजेरिया](/blog/alex-in-nigeria), [फिलिपिन्स](/blog/alex-in-the-philippines), [केनिया](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) आणि [टांझानिया](/blog/alex-in-tanzania) या देशांचीही भर पडली आहे. Alex [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [टोगोमध्ये](/blog/alex-in-togo) आधीपासूनच काम करते, आणि आणखी इंग्रजी भाषिक देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [नामिबिया](/blog/alex-in-namibia), [बोट्सवाना](/blog/alex-in-botswana), [नायजेरिया](/blog/alex-in-nigeria), [फिलिपिन्स](/blog/alex-in-the-philippines), [केनिया](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) आणि [टांझानिया](/blog/alex-in-tanzania) या देशांचीही भर पडली आहे. Alex [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [टोगोमध्ये](/blog/alex-in-togo) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
 
 ## थोडक्यात
 

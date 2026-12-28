@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kenya
 translatedFrom:
   language: en
-  hash: b8738b01b63caed0
+  hash: 9114ab36f4b96c95
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Este suporte foi construído a partir de fontes públicas, como a Data Protectio
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), o [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), o [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona no [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), o [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), o [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona no [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e estão previstos mais países.
 
 ## Em resumo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liberia
 translatedFrom:
   language: en
-  hash: f17e4f4947e41b23
+  hash: fb8b9dc2a6c7c082
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando a Libéria é seu país de residênc
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Zâmbia](/blog/alex-in-zambia), o [Zimbábue](/blog/alex-in-zimbabwe), o [Malaui](/blog/alex-in-malawi), [Maurício](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), [Serra Leoa](/blog/alex-in-sierra-leone), a [Gâmbia](/blog/alex-in-the-gambia) e [Malta](/blog/alex-in-malta). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast), na [Guiné](/blog/alex-in-guinea), em [Gana](/blog/alex-in-ghana) e na [Nigéria](/blog/alex-in-nigeria), e outros países de língua inglesa estão planejados.
+Esta versão também adiciona a [Zâmbia](/blog/alex-in-zambia), o [Zimbábue](/blog/alex-in-zimbabwe), o [Malaui](/blog/alex-in-malawi), [Maurício](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), [Serra Leoa](/blog/alex-in-sierra-leone), a [Gâmbia](/blog/alex-in-the-gambia) e [Malta](/blog/alex-in-malta). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast), na [Guiné](/blog/alex-in-guinea), em [Gana](/blog/alex-in-ghana) e na [Nigéria](/blog/alex-in-nigeria), e outros países estão planejados.
 
 ## Resumindo
 

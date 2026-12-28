@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-tuvalu'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Tuvalu, but an application form was still up to you. We found very little about forms there, and we would rather say so than guess. What we did find shows why care is needed: [a government job description](https://tuvalufisheries.tv/wp-content/uploads/2025/01/JD.pdf) asks for someone who lives on their home island, or belongs to its community on Funafuti and has housing there. The island your family is from isn't always the one you live on.

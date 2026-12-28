@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 21beb5481df3e779
+  hash: 40c166439a11c4e5
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Grenada là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Trinidad và Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [St. Vincent và Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Trinidad và Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [St. Vincent và Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: b389d35b0e6318ae
+  hash: 0292b9e90772b008
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Saint Lucia adalah negara tempa
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Antigua dan Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominika](/blog/alex-in-dominica), [Saint Kitts dan Nevis](/blog/alex-in-saint-kitts-and-nevis), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Antigua dan Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominika](/blog/alex-in-dominica), [Saint Kitts dan Nevis](/blog/alex-in-saint-kitts-and-nevis), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

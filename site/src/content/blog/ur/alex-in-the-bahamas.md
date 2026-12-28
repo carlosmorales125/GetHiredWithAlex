@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: cdfc84929db15877
+  hash: 495fec0d5ff2a45a
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [جمائیکا](/blog/alex-in-jamaica)، [بیلائز](/blog/alex-in-belize) اور [گیانا](/blog/alex-in-guyana) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ امریکہ، [کینیڈا](/blog/alex-in-canada)، [سلطنت متحدہ](/blog/alex-in-the-uk) اور [ماریشس](/blog/alex-in-mauritius) میں Alex پہلے سے کام کرتی ہے، اور انگریزی بولنے والے مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [جمائیکا](/blog/alex-in-jamaica)، [بیلائز](/blog/alex-in-belize) اور [گیانا](/blog/alex-in-guyana) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ امریکہ، [کینیڈا](/blog/alex-in-canada)، [سلطنت متحدہ](/blog/alex-in-the-uk) اور [ماریشس](/blog/alex-in-mauritius) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
 
 ## مختصراً
 

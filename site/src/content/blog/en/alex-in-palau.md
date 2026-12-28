@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-palau'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Palau, but the application form was still up to you. Forms there look like American ones, with details of their own. [The national government's employment application](https://www.palaugov.pw/wp-content/uploads/2019/05/Employment-Application-Form.pdf) asks for your "Social Security # (ROP)", your date of birth, and whether you were ever convicted of a felony.

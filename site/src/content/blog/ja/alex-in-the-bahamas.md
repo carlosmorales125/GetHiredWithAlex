@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: cdfc84929db15877
+  hash: 495fec0d5ff2a45a
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[ジャマイカ](/blog/alex-in-jamaica)、[ベリーズ](/blog/alex-in-belize)、[ガイアナ](/blog/alex-in-guyana)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex はアメリカ合衆国、[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[モーリシャス](/blog/alex-in-mauritius)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[ジャマイカ](/blog/alex-in-jamaica)、[ベリーズ](/blog/alex-in-belize)、[ガイアナ](/blog/alex-in-guyana)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex はアメリカ合衆国、[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[モーリシャス](/blog/alex-in-mauritius)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

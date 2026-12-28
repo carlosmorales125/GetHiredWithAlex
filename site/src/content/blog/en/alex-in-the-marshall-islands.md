@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-the-marshall-islands'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in the Marshall Islands, but the application form was still up to you. Forms there look like American ones and ask more. [The Public Service Commission's employment application](https://www.pscrmi.net/_files/ugd/8c401f_d12cd06e2421467bb07211861df9db95.pdf) wants your Social Security number, marital status, place of birth and your children's ages.

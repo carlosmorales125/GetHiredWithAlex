@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 68bea9c0b5ef7fdd
+  hash: 616d3172e9afbf3d
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Por isso, Seus dados mostra um aviso quando Uganda é seu país de residência, 
 
 ## O que vem por aí
 
-Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona em [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e outros países de língua inglesa estão planejados.
+Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona em [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e outros países estão planejados.
 
 ## Resumindo
 

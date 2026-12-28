@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 9bf400f4cdb826ef
+  hash: 114875fd5fdee91b
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex 不读斯瓦希里语的表格。Alex 能认出少数几个个人问题，�
 
 ## 接下来
 
-这次更新还新增了对[南非](/blog/alex-in-south-africa)、[纳米比亚](/blog/alex-in-namibia)、[博茨瓦纳](/blog/alex-in-botswana)、[尼日利亚](/blog/alex-in-nigeria)、[加纳](/blog/alex-in-ghana)、[菲律宾](/blog/alex-in-the-philippines)、[肯尼亚](/blog/alex-in-kenya)和[乌干达](/blog/alex-in-uganda)的支持。Alex 此前已经支持[卢旺达](/blog/alex-in-rwanda)、[布隆迪](/blog/alex-in-burundi)和[英国](/blog/alex-in-the-uk)，并计划支持更多英语国家。
+这次更新还新增了对[南非](/blog/alex-in-south-africa)、[纳米比亚](/blog/alex-in-namibia)、[博茨瓦纳](/blog/alex-in-botswana)、[尼日利亚](/blog/alex-in-nigeria)、[加纳](/blog/alex-in-ghana)、[菲律宾](/blog/alex-in-the-philippines)、[肯尼亚](/blog/alex-in-kenya)和[乌干达](/blog/alex-in-uganda)的支持。Alex 此前已经支持[卢旺达](/blog/alex-in-rwanda)、[布隆迪](/blog/alex-in-burundi)和[英国](/blog/alex-in-the-uk)，并计划支持更多国家。
 
 ## 简而言之
 

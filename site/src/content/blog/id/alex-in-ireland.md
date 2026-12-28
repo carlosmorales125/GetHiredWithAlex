@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ireland
 translatedFrom:
   language: en
-  hash: c7591cadf29cfa3d
+  hash: 7745f4161d821eda
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Irlandia adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Inggris Raya](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Inggris Raya](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

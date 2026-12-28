@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: d8596b702cd24d11
+  hash: 27eebf8be42cc5fe
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[新西兰](/blog/alex-in-new-zealand)、[英国](/blog/alex-in-the-uk)和[爱尔兰](/blog/alex-in-ireland)的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)和[新加坡](/blog/alex-in-singapore)，并计划支持更多英语国家。
+这次更新还新增了对[新西兰](/blog/alex-in-new-zealand)、[英国](/blog/alex-in-the-uk)和[爱尔兰](/blog/alex-in-ireland)的支持。Alex 此前已经支持[加拿大](/blog/alex-in-canada)和[新加坡](/blog/alex-in-singapore)，并计划支持更多国家。
 
 ## 简而言之
 

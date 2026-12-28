@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: 146b04d8cef13c10
+  hash: af67914ad2f7fc6e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Jamaika Ihr Wohnland ist, mit de
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [die Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize) und [Guyana](/blog/alex-in-guyana) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In den Vereinigten Staaten, in [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und auf [Mauritius](/blog/alex-in-mauritius) funktioniert Alex bereits, und weitere englischsprachige Länder sind geplant.
+Mit dieser Version kommen außerdem [die Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize) und [Guyana](/blog/alex-in-guyana) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In den Vereinigten Staaten, in [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und auf [Mauritius](/blog/alex-in-mauritius) funktioniert Alex bereits, und weitere Länder sind geplant.
 
 ## Kurz gesagt
 

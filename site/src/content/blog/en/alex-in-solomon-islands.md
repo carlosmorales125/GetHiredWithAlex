@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-solomon-islands'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in the Solomon Islands, but the application form was still up to you. Forms there can ask about your roots before your work. [The Electoral Office's form for polling officers](https://siec.gov.sb/wp-content/uploads/2025/03/3.-Paripao-Temporary-Election-Official-Application-Form-Polling-Officers-Final-1.pdf), for example, asks for your religion, your village and your "Province, Constituency, & Ward of Origin".

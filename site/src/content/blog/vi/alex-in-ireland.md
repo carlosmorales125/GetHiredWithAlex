@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ireland
 translatedFrom:
   language: en
-  hash: c7591cadf29cfa3d
+  hash: 7745f4161d821eda
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Ireland là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Vương quốc Anh](/blog/alex-in-the-uk), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand). Alex đã hỗ trợ [Canada](/blog/alex-in-canada) và [Singapore](/blog/alex-in-singapore), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Vương quốc Anh](/blog/alex-in-the-uk), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand). Alex đã hỗ trợ [Canada](/blog/alex-in-canada) và [Singapore](/blog/alex-in-singapore), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

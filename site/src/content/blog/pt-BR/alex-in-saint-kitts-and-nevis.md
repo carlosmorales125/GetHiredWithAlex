@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando São Cristóvão e Névis é seu pa�
 
 ## O que vem por aí
 
-Esta versão também adiciona [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Dominica](/blog/alex-in-dominica) e [Santa Lúcia](/blog/alex-in-saint-lucia), além de outros oito países de língua inglesa do Caribe. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic), e outros países de língua inglesa estão planejados.
+Esta versão também adiciona [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Dominica](/blog/alex-in-dominica) e [Santa Lúcia](/blog/alex-in-saint-lucia), além de outros oito países de língua inglesa do Caribe. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic), e outros países estão planejados.
 
 ## Resumindo
 

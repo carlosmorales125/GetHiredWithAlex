@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: 901ef7d084b5b97e
+  hash: b4d359366db5ef4e
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Dominika adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Antigua dan Barbuda](/blog/alex-in-antigua-and-barbuda), [Saint Kitts dan Nevis](/blog/alex-in-saint-kitts-and-nevis), [Saint Lucia](/blog/alex-in-saint-lucia), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Antigua dan Barbuda](/blog/alex-in-antigua-and-barbuda), [Saint Kitts dan Nevis](/blog/alex-in-saint-kitts-and-nevis), [Saint Lucia](/blog/alex-in-saint-lucia), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

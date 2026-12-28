@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: e1a208962f8637c5
+  hash: 2618536463cfea2b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand Trinité-et-Tobago es
 
 ## La suite
 
-Cette version ajoute aussi la [Barbade](/blog/alex-in-barbados), la [Grenade](/blog/alex-in-grenada) et [Saint-Vincent-et-les Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk) et au [Canada](/blog/alex-in-canada), et d’autres pays anglophones sont prévus.
+Cette version ajoute aussi la [Barbade](/blog/alex-in-barbados), la [Grenade](/blog/alex-in-grenada) et [Saint-Vincent-et-les Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk) et au [Canada](/blog/alex-in-canada), et d’autres pays sont prévus.
 
 ## En bref
 

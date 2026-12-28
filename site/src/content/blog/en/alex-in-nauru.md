@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-nauru'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Nauru, but the application form was still up to you. A small country's forms can ask big questions. [The government's form for registering a business name](https://nauru.tradeportal.org/media/Application%20Form%20for%20Registration%20of%20Business%20Name%20by%20Individual.pdf), for example, asks for your gender, nationality, date of birth and tax number before anything about the business.

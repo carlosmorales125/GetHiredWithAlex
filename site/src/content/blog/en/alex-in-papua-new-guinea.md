@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-papua-new-guinea'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Papua New Guinea, but the application form was still up to you. Papers there often ask where your family is from. [The police clearance form](https://rpngc.gov.pg/wp-content/uploads/2023/02/cl.-png-nat-form-updated.pdf), which people need for work, asks for your village of origin, your sub district, your province and your NID number.

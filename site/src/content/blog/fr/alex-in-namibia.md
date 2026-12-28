@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-namibia
 translatedFrom:
   language: en
-  hash: 649117f7d576eba5
+  hash: 137a519340241e97
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand la Namibie est votre 
 
 ## La suite
 
-Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk), en [Australie](/blog/alex-in-australia) et en [Angola](/blog/alex-in-angola), et d’autres pays anglophones sont prévus.
+Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk), en [Australie](/blog/alex-in-australia) et en [Angola](/blog/alex-in-angola), et d’autres pays sont prévus.
 
 ## En bref
 

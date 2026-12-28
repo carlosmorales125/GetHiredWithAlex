@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: e1a208962f8637c5
+  hash: 2618536463cfea2b
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Trinidad dan Tobago adalah nega
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada), [Saint Vincent dan Grenadine](/blog/alex-in-saint-vincent-and-the-grenadines), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada), [Saint Vincent dan Grenadine](/blog/alex-in-saint-vincent-and-the-grenadines), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-barbados
 translatedFrom:
   language: en
-  hash: 2c395ce5c4bdca71
+  hash: f78adde70e366861
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Barbados adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Trinidad dan Tobago](/blog/alex-in-trinidad-and-tobago), [Grenada](/blog/alex-in-grenada), [Saint Vincent dan Grenadine](/blog/alex-in-saint-vincent-and-the-grenadines), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Trinidad dan Tobago](/blog/alex-in-trinidad-and-tobago), [Grenada](/blog/alex-in-grenada), [Saint Vincent dan Grenadine](/blog/alex-in-saint-vincent-and-the-grenadines), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: 06198a9485812e9e
+  hash: d4c2c52995eb01ae
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Ghana adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Togo](/blog/alex-in-togo), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Togo](/blog/alex-in-togo), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-africa
 translatedFrom:
   language: en
-  hash: 2dd327139a6cd302
+  hash: 4a7ff9be83892bbf
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[纳米比亚](/blog/alex-in-namibia)、[博茨瓦纳](/blog/alex-in-botswana)、[尼日利亚](/blog/alex-in-nigeria)、[加纳](/blog/alex-in-ghana)、[菲律宾](/blog/alex-in-the-philippines)、[肯尼亚](/blog/alex-in-kenya)、[乌干达](/blog/alex-in-uganda)和[坦桑尼亚](/blog/alex-in-tanzania)的支持。Alex 此前已经支持[英国](/blog/alex-in-the-uk)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)，并计划支持更多英语国家。
+这次更新还新增了对[纳米比亚](/blog/alex-in-namibia)、[博茨瓦纳](/blog/alex-in-botswana)、[尼日利亚](/blog/alex-in-nigeria)、[加纳](/blog/alex-in-ghana)、[菲律宾](/blog/alex-in-the-philippines)、[肯尼亚](/blog/alex-in-kenya)、[乌干达](/blog/alex-in-uganda)和[坦桑尼亚](/blog/alex-in-tanzania)的支持。Alex 此前已经支持[英国](/blog/alex-in-the-uk)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)，并计划支持更多国家。
 
 ## 简而言之
 

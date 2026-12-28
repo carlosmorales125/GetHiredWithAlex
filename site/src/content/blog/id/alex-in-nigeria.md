@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nigeria
 translatedFrom:
   language: en
-  hash: 687c6d6617ba0fe2
+  hash: 81bd3fcd1dc4a8c6
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Karena itulah Data Anda menampilkan catatan jika Nigeria adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Kamerun](/blog/alex-in-cameroon) dan [Inggris Raya](/blog/alex-in-the-uk), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Kamerun](/blog/alex-in-cameroon) dan [Inggris Raya](/blog/alex-in-the-uk), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

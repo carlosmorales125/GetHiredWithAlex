@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: 7b08759d0f5fce0d
+  hash: b11b4ecbc17f2473
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Belice es tu país de residencia, con 
 
 ## Lo que viene
 
-Esta versión también añade [Jamaica](/blog/alex-in-jamaica), [las Bahamas](/blog/alex-in-the-bahamas) y [Guyana](/blog/alex-in-guyana), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en Estados Unidos, [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [Mauricio](/blog/alex-in-mauritius), y hay más países de habla inglesa previstos.
+Esta versión también añade [Jamaica](/blog/alex-in-jamaica), [las Bahamas](/blog/alex-in-the-bahamas) y [Guyana](/blog/alex-in-guyana), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en Estados Unidos, [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [Mauricio](/blog/alex-in-mauritius), y hay más países previstos.
 
 ## En resumen
 

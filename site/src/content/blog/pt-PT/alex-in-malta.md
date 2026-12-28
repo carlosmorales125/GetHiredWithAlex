@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-malta
 translatedFrom:
   language: en
-  hash: d45a27ab1e43ae62
+  hash: f51201d9a0d71631
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex não lê formulários em maltês. Pergunta-lhe sobre os rótulos que Alex n
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Zâmbia](/blog/alex-in-zambia), o [Zimbabué](/blog/alex-in-zimbabwe), o [Maláui](/blog/alex-in-malawi), a [Maurícia](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), o [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), a [Libéria](/blog/alex-in-liberia), a [Serra Leoa](/blog/alex-in-sierra-leone) e a [Gâmbia](/blog/alex-in-the-gambia). Alex já funciona na [Irlanda](/blog/alex-in-ireland), no [Reino Unido](/blog/alex-in-the-uk) e em [Espanha](/blog/alex-in-spain), e estão previstos mais países de língua inglesa.
+Esta versão acrescenta também a [Zâmbia](/blog/alex-in-zambia), o [Zimbabué](/blog/alex-in-zimbabwe), o [Maláui](/blog/alex-in-malawi), a [Maurícia](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), o [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), a [Libéria](/blog/alex-in-liberia), a [Serra Leoa](/blog/alex-in-sierra-leone) e a [Gâmbia](/blog/alex-in-the-gambia). Alex já funciona na [Irlanda](/blog/alex-in-ireland), no [Reino Unido](/blog/alex-in-the-uk) e em [Espanha](/blog/alex-in-spain), e estão previstos mais países.
 
 ## Em resumo
 

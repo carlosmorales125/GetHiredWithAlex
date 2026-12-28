@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-barbados
 translatedFrom:
   language: en
-  hash: 2c395ce5c4bdca71
+  hash: f78adde70e366861
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Barbados là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Trinidad và Tobago](/blog/alex-in-trinidad-and-tobago), [Grenada](/blog/alex-in-grenada), [St. Vincent và Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nói tiếng Anh nữa.
+Bản phát hành này còn bổ sung [Trinidad và Tobago](/blog/alex-in-trinidad-and-tobago), [Grenada](/blog/alex-in-grenada), [St. Vincent và Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nữa.
 
 ## Tóm lại
 

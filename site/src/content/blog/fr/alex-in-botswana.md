@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-botswana
 translatedFrom:
   language: en
-  hash: 0e76959b85300647
+  hash: f9d67fa13b20feb1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand le Botswana est votre
 
 ## La suite
 
-Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), la [Namibie](/blog/alex-in-namibia), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk), au [Rwanda](/blog/alex-in-rwanda) et en [Australie](/blog/alex-in-australia), et d’autres pays anglophones sont prévus.
+Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), la [Namibie](/blog/alex-in-namibia), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Royaume-Uni](/blog/alex-in-the-uk), au [Rwanda](/blog/alex-in-rwanda) et en [Australie](/blog/alex-in-australia), et d’autres pays sont prévus.
 
 ## En bref
 

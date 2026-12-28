@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: fe4524c676b5670b
+  hash: 30345ef0e9cbd539
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Inggris Raya adalah negara temp
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Irlandia](/blog/alex-in-ireland), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore), dan lebih banyak negara berbahasa Inggris sedang direncanakan.
+Rilis ini juga menambahkan [Irlandia](/blog/alex-in-ireland), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore), dan lebih banyak negara sedang direncanakan.
 
 ## Singkatnya
 

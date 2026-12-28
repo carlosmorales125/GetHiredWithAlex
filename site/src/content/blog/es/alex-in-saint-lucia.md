@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: b389d35b0e6318ae
+  hash: 0292b9e90772b008
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Santa Lucía es tu país de residencia
 
 ## Lo que viene
 
-Esta versión también añade [Antigua y Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) y [San Cristóbal y Nieves](/blog/alex-in-saint-kitts-and-nevis), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [República Dominicana](/blog/alex-in-dominican-republic), y hay más países de habla inglesa previstos.
+Esta versión también añade [Antigua y Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) y [San Cristóbal y Nieves](/blog/alex-in-saint-kitts-and-nevis), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [República Dominicana](/blog/alex-in-dominican-republic), y hay más países previstos.
 
 ## En resumen
 

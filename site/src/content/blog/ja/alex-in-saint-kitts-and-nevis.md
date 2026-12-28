@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 83c12042c5fc07a3
+  hash: 0885bc79ef91b0eb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[アンティグア・バーブーダ](/blog/alex-in-antigua-and-barbuda)、[ドミニカ国](/blog/alex-in-dominica)、[セントルシア](/blog/alex-in-saint-lucia)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex は[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[ドミニカ共和国](/blog/alex-in-dominican-republic)にもすでに対応しており、英語を使う国をさらに増やす予定です。
+今回のリリースでは、[アンティグア・バーブーダ](/blog/alex-in-antigua-and-barbuda)、[ドミニカ国](/blog/alex-in-dominica)、[セントルシア](/blog/alex-in-saint-lucia)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex は[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[ドミニカ共和国](/blog/alex-in-dominican-republic)にもすでに対応しており、対応する国をさらに増やす予定です。
 
 ## まとめ
 

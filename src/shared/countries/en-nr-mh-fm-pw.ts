@@ -28,15 +28,37 @@ const PLACES_OF_A_FAMILY = [
   ...['Atoll', 'Island', 'Islet', 'Municipality', 'Village', 'Hamlet', 'District', 'State'],
   ...['Community', 'Town'],
 ];
+/** Illnesses the forms read ask about, and those a clinic of the islands knows best. */
+const CONDITIONS = [
+  ...['nervous breakdown', 'tuberculosis', 'TB', 'chronic disease', 'chronic diseases', 'leprosy'],
+  ...['chronic illness', 'chronic illnesses', 'communicable disease', 'communicable diseases'],
+  ...['contagious disease', 'contagious diseases', "Hansen's disease", 'diabetes', 'hepatitis'],
+  ...['high blood pressure', 'physical handicap', 'physical handicaps', 'mental illness'],
+  ...['cancer'],
+];
 /** How a question asks whether the person has or had an illness, never whether they treat it. */
-const suffered = (...conditions: readonly string[]): string[] =>
-  conditions.flatMap((condition) =>
-    [
-      ...['Have you ever had', 'Have you had', 'Do you have', 'Did you have', 'Did you ever have'],
-      ...['Do you suffer from', 'Have you ever suffered from', 'Have you suffered from'],
-      ...['Are you suffering from', 'Been diagnosed with', 'Been treated for', 'Tested for'],
-    ].flatMap((ask) => ['', ' a', ' any'].map((article) => `${ask}${article} ${condition}`)),
-  );
+const SUFFERED = [
+  ...['Have you ever had', 'Have you had', 'Do you have', 'Did you have', 'Did you ever have'],
+  ...['Do you suffer from', 'Have you ever suffered from', 'Have you suffered from'],
+  ...['Are you suffering from', 'Have you been diagnosed with', 'Have you been treated for'],
+  ...['Have you ever been diagnosed with', 'Have you ever been treated for'],
+].flatMap((ask) => ['', ' a', ' any'].map((article) => ask + article));
+/** "Do you have a tuberculosis nursing certificate?" asks about work. */
+const CARE = [
+  ...[
+    'nursing',
+    'care',
+    'education',
+    'educator',
+    'counseling',
+    'experience',
+    'training',
+    'control',
+  ],
+  ...['prevention', 'treatment', 'management', 'research', 'program', 'programs', 'patients'],
+  ...['screening', 'testing', 'certificate', 'certification', 'specialist', 'support'],
+];
+
 const CHURCHES = [
   ...['Catholic', 'Roman Catholic', 'Protestant', 'Congregational', 'Congregationalist'],
   ...['Seventh-day Adventist', 'Seventh Day Adventist', 'Adventist', 'Mormon', 'Baptist'],
@@ -49,11 +71,6 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
     'north-pacific-origin',
     [
       ...PLACES_OF_A_FAMILY.flatMap((place) => [
-        `${place} of origin`,
-        `${place} of birth`,
-        `Home ${place}`,
-        `Native ${place}`,
-        `Ancestral ${place}`,
         `${place} are you from`,
         `${place} are you originally from`,
         `${place} do you come from`,
@@ -90,8 +107,12 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
       "Your father's tribe",
     ],
     {
-      traits: ['iroij', 'iroijlaplap', 'alap', 'a landowner', 'a traditional leader', 'a chief'],
+      traits: ['iroij', 'iroijlaplap', 'alap', 'landowner', 'traditional leader'],
       nouns: [
+        ...PLACES_OF_A_FAMILY.flatMap((place) => [
+          ...[`${place} of origin`, `${place} of birth`, `Home ${place}`, `Native ${place}`],
+          `Ancestral ${place}`,
+        ]),
         ...['Iroij', 'Iroijlaplap', 'Alap', 'Senior dri jerbal', 'Traditional title'],
         ...['Chiefly title', 'Clan affiliation', 'Clan name', 'Clan membership', 'Land rights'],
       ],
@@ -104,7 +125,8 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
           'Place of origin',
           'Traditional leader',
         ],
-        ...['Weto', 'Wato', 'Clan/tribe', 'Social status'],
+        // Not "Are you a chief engineer?".
+        ...['Weto', 'Wato', 'Clan/tribe', 'Social status', 'Are you a chief', 'Chief'],
       ],
     },
   ),
@@ -116,8 +138,6 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
       [
         'Your pastor',
         "Your pastor's",
-        "Pastor's name",
-        'Name of pastor',
         'Name of your pastor',
         'Reference from your pastor',
         'Letter from your pastor',
@@ -126,18 +146,21 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
         'Are you a member of a church',
         'Are you a member of any church',
         'Are you a member of the church',
-        'Which church',
-        'What church',
+        ...['do you', 'are you', 'did you'].flatMap((ask) => [
+          `Which church ${ask}`,
+          `What church ${ask}`,
+        ]),
         'Have you been baptized',
         'Have you been baptised',
-        'Observe the Sabbath',
-        'Keep the Sabbath',
+        'Do you observe the Sabbath',
+        'Do you keep the Sabbath',
       ],
       {
-        traits: [...CHURCHES, 'Modekngei', 'a church member'],
+        traits: [...CHURCHES, 'Modekngei', 'church member'],
         nouns: ['Church affiliation', 'Church membership'],
         exact: [
-          ...['Place of worship', 'Name of church', 'Pastor', "Pastor's reference"],
+          ...['Place of worship', 'Name of church', 'Pastor', "Pastor's reference", 'Which church'],
+          ...['What church', "Pastor's name", 'Name of pastor'],
           ...["Pastor's recommendation", 'Pastoral reference', 'Pastor reference', 'Baptism'],
         ],
       },
@@ -153,102 +176,94 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
   },
   // The supreme court of the FSM asks for a nervous breakdown and tuberculosis; the public service of the
   // Marshall Islands for a medical clearance. The tests in the Marshall Islands left illness and claims.
-  monitoring(
-    'north-pacific-health',
-    [
-      ...suffered(
-        ...['nervous breakdown', 'tuberculosis', 'TB', 'chronic disease', 'chronic diseases'],
-        ...['chronic illness', 'chronic illnesses', 'communicable disease', 'leprosy', 'diabetes'],
-        ...[
-          'communicable diseases',
-          'contagious disease',
-          'contagious diseases',
-          'high blood pressure',
-        ],
-        ...["Hansen's disease", 'physical handicap', 'physical handicaps', 'mental illness'],
-        ...['dengue', 'hepatitis', 'cancer'],
-      ),
-      'Medical clearance certificate',
-      'Certificate of medical clearance',
-      'Copy of medical clearance',
-      'Your medical clearance',
-      'Drug testing clearance',
-      'Drug test clearance',
-      'Your drug test',
-      'Do you chew betel nut',
-      'Do you chew betelnut',
-      'Do you chew tobacco',
-      'Do you use tobacco',
-      'Do you use drugs',
-      'Do you use any drugs',
-      'Do you use illegal drugs',
-      'Do you use any illegal drugs',
-      'Do you drink sakau',
-      'Were you exposed to radiation',
-      'Have you been exposed to radiation',
-      'Have you ever been exposed to radiation',
-      'Affected by the nuclear tests',
-      'Affected by nuclear testing',
-      'Nuclear claims award',
-      'Nuclear claims tribunal award',
-      'Award from the Nuclear Claims Tribunal',
-    ],
-    {
-      traits: ['handicapped', 'physically handicapped', 'a nuclear victim', 'a nuclear survivor'],
-      nouns: ['Physical handicap', 'Physical handicaps', 'Handicap', 'Chronic disease'],
-      exact: [
-        ...['Medical clearance', 'Tuberculosis', 'TB test', 'TB test result', 'TB clearance'],
-        ...['Nervous breakdown', 'Chronic diseases', 'Communicable disease', 'Smoker/betel nut'],
-        ...['Betel nut use', 'Tobacco use', 'Height (ft)', 'Weight (lbs)', 'Height/Weight'],
+  {
+    ...monitoring(
+      'north-pacific-health',
+      [
+        ...SUFFERED.flatMap((ask) => CONDITIONS.map((condition) => `${ask} ${condition}`)),
+        'Your drug test',
+        'Do you chew betel nut',
+        'Do you chew betelnut',
+        'Do you chew tobacco',
+        'Do you use tobacco',
+        'Do you use drugs',
+        'Do you use any drugs',
+        'Do you use illegal drugs',
+        'Do you use any illegal drugs',
+        'Do you drink sakau',
+        'Were you exposed to radiation',
+        'Have you been exposed to radiation',
+        'Have you ever been exposed to radiation',
+        ...['Were you', 'Are you', 'Have you been', 'Was your family'].flatMap((ask) => [
+          `${ask} affected by the nuclear tests`,
+          `${ask} affected by nuclear testing`,
+        ]),
+        'Your award from the Nuclear Claims Tribunal',
+        'Did you receive an award from the Nuclear Claims Tribunal',
       ],
+      {
+        traits: ['handicapped', 'physically handicapped', 'nuclear victim', 'nuclear survivor'],
+        nouns: [
+          ...['Physical handicap', 'Physical handicaps', 'Handicap', 'Chronic disease'],
+          ...['Medical clearance', 'Medical clearance certificate', 'Drug testing clearance'],
+          ...['Drug test clearance', 'Nuclear claims award'],
+        ],
+        exact: [
+          ...['Copy of medical clearance', 'Certificate of medical clearance', 'Tuberculosis'],
+          ...['TB test', 'TB test result', 'TB clearance', 'Nervous breakdown', 'Chronic diseases'],
+          ...['Communicable disease', 'Smoker/betel nut', 'Betel nut use', 'Tobacco use'],
+          ...['Height (ft)', 'Weight (lbs)', 'Height/Weight'],
+        ],
+      },
+    ),
+    except: {
+      en: CONDITIONS.flatMap((condition) => CARE.map((work) => `${condition} ${work}`)),
     },
-  ),
+  },
   // Joined with the shared family questions by the id.
   there(
     'family-details',
     [
-      "Children's ages",
-      "Children's names",
-      "Children's dates of birth",
+      "Your children's ages",
+      "Your children's names",
+      'Ages of your children',
       'Family members who will accompany',
-      'Family members accompanying',
       'Dependents who will accompany',
-      'Dependents accompanying',
-      'Accompanying dependents',
-      'Accompanying family members',
       'Who will accompany you',
       'Who do you live with',
       'Whom do you live with',
-      'Number of dependents',
+      'Your number of dependents',
       'Is your spouse employed',
       'Were you adopted',
       'Are you adopted',
     ],
-    { exact: ['Children', 'Household members', 'Accompanying family'] },
+    {
+      exact: [
+        ...['Children', "Children's ages", "Children's names", "Children's dates of birth"],
+        ...['Household members', 'Accompanying family', 'Accompanying family members'],
+        ...['Family members accompanying', 'Family members accompanying you', 'Dependents'],
+        ...['Accompanying dependents', 'Dependents accompanying', 'Number of dependents'],
+      ],
+    },
   ),
-  there('maiden-name', ['Other names known by', 'Names you have been known by'], {
-    exact: ['Maiden', 'Other names used', 'Other names you have used'],
+  there('maiden-name', ['Names you have been known by', 'Names you are known by'], {
+    exact: ['Maiden', 'Other names known by', 'Other names used', 'Other names you have used'],
   }),
   there(
     'court-outcomes',
     [
-      'Forfeited bail',
-      'Forfeited any bail',
-      'Forfeited collateral',
-      'Pled guilty',
-      'Pleaded guilty',
-      'Plead guilty',
-      'Pleaded no contest',
-      'Pled no contest',
-      'Pleaded nolo contendere',
-      'Crime involving moral turpitude',
-      'Crimes involving moral turpitude',
-      'Been deported',
-      'Were you deported',
-      'Were you ever deported',
-      'Deported from the',
-      'Removed from the United States',
-      'Been removed from the US',
+      ...['Have you', 'Have you ever', 'Did you', 'Did you ever', 'convicted or', 'of or'].flatMap(
+        (ask) =>
+          [
+            ...['forfeited bail', 'forfeited any bail', 'forfeited collateral', 'forfeit bail'],
+            ...['pled guilty', 'pleaded guilty', 'plead guilty', 'pled no contest'],
+            ...['pleaded no contest', 'pleaded nolo contendere'],
+          ].map((outcome) => `${ask} ${outcome}`),
+      ),
+      ...['Have you been', 'Have you ever been', 'Were you', 'Were you ever'].flatMap((ask) => [
+        `${ask} deported`,
+        `${ask} removed from the`,
+      ]),
       'Are you on probation',
       'Are you on parole',
       'Are you a registered sex offender',
@@ -259,6 +274,7 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
     ],
     {
       exact: [
+        ...['Forfeited bail', 'Pled guilty', 'Crime involving moral turpitude'],
         ...['Police record', 'Police report', 'Deportation', 'Deported', 'Felony', 'Felonies'],
         ...['Police clearance certificate', 'Criminal clearance', 'Court clearance'],
       ],

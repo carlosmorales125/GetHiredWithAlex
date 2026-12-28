@@ -256,6 +256,10 @@ describe('other countries’ forms', () => {
       'Describe your experience working in the Pacific',
       'Describe a time you worked across villages',
       'Describe your experience in a phosphate mine',
+      'Describe your experience with patients who have been treated for cancer',
+      'How would you help communities affected by nuclear testing?',
+      "How do you adapt a lesson to children's ages?",
+      'Which church organizations have you worked with, and how?',
     ])
       for (const country of ['US', 'IN', 'NR', 'MH'])
         expect(
@@ -466,6 +470,11 @@ describe('what is left to the person', () => {
         ...['Are you a Christian school teacher?', 'Are you a team player?', 'Island', 'State'],
         ...['Are you a permanent resident or permit holder?', 'Village', 'Atoll'],
         ...['Experience with land rights cases', 'Experience with chronic diseases'],
+        ...['Do you have a tuberculosis nursing certificate?', 'Are you a chief engineer?'],
+        ...[
+          'Do you have diabetes education experience?',
+          'Do you have hepatitis testing training?',
+        ],
         ...['Do you have experience with radiation safety?', 'Which island would you work on?'],
       ])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
@@ -896,6 +905,13 @@ describe('the country of a job', () => {
       ...['100.3 FM', 'Radio 1, FM', 'Studio, FM', 'Somewhere, PW', 'Head Office, NR'],
       ...['Tarawa, Kiribati or Majuro', 'Acme FSM', 'Boulder, RMI'],
     ]);
+  });
+
+  it('is not Palau for the bare name in an Italian or Spanish posting, or on a site there', () => {
+    for (const formLanguage of ['it', 'es', 'ca'])
+      expect(at('Palau', { formLanguage }), formLanguage).toBeNull();
+    expect(at('Palau', { url: 'https://lavoro.example.it/1', formLanguage: 'it' })).toBe('IT');
+    expect(at('Koror, Palau', { formLanguage: 'es' })).toBe('PW');
   });
 
   it('takes a shared name on the government’s own site, never a vanity domain, and a tag', () => {

@@ -61,6 +61,7 @@ export const NAURUAN_TO_PALAUAN_TOWNS: Readonly<Record<Own, string[]>> = {
 
 /** Whole locations other places share, by the country of the job's site or its tag (`SHARED_NAMES`). */
 export const NAURU_TO_PALAU_SHARED_NAMES: Readonly<Record<string, CountryCode[]>> = {
+  palau: ['IT', 'ES', 'MX'],
   aiwo: ['NR', 'SB'],
   boe: ['NR'],
   buada: ['NR'],
@@ -180,9 +181,10 @@ const MAHARASHTRA = /(?<=,\s*)MH(?=\s*$)/u;
 /**
  * A location in the names the shared lists know: ZIP codes and letters written out, "Micronesia" as a region of
  * the world or after the name of another country taken out, and namesakes too, so that what stands beside them
- * decides. `indian`: the posting's site or language is India's.
+ * decides. `indian`: the posting's site or language is India's; `latin`: it is in
+ * Italian, Spanish or Catalan.
  */
-export function inNorthPacificNames(location: string, indian: boolean): string {
+export function inNorthPacificNames(location: string, indian: boolean, latin: boolean): string {
   if (location.length > 400) return location;
   let text = location;
   for (const [zip, name] of ZIPS) text = text.replace(zip, name);
@@ -202,6 +204,8 @@ export function inNorthPacificNames(location: string, indian: boolean): string {
   if (SARDINIAN_PALAU.test(text))
     text = `${text.replace(PALAU, ' ').replace(SARDINIA, ' ')}, Italia`;
   else if (OTHER_PALAU.test(text) || BESIDE_OTHER_PALAU.test(text)) text = text.replace(PALAU, ' ');
+  // "Palau" alone in an Italian, Spanish or Catalan posting may be the town or a palace.
+  if (latin && /^\s*palau\s*$/iu.test(text)) return 'Basin';
   if (indian && MAHARASHTRA.test(text) && !PLACES.MH.test(text))
     text = text.replace(MAHARASHTRA, 'Maharashtra');
   return text;
@@ -212,7 +216,7 @@ export function inNorthPacificNames(location: string, indian: boolean): string {
  * under `.nr` were given away.
  */
 export const fromNorthPacificHost = (host: string): CountryCode | null => {
-  if (/(?:^|\.)palaugov\.(?:pw|org|net)$/.test(host)) return 'PW';
+  if (/(?:^|\.)palaugov\.pw$/.test(host)) return 'PW';
   const code = /(?:^|\.)gov\.(nr|mh|fm|pw)$/.exec(host)?.[1];
   return code ? code.toUpperCase() : null;
 };

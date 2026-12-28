@@ -4410,6 +4410,8 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
         english,
       ),
       fromHost(asked.url) === 'IN' || /^(?:en[-_]IN|hi|mr|te)(?:[-_]|$)/i.test(asked.formLanguage),
+      /^(?:it|es|ca)(?:[-_]|$)/i.test(asked.formLanguage) &&
+        !/^(?:IT|ES|MX)$/.test(fromHost(asked.url) ?? ''),
     ),
   };
   const language = singleCountryTag(input.formLanguage);

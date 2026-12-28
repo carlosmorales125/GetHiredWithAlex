@@ -482,11 +482,7 @@ function lookUp(
   // written so in Your details; a name in Han characters is never spelled out by Alex.
   const nameIn = (name: string | undefined) =>
     asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
-  const besideSurname = givenNameBesideSurname(
-    written,
-    profile.jobCountry ?? null,
-    profile.page?.lastName === true,
-  );
+  const besideSurname = givenNameBesideSurname(written, profile.jobCountry ?? null, profile.page);
   switch (key) {
     case 'firstName':
       // "Nombres" and "Nombre(s)", and the French "Prénoms", ask for every given name.
@@ -1273,7 +1269,7 @@ function bareNameKey(
   jobCountry: CountryCode | null,
 ): FieldKey | null {
   if (key === 'fullName') {
-    const given = givenNameBesideSurname(label, jobCountry, page?.lastName === true);
+    const given = givenNameBesideSurname(label, jobCountry, page);
     if (given !== undefined) return given && 'firstName';
   }
   if (key !== 'fullName' || !page?.firstName) return key;

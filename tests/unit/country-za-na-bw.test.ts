@@ -484,6 +484,11 @@ describe('names, contact details, pay and leave to work', () => {
       for (const label of ['Full names', 'Full Names', 'Names', 'Name(s)', 'Name/s'])
         expect(fill(label, beside), label).toBe(`${first} ${middle}`);
       expect(fill('Full name', beside)).toBe('ask');
+      // The first name has a field of its own: this one may be a school's or an employer's.
+      const apart = { ...on[code], page: { ...page, firstName: true } };
+      expect(fill('Name', apart)).toBe('ask');
+      expect(fill('First name', apart)).toBe(first);
+      expect(fill('Surname', apart)).not.toBe('ask');
     }
     // Other countries' forms are as before.
     const page = { streetNumber: false, unit: false, lastName: true };
@@ -566,6 +571,12 @@ describe('names, contact details, pay and leave to work', () => {
       if (label !== 'Expected annual salary ($)')
         expect(fill(label, na), `NA ${label}`).toBe('ask');
     }
+    const hourly = profileOf('ZA', 'ZA', [
+      ...homes.ZA.filter(({ kind }) => kind !== 'availability'),
+      item('availability', { hourlyRate: 350, salaryCurrency: 'ZAR' }),
+    ]);
+    expect(fill('Expected hourly rate', hourly)).toBe('350');
+    expect(fill('Expected hourly rate (USD)', hourly)).toBe('ask');
     // Rand is legal tender in Namibia, but it isn't the saved currency.
     expect(fill('Expected annual salary (ZAR)', na)).toBe('ask');
     expect(fill('Expected annual salary (N$)', za)).toBe('ask');

@@ -57,17 +57,19 @@ export function southernKey(text: string): FieldKey | null | undefined {
 
 /**
  * The name a bare "Name", "Names" or "Full names" asks for on a page with a "Surname" of its own: the
- * given one, or every given name. "Full name" beside a surname may be either: null, asked. Undefined
- * for any other label or country.
+ * given one, or every given name. "Full name" beside a surname may be either: null, asked, as is a bare
+ * "Name" on a page that asks the first name apart too (an employer's, a school's). Undefined for any other
+ * label or country.
  */
 export function givenNameBesideSurname(
   label: string,
   jobCountry: CountryCode | null,
-  besideSurname: boolean,
+  page: { firstName?: boolean; lastName?: boolean } | undefined,
 ): 'first' | 'every' | null | undefined {
-  if (!besideSurname || !inSouthernAfrica(jobCountry)) return undefined;
+  if (!page?.lastName || !inSouthernAfrica(jobCountry)) return undefined;
   const text = normalizeLabel(label);
   if (!FULL_NAMES.test(text)) return undefined;
+  if (page.firstName) return null;
   if (PLURAL.test(text)) return 'every';
   return /full/u.test(text) ? null : 'first';
 }
@@ -132,4 +134,4 @@ export const SOUTHERN_CURRENCIES: readonly (readonly [pattern: RegExp, code: str
  * basic one isn't told in Your details.
  */
 export const SOUTHERN_PAY_OTHERWISE =
-  /(?<!\p{L})(?:ctc|tctc|cost to company|total cost|cost|gross|nett|basic|before tax|deductions?|13th|thirteenth|housing|per notch|notch|level|hourly|market)(?!\p{L})/u;
+  /(?<!\p{L})(?:ctc|tctc|cost to company|total cost|cost|gross|nett|basic|before tax|deductions?|13th|thirteenth|housing|per notch|notch|level|market)(?!\p{L})/u;

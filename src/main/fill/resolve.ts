@@ -31,6 +31,7 @@ import {
 } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
+import { inSouthCentralAfrica } from './south-central-africa';
 import { givenNameBesideSurname, southernRegionOption } from './southern-africa';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
@@ -172,6 +173,8 @@ export interface PageParts {
   distrito?: boolean;
   /** A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. */
   originParts?: boolean;
+  /** A village, chief or "T/A": "District" beside it in Malawi, Zambia or Zimbabwe is where a family is from. */
+  villageParts?: boolean;
   /** The page asks the home town and no "State of origin": a bare "State" there may be that (Nigeria). */
   homeTown?: boolean;
   /** The suburb in a field of its own: "City" beside it in Australia is the big city. */
@@ -646,6 +649,15 @@ function lookUp(
       // "Island" there: a region of another country is none of its islands.
       if (profile.jobCountry === 'KE' && profile.page?.originParts && !asksWhereTheyLive(label))
         return null;
+      // "District" beside "Village" or "T/A" is where the family is from.
+      if (
+        inSouthCentralAfrica(profile.jobCountry) &&
+        profile.page?.villageParts &&
+        !asksWhereTheyLive(label)
+      )
+        return null;
+      // Malawi's "District" is no other country's region.
+      if (profile.jobCountry === 'MW' && country !== 'MW' && /district/iu.test(label)) return null;
       // "State" beside "LGA" and "Home Town" is the state of origin.
       if (profile.jobCountry === 'NG' && profile.page?.homeTown && !asksWhereTheyLive(label))
         return null;

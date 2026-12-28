@@ -1101,6 +1101,53 @@ const kenyanProfile = lusophoneProfile(
   'KES',
   1800000,
 );
+const zambianProfile = lusophoneProfile(
+  { firstName: 'Mwansa', lastName: 'Phiri' },
+  '+260 977 123456',
+  { street: '21 Independence Avenue', city: 'Lusaka', region: 'Lusaka', country: 'ZM' },
+  'ZMW',
+  240000,
+);
+const zimbabweanProfile = lusophoneProfile(
+  { firstName: 'Rudo', lastName: 'Moyo' },
+  '+263 77 212 3456',
+  {
+    street: '34 Lucie Lane',
+    area: 'Avondale',
+    city: 'Harare',
+    region: 'Harare',
+    country: 'ZW',
+  },
+  'USD',
+  18000,
+);
+const malawianProfile = lusophoneProfile(
+  { firstName: 'Chikondi', lastName: 'Banda' },
+  '+265 991 23 45 67',
+  {
+    street: '12 Kamuzu Highway',
+    area: 'Area 47',
+    city: 'Lilongwe',
+    region: 'Lilongwe',
+    postalCode: '207233',
+    country: 'MW',
+  },
+  'MWK',
+  18000000,
+);
+const mauritianProfile = lusophoneProfile(
+  { firstName: 'Priya', lastName: 'Ramgoolam' },
+  '+230 5 712 3456',
+  {
+    street: '10 Royal Road',
+    area: 'Floréal',
+    city: 'Curepipe',
+    postalCode: '74101',
+    country: 'MU',
+  },
+  'MUR',
+  600000,
+);
 const ugandanProfile = lusophoneProfile(
   { firstName: 'Apio', lastName: 'Okello' },
   '+256 772 123456',
@@ -1815,6 +1862,26 @@ const tanzania = {
   profile: tanzanianProfile,
   job: jobIn('Acme Tanzania', 'Dar es Salaam'),
   code: 'tz',
+};
+const zambia = {
+  profile: zambianProfile,
+  job: jobIn('Acme Zambia', 'Lusaka'),
+  code: 'zm',
+};
+const zimbabwe = {
+  profile: zimbabweanProfile,
+  job: jobIn('Acme Zimbabwe', 'Avondale, Harare'),
+  code: 'zw',
+};
+const malawi = {
+  profile: malawianProfile,
+  job: jobIn('Acme Malawi', 'Area 47, Lilongwe'),
+  code: 'mw',
+};
+const mauritius = {
+  profile: mauritianProfile,
+  job: jobIn('Acme Mauritius', 'Curepipe'),
+  code: 'mu',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -5595,6 +5662,169 @@ test.describe('Kenya', () => {
       rtlProbe: 'Home County',
     });
     expect(site.state.forms.ke.mobile?.replace(/\D/g, '')).toContain('712345678');
+  });
+});
+
+test.describe('Zambia', () => {
+  test('fills the province from a list, asks the district, the postal address and pay with no period, and leaves the NRC, the NAPSA number and the personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: zambia,
+      shows: ['Mwansa', 'Phiri', '21 Independence Avenue', 'Lusaka Province', '240000'],
+      yourself: [
+        'Date of Birth',
+        'NRC Number',
+        'NAPSA No.',
+        'Nationality',
+        'Marital Status',
+        'Next of Kin Phone No.',
+      ],
+      form: {
+        surname: 'Phiri',
+        firstName: 'Mwansa',
+        email: 'mwansa.phiri@example.com',
+        address: '21 Independence Avenue',
+        town: 'Lusaka',
+        province: 'Lusaka Province',
+        expected: '240000',
+        postal: '',
+        district: '',
+        monthly: '',
+        dob: '',
+        nrc: '',
+        napsa: '',
+        nationality: '',
+        marital: '',
+        kin: '',
+      },
+      note: null,
+      rtlProbe: 'NRC Number',
+    });
+    expect(site.state.forms.zm.mobile?.replace(/\D/g, '')).toContain('977123456');
+  });
+});
+
+test.describe('Zimbabwe', () => {
+  test('fills the suburb, the province and pay in US dollars, asks pay that names no money, and leaves the ID, the religion and the totem', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: zimbabwe,
+      shows: ['Rudo Moyo', '34 Lucie Lane', 'Avondale', 'Harare', '18000'],
+      yourself: ['Gender', 'Age', 'National ID No', 'Religion', 'Totem'],
+      form: {
+        fullName: 'Rudo Moyo',
+        email: 'rudo.moyo@example.com',
+        address: '34 Lucie Lane',
+        suburb: 'Avondale',
+        city: 'Harare',
+        province: 'Harare',
+        expected: '18000',
+        phone2: '',
+        unnamed: '',
+        zig: '',
+        gender: '',
+        age: '',
+        idNo: '',
+        religion: '',
+        totem: '',
+      },
+      note: null,
+      rtlProbe: 'National ID No',
+    });
+    expect(site.state.forms.zw.phone?.replace(/\D/g, '')).toContain('772123456');
+  });
+});
+
+test.describe('Malawi', () => {
+  test('fills the district the person lives in, asks a District beside the home village, and leaves the village, the traditional authority and the ID', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: malawi,
+      shows: ['Chikondi', 'Banda', '12 Kamuzu Highway', 'LILONGWE', '18000000'],
+      yourself: [
+        'Date of Birth',
+        "Father's Name",
+        'Nationality',
+        'National ID Number',
+        'Home Village',
+        'T/A',
+      ],
+      form: {
+        firstName: 'Chikondi',
+        surname: 'Banda',
+        email: 'chikondi.banda@example.com',
+        address: '12 Kamuzu Highway',
+        town: 'Lilongwe',
+        postcode: '207233',
+        livesIn: 'LILONGWE',
+        expected: '18000000',
+        district: '',
+        current: '',
+        dob: '',
+        father: '',
+        nationality: '',
+        nid: '',
+        village: '',
+        ta: '',
+      },
+      note: null,
+      rtlProbe: 'Home Village',
+    });
+    expect(site.state.forms.mw.mobile?.replace(/\D/g, '')).toContain('991234567');
+  });
+});
+
+test.describe('Mauritius', () => {
+  test('fills the town and pay in rupees, asks the phone at home and pay with no period, and leaves the identity card, offences and financial commitments', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: mauritius,
+      shows: ['Priya', 'Ramgoolam', '10 Royal Road', 'Curepipe', '600000'],
+      yourself: [
+        'Title',
+        'Maiden Name',
+        'Marital Status',
+        'Date of Birth',
+        'National Identity Card No.',
+        'Nationality',
+        'Have you been the subject of an investigation/enquiry for any offence during the last 10 years?',
+        "Do you have any financial commitment on your own or any third party's behalf?",
+      ],
+      form: {
+        surname: 'Ramgoolam',
+        firstName: 'Priya',
+        email: 'priya.ramgoolam@example.com',
+        address: '10 Royal Road',
+        town: 'Curepipe',
+        postcode: '74101',
+        expected: '600000',
+        home: '',
+        monthly: '',
+        title: '',
+        maiden: '',
+        marital: '',
+        dob: '',
+        nic: '',
+        nationality: '',
+        offence: '',
+        commitment: '',
+      },
+      note: null,
+      rtlProbe: 'National Identity Card No.',
+    });
+    expect(site.state.forms.mu.mobile?.replace(/\D/g, '')).toContain('57123456');
   });
 });
 

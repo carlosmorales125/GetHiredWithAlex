@@ -83,6 +83,10 @@ import { UY_PACK } from './uy';
 import { VE_PACK } from './ve';
 import { VN_PACK } from './vn';
 import { VU_PACK } from './vu';
+import { ZM_PACK } from './zm';
+import { ZW_PACK } from './zw';
+import { MW_PACK } from './mw';
+import { MU_PACK } from './mu';
 import { ZA_PACK } from './za';
 import { NA_PACK } from './na';
 import { BW_PACK } from './bw';
@@ -173,6 +177,10 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   VE: countryPackSchema.parse(VE_PACK),
   VN: countryPackSchema.parse(VN_PACK),
   VU: countryPackSchema.parse(VU_PACK),
+  ZM: countryPackSchema.parse(ZM_PACK),
+  ZW: countryPackSchema.parse(ZW_PACK),
+  MW: countryPackSchema.parse(MW_PACK),
+  MU: countryPackSchema.parse(MU_PACK),
   ZA: countryPackSchema.parse(ZA_PACK),
   NA: countryPackSchema.parse(NA_PACK),
   BW: countryPackSchema.parse(BW_PACK),

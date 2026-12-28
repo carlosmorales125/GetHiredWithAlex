@@ -1871,6 +1871,110 @@ const KENYAN_FIELDS = [
 ];
 
 /**
+ * Zambia: labels of a charity's job application form, the nursing council's registration form (NRC, postal address,
+ * province, next of kin) and the Teaching Service Commission's advert (NAPSA).
+ */
+const ZAMBIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('nrc', 'NRC Number'),
+  text('napsa', 'NAPSA No.'),
+  text('nationality', 'Nationality'),
+  text('marital', 'Marital Status'),
+  text('email', 'Email address', 'email', true),
+  text('mobile', 'Mobile No.', 'tel'),
+  text('postal', 'Postal Address'),
+  text('address', 'Residential Address'),
+  text('town', 'Town'),
+  select('province', 'Province', ['Copperbelt Province', 'Lusaka Province', 'Western Province']),
+  text('district', 'District'),
+  text('expected', 'Expected annual salary (ZMW)'),
+  text('monthly', 'Expected salary (K)'),
+  text('kin', 'Next of Kin Phone No.', 'tel'),
+];
+
+/**
+ * Zimbabwe: labels of an aid agency's internship form (contact numbers, gender, age), and of the University of
+ * Zimbabwe's form for students (I.D. No, religion, race). Pay that names no money is asked.
+ */
+const ZIMBABWEAN_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('email', 'Email Address', 'email', true),
+  text('gender', 'Gender'),
+  text('age', 'Age'),
+  text('idNo', 'National ID No'),
+  text('phone', 'Contact Number', 'tel'),
+  text('phone2', 'Alternative Contact Number', 'tel'),
+  text('address', 'Residential Address'),
+  text('suburb', 'Suburb'),
+  text('city', 'City/Town'),
+  select('province', 'Province', ['Bulawayo', 'Harare', 'Mashonaland East', 'Mashonaland West']),
+  text('religion', 'Religion'),
+  text('totem', 'Totem'),
+  text('expected', 'Expected annual salary (USD)'),
+  text('unnamed', 'Expected annual salary'),
+  text('zig', 'Expected annual salary (ZiG)'),
+];
+
+/**
+ * Malawi: labels of the High Commission of India's job form in Lilongwe (parents' names, residential address), and
+ * of the immigration department's (village, traditional authority, district).
+ */
+const MALAWIAN_FIELDS = [
+  text('firstName', 'First name', 'text', true),
+  text('surname', 'Surname', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('father', "Father's Name"),
+  text('nationality', 'Nationality'),
+  text('nid', 'National ID Number'),
+  text('village', 'Home Village'),
+  text('ta', 'T/A'),
+  text('district', 'District'),
+  text('email', 'E-mail ID', 'email', true),
+  text('mobile', 'Mobile No', 'tel'),
+  text('address', 'Residential Address'),
+  text('town', 'Town/City'),
+  text('postcode', 'Postcode'),
+  select('livesIn', 'District of Residence', ['Blantyre', 'LILONGWE', 'Mzimba']),
+  text('expected', 'Expected annual salary (MWK)'),
+  text('current', 'Current salary'),
+];
+
+/**
+ * Mauritius: labels of the Bank of Mauritius' and the University of Mauritius' job application forms (maiden name,
+ * National Identity Card No., offences, financial commitments, "Salary Expected : Rs").
+ */
+const MAURITIAN_FIELDS = [
+  select('title', 'Title', ['Mr', 'Mrs', 'Miss', 'Ms']),
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('maiden', 'Maiden Name'),
+  text('marital', 'Marital Status'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nic', 'National Identity Card No.'),
+  text('address', 'Residential Address'),
+  text('town', 'Town/Village'),
+  text('postcode', 'Postal Code'),
+  text('home', 'Phone No. Home', 'tel'),
+  text('mobile', 'Mobile', 'tel'),
+  text('email', 'Email Address', 'email', true),
+  text('nationality', 'Nationality'),
+  select(
+    'offence',
+    'Have you been the subject of an investigation/enquiry for any offence during the last 10 years?',
+    ['Yes', 'No'],
+  ),
+  select(
+    'commitment',
+    "Do you have any financial commitment on your own or any third party's behalf?",
+    ['Yes', 'No'],
+  ),
+  text('expected', 'Expected annual salary (Rs)'),
+  text('monthly', 'Salary Expected : Rs'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -2832,6 +2936,34 @@ const COUNTRY_FORMS = {
     fields: TANZANIAN_FIELDS,
     submit: 'Submit application',
   },
+  zm: {
+    lang: 'en-ZM',
+    title: 'Application – Acme Zambia',
+    heading: 'Senior Engineer',
+    fields: ZAMBIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  zw: {
+    lang: 'en-ZW',
+    title: 'Application – Acme Zimbabwe',
+    heading: 'Senior Engineer',
+    fields: ZIMBABWEAN_FIELDS,
+    submit: 'Submit application',
+  },
+  mw: {
+    lang: 'en-MW',
+    title: 'Application – Acme Malawi',
+    heading: 'Senior Engineer',
+    fields: MALAWIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  mu: {
+    lang: 'en-MU',
+    title: 'Application – Acme Mauritius',
+    heading: 'Senior Engineer',
+    fields: MAURITIAN_FIELDS,
+    submit: 'Submit application',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -3113,6 +3245,10 @@ export async function startMockAts(
       ke: {},
       ug: {},
       tz: {},
+      zm: {},
+      zw: {},
+      mw: {},
+      mu: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3356,7 +3492,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3417,6 +3553,10 @@ export async function startMockAts(
             ke: ['Kenya', 'Westlands, Nairobi'],
             ug: ['Uganda', 'Kampala'],
             tz: ['Tanzania', 'Dar es Salaam'],
+            zm: ['Zambia', 'Lusaka'],
+            zw: ['Zimbabwe', 'Avondale, Harare'],
+            mw: ['Malawi', 'Area 47, Lilongwe'],
+            mu: ['Mauritius', 'Curepipe'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3493,6 +3633,10 @@ export async function startMockAts(
             | 'ke'
             | 'ug'
             | 'tz'
+            | 'zm'
+            | 'zw'
+            | 'mw'
+            | 'mu'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -3557,7 +3701,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

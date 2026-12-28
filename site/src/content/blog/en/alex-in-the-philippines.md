@@ -58,7 +58,7 @@ That is why Your details shows a note when the Philippines is your home country,
 
 ## What's next
 
-This release also adds [Nigeria](/blog/alex-in-nigeria) and [Ghana](/blog/alex-in-ghana). Alex already works in [Singapore](/blog/alex-in-singapore) and [Vietnam](/blog/alex-in-vietnam), and more English-speaking countries are planned.
+This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [Singapore](/blog/alex-in-singapore) and [Vietnam](/blog/alex-in-vietnam), and more English-speaking countries are planned.
 
 ## In short
 

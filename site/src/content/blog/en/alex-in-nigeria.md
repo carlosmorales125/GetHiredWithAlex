@@ -61,7 +61,7 @@ That is why Your details shows a note when Nigeria is your home country, with a 
 
 ## What's next
 
-This release also adds [Ghana](/blog/alex-in-ghana) and [the Philippines](/blog/alex-in-the-philippines). Alex already works in [Cameroon](/blog/alex-in-cameroon) and [the United Kingdom](/blog/alex-in-the-uk), and more English-speaking countries are planned.
+This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [Cameroon](/blog/alex-in-cameroon) and [the United Kingdom](/blog/alex-in-the-uk), and more English-speaking countries are planned.
 
 ## In short
 

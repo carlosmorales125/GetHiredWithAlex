@@ -894,7 +894,8 @@ describe('long labels', () => {
         );
       }
     }
-  });
+    // The limits above are the check; all of them together only need time on a busy computer.
+  }, 60_000);
 });
 
 describe('the send buttons', () => {

@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Quần đảo Solomon
-description: "Alex điền biểu mẫu ở Quần đảo Solomon: tỉnh và lương bằng đô la của nước này. Số NPF và quê gốc ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Quần đảo Solomon: tỉnh và lương bằng đô la của nước này. Số NPF và quê gốc ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

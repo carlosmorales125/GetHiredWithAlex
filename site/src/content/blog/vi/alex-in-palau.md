@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Palau
-description: "Alex điền biểu mẫu ở Palau: tiểu bang, mã ZIP, lương bằng đô la Mỹ. Số An sinh Xã hội và dòng họ (clan) ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Palau: tiểu bang, mã ZIP, lương bằng đô la Mỹ. Số An sinh Xã hội và dòng họ (clan) ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

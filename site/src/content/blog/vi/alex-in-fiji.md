@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Fiji
-description: "Alex điền biểu mẫu ở Fiji: khu dân cư, số di động, lương bằng đô la Fiji. Số FNPF, TIN và câu trả lời về sức khỏe ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Fiji: khu dân cư, số di động, lương bằng đô la Fiji. Số FNPF, TIN và câu trả lời về sức khỏe ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

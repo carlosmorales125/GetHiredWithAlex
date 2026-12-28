@@ -1,6 +1,6 @@
 ---
 title: Alex füllt jetzt Bewerbungen in Papua-Neuguinea aus
-description: "Alex füllt Formulare in Papua-Neuguinea aus: Provinz, Postleitzahl, Gehalt in Kina. NID-Nummer und Heimatdorf bleiben bei Ihnen."
+description: 'Alex füllt Formulare in Papua-Neuguinea aus: Provinz, Postleitzahl, Gehalt in Kina. NID-Nummer und Heimatdorf bleiben bei Ihnen.'
 date: 2026-12-28
 author: Quanhex
 tags:

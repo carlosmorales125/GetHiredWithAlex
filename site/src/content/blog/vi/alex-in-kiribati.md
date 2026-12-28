@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Kiribati
-description: "Alex điền biểu mẫu ở Kiribati: đảo, mã bưu chính, lương bằng đô la. Số KPF và đảo quê gốc ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Kiribati: đảo, mã bưu chính, lương bằng đô la. Số KPF và đảo quê gốc ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex füllt jetzt Bewerbungen in Tonga aus
-description: "Alex füllt Formulare in Tonga aus: Inselgruppe, Ort, Gehalt in Paʻanga. Ausweisnummer, Gesundheit und Kirche bleiben bei Ihnen."
+description: 'Alex füllt Formulare in Tonga aus: Inselgruppe, Ort, Gehalt in Paʻanga. Ausweisnummer, Gesundheit und Kirche bleiben bei Ihnen.'
 date: 2026-12-28
 author: Quanhex
 tags:

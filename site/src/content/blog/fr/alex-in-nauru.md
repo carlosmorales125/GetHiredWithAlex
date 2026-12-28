@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à Nauru
-description: "Alex remplit les formulaires à Nauru : district et salaire souhaité en dollars australiens. Votre TIN et votre nationalité restent entre vos mains."
+description: 'Alex remplit les formulaires à Nauru : district et salaire souhaité en dollars australiens. Votre TIN et votre nationalité restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

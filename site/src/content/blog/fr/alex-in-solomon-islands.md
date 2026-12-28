@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures aux îles Salomon
-description: "Alex remplit les formulaires aux îles Salomon : province et salaire en dollars locaux. Numéro NPF et lieu d’origine restent entre vos mains."
+description: 'Alex remplit les formulaires aux îles Salomon : province et salaire en dollars locaux. Numéro NPF et lieu d’origine restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Nauru
-description: "Alex điền biểu mẫu xin việc ở Nauru: huyện và mức lương mong muốn bằng đô la Úc. TIN và quốc tịch ở lại với bạn."
+description: 'Alex điền biểu mẫu xin việc ở Nauru: huyện và mức lương mong muốn bằng đô la Úc. TIN và quốc tịch ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

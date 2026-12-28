@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Quần đảo Marshall
-description: "Alex điền biểu mẫu ở Quần đảo Marshall: thành phố, mã ZIP, lương bằng đô la Mỹ. Số An sinh Xã hội ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Quần đảo Marshall: thành phố, mã ZIP, lương bằng đô la Mỹ. Số An sinh Xã hội ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

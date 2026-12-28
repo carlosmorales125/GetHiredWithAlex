@@ -1,6 +1,6 @@
 ---
 title: Alex füllt jetzt Bewerbungen auf den Marshallinseln aus
-description: "Alex füllt Formulare auf den Marshallinseln aus: Ort, Postleitzahl, Gehalt in US-Dollar. Ihre Sozialversicherungsnummer bleibt bei Ihnen."
+description: 'Alex füllt Formulare auf den Marshallinseln aus: Ort, Postleitzahl, Gehalt in US-Dollar. Ihre Sozialversicherungsnummer bleibt bei Ihnen.'
 date: 2026-12-28
 author: Quanhex
 tags:

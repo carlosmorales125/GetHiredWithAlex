@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures aux Samoa
-description: "Alex remplit les formulaires aux Samoa : village, code postal et salaire en talas. Numéro NPF et titre de matai restent entre vos mains."
+description: 'Alex remplit les formulaires aux Samoa : village, code postal et salaire en talas. Numéro NPF et titre de matai restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

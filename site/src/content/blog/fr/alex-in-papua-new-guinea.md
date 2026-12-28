@@ -1,6 +1,6 @@
 ---
 title: Alex remplit les candidatures en Papouasie-Nouvelle-Guinée
-description: "Papouasie-Nouvelle-Guinée : Alex remplit province, code postal et salaire en kinas. Numéro NID et village d’origine restent entre vos mains."
+description: 'Papouasie-Nouvelle-Guinée : Alex remplit province, code postal et salaire en kinas. Numéro NID et village d’origine restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

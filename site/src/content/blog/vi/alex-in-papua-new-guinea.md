@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Papua New Guinea
-description: "Alex điền biểu mẫu ở Papua New Guinea: tỉnh, mã bưu chính, lương bằng kina. Số NID và làng quê gốc ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Papua New Guinea: tỉnh, mã bưu chính, lương bằng kina. Số NID và làng quê gốc ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex füllt jetzt Bewerbungen auf Fidschi aus
-description: "Alex füllt Formulare auf Fidschi aus: Stadtteil, Handynummer, Gehalt in Fidschi-Dollar. FNPF-Nummer, TIN und Gesundheit bleiben bei Ihnen."
+description: 'Alex füllt Formulare auf Fidschi aus: Stadtteil, Handynummer, Gehalt in Fidschi-Dollar. FNPF-Nummer, TIN und Gesundheit bleiben bei Ihnen.'
 date: 2026-12-28
 author: Quanhex
 tags:

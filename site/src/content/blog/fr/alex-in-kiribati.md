@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à Kiribati
-description: "Alex remplit les formulaires à Kiribati : île, code postal et salaire en dollars. Numéro KPF et île d’origine restent entre vos mains."
+description: 'Alex remplit les formulaires à Kiribati : île, code postal et salaire en dollars. Numéro KPF et île d’origine restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

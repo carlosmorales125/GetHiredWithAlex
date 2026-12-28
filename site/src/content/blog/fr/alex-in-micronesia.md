@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures en Micronésie
-description: "Alex remplit les formulaires des États fédérés de Micronésie : État et code postal. Sécurité sociale et santé restent entre vos mains."
+description: 'Alex remplit les formulaires des États fédérés de Micronésie : État et code postal. Sécurité sociale et santé restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

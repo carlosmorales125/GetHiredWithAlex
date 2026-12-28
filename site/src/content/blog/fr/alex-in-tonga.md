@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures aux Tonga
-description: "Alex remplit les formulaires aux Tonga : groupe d’îles, ville, salaire en pa’anga. Identité nationale, santé et Église restent entre vos mains."
+description: 'Alex remplit les formulaires aux Tonga : groupe d’îles, ville, salaire en pa’anga. Identité nationale, santé et Église restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

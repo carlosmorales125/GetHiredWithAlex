@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures aux îles Marshall
-description: "Alex remplit les formulaires aux îles Marshall : ville, code postal, salaire en dollars US. Votre numéro de sécurité sociale reste à vous."
+description: 'Alex remplit les formulaires aux îles Marshall : ville, code postal, salaire en dollars US. Votre numéro de sécurité sociale reste à vous.'
 date: 2026-12-28
 author: Quanhex
 tags:

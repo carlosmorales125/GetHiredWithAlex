@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures aux Palaos
-description: "Alex remplit les formulaires aux Palaos : État, code postal, salaire en dollars US. Sécurité sociale et clan restent entre vos mains."
+description: 'Alex remplit les formulaires aux Palaos : État, code postal, salaire en dollars US. Sécurité sociale et clan restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

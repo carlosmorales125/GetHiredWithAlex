@@ -17,7 +17,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your details, with Guyana as home.** In Settings, or during the first setup, you can pick Guyana as your home country. Alex then asks for your street, your neighborhood, your town and one of the ten regions. A postcode is optional: Guyana has [seven-digit ones](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/guyEn.pdf), written under the town.
 
-**Alex knows when a job is in Guyana.** Alex works out a job's country from the posting's location, such as "Georgetown, Guyana", "Lethem" or "Linden, Region 10". "Georgetown" alone isn't enough: there is one in Texas, one in Kentucky and one in Washington, DC. French Guiana and Guinea are other countries, and Alex keeps them apart. A posting for "Guyana / Suriname" gives no country, because the two countries' forms ask different things.
+**Alex knows when a job is in Guyana.** Alex works out a job's country from the posting's location, such as "Georgetown, Guyana", "Lethem" or "Linden, Region 10". "Georgetown" alone isn't enough: there is one in Texas, one in Kentucky and one in Washington, DC. French Guiana and Guinea are other places, and Alex keeps them apart. A posting for "Guyana / Suriname" gives no country, because the two countries' forms ask different things.
 
 **Your region, by number or by name.** "Region" gets the region you live in, also from a list that writes "Region 4", "Region No. 4" or "Demerara-Mahaica". Region 1 is never taken for Region 10. "Village" alone and "Region of birth" aren't filled with your address.
 

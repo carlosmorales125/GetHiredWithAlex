@@ -46,7 +46,7 @@ The details Alex does keep stay on your computer, in an encrypted database where
 
 ## Alex still never sends your application
 
-**Alex never submits an application.** Alex stops before the final button (such as "Submit application"), shows you what was filled in, and lists what is left for you. You click the send button when you are ready. The browser agent is optional too: you can apply by hand with the documents Alex writes. Many employers in Saint Vincent and the Grenadines ask for a form as a PDF or Word file, or for your papers by email, and Alex doesn't fill those. Your resume and cover letter are ready for them all the same.
+**Alex never submits an application.** Alex stops before the final button (such as "Submit application"), shows you what was filled in, and lists what is left for you. You click the send button when you are ready. The browser agent is optional too: you can apply by hand with the documents Alex writes. Some employers in Saint Vincent and the Grenadines ask for a form as a PDF or Word file, and Alex doesn't fill those. Others ask for your papers by email. Your resume and cover letter are ready either way.
 
 ## Not yet checked by someone in Saint Vincent and the Grenadines
 

@@ -121,6 +121,7 @@ const AMERICAN_SAMOA =
   /(?<![\p{L}\p{N}])(?:american samoa|eastern samoa|pago pago|tutuila|tafuna|fagatogo|utulei|96799)(?![\p{L}\p{N}])/iu;
 /** A list of places, or a town of the other Samoa. */
 const SEVERAL = /[;/|&]|(?<!\p{L})(?:and|or|apia|upolu|savai'?i)(?!\p{L})/iu;
+const TWO = /[;/|&]|(?<!\p{L})(?:and|or)(?!\p{L})/iu;
 /** What stands beside the towns called Tonga in Africa. */
 const AFRICAN_TONGA = words(
   'mpumalanga|nkomazi|cameroon|cameroun|west region|upper nile|malakal|zambia|zimbabwe|binga|mozambique|inhambane',
@@ -143,6 +144,10 @@ export function inPacificNames(location: string): string {
       words('(?:the )?independent state of (?:western )?samoa|western samoa', 'giu'),
       'Samoa',
     );
+  // "US Samoa", "U.S. Samoa", "Samoa, American", "Samoa (American)".
+  text = text
+    .replace(/(?<![\p{L}\p{N}])(?:us|u\.s\.) samoa(?!\p{L})/giu, 'American Samoa')
+    .replace(/(?<![\p{L}\p{N}])samoa ?[,(] ?american(?!\p{L}) ?\)?/giu, 'American Samoa');
   // "Samoa or American Samoa" and "Apia, Pago Pago" are lists of two countries.
   if (AMERICAN_SAMOA.test(text) && !SEVERAL.test(text))
     text = text
@@ -155,6 +160,7 @@ export function inPacificNames(location: string): string {
         'Kiritimati',
       )
       .replace(words('canton island', 'giu'), 'Kanton');
-  if (AFRICAN_TONGA.test(text)) text = text.replace(words('tonga', 'giu'), ' ');
+  // "Tonga, Zambia" is there; "Tonga and Zambia" is two countries.
+  if (AFRICAN_TONGA.test(text) && !TWO.test(text)) text = text.replace(words('tonga', 'giu'), ' ');
   return text;
 }

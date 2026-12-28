@@ -63,6 +63,7 @@ describe('what a question asks of the person’s own life', () => {
 
   it.each([
     'What is your view on art?',
+    'Are you working on art?',
     'Are you a rebel at heart?',
     'Are you a widow support worker?',
     'Are you a member of RSF (Reporters Without Borders)?',

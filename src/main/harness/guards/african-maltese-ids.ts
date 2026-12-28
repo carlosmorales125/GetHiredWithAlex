@@ -123,7 +123,7 @@ const BARE_ID = new RegExp(
   'u',
 );
 const CREDENTIAL =
-  /certif|(?<!driv(?:ing|er|er's|er’s) )licen[cs]e|accredit|credential|badge|diploma|(?<!\p{L})(?:aws|azure|google|microsoft|cisco|ccn[ap]|comptia|scrum|pmp|prince2|itil|udemy|coursera|edx|linkedin|ul|osha|first aid|cpr|cdl|nebosh|iosh|salesforce|hubspot|kaggle|six sigma|finra|registered)(?!\p{L})/iu;
+  /certif|(?<!driv(?:ing|er|er's|er’s) )licen[cs]e|accredit|credential|badge|diploma|(?<!\p{L})(?:aws|azure|google|microsoft|cisco|ccn[ap]|comptia|scrum|pmp|prince2|itil|udemy|coursera|edx|linkedin|ul|osha|first aid|cpr|cdl|nebosh|iosh|salesforce|hubspot|kaggle|six sigma|finra|registered|notary|oracle ocp)(?!\p{L})/iu;
 /** What stands in the cell the number is in, before it, or in the cell before when it comes first. */
 const rightBefore = (line: string, at: number) =>
   line

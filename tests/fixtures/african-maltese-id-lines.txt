@@ -561,6 +561,7 @@ Single permit No. 123456
 Date of birth: 12 March 1990
 
 ## mt-keep
+Notary Public, ID 1234567A
 Salesforce Administrator, ID: 1234567A
 HubSpot Inbound, ID: 12345A
 Six Sigma Green Belt | ID: 123456A

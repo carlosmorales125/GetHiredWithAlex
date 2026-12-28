@@ -382,7 +382,7 @@ const districtFits = (home: CountryCode | null, label: string, jobCountry: Count
  * skill answers. "In years", "in total" and "in your career" are still all of them.
  */
 const NOT_ONE_THING =
-  '(?!(?:(?:the|your|a|an|el|la|le|o|os|as|los|las|un|una|um|uma|der|den|dem|het|de|full|whole|completed?) )*(?:years?|yrs|months?|total|general|all|any|career|numbers?|figures?|digits?|words|numerals|whole|full|date|of|on|(?:job|labou?r|work) market|workforce|employment|jahren?|monaten?|insgesamt|gesamt|summe|arbeitsmarkt|berufsleben|años|anos|meses|carrera|carreira|mercado|vida|ann[ée]es?|ans|mois|tout|carri[èe]re|march[ée]|jaren|maanden|totaal|loopbaan|arbeidsmarkt)(?!\\p{L}))';
+  '(?!(?:(?:the|your|my|entire|whole|professional|working|tu|su|mi|toda|todo|sua|seu|minha|votre|ta|ma|toute|ihrer?|ihrem|deiner?|deinem|meiner?|meinem|uw|je|jouw|mijn|vida|a|an|el|la|le|o|os|as|los|las|un|una|um|uma|der|den|dem|het|de|full|whole|completed?) )*(?:years?|yrs|months?|total|general|all|any|career|numbers?|figures?|digits?|decimals|yy|working life|life|words|chiffres|n[úu]meros?|cijfers|zahlen|mundo (?:laboral|do trabalho)|monde du travail|ensemble|hele|numerals|whole|full|date|of|on|(?:job|labou?r|work) market|workforce|employment|jahren?|monaten?|insgesamt|gesamt|summe|arbeitsmarkt|berufsleben|años|anos|meses|carrera|carreira|mercado|vida|ann[ée]es?|ans|mois|tout|carri[èe]re|march[ée]|jaren|maanden|totaal|loopbaan|arbeidsmarkt)(?!\\p{L}))';
 const YEARS_WITH_ONE_THING = new RegExp(
   '(?<!\\p{L})experience(?: \\p{L}+){0,5} (?:with|in|as an?|using) ' +
     NOT_ONE_THING +

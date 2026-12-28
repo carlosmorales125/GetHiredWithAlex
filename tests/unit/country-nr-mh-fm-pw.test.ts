@@ -461,8 +461,13 @@ describe('what is left to the person', () => {
   });
 
   it('but asks what is about work, a license or leave to work', () => {
-    for (const label of ['Are you Marshallese speaking?', 'Are you a Marshallese teacher?'])
-      expect(yourselfReason(label, 'en', 'MH'), label).toBeNull();
+    expect(yourselfReason('Are you Marshallese speaking?', 'en', 'MH')).toBeNull();
+    // It may be about the person.
+    for (const label of [
+      ...['Are you a Marshallese teacher?', 'Experience with chronic diseases'],
+      'Are you a permanent resident or permit holder?',
+    ])
+      expect(yourselfReason(label, 'en', 'MH'), label).not.toBeNull();
     for (const code of CODES)
       for (const label of [
         ...["Do you have a valid driver's license?", 'Job title', 'Department', 'Pay level'],
@@ -471,8 +476,8 @@ describe('what is left to the person', () => {
         ...['Are you willing to take a drug test?', 'Are you willing to work on an outer island?'],
         ...['Tuberculosis nursing experience', 'Do you require a work permit?', 'Municipality'],
         ...['Are you a Christian school teacher?', 'Are you a team player?', 'Island', 'State'],
-        ...['Are you a permanent resident or permit holder?', 'Village', 'Atoll'],
-        ...['Experience with land rights cases', 'Experience with chronic diseases'],
+        ...['Village', 'Atoll'],
+        'Experience with land rights cases',
         ...['Do you have a tuberculosis nursing certificate?', 'Are you a chief engineer?'],
         ...[
           'Do you have diabetes education experience?',
@@ -1142,6 +1147,23 @@ describe('the mock forms', () => {
       'Have you ever been denied entry, or been deported from the US?',
       'Have you ever been refused a visa or deported?',
       'Has any country ever deported you?',
+      // Whatever the country is called, known to Alex or not.
+      ...[
+        ...['the Marshall Islands', 'RMI', 'the Republic of the Marshall Islands', 'FSM', 'Palau'],
+        ...['the Federated States of Micronesia', 'Nauru', 'Guam', 'the U.S.A.', 'any country'],
+        'Atlantis',
+      ].flatMap((country) => [
+        `Have you ever been removed from ${country}?`,
+        `Have you ever been expelled from ${country}?`,
+      ]),
+      ...['Did any country ever expel you?', 'Has Palau ever expelled you?'],
+      // An exception never hides the person's own part.
+      'Have you ever been removed from the payroll or from Palau?',
+      'Were you among the people deported from Palau?',
+      ...['Are you attending a diabetes clinic?', 'Are you in a TB treatment program?'],
+      ...['Do you need diabetes education or treatment?', 'Do you receive cancer counseling?'],
+      ...['Are you a cancer patient?', 'Are you diabetic?'],
+      'Do you have diabetes or work with diabetes patients?',
       'Were you ever ordered removed from the United States?',
       'Have you ever been excluded, removed or deported from any country?',
       'Have you been subject to a deportation order?',
@@ -1166,6 +1188,19 @@ describe('the mock forms', () => {
         expect(mayKeep(label, 'No'), label).toBe(false);
       }
     }, 60_000);
+
+    it('is told by its words alone on the four’s forms, and changes nothing elsewhere', () => {
+      for (const label of [
+        'Any tuberculosis in the past five years?',
+        ...['Clan of your mother or father', 'Iroij of the applicant', 'Church and pastor'],
+        ...['Land rights held by applicant', 'Ever used betel nut?', 'Medical clearance on file?'],
+        ...['Any deportation in the past ten years?', 'Are you a Baptist minister?'],
+      ]) {
+        for (const country of CODES)
+          expect(yourselfReason(label, 'en', country), `${country} ${label}`).not.toBeNull();
+        expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
+      }
+    });
 
     it('changes no answer to the disability question of a US form', () => {
       const chosen = 'Yes, I have a disability, or have had one in the past';
@@ -1223,7 +1258,14 @@ describe('the mock forms', () => {
         'Have you ever represented people who were deported?',
         'Have you ever prepared a removal order for a landlord?',
         'Have you ever been removed from the payroll by mistake?',
-        ...['Are you a Christian counsellor?', 'Are you a Baptist minister?'],
+        ...['Are you a Christian counsellor?', 'Have you ever been removed from the register?'],
+        ...[
+          'Have you ever been removed from a project?',
+          'Do you have cancer research experience?',
+        ],
+        'Describe your experience with clients who have been removed from their homes',
+        'Describe your experience with land rights cases',
+        'Describe your experience working with church organizations',
       ]) {
         for (const country of ['MH', 'US', null] as const)
           expect(yourselfReason(label, 'en', country), label).toBeNull();

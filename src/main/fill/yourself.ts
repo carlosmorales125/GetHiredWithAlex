@@ -107,6 +107,8 @@ const EASTERN_CARIBBEAN_NAMES = [
 /** The same on Nauruan, Marshallese, Micronesian and Palauan forms: "NRO", "MISSA", "Social Security", "Photo ID". */
 const NORTH_PACIFIC_NAMES = [
   ...['nauruan-names', 'marshallese-names', 'micronesian-names', 'palauan-names'],
+  // "Diabetes", "church", "clan" anywhere in a label.
+  'north-pacific-words',
 ];
 /**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a

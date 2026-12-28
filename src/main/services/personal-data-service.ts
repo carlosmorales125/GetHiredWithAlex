@@ -15,6 +15,7 @@ import type { AlexDatabase } from '../db';
 import { personalItems } from '../db/schema';
 import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
+import { asksOwnLife } from '../personal/private-topics';
 
 type Row = typeof personalItems.$inferSelect;
 export type PersonalResult =
@@ -43,6 +44,7 @@ function forbidden(
       // A phone saved as an answer ("WhatsApp") in the home country's shape is a phone.
       isNeverKept(question, answer, { countries: [homeCountry] }) ||
       isSensitiveLabel(question) ||
+      asksOwnLife(question) ||
       namesReservation(question, answer)
     );
   }

@@ -5,6 +5,7 @@ import type { AlexDatabase } from '../db';
 import { answerBank } from '../db/schema';
 import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
+import { asksOwnLife } from '../personal/private-topics';
 
 type Row = typeof answerBank.$inferSelect;
 
@@ -59,6 +60,7 @@ export class AnswerBankService {
         countries: [this.options.homeCountry?.() ?? null],
       }) ||
       isSensitiveLabel(input.question) ||
+      asksOwnLife(input.question) ||
       namesReservation(input.question, input.answer)
     )
       throw new Error('Alex never keeps this');

@@ -27,6 +27,15 @@ describe('the input for drafting an answer', () => {
     expect(draftInput(fullProfile[0], items, null, 'en')).toBeNull();
   });
 
+  it('leaves out an earlier answer with a Kenyan ID number in it', () => {
+    const told = item('answer', {
+      question: 'Tell us about yourself',
+      answer: 'I am a nurse in Kisumu who loves the night shift. ID: 12345678',
+    });
+    const text = JSON.stringify(draftInput(question, [...items, told], null, 'en'));
+    expect(text).not.toContain('12345678');
+  });
+
   it('asks the saved question, in the given language', () => {
     expect(input).toMatchObject({ question: 'Tell us about a hard shift.', language: 'en' });
   });

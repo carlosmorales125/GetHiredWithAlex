@@ -71,6 +71,8 @@ function detailOf(item: PersonalItem): string | null {
       // Told in answer to another question.
       isPrivateTopic(answer) ||
       isNeverKept(question, answer) ||
+      // "ID: 12345678" is a Kenyan ID or a certification: a request for a draft does without either.
+      isNeverKept(question, answer, { countries: ['KE'] }) ||
       namesReservation(question, answer)
     )
       return null;

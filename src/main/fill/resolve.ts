@@ -62,6 +62,7 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
+import { asksOwnLife } from '../personal/private-topics';
 import { FRENCH_MONTHLY, FRENCH_NOW_OR_BEFORE, FRENCH_YEARLY } from './french';
 import {
   asksAvenueAndNumber,
@@ -1127,6 +1128,7 @@ export function unusableAnswer(
 ): boolean {
   return (
     isSensitiveLabel(question) ||
+    asksOwnLife(question) ||
     isNeverKept(question, answer, { countries }) ||
     namesReservation(question, answer)
   );

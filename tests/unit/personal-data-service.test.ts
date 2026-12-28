@@ -1,3 +1,4 @@
+import { unusableAnswer } from '../../src/main/fill/resolve';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -228,6 +229,24 @@ describe('AnswerBankService', () => {
   let bank: AnswerBankService;
   beforeEach(() => {
     bank = new AnswerBankService({ database, onChange });
+  });
+
+  it('refuses a personal question put as a sentence, here and in Your details', () => {
+    for (const question of [
+      'What ethnic community are you from?',
+      'Are you a Muslim or Christian?',
+      'Have you ever faced disciplinary action?',
+    ]) {
+      expect(() => bank.save({ question, answer: 'Yes', company: null }), question).toThrow();
+      for (const kind of ['custom', 'answer'] as const)
+        expect(service.add({ kind, data: { question, answer: 'Yes' } }), question).toEqual({
+          ok: false,
+          problem: 'forbidden',
+        });
+      // One saved before this rule isn't used either.
+      expect(unusableAnswer(question, 'Yes'), question).toBe(true);
+    }
+    expect(unusableAnswer('Which community are you most active in?', 'Open source')).toBe(false);
   });
 
   it('finds an answer to the same question asked in other words', () => {

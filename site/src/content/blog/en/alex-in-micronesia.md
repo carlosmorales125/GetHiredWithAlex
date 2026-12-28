@@ -36,7 +36,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 - **ID numbers and accounts:** your Social Security number (from the FSM or the US), your health plan number, your passport, driver's license and birth certificate numbers, your work permit or visa, and your bank account.
 - **Who you are:** your sex, age, race, religion and church, politics, date and place of birth, maiden name, and citizenship.
 - **Where your family is from:** your home island, municipality or village, your clan and a traditional title.
-- **Your health:** a nervous breakdown, tuberculosis and other illnesses, a handicap, and your height and weight.
+- **Your health:** a nervous breakdown, tuberculosis and other illnesses, a disability, and your height and weight.
 - **Your family:** your marital status, your children and the family members who would move with you.
 - **Your situation:** convictions, forfeited bail, a deportation and debts.
 

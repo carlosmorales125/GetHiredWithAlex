@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Sudan'
 description: 'Alex now fills job forms in Sudan in English and Arabic, with your state and pay in place. Your national number, tribe and national service stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-sudan'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Looking for work in Sudan is hard at the moment. The country has been at war since April 2023, and millions of people have been forced to leave their homes. No app changes that. What Alex can do is a small thing: make each application take less of your time.

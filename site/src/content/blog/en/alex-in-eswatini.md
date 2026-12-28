@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Eswatini'
 description: 'Alex now fills job forms in Eswatini, with your region, town and pay in emalangeni. Your PIN, graded tax number, chiefdom and inkhundla stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-eswatini'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Eswatini, but the application form was still up to you. Typing the same name, phone number and address into one form after another takes time you could spend on the next application.

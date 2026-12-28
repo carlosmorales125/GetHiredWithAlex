@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Sierra Leone'
 description: 'Alex now fills Sierra Leonean job forms, with your district and pay in new leones. Your NIN, chiefdom and tribe stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-sierra-leone'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Sierra Leone, but the application form was still up to you. Forms can ask for personal things early on. [One public body's recruitment survey](https://anticorruption.gov.sl/en_GB/survey/print/recruitment-form-5), for example, asks for your gender and your age group.

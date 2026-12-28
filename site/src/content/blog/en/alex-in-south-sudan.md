@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in South Sudan'
 description: 'Alex now fills job forms in South Sudan, with your area, state and pay in pounds. Your Nationality ID, tribe and state of origin stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-south-sudan'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in South Sudan, but an online application form was still up to you. Many vacancies there ask for papers instead of a form. [One aid organization's vacancy](https://comms.southsudanngoforum.org/t/coalition-for-humanity-vacancy-announcements/90333) wants an application letter, a CV with three referees, a copy of your Nationality ID and your academic documents, by email or by hand. Others send you to an online form.

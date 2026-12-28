@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Zambia'
 description: 'Alex now fills Zambian job forms with your address, province and pay. Your NRC, TPIN and NAPSA numbers and your next of kin stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-zambia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Zambia, but the application form was still up to you. A form can ask for much more than your work. [Restless Development's application form](https://docs.google.com/document/d/1qkEp-RQbxPNouFTfZ-ERtTIdegPYglZd/export?format=pdf) wants your date of birth, your home address and your salary in each past job. Public adverts, such as [one from the Teaching Service Commission](https://www.tcz.ac.zm/wp-content/uploads/2026/04/FINAL-ADVERTISEMENT-17TH-APRIL-2026-.pdf), ask for your National Registration Card too.

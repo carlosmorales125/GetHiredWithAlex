@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Liberia'
 description: 'Alex now fills Liberian job forms, with your county and the right dollar. Your NIN, tribe and county of origin stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-liberia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Liberia, but the application form was still up to you. Two things make forms there easy to get wrong. A county can mean where you live or where your family is from. And a salary in dollars can mean two different dollars.

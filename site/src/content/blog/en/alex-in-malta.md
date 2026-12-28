@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Malta'
 description: 'Alex now fills Maltese job forms, with your locality, postcode and pay. Your identity card number, nationality and police conduct stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-malta'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Malta, but the application form was still up to you. Forms there can ask personal things before they get to your work. [One café's application form](https://www.surveymonkey.com/r/bnrecruitment), for example, asks for your date of birth and whether you need a work permit.

@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Zimbabwe'
 description: 'Alex now fills Zimbabwean job forms and never guesses whether pay is in US dollars or ZiG. Your national ID and other personal answers stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-zimbabwe'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Zimbabwe, but the application form was still up to you. Forms there can get personal quickly. An [internship form from USAID's Zimbabwe office](https://docs.google.com/document/d/1OYUon-D6YYSTS2M-Od9SwcEUo0TmlqBY/export?format=pdf) asked for gender and age right after the name. A Japanese agency's [recruitment instructions in Harare](https://www.jica.go.jp/zimbabwe/english/office/others/recruit/recruit_01.pdf) wanted a photo and a national ID or passport.

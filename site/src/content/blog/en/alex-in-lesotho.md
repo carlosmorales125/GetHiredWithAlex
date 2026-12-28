@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Lesotho'
 description: 'Alex now fills job forms in Lesotho, with your district, names and pay in maloti in place. Your ID number, TIN, chief and home village stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-lesotho'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Lesotho, but the application form was still up to you. A form there can take a while. [The job application form of Revenue Services Lesotho](https://www.rsl.org.ls/sites/default/files/2024-06/New%20EMPLOYMENT%20APPLICATION%20FORM%20%20RSL%20%282%29.pdf) asks for your title, surname, full names, date of birth, nationality and passport number before it gets to your work.

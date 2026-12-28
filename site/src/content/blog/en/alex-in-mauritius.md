@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Mauritius'
 description: 'Alex now fills job forms in Mauritius with your town, postcode and pay in rupees. Your NIC number and personal answers stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-mauritius'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Mauritius, but the application form was still up to you. The [Bank of Mauritius' job application form](https://www.bom.mu/pdf/Vacancies/af.pdf) shows how much that can be. It asks for your title, maiden name, marital status, date of birth, National Identity Card number and nationality. Later it asks about investigations, court cases and your debts.

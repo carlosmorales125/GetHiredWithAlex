@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in The Gambia'
 description: 'Alex now fills Gambian job forms, with your region and pay in dalasi. Your NIN, which holds your birthday, and ethnic group stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-the-gambia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in The Gambia, but the application form was still up to you. Forms there can be detailed about where you live. [One ministry's training form](https://mogcsw.gov.gm/wp-content/uploads/2025/02/PDF-SWEDD-SMALL-GRANT-TRAINING-APPLICATION-FORM-FOR-NON-GAMBIA-SOCIAL-REGISTRY-APPLICANTS-Copy.pdf) asks for your region, district and settlement, along with your date of birth.

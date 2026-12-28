@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Malawi'
 description: 'Alex now fills Malawian job forms with the district you live in, never your home village. Your National ID and T/A stay with you.'
-date: 2026-12-29
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-malawi'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Malawi, but the application form was still up to you. Some forms ask about your whole family. The [High Commission of India in Lilongwe](https://www.hcililongwe.gov.in/content/Vacancy-Advertisement-with-Proforma.pdf), hiring a clerk, wanted the applicant's date of birth, age, nationality, and father's and mother's names.

@@ -526,6 +526,8 @@ Second wave: 1234567 doses
 CGPA 3.45/4.00
 
 ## mt-catch
+Maria Borg | Notary | ID 123456M
+Registered nurse, ID: 123490M
 Driving licence class B, ID: 123490M
 Course: nursing | ID: 123490M
 Oracle DBA, ID 123490M
@@ -561,11 +563,9 @@ Single permit No. 123456
 Date of birth: 12 March 1990
 
 ## mt-keep
-Notary Public, ID 1234567A
 Salesforce Administrator, ID: 1234567A
 HubSpot Inbound, ID: 12345A
 Six Sigma Green Belt | ID: 123456A
-Registered nurse, ID: 1234567A
 Orange juice: 5123 4567
 Orange Money 2018-2021
 Chef de produit, Orange Money 2018-2021

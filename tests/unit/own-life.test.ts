@@ -4,6 +4,8 @@ import { isPrivateTopic } from '../../src/main/personal/private-topics';
 /** Personal questions of Zambia's to Malta's forms put as sentences, and questions about work beside them. */
 describe('what a question asks of the person’s own life', () => {
   it.each([
+    'Are you already on ART?',
+    'Are you presently on ART?',
     'من أي قبيلة أنت؟',
     'هل لديك أطفال؟',
     'Tribe and village',

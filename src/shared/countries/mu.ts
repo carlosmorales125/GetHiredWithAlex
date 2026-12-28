@@ -3,6 +3,7 @@ import { askedOfTraits } from './en-questions';
 import { joinLabels } from './es-questions';
 import type { CountryPack } from './schema';
 import {
+  askedByName,
   bareNamesThere,
   citizenship,
   SOUTH_CENTRAL_ID_FIELDS,
@@ -21,7 +22,16 @@ const MAURITIAN_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       ...['Which community do you belong', 'Community do you belong to', 'Community you belong to'],
       ...askedOfTraits(['Creole', 'Hindu', 'Muslim', 'Sino-Mauritian', 'Franco-Mauritian']),
     ],
-    { exact: ['Caste', 'Creed', 'Colour', 'Ethnic community', 'Religious community'] },
+    {
+      exact: [
+        'Caste',
+        'Creed',
+        'Colour',
+        'Ethnic community',
+        'Religious community',
+        'Are you of Creole origin',
+      ],
+    },
   ),
   // The Bank of Mauritius and the University of Mauritius: "Have you been the subject of an
   // investigation/enquiry for any offence during the last 10 years?", "Have you ever been prosecuted before a court
@@ -44,6 +54,7 @@ const MAURITIAN_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       exact: [
         ...['Under investigation by Police/ICAC', 'Under investigation by the police'],
         ...['Under investigation by Police', 'Under investigation by ICAC'],
+        'Have you been subject to an enquiry',
         'Nature of offence',
         'Date of outcome',
         'Prosecutions',
@@ -60,7 +71,12 @@ const MAURITIAN_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       ...['Do you have financial commitments'],
       ...['Your financial commitments', 'Mauritius Credit Information Bureau', 'MCIB report'],
     ],
-    { exact: ['Financial commitments', 'Financial commitment', 'MCIB'] },
+    {
+      exact: [
+        ...['Financial commitments', 'Financial commitment', 'MCIB', 'Any financial commitment'],
+        ...['Any financial commitments', 'Do you have loans', 'Do you have any loans'],
+      ],
+    },
   ),
 ];
 
@@ -94,16 +110,20 @@ export const MU_PACK: CountryPack = {
   languages: ['en'],
   formLanguages: ['en'],
   idFields: [
-    only('mauritian-numbers', [
-      ...numbersOf('NIC', 'NID', 'TAN', 'NCID', 'NPF', 'CSG', 'BRN', 'Tax account'),
-      'National identity card',
-      'Non-citizen identity number',
-      'Passport/Certificate No',
-      'Certificate of naturalisation',
-      'Copy of NIC',
-      'Copy of your NIC',
-      'Copy of National Identity Card',
-    ]),
+    only(
+      'mauritian-numbers',
+      [
+        ...numbersOf('NIC', 'NID', 'TAN', 'NCID', 'NPF', 'CSG', 'BRN', 'Tax account'),
+        'National identity card',
+        'Non-citizen identity number',
+        'Passport/Certificate No',
+        'Certificate of naturalisation',
+        'Copy of NIC',
+        'Copy of your NIC',
+        'Copy of National Identity Card',
+      ],
+      { exact: askedByName('NIC', 'NID', 'TAN', 'NCID') },
+    ),
     ...SOUTH_CENTRAL_ID_FIELDS,
     ...bareNamesThere('mauritian-names', [
       ...['NIC', 'NID', 'TAN', 'NCID', 'NPF', 'CSG', 'BRN', 'MRA', 'Juice', 'MCB Juice'],

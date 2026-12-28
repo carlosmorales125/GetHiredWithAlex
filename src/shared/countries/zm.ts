@@ -2,6 +2,7 @@ import { numbersOf } from './east-africa';
 import { joinLabels } from './es-questions';
 import type { CountryPack } from './schema';
 import {
+  askedByName,
   bareNamesThere,
   citizenship,
   SOUTH_CENTRAL_ID_FIELDS,
@@ -54,16 +55,22 @@ export const ZM_PACK: CountryPack = {
           'Passport/NRC',
           'Copy of NRC',
           'Copy of your NRC',
+          'Green National Registration Card',
         ],
       },
+      exact: { en: askedByName('NRC', 'National Registration Card') },
       onlyOn: 'country',
       formOnly: true,
     },
-    only('zambian-numbers', [
-      ...numbersOf('TPIN', 'NAPSA', 'NHIMA', 'ZRA', 'Social security', 'NAPSA membership'),
-      ...numbersOf('NAPSA member', 'NHIMA membership', 'NHIMA member'),
-      'Taxpayer identification number',
-    ]),
+    only(
+      'zambian-numbers',
+      [
+        ...numbersOf('TPIN', 'NAPSA', 'NHIMA', 'ZRA', 'Social security', 'NAPSA membership'),
+        ...numbersOf('NAPSA member', 'NHIMA membership', 'NHIMA member'),
+        'Taxpayer identification number',
+      ],
+      { exact: askedByName('TPIN') },
+    ),
     ...SOUTH_CENTRAL_ID_FIELDS,
     ...bareNamesThere('zambian-names', [
       ...['NRC', 'National registration card', 'TPIN', 'NAPSA', 'NHIMA', 'ZRA', 'Green card'],

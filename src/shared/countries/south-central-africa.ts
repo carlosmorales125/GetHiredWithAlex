@@ -33,6 +33,7 @@ export const citizenship = (nationals: readonly string[], country: string): Labe
         ...['Citizenship by', 'Citizenship(s)', 'Dual citizenship', 'Dual citizen'],
         ...['Citizen by birth', 'Citizen by descent', 'Citizen by registration'],
         ...['Citizen by naturalisation', 'Citizen by naturalization', 'If naturalised'],
+        ...nationals.flatMap((one) => [`naturalised ${one}`, `naturalized ${one}`]),
         `Date of entry into ${country}`,
         `Period of residence in ${country}`,
         `Are you a permanent resident of ${country}`,
@@ -89,6 +90,7 @@ export const VILLAGE_AND_CHIEF: Labels = [
     ...['Headman/Chief', 'Village/Chief', 'Village and chief'],
     ...['Chief and district', 'Chief/District', 'Your totem', 'Tribe or totem', 'Tribe/Totem'],
     'Tribal authority',
+    ...['Do you belong to a tribe', 'Do you belong to any tribe', 'Which tribe do you belong to'],
   ]),
   // Ordinary words elsewhere (`ORDINARY_ELSEWHERE` in `fill/yourself.ts`): "TA" is a teaching assistant.
   only('village-and-chief-names', [], {
@@ -98,6 +100,25 @@ export const VILLAGE_AND_CHIEF: Labels = [
     ],
   }),
 ];
+
+/**
+ * The ways a form asks for a paper by its bare name: "What is your TPIN?", "Upload your NRC". Whole labels
+ * only, since "your NRC project" is a refugee council's. An answer to one is never kept on any form.
+ */
+export const askedByName = (...names: readonly string[]): string[] =>
+  names.flatMap((name) => [
+    ...[`Your ${name}`, `What is your ${name}`, `Enter your ${name}`, `Please enter your ${name}`],
+    ...[`Provide your ${name}`, `Please provide your ${name}`, `Do you have a ${name}`],
+    ...[`Do you have an ${name}`, `Upload ${name}`, `Upload your ${name}`, `Attach ${name}`],
+    ...[`Attach your ${name}`, `Please attach your ${name}`, `Attach a copy of your ${name}`],
+    ...[`${name} front`, `${name} back`, `${name} expiry`, `${name} expiry date`],
+    ...[
+      `${name} issue date`,
+      `Scan of ${name}`,
+      `Scanned copy of ${name}`,
+      `Certified copy of ${name}`,
+    ],
+  ]);
 
 /** Papers and accounts the forms of all four may ask for. Labels that name the number are never kept anywhere. */
 export const SOUTH_CENTRAL_ID_FIELDS: Labels = [

@@ -2,6 +2,7 @@ import { numbersOf } from './east-africa';
 import { joinLabels } from './es-questions';
 import type { CountryPack } from './schema';
 import {
+  askedByName,
   bareNamesThere,
   citizenship,
   SOUTH_CENTRAL_ID_FIELDS,
@@ -40,14 +41,18 @@ export const ZW_PACK: CountryPack = {
   languages: ['en'],
   formLanguages: ['en'],
   idFields: [
-    only('zimbabwean-numbers', [
-      ...numbersOf('NSSA', 'BP', 'ZIMRA', 'ZIMRA BP', 'Social security', 'EC'),
-      'NSSA registration number',
-      'Business partner number',
-      'National registration number',
-      'Copy of national ID',
-      'ID/Passport number',
-    ]),
+    only(
+      'zimbabwean-numbers',
+      [
+        ...numbersOf('NSSA', 'BP', 'ZIMRA', 'ZIMRA BP', 'Social security', 'EC'),
+        'NSSA registration number',
+        'Business partner number',
+        'National registration number',
+        'Copy of national ID',
+        'ID/Passport number',
+      ],
+      { exact: [...askedByName('Zimbabwean ID', 'ID card'), 'Zimbabwean ID'] },
+    ),
     ...SOUTH_CENTRAL_ID_FIELDS,
     ...bareNamesThere('zimbabwean-names', [
       ...['NSSA', 'ZIMRA', 'I.D. No', 'EcoCash', 'EC number'],

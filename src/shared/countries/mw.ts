@@ -2,6 +2,7 @@ import { numbersOf } from './east-africa';
 import { joinLabels } from './es-questions';
 import type { CountryPack } from './schema';
 import {
+  askedByName,
   bareNamesThere,
   citizenship,
   SOUTH_CENTRAL_ID_FIELDS,
@@ -36,12 +37,16 @@ export const MW_PACK: CountryPack = {
   languages: ['en'],
   formLanguages: ['en'],
   idFields: [
-    only('malawian-numbers', [
-      ...numbersOf('TPIN', 'MRA', 'NRB', 'Malawi ID', 'Citizenship certificate'),
-      'Taxpayer identification number',
-      'National ID',
-      'Copy of national ID',
-    ]),
+    only(
+      'malawian-numbers',
+      [
+        ...numbersOf('TPIN', 'MRA', 'NRB', 'Malawi ID', 'Citizenship certificate'),
+        'Taxpayer identification number',
+        'National ID',
+        'Copy of national ID',
+      ],
+      { exact: [...askedByName('TPIN', 'Malawi ID'), 'Malawi ID'] },
+    ),
     ...SOUTH_CENTRAL_ID_FIELDS,
     ...bareNamesThere('malawian-names', ['TPIN', 'NRB', 'Malawi ID', 'TNM Mpamba', 'Mpamba']),
   ],

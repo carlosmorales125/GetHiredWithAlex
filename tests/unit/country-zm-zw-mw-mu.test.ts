@@ -974,4 +974,19 @@ describe('the mock forms', () => {
       "Do you have any financial commitment on your own or any third party's behalf?",
     ]);
   });
+
+  it('never keep a number asked by its bare name, in a question or an upload', () => {
+    for (const label of [
+      ...['What is your NRC?', 'Upload your NRC', 'NRC front', 'Certified copy of NRC'],
+      ...['What is your TPIN?', 'Please provide your TPIN', 'Do you have a TPIN?'],
+      ...['Zimbabwean ID', 'Malawi ID', 'Upload NIC', 'Your TAN', 'Your NCID'],
+    ])
+      expect(mayKeep(label, 'Some words'), label).toBe(false);
+    // The refugee council, the network card and the color stay ordinary.
+    for (const label of [
+      ...['Describe your NRC project', 'Do you have NRC licensing experience?'],
+      ...['Have you installed a NIC?', 'What shades of tan do you stock?'],
+    ])
+      expect(mayKeep(label, 'Some words'), label).toBe(true);
+  });
 });

@@ -18,6 +18,7 @@ import {
 } from './field-labels';
 import { asksAboutWorkWithOthers } from './fiji-png-solomons';
 import type { FormField } from './resolve';
+import { isFramedWork } from './ws-to-tv-ki';
 import { scriptOf } from '../harness/guards/script';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
@@ -111,6 +112,16 @@ const EASTERN_CARIBBEAN_NAMES = [
  */
 const FIJIAN_TO_SOLOMON_NAMES = [
   ...['fijian-names', 'papua-new-guinean-names', 'solomon-islands-names'],
+];
+/**
+ * The same on Samoan, Tongan, Tuvaluan and Kiribati forms: "NPF" and "KPF" are employers too. Entries that name the
+ * number (`samoan-number-names`) are never here.
+ */
+const SAMOAN_TO_KIRIBATI_NAMES = [
+  // Bare words such as "health" and "court", ordinary on other forms. Questions that ask them of the person
+  // are another entry (`pacific-asked-of-you`), in none of these lists: never kept, drafted or let off.
+  'pacific-personal-words',
+  ...['samoan-names', 'tongan-names', 'tuvaluan-names', 'kiribati-names'],
 ];
 /**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
@@ -230,6 +241,16 @@ const PERSONAL_THERE = [
   'fijian-citizenship',
   'papua-new-guinean-citizenship',
   'solomon-islands-citizenship',
+  // Samoa's, Tonga's, Tuvalu's and Kiribati's (`en-ws-to-tv-ki.ts`): the home island or village, a title, the
+  // church and the citizenship.
+  'pacific-origin',
+  'pacific-rank',
+  'pacific-church',
+  'pacific-nationals',
+  'samoan-citizenship',
+  'tongan-citizenship',
+  'tuvaluan-citizenship',
+  'kiribati-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -293,6 +314,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
   ...FIJIAN_TO_SOLOMON_NAMES,
+  ...SAMOAN_TO_KIRIBATI_NAMES,
   ...PERSONAL_THERE,
   'melanesian-own-life',
   // South Africa's, Namibia's and Botswana's.
@@ -319,6 +341,7 @@ const ONLY_THERE = new Set([
   ...FIJIAN_TO_SOLOMON_NAMES,
   // Bare words, ordinary elsewhere. The questions are in `PERSONAL_THERE` (`melanesian-asked-outright`).
   'melanesian-own-life',
+  ...SAMOAN_TO_KIRIBATI_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
@@ -414,7 +437,8 @@ const asksOne = (label: string, fields: Labelled): boolean => {
   return asked.some(
     (field) =>
       !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
-      !(field.id === MELANESIAN_OWN_LIFE && asksAboutWorkWithOthers(label)),
+      !(field.id === MELANESIAN_OWN_LIFE && asksAboutWorkWithOthers(label)) &&
+      !(field.id === 'pacific-personal-words' && isFramedWork(label)),
   );
 };
 

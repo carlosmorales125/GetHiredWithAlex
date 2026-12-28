@@ -79,6 +79,17 @@ import {
   NAMED_AFTER_LIBERIA_TO_MALTA,
 } from './liberia-sierra-leone-gambia-malta';
 import {
+  CITIES_BESIDE_THE_PACIFIC,
+  IN_A_PACIFIC_LIST,
+  inPacificNames,
+  NAMED_AFTER_SAMOA_TO_KIRIBATI,
+  NAMESAKES_OF_THE_PACIFIC,
+  SAMOA_TO_KIRIBATI,
+  SAMOA_TO_KIRIBATI_SHARED_NAMES,
+  SAMOAN_TO_KIRIBATI_CITIES,
+  SAMOAN_TO_KIRIBATI_TOWNS,
+} from './samoa-tonga-tuvalu-kiribati';
+import {
   ANTIGUA_TO_LUCIA,
   ANTIGUA_TO_LUCIA_SHARED_NAMES,
   ANTIGUAN_TO_LUCIAN_CITIES,
@@ -140,6 +151,8 @@ const CITIES: Record<CountryCode, string[]> = {
   ...ANTIGUAN_TO_LUCIAN_CITIES,
   // Fiji's, Papua New Guinea's and the Solomon Islands'.
   ...FIJIAN_TO_SOLOMON_CITIES,
+  // Samoa's, Tonga's, Tuvalu's and Kiribati's (`samoa-tonga-tuvalu-kiribati.ts`).
+  ...SAMOAN_TO_KIRIBATI_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2591,6 +2604,9 @@ const WORLD_TLDS = new Set([
   // their governments'.
   'vc',
   'gd',
+  // Kiribati's: "KI" is artificial intelligence in German. `.gov.ki`, and Samoa's, Tonga's and Tuvalu's
+  // `.gov.ws`, `.gov.to` and `.gov.tv`, are their governments'.
+  'ki',
 ]);
 
 /** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
@@ -2694,6 +2710,7 @@ const PLACES: Record<CountryCode, string[]> = {
   ...SOUTHERN_CARIBBEAN_TOWNS,
   ...ANTIGUAN_TO_LUCIAN_TOWNS,
   ...FIJIAN_TO_SOLOMON_TOWNS,
+  ...SAMOAN_TO_KIRIBATI_TOWNS,
   DE: [
     'Berlin',
     'Hamburg',
@@ -3070,7 +3087,10 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // "AG" is Aargau and a German company's form, "DM" a direct message, "KN" Konstanz's plates and "LC" Lecco
 // and a letter of credit.
 // "FJ" is Fujian, "PG" Perugia and Penang, and "SB" Santa Barbara.
+// "TO" is a word, Turin, Tocantins and Toronto, "TV" television and Treviso, "WS" Warsaw's plates and a
+// workshop, and "KI" Kiel's plates and artificial intelligence in German.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
+  ...SAMOA_TO_KIRIBATI,
   // A Bachelor of Science, Bolzano's code and Guernsey's postcodes.
   'BS',
   'BZ',
@@ -3126,6 +3146,10 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
  * code (`PLACES`), or by the lists of `east-africa.ts`.
  */
 const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
+  // Tonga's "Eua", Tuvalu's "Nui", and Kiribati's "Canton" and "Christmas Island", also Australia's.
+  'TO',
+  'TV',
+  'KI',
   // Kingston, Manchester, Portland; Long Island, San Salvador; Toledo.
   'JM',
   'BS',
@@ -3285,6 +3309,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...CARIBBEAN_SHARED_NAMES,
   // Fiji's, Papua New Guinea's and the Solomon Islands'.
   ...FIJI_TO_SOLOMONS_SHARED_NAMES,
+  ...SAMOA_TO_KIRIBATI_SHARED_NAMES,
   // Nigeria's, Ghana's and the Philippines'.
   ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
@@ -3943,6 +3968,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_SOUTHERN_CARIBBEAN, ' ')
     .replace(NAMED_AFTER_ANTIGUA_TO_LUCIA, ' ')
     .replace(NAMED_AFTER_FIJI_TO_SOLOMONS, ' ')
+    .replace(NAMED_AFTER_SAMOA_TO_KIRIBATI, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4057,6 +4083,8 @@ function fromHost(url: string): CountryCode | null {
   const caribbean = /(?:^|\.)(?:gov|edu)\.(ag|dm|lc)$/.exec(host ?? '')?.[1];
   if (caribbean) return caribbean.toUpperCase();
   if (host && /(?:^|\.)(?:com|gov|edu|org|net)\.sb$/.test(host)) return 'SB';
+  const pacific = /(?:^|\.)(?:gov|edu)\.(ws|to|tv|ki)$/.exec(host ?? '')?.[1];
+  if (pacific) return pacific.toUpperCase();
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -4404,7 +4432,9 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     ...asked,
     location: inMelanesianNames(
       inCaribbeanNames(
-        withoutCaribbeanNamesakes(withoutNamesakes(tidySouthernCaribbean(asked.location))),
+        withoutCaribbeanNamesakes(
+          withoutNamesakes(tidySouthernCaribbean(inPacificNames(asked.location))),
+        ),
         english,
       ),
     ),
@@ -4433,7 +4463,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const vanity = /\.(bz|gy|vc|gd)$/i.exec(URL.parse(input.url)?.hostname ?? '')?.[1]?.toUpperCase();
   if (vanity && shared?.includes(vanity)) return vanity;
   // "Kingston" in a posting tagged `en-JM`, "Georgetown" in one tagged `en-GY`.
-  const tag = /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB)$/i.exec(
+  const tag = /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI)$/i.exec(
     input.formLanguage,
   )?.[1];
   if (tag && shared?.includes(tag.toUpperCase())) return tag.toUpperCase();
@@ -4528,6 +4558,22 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
       (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
       // "Ba" is a town in Fiji, not Bosnia's code; which Guinea "Guinea" is, `besideGuinea` reads.
       (text) => (text === 'Ba' || /^guinea$/iu.test(text) ? null : codeOf(text)),
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
+  if (
+    besideNeighbors(
+      {
+        here: SAMOA_TO_KIRIBATI,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE_THE_PACIFIC },
+        inList: IN_A_PACIFIC_LIST,
+        namesakes: NAMESAKES_OF_THE_PACIFIC,
+      },
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      codeOf,
       listedCityOf,
       isStateOrProvince,
     ) === null
@@ -4629,7 +4675,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

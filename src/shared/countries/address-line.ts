@@ -72,6 +72,13 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   FJ: '%A%n%D%n%C',
   PG: '%A%n%D%n%C %Z, %S',
   SB: '%A%n%D%n%C, %S',
+  // Samoa and Tonga: the village before the town, and Samoa's postcode beside it (UPU: "Manono WS1190"). Tuvalu:
+  // the postcode before the village, then the island (UPU: "TUV150 Vaiaku, Funafuti"). Kiribati: the
+  // postcode after the island (UPU: "Sth Tarawa KI0107").
+  WS: '%A%n%D%n%C %Z',
+  TO: '%A%n%D%n%C%n%S',
+  TV: '%A%n%Z %C%n%S',
+  KI: '%A%n%C%n%S %Z',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -142,6 +149,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'FJ',
   'PG',
   'SB',
+  // UPU's sheets show boxes and street names without a number: taken to be written as in New Zealand.
+  'WS',
+  'TO',
+  'TV',
+  'KI',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

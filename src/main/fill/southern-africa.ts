@@ -24,6 +24,8 @@ const NAMES_APART: ReadonlySet<CountryCode> = new Set([
   ...['AG', 'DM', 'KN', 'LC'],
   // Fiji, Papua New Guinea and the Solomon Islands.
   ...['FJ', 'PG', 'SB'],
+  // Samoa, Tonga, Tuvalu and Kiribati.
+  ...['WS', 'TO', 'TV', 'KI'],
 ]);
 
 /** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */

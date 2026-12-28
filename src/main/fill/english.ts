@@ -30,6 +30,7 @@ import {
 } from './antigua-dominica-kitts-lucia';
 import { MELANESIAN_MONEY, MELANESIAN_PAY, melanesianKey } from './fiji-png-solomons';
 import { namedPlaces } from './named-countries';
+import { atollKey, PACIFIC_MONEY, PACIFIC_PAY, samoanKey, tonganKey } from './ws-to-tv-ki';
 import {
   gambianKey,
   LEONES_AND_DALASIS,
@@ -166,6 +167,26 @@ const melanesian = (money: string, places: Readonly<Record<string, Place>>): Eng
   places: { region: 'asked', county: 'asked', state: 'asked', territory: 'asked', ...places },
   own: melanesianKey,
   payOtherwise: MELANESIAN_PAY,
+});
+
+/** A row of Samoa, Tonga, Tuvalu or Kiribati: no address there has a region but its island. */
+const samoaToKiribati = (
+  money: string,
+  own: NonNullable<EnglishForms['own']>,
+  more: Partial<EnglishForms> = {},
+): EnglishForms => ({
+  money,
+  currencies: PACIFIC_MONEY,
+  places: {
+    region: 'asked',
+    county: 'asked',
+    state: 'asked',
+    province: 'asked',
+    territory: 'asked',
+  },
+  own,
+  payOtherwise: PACIFIC_PAY,
+  ...more,
 });
 
 /**
@@ -377,6 +398,13 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   FJ: melanesian('FJD', { province: 'asked' }),
   PG: melanesian('PGK', { state: 'region' }),
   SB: melanesian('SBD', {}),
+  // Which part of the address each of the four keeps: `ws-to-tv-ki.ts`. The governments of Samoa and Tonga write
+  // "$" for their own money, but employers from abroad pay in other dollars, so a bare "$" is asked there, and in
+  // Tuvalu, where no source was found. Kiribati's public service writes it for the Australian dollar, its money.
+  WS: samoaToKiribati('WST', samoanKey, { asksDollars: true }),
+  TO: samoaToKiribati('TOP', tonganKey, { asksDollars: true }),
+  TV: samoaToKiribati('AUD', atollKey, { asksDollars: true }),
+  KI: samoaToKiribati('AUD', atollKey),
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -710,7 +738,7 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   ],
   // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
   [
-    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|jmd|bzd|gyd|(?:jamaican?|bahamian|belize(?:an)?|guyan(?:a|ese)) dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?|xcd|(?:east(?:ern)?[- ])?caribbean dollars?|fjd|pgk|kinas?|sbd|(?:fiji(?:an)?|solomon(?: islands?)?) dollars?)(?!\p{L})/u,
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|jmd|bzd|gyd|(?:jamaican?|bahamian|belize(?:an)?|guyan(?:a|ese)) dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?|xcd|(?:east(?:ern)?[- ])?caribbean dollars?|fjd|pgk|kinas?|sbd|(?:fiji(?:an)?|solomon(?: islands?)?) dollars?|wst|talas?|samoan dollars?|pa['’ʻ‘`]?angas?|tongan dollars?)(?!\p{L})/u,
     'other',
   ],
   [CARIBBEAN_DOLLARS, 'other'],
@@ -800,7 +828,9 @@ export function englishPay(
   if (forms.paidInTwo && !names) return null;
   const [currency = forms.money] = named;
   if (named.size > 1 || pay.salaryCurrency.trim().toUpperCase() !== currency) return null;
-  const periods = PERIODS.filter(([, pattern]) => pattern.test(written)).map(([period]) => period);
+  // Tonga's "pa'anga" is no "p.a.".
+  const timed = written.replace(/pa ?['’ʻ‘`] ?anga/gu, ' ');
+  const periods = PERIODS.filter(([, pattern]) => pattern.test(timed)).map(([period]) => period);
   if (periods.length > 1 || (periods.length === 0 && forms.payOtherwise)) return null;
   const [period = 'year'] = periods;
   if (period === 'hour') return pay.hourlyRate;

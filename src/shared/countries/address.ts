@@ -708,6 +708,46 @@ const SOLOMON_ISLANDS_PROVINCES: readonly (readonly string[])[] = [
   ...[['Temotu'], ['Western']],
 ];
 
+/** A name with an okina, which people type with any apostrophe or with none. */
+const okina = (name: string) => [
+  name,
+  ...['’', '‘', 'ʻ', '`', ''].map((mark) => name.replaceAll("'", mark)),
+];
+/** Tonga's island groups (ISO 3166-2). */
+const TONGAN_ISLANDS: readonly (readonly string[])[] = [
+  ['Tongatapu'],
+  okina("Vava'u"),
+  okina("Ha'apai"),
+  okina("'Eua"),
+  ['Niuas', 'The Niuas', 'Ongo Niua'],
+];
+/** Tuvalu's islands, as the postal union writes them; "Nanumaga" is also written "Nanumanga". */
+const TUVALUAN_ISLANDS: readonly (readonly string[])[] = [
+  ...[['Funafuti'], ['Nanumaga', 'Nanumanga'], ['Nanumea'], ['Niulakita'], ['Niutao'], ['Nui']],
+  ...[['Nukufetau'], ['Nukulaelae'], ['Vaitupu']],
+];
+/** An island with a north and a south, which lists shorten ("Sth Tarawa"). */
+const northAndSouth = (island: string) =>
+  [
+    ['North', 'Nth', 'N.', 'Northern'],
+    ['South', 'Sth', 'S.', 'Southern'],
+  ].map(([long, ...short]) => [
+    `${long} ${island}`,
+    ...short.map((way) => `${way} ${island}`),
+    `${island} ${long}`,
+  ]);
+/** Kiribati's islands where people live, as the postal union names them. */
+const KIRIBATI_ISLANDS: readonly (readonly string[])[] = [
+  ...[['Abaiang'], ['Abemama'], ['Aranuka'], ['Arorae'], ['Banaba', 'Ocean Island'], ['Beru']],
+  ...[['Butaritari'], ['Kanton', 'Canton', 'Abariringa']],
+  // Folded, "Christmas Island" loses its last word.
+  ['Kiritimati', 'Christmas Island', 'Christmas', 'Kiritimati Island'],
+  ...[['Kuria'], ['Maiana'], ['Makin'], ['Marakei'], ['Nikunau'], ['Nonouti'], ['Onotoa']],
+  ...northAndSouth('Tabiteuea'),
+  ...northAndSouth('Tarawa'),
+  ...[['Tabuaeran', 'Fanning Island', 'Fanning'], ['Tamana'], ['Teraina', 'Washington Island']],
+];
+
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
@@ -742,6 +782,9 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   LC: SAINT_LUCIAN_DISTRICTS,
   PG: PAPUA_NEW_GUINEAN_PROVINCES,
   SB: SOLOMON_ISLANDS_PROVINCES,
+  TO: TONGAN_ISLANDS,
+  TV: TUVALUAN_ISLANDS,
+  KI: KIRIBATI_ISLANDS,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   LS: LESOTHO_DISTRICTS,
@@ -805,6 +848,9 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   AG: /^parish of | parish$/,
   DM: /^parish of | parish$/,
   KN: /^island of | island$/,
+  TO: /^(?:island|island group) of | (?:islands?|island group|group|division)$/,
+  TV: /^(?:island|atoll) of | (?:island|atoll)$/,
+  KI: /^(?:island|atoll) of | (?:island|atoll)$/,
   LC: /^(?:district|quarter) of | (?:district|quarter)$/,
 };
 /** Countries whose lists may number the names, or write such a word beside them. */
@@ -826,6 +872,9 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'DM',
   'KN',
   'LC',
+  'TO',
+  'TV',
+  'KI',
 ]);
 const foldName = (country: string, text: string): string => {
   if (!NUMBERED_NAMES.has(country)) return foldRegion(text);
@@ -1108,6 +1157,38 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     z: 'LC ?\\d{2} {0,2}\\d{3}',
     r: 'AC',
     k: SAINT_LUCIAN_DISTRICTS.map((names) => [...names]),
+  },
+  // Samoa: no bundled layout. The village, or the part of Apia, and the town with its postcode, WS and four
+  // digits (UPU: "Manono Tai, Manono WS1190"). No region: forms read ask neither the island nor the district.
+  WS: {
+    f: '%N%n%O%n%A%n%D%n%C %Z',
+    a: 'village_township',
+    z: 'WS ?\\d{4}',
+    r: 'AC',
+  },
+  // Tonga: no bundled layout and no postcode (UPU). The village and the island group.
+  TO: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'village_township',
+    s: 'island',
+    r: 'AC',
+    k: TONGAN_ISLANDS.map((names) => [...names]),
+  },
+  // Tuvalu: the bundled layout with its postcode, TUV and three digits, before the village (UPU: "TUV150 Vaiaku").
+  TV: {
+    f: '%N%n%O%n%A%n%Z %C%n%S',
+    s: 'island',
+    z: 'TUV ?\\d{3}',
+    r: 'ACS',
+    k: TUVALUAN_ISLANDS.map((names) => [...names]),
+  },
+  // Kiribati: the village, then the island with its postcode, KI and four digits (UPU: "Sth Tarawa KI0107").
+  KI: {
+    f: '%N%n%O%n%A%n%C%n%S %Z',
+    s: 'island',
+    z: 'KI ?\\d{4}',
+    r: 'ACS',
+    k: KIRIBATI_ISLANDS.map((names) => [...names]),
   },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).

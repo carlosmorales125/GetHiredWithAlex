@@ -20,6 +20,8 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['AG', 'DM', 'KN', 'LC'],
   // "Fiji Islands", "Solomon Is."; Papua New Guinea is one of the `GUINEAS`.
   ...['FJ', 'SB'],
+  // Samoa is never American Samoa, and may be "Western Samoa"; the other three stand beside it in lists.
+  ...['WS', 'AS', 'TO', 'TV', 'KI'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
@@ -29,6 +31,8 @@ function countryOf(option: string): CountryCode | null {
   // "S. Sudan", "Sudan, South", "Sudan (South)", "Southern Sudan".
   if (/(?<!\p{L})(?:s\.?|south(?:ern)?) ?sudan|sudan ?[,(-]+ ?(?:s|south)(?!\p{L})/iu.test(option))
     return 'SS';
+  // "Samoa, American", "American Samoa (US)".
+  if (/american samoa|samoa[ ,(]+(?:american|us)(?!\p{L})/iu.test(option)) return 'AS';
   if (/^\s*(?:saint|st\.?)[ -]vincent(?!\p{L}|['’])/iu.test(option)) return 'VC';
   const { countries } = namedPlaces(option);
   return countries.size === 1 ? [...countries][0]! : null;

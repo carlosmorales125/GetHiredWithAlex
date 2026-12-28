@@ -131,6 +131,17 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'port moresby': 'PG',
   honiara: 'SB',
   'gros islet': 'LC',
+  // Samoa, never American Samoa, whose name holds it; Tonga, Tuvalu and Kiribati by their capitals.
+  'western samoa': 'WS',
+  'american samoa': 'AS',
+  'pago pago': 'AS',
+  apia: 'WS',
+  "nuku'alofa": 'TO',
+  nukualofa: 'TO',
+  funafuti: 'TV',
+  tarawa: 'KI',
+  'south tarawa': 'KI',
+  kiritimati: 'KI',
   // Zanzibar isn't here: it gives work permits of its own, so a question about it is asked.
   bangui: 'CF',
   antananarivo: 'MG',

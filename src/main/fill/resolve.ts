@@ -1,6 +1,6 @@
 import type { FormLanguage } from '@shared/languages';
 import { namesCaribbeanZone as namesEasternCaribbeanZone } from './antigua-dominica-kitts-lucia';
-import { namesPacificZone } from './fiji-png-solomons';
+import { namesPacificZone as namesMelanesianZone } from './fiji-png-solomons';
 import {
   COUNTRY_PACKS,
   LANGUAGE_COUNTRIES,
@@ -29,6 +29,7 @@ import {
 } from './arabic';
 import { namesCaribbeanZone } from './jm-bs-bz-gy';
 import { namesZoneThere } from './lesotho-eswatini-sudans';
+import { namesPacificZone } from './ws-to-tv-ki';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { asksWhereTheyLive, EAST_AFRICAN_ZONE } from './east-africa';
@@ -104,6 +105,8 @@ const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['TT', 'BB', 'GD', 'VC'],
   ...['AG', 'DM', 'KN', 'LC'],
   ...['FJ', 'PG', 'SB'],
+  // Tonga's, Tuvalu's and Kiribati's islands.
+  ...['WS', 'TO', 'TV', 'KI'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL', 'PG', 'SB']);
@@ -320,9 +323,10 @@ function authorizationFor(
   const all = ofKind(items, 'authorization');
   if (
     namesZoneThere(written, jobCountry) ||
+    namesPacificZone(written, jobCountry) ||
     namesCaribbeanZone(written, jobCountry) ||
     namesEasternCaribbeanZone(written, jobCountry) ||
-    namesPacificZone(written, jobCountry)
+    namesMelanesianZone(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))

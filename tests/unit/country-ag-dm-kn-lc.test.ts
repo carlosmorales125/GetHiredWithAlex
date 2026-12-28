@@ -778,8 +778,8 @@ describe('the country of a job', () => {
         expect(at(`${town}, ${names[code]}`), `${town}, ${names[code]}`).toBe(code);
         expect(at(`${town}, ${code}`), `${town}, ${code}`).toBe(code);
       }
-    for (const { label } of addressLayout('LC').regions)
-      expect(at(`${label}, Saint Lucia`), label).toBe('LC');
+    for (const { names: written } of addressLayout('LC').regions)
+      expect(at(`${written[0]}, Saint Lucia`), written[0]).toBe('LC');
     expect(at('Praslin, Saint Lucia')).toBe('LC');
     expect(at('Praslin, Seychelles')).toBe('SC');
   });

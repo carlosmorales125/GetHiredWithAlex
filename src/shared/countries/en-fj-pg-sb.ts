@@ -51,6 +51,22 @@ const ISLANDS_AND_PROVINCES = [
   ...['Rotuma', 'Lau', 'Kadavu', 'Rabi', 'Malaita', 'Guadalcanal', 'Choiseul', 'Temotu', 'Makira'],
 ];
 
+/**
+ * What a person is, in words that jobs have too: "Are you a Christian counsellor?", "Are you a landowner liaison
+ * officer?" ask about work, so these count only where the question ends with them.
+ */
+const askedWhole = (traits: readonly string[]) => [...traits, ...askedOfTraits(traits)];
+const BELIEFS = [
+  ...['Christian', 'Catholic', 'Methodist', 'Hindu', 'Muslim', 'Sikh', 'Adventist', 'Baptist'],
+  ...['Seventh-day Adventist', 'Anglican', 'Lutheran', 'Pentecostal'],
+];
+const COVID = ['COVID-19', 'COVID 19', 'COVID'];
+const PEOPLES = [
+  ...['Melanesian', 'Polynesian', 'Micronesian', 'Papuan', 'Bougainvillean', 'Highlander'],
+  ...['Malaitan', 'expatriate', 'landowner', 'chief', 'village chief', 'landowner group'],
+  ...['landowner family', 'landowning clan', 'landowning group'],
+];
+
 export const MELANESIAN_QUESTIONS: Questions = [
   // The clan and the mother tongue; the body, the family, the courts and debts; the parents.
   ...TRIBE_AND_TONGUE,
@@ -79,7 +95,6 @@ export const MELANESIAN_QUESTIONS: Questions = [
       'Part of the country are you from',
       'Part of the country do you come from',
       'Which island group are you from',
-      ...ISLANDS_AND_PROVINCES.map((place) => `Are you from ${place}`),
       'Where do you come from',
       'Where were you born',
       'Where is your family from',
@@ -94,8 +109,24 @@ export const MELANESIAN_QUESTIONS: Questions = [
       'Paramount chief',
     ],
     {
-      nouns: ['Ancestral village', 'Chief'],
-      exact: ['Home town', 'Hometown', 'Home-town', 'Origin', 'Nationality/province'],
+      nouns: ['Ancestral village'],
+      exact: [
+        // "Are you from the Highlands office?" is about work.
+        ...ISLANDS_AND_PROVINCES.flatMap((place) => [
+          `Are you from ${place}`,
+          `I am from ${place}`,
+        ]),
+        'Chief',
+        'Your chief',
+        'Who is your chief',
+        'Name of chief',
+        'Name of your chief',
+        'Home town',
+        'Hometown',
+        'Home-town',
+        'Origin',
+        'Nationality/province',
+      ],
     },
   ),
   // The peoples of the three, by the names their censuses and forms use.
@@ -118,18 +149,7 @@ export const MELANESIAN_QUESTIONS: Questions = [
       traits: [
         ...['iTaukei', 'i-Taukei', 'Taukei', 'Indo-Fijian', 'Fijian Indian', 'Indian Fijian'],
         ...['indigenous Fijian', 'Fijian of Indian descent', 'Rotuman', 'Banaban', 'I-Kiribati'],
-        ...['part-European', 'Melanesian', 'Polynesian', 'Micronesian', 'Papuan', 'Bougainvillean'],
-        ...[
-          'a Highlander',
-          'a Bougainvillean',
-          'a Malaitan',
-          'mixed race',
-          'expatriate',
-          'a wantok',
-          'landowner',
-          'a landowner',
-          'a chief',
-        ],
+        ...['part-European', 'mixed race', 'a wantok'],
       ],
       nouns: [
         ...['Wantok', 'Wantoks', 'Clan', 'Sub-clan', 'Subclan', 'Tribe', 'Totem', 'Skin colour'],
@@ -137,6 +157,7 @@ export const MELANESIAN_QUESTIONS: Questions = [
       ],
       exact: [
         ...[
+          ...askedWhole(PEOPLES),
           'Ethnic groups',
           'Ethnic group(s)',
           'VKB',
@@ -191,20 +212,7 @@ export const MELANESIAN_QUESTIONS: Questions = [
       "Church leader's name",
     ],
     {
-      traits: [
-        ...[
-          'a church member',
-          'an active church member',
-          'a member of a church',
-          'a Christian',
-          'Christian',
-          'Catholic',
-          'a Methodist',
-          'Methodist',
-        ],
-        ...['Hindu', 'Muslim', 'Sikh', 'an Adventist', 'Seventh-day Adventist', 'Anglican'],
-        ...['Baptist', 'Lutheran', 'Pentecostal'],
-      ],
+      traits: [...['a church member', 'an active church member', 'a member of a church']],
       nouns: [
         'Denomination',
         'Church denomination',
@@ -213,6 +221,7 @@ export const MELANESIAN_QUESTIONS: Questions = [
         'Parish priest',
       ],
       exact: [
+        ...askedWhole(BELIEFS),
         ...['Religion/denomination', 'Religion (denomination)', 'Church', 'Church affiliation'],
         ...['Baptism', 'Baptised', 'Baptized', 'Pastor', 'Name of church', 'Place of worship'],
       ],
@@ -222,25 +231,28 @@ export const MELANESIAN_QUESTIONS: Questions = [
   monitoring(
     'melanesian-health',
     [
-      'Serious illness',
-      'Any serious illnesses',
-      'Illness or condition requiring medical attention',
-      'Any illness or condition',
-      'Any illness or injury',
-      'COVID-19 vaccine',
-      'COVID 19 vaccine',
-      'COVID vaccine',
-      'COVID-19 vaccination',
-      'COVID vaccination',
-      'Vaccinated against',
-      'Fully vaccinated',
-      "Workers' compensation claim",
-      "Worker's compensation claim",
-      'Workers compensation claim',
-      "Claimed workers' compensation",
-      "Claimed worker's compensation",
-      'Claimed workers compensation',
-      "Received workers' compensation",
+      ...['Had any serious illness', 'Had any serious illnesses', 'Had a serious illness'],
+      ...['Had serious illnesses', 'Suffered a serious illness', 'Suffered from a serious illness'],
+      ...['Have a serious illness', 'Have any serious illness', 'Suffer from any serious illness'],
+      ...['Suffered from any serious illness', 'Details of any serious illness'],
+      ...['Illness or condition requiring medical attention', 'Any illness or condition'],
+      ...['You have any illness', 'You had any illness', 'You suffer from any illness'],
+      ...COVID.flatMap((one) => [
+        ...[`Received a ${one} vaccine`, `Received the ${one} vaccine`, `Had the ${one} vaccine`],
+        ...[`Received any ${one} vaccine`, `Had a ${one} vaccine`, `Vaccinated for ${one}`],
+        ...[`Your ${one} vaccination`, `${one} vaccination status`, `${one} vaccination card`],
+        ...[`Vaccinated against ${one}`, `${one} vaccination certificate`],
+      ]),
+      ...['You fully vaccinated', 'I am fully vaccinated'],
+      ...['made', 'lodged', 'filed', 'submitted', 'had', 'received'].flatMap((did) =>
+        ["workers'", "worker's", 'workers', 'worker'].flatMap((whose) => [
+          `Ever ${did} a ${whose} compensation claim`,
+          `Ever ${did} any ${whose} compensation claim`,
+          `You ${did} a ${whose} compensation claim`,
+          `Ever ${did} ${whose} compensation`,
+        ]),
+      ),
+      ...["workers'", "worker's", 'workers'].map((whose) => `Ever claimed ${whose} compensation`),
       'Do you have tuberculosis',
       'Had tuberculosis',
       'Had malaria',
@@ -259,6 +271,13 @@ export const MELANESIAN_QUESTIONS: Questions = [
           'Vaccination',
           'Vaccinated',
           'COVID-19 status',
+          'COVID-19 vaccine',
+          'COVID-19 vaccination',
+          'Serious illness',
+          'Serious illnesses',
+          "Worker's compensation claim",
+          "Workers' compensation claim",
+          'Workers compensation claim',
           'Illnesses',
           'Illness',
           'Medical check',
@@ -316,8 +335,7 @@ export const melanesianCitizenship = (
   ...citizenship(
     id,
     [
-      ...people.flatMap((one) => [one, `${one} citizen`, `${one} national`, `${one} by birth`]),
-      ...people.map((one) => `non-${one}`),
+      ...people.flatMap((one) => [`${one} citizen`, `${one} national`, `${one} by birth`]),
       ...countries.flatMap((country) => [
         ...['citizen of', 'national of', 'born in'].map((of) => `${of} ${country}`),
         `${country} citizen`,
@@ -330,7 +348,8 @@ export const melanesianCitizenship = (
     ...there(
       'melanesian-statuses',
       [
-        ...askedOfTraits(STATUSES),
+        // "Are you a Fijian or a permanent resident?"; "Are you a Fijian cuisine chef?" is about work.
+        ...askedOfTraits([...people, ...STATUSES].map((one) => `${one} or`)),
         'Hold permanent residency',
         'Hold permanent residence',
         'Permanent residency status',
@@ -348,7 +367,7 @@ export const melanesianCitizenship = (
             ...[`${one} citizen/Expatriate`, `${one}/Expatriate`, `${one} citizen/Non-citizen`],
             ...[`${one} citizen/Other`, `${one} citizen/Permanent resident`],
           ]),
-          ...people,
+          ...askedWhole([...people, ...people.map((one) => `non-${one}`), ...STATUSES]),
         ],
       },
     ),

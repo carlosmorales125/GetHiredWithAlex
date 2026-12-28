@@ -232,12 +232,33 @@ describe('other countries’ forms', () => {
       'How would you grow our business across the Pacific?',
       'Describe your experience in tribal land disputes',
       'Tell us about your experience with cyclone recovery',
+      // Words of the personal questions in a question about work, never lost on any country's form.
+      'Describe your chief achievement',
+      'Describe a serious illness outbreak you managed',
+      'How would you increase the COVID vaccination rate?',
     ])
       for (const country of ['US', 'GB', ...CODES])
         expect(
           resolveField({ label, type: 'textarea' }, profileOf('FJ', country)).kind,
           `${label} ${country}`,
         ).toBe('draft');
+  });
+
+  it('may have a text drafted for a question about work that holds such a word', () => {
+    for (const label of [
+      ...[
+        'Are you a Christian counsellor?',
+        'Are you a chief engineer?',
+        'Are you PNG registered?',
+      ],
+      ...['Are you a landowner liaison officer?', 'Are you a Fijian cuisine chef?'],
+      ...['Are you a national accounts manager?', 'Are you an expatriate tax specialist?'],
+      ...['Are you a Solomon Islands based contractor?', 'Are you from the Highlands office?'],
+      ...['Are you a Papua New Guinean law graduate?', 'What is your chief strength?'],
+    ]) {
+      expect(isNeverDrafted(label), label).toBe(false);
+      for (const code of CODES) expect(yourselfReason(label, 'en', code), label).toBeNull();
+    }
   });
 
   it('read places and pay by their own rules', () => {
@@ -365,7 +386,7 @@ describe('what is left to the person', () => {
         ...['Are you a permanent resident?', 'National/Expatriate', 'Are you a refugee?'],
         ...['Do you hold Permanent Residency status for any other country'],
         ...['Nationality (if PNG, indicate province and district)'],
-        ...['Are you a naturalised citizen?'],
+        ...['Are you a naturalised citizen?', 'Are you a national?', 'Are you an expatriate?'],
       ],
       'sensitive',
     );
@@ -373,6 +394,7 @@ describe('what is left to the person', () => {
       [
         ...['Are you a Fijian?', 'Are you Fijian?', 'I am a Fijian citizen', 'Fiji Citizen'],
         ...['Are you a Fiji Citizen/Permanent Resident?', 'Are you a citizen of Fiji?'],
+        ...['Are you Fijian or a permanent resident?', 'Non-Fijian'],
       ],
       'sensitive',
       ['FJ'],

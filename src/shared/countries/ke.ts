@@ -13,8 +13,8 @@ import type { CountryPack } from './schema';
  * Employment Act forbid discrimination of applicants by race, sex, pregnancy, marital and health status, ethnic or social
  * origin, disability, religion, language, nationality, HIV status and political opinion (read through
  * WageIndicator: the acts' own site couldn't be read). Public employers' forms still ask the ethnicity and
- * the home county, since no more than a third of their staff may be of one community; the answer is the
- * person's alone.
+ * the home county, since no more than a third of their staff may be of one community (the National Cohesion and Integration
+ * Act of 2008, s. 7, read only in a search summary); the answer is the person's alone.
  *
  * ID numbers (the shapes are for the guard; `ids-ke-ug-tz` lists them). No check digit was found:
  * - The KRA PIN (tax): a letter, nine digits and a letter (OECD), such as A012345678Z.

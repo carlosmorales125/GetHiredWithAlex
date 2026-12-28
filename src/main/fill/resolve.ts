@@ -1,5 +1,6 @@
 import type { FormLanguage } from '@shared/languages';
 import { namesCaribbeanZone as namesEasternCaribbeanZone } from './antigua-dominica-kitts-lucia';
+import { namesPacificZone } from './fiji-png-solomons';
 import {
   COUNTRY_PACKS,
   LANGUAGE_COUNTRIES,
@@ -96,15 +97,16 @@ import {
   type YourselfReason,
 } from './yourself';
 
-/** Countries whose forms take a region only from an address there: Zambia to Malta, Kenya and the Caribbean's. */
+/** Countries whose forms take a region only from an address there: Zambia to Malta, Kenya, the Caribbean's and the Pacific's. */
 const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
   ...['JM', 'BS', 'BZ', 'GY'],
   ...['TT', 'BB', 'GD', 'VC'],
   ...['AG', 'DM', 'KN', 'LC'],
+  ...['FJ', 'PG', 'SB'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
-const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);
+const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL', 'PG', 'SB']);
 
 /** One field of an application form, as the page shows it. */
 export interface FormField {
@@ -319,7 +321,8 @@ function authorizationFor(
   if (
     namesZoneThere(written, jobCountry) ||
     namesCaribbeanZone(written, jobCountry) ||
-    namesEasternCaribbeanZone(written, jobCountry)
+    namesEasternCaribbeanZone(written, jobCountry) ||
+    namesPacificZone(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
@@ -337,6 +340,8 @@ function authorizationFor(
     const own = read.eitherCongo && CONGOS.has(jobCountry!);
     const countries = own ? new Set([...read.countries, jobCountry!]) : read.countries;
     if ((own ? read.besidesCongo : read.elsewhere) || countries.size > 1) return undefined;
+    // "Guinea" on a form in Port Moresby may be short for the country there.
+    if (countries.has('GN') && mayMeanAnotherGuinea(jobCountry)) return undefined;
     const [wanted = jobCountry] = countries;
     const there = all.filter(({ data }) => countryCodeOf(data.country) === wanted);
     if (there.length > 0) return there.length === 1 ? there[0] : undefined;

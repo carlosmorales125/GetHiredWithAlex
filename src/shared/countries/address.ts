@@ -647,6 +647,67 @@ const SAINT_LUCIAN_DISTRICTS: readonly (readonly string[])[] = [
   ...[['Gros Islet'], ['Laborie'], ['Micoud'], ['Soufrière'], ['Vieux Fort']],
 ];
 
+/**
+ * Papua New Guinea's twenty-two provinces by their English names, with the other names and letters forms use (UPU,
+ * Wikipedia) and the Tok Pisin ones of the bundled list; and the Solomon Islands' nine with their capital.
+ */
+const PAPUA_NEW_GUINEAN_PROVINCES: readonly (readonly string[])[] = [
+  ['Autonomous Region of Bougainville', 'Bougainville', 'ARoB', 'AROB', 'North Solomons'],
+  ...[
+    ['Central', 'Central Provins'],
+    ['Chimbu', 'Simbu', 'Simbu Provins'],
+  ],
+  ['East New Britain', 'ENB', 'Is Niu Briten Provins'],
+  ['East Sepik', 'ESP', 'Is Sepik Provins'],
+  ['Eastern Highlands', 'EHP', 'Isten Hailans Provins'],
+  ...[
+    ['Enga', 'Enga Provins'],
+    ['Gulf', 'Gulf Provins'],
+    ['Hela', 'Hela Provins'],
+  ],
+  ...[
+    ['Jiwaka', 'Jiwaka Provins'],
+    ['Madang', 'Madang Provins'],
+    ['Manus', 'Manus Provins'],
+  ],
+  ...[
+    ['Milne Bay', 'MBP', 'Milen Be Provins'],
+    ['Morobe', 'Morobe Provins'],
+  ],
+  [
+    'National Capital District',
+    'NCD',
+    'National Capital',
+    'Port Moresby',
+    'Nesenel Kapitol Distrik',
+  ],
+  ['New Ireland', 'NIP', 'Niu Ailan Provins'],
+  ['Oro', 'Northern', 'Oro Provins'],
+  ['Sandaun', 'West Sepik', 'Sandaun Provins'],
+  ['Southern Highlands', 'SHP', 'Sauten Hailans Provins'],
+  ['West New Britain', 'WNB', 'WNBP', 'Wes Niu Briten Provins'],
+  ['Western', 'Fly', 'Western Provins'],
+  ['Western Highlands', 'WHP', 'Western Hailans Provins'],
+];
+const SOLOMON_ISLANDS_PROVINCES: readonly (readonly string[])[] = [
+  ...[
+    ['Central', 'Central Islands'],
+    ['Choiseul', 'Lauru'],
+    ['Guadalcanal'],
+    ['Isabel', 'Santa Isabel'],
+  ],
+  [
+    'Honiara',
+    'Honiara City',
+    'Honiara City Council',
+    'Capital Territory',
+    'Honiara Capital Territory',
+  ],
+  ...[['Makira-Ulawa', 'Makira', 'Makira Ulawa', 'Makira/Ulawa', 'Makira and Ulawa'], ['Malaita']],
+  ['Rennell and Bellona', 'Rennell-Bellona', 'Rennell & Bellona', 'Renbel', 'Rennell/Bellona'],
+  ...[['Temotu'], ['Western']],
+];
+
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
@@ -679,6 +740,8 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   DM: DOMINICA_PARISHES,
   KN: KITTITIAN_ISLANDS,
   LC: SAINT_LUCIAN_DISTRICTS,
+  PG: PAPUA_NEW_GUINEAN_PROVINCES,
+  SB: SOLOMON_ISLANDS_PROVINCES,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   LS: LESOTHO_DISTRICTS,
@@ -1281,6 +1344,26 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // Seychelles: the street, the district (the locality), and the island (UPU, 2023). The bundled layout
   // has no place for a district beside the town.
   SC: { f: '%N%n%O%n%A%n%D%n%C%n%S', a: 'district', s: 'island' },
+  // Fiji: no bundled layout and no postcode (UPU, 2004). The suburb under the street, and no region: a
+  // province is where a family is registered.
+  FJ: { f: '%N%n%O%n%A%n%D%n%C', a: 'suburb', r: 'AC' },
+  // Papua New Guinea: the bundled layout has no suburb, and its provinces only in Tok Pisin. Few people know
+  // their postcode, so nobody must give one.
+  PG: {
+    f: '%N%n%O%n%A%n%D%n%C %Z %S',
+    a: 'suburb',
+    s: 'province',
+    r: 'AC',
+    k: PAPUA_NEW_GUINEAN_PROVINCES.map((names) => [...names]),
+  },
+  // The Solomon Islands: no bundled layout and no postcode (UPU, 2005).
+  SB: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'suburb',
+    s: 'province',
+    r: 'AC',
+    k: SOLOMON_ISLANDS_PROVINCES.map((names) => [...names]),
+  },
   // Vanuatu: no postcode (UPU, 2005), and one of six provinces.
   VU: {
     f: '%N%n%O%n%A%n%C%n%S',

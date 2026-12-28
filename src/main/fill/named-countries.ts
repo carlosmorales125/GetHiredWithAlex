@@ -127,6 +127,9 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   basseterre: 'KN',
   'nevis island': 'KN',
   castries: 'LC',
+  suva: 'FJ',
+  'port moresby': 'PG',
+  honiara: 'SB',
   'gros islet': 'LC',
   // Zanzibar isn't here: it gives work permits of its own, so a question about it is asked.
   bangui: 'CF',
@@ -153,7 +156,7 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
 /** "Congo" with nothing that says which of the two, in the languages forms are read in. */
 const CONGO = /^(?:congo|kongo|конго|الكونغو|कांगो|刚果)$/u;
 /** Country codes that are read as names; other two-letter ones are words ("in", "is", "no"). */
-const SHORT_NAMES = new Set(['uk', 'nz', 'usa', 'uae', 'rdc', 'drc']);
+const SHORT_NAMES = new Set(['uk', 'nz', 'usa', 'uae', 'rdc', 'drc', 'png']);
 const LONGEST_NAME = 6;
 
 const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');

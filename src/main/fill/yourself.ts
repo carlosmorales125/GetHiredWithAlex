@@ -105,6 +105,13 @@ const EASTERN_CARIBBEAN_NAMES = [
   ...['antiguan-names', 'dominica-names', 'kittitian-names', 'saint-lucian-names'],
 ];
 /**
+ * The same on Fijian, Papua New Guinean and Solomon Islands forms: "FNPF", "NPF" and "IRC" are employers too.
+ * Entries that name the number (`fijian-number-names`) are never here.
+ */
+const FIJIAN_TO_SOLOMON_NAMES = [
+  ...['fijian-names', 'papua-new-guinean-names', 'solomon-islands-names'],
+];
+/**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
  * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
  * are never here.
@@ -211,6 +218,16 @@ const PERSONAL_THERE = [
   'dominica-citizenship',
   'kittitian-citizenship',
   'saint-lucian-citizenship',
+  // Fiji's, Papua New Guinea's and the Solomon Islands' (`en-fj-pg-sb.ts`).
+  'melanesian-origin',
+  'melanesian-peoples',
+  'melanesian-belief',
+  'melanesian-health',
+  'melanesian-record',
+  'melanesian-statuses',
+  'fijian-citizenship',
+  'papua-new-guinean-citizenship',
+  'solomon-islands-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -273,6 +290,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...FIJIAN_TO_SOLOMON_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -295,6 +313,7 @@ const ONLY_THERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...FIJIAN_TO_SOLOMON_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

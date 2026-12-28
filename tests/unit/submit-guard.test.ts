@@ -197,6 +197,23 @@ describe('the submit blocker', () => {
     }
   });
 
+  it('never clicks "Lodge" where it may send, and reads a hotel by that name', () => {
+    for (const name of [
+      ...['Lodge', 'Lodge now', 'Lodgement', 'Yes, lodge', 'Proceed to lodge', 'Next: lodge'],
+      ...['Next lodge', 'Continue and lodge', 'Save and lodge', 'Continue to lodgement'],
+      ...['Agree & lodge', 'Review and lodge', 'Lodge form', 'Confirm and lodge'],
+    ]) {
+      for (const filled of [true, false]) expect(button(name, filled), name).not.toBe('go_on');
+      expect(link(name, true), name).not.toBe('go_on');
+    }
+    for (const name of ['Proceed to lodge', 'Next: lodge', 'Yes, lodge', 'Lodge'])
+      expect(button(name), name).toBe('submit');
+    expect(link('Great Wolf Lodge careers', false)).toBe('go_on');
+    expect(clickKind({ role: 'option', name: 'Ski lodge', href: null, filledOnPage: true })).toBe(
+      'go_on',
+    );
+  });
+
   it('leaves buttons it does not know to the user', () => {
     expect(button('Pay now')).toBe('unknown');
     expect(button('Go')).toBe('unknown');

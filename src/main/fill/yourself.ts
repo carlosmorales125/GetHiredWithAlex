@@ -35,33 +35,31 @@ const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) =>
  */
 type Use = 'fill' | 'place' | 'keep' | 'draft';
 
+/** Bare names on Australian and New Zealand forms that are ordinary on others: a member number, a passport. */
+const AUSTRALASIAN_NAMES = ['australian-names', 'new-zealand-names'];
 /**
- * Words of Australian and New Zealand forms that are ordinary on others: an injury, "charges
- * pending", a debt, a member number, a passport.
+ * The same on British and Irish forms: a passport, "PPS", a tax code, a first language. Entries that name
+ * the number of a document (`health-number`, `dbs-certificate`, `immigration-documents`) are never here:
+ * an answer to them is never kept, whatever the job's country.
  */
-const AUSTRALASIAN_WORDS = [
+const BRITISH_AND_IRISH_NAMES = [
+  'british-names',
+  'irish-names',
+  'first-language',
+  'irish-first-language',
+];
+/**
+ * Personal questions of the four countries' forms whose saved answers other forms use again (an injury,
+ * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
+ * model, in any country, unless it clearly speaks only of others or of work.
+ */
+const PERSONAL_THERE = [
   'injuries',
   'court-outcomes',
   'debts',
-  'australian-names',
-  'new-zealand-names',
-];
-/**
- * Words of British and Irish forms that are ordinary on others: a passport, "PPS", a tax code, a first
- * language, bankruptcy, a veteran's own question on a US form.
- */
-const BRITISH_AND_IRISH_WORDS = [
   'community-background',
-  'british-names',
-  'irish-names',
-  'health-number',
-  'dbs-certificate',
-  'immigration-documents',
-  'irish-immigration-documents',
   'care-experience',
   'interview-scheme',
-  'first-language',
-  'irish-first-language',
   'nine-grounds',
   'barred-lists',
   'vetting-disclosures',
@@ -114,11 +112,12 @@ const ORDINARY_ELSEWHERE = new Set([
   'cultural-diversity',
   'australian-citizenship',
   'new-zealand-citizenship',
-  ...AUSTRALASIAN_WORDS,
+  ...AUSTRALASIAN_NAMES,
   // The United Kingdom's and Ireland's (`gb.ts`, `ie.ts`), and the words below.
   'british-citizenship',
   'irish-citizenship',
-  ...BRITISH_AND_IRISH_WORDS,
+  ...BRITISH_AND_IRISH_NAMES,
+  ...PERSONAL_THERE,
 ]);
 /**
  * Words that change nothing at all on other countries' forms, drafts included: US forms ask for
@@ -126,8 +125,8 @@ const ORDINARY_ELSEWHERE = new Set([
  */
 const ONLY_THERE = new Set([
   'english-adjustments',
-  ...AUSTRALASIAN_WORDS,
-  ...BRITISH_AND_IRISH_WORDS,
+  ...AUSTRALASIAN_NAMES,
+  ...BRITISH_AND_IRISH_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
@@ -135,6 +134,7 @@ const ONLY_THERE = new Set([
  * speaks only of that.
  */
 const OF_OTHERS_TOO = new Set([
+  ...PERSONAL_THERE,
   'employment-equity',
   'equity-ethnicity',
   'equity-disability',
@@ -150,7 +150,7 @@ const WORK_NOUNS =
 const OF_OTHERS = new RegExp(
   '(?<!\\p{L})(?:' +
     [
-      '(?<!(?:lived|personal) )(?:experience|expertise|background|training|knowledge) (?:(?:working|dealing|supporting|serving|helping) )?(?:with|in|supporting|serving|helping|working)(?! (?:an? |your |any )?disabilit)',
+      '(?<!(?:lived|personal) )(?:experience|expertise|background|training|knowledge) (?:(?:working|dealing|supporting|serving|helping) )?(?:with|in|supporting|serving|helping|working|processing|handling|managing|investigating)(?! (?:an? |your |any )?disabilit)',
       '(?:work|works|worked|working|volunteer(?:ed|ing)?|engag(?:ed|ing)|partner(?:ed|ing)?|collaborat(?:ed|ing)) (?:with|for|at|alongside)(?! (?:an? |your |any )?disabilit)',
       '(?:learn|learned|learnt|join|joining|interned|employed) (?:at|from)',
       '(?:supporting|serving|assisting|mentoring|teaching|coaching)',

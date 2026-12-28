@@ -165,7 +165,7 @@ describe('other countries’ forms', () => {
 
   it('still draft an essay that holds such a word', () => {
     for (const label of [
-      ...['Please share code samples', 'Tell us about your community background and volunteering'],
+      'Please share code samples',
       ...['Describe your experience in bankruptcy law', 'Describe your work with Roma communities'],
     ])
       for (const country of COUNTRIES)
@@ -173,6 +173,13 @@ describe('other countries’ forms', () => {
           resolveField({ label, type: 'textarea' }, profileOf('GB', country)).kind,
           `${label} ${country}`,
         ).toBe('draft');
+    // In Northern Ireland it is the religion: asked, never sent to a model.
+    const community = 'Tell us about your community background and volunteering';
+    for (const country of COUNTRIES)
+      expect(
+        resolveField({ label: community, type: 'textarea' }, profileOf('GB', country)).kind,
+        `${country}`,
+      ).toBe('ask');
   });
 
   it('take a name no other country has for an ID everywhere', () => {

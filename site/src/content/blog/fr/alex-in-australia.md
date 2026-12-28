@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures en Australie
-description: "Alex remplit les formulaires australiens : quartier, État et code postal. Votre TFN, votre fonds de retraite et vos origines restent entre vos mains."
+description: 'Alex remplit les formulaires australiens : quartier, État et code postal. Votre TFN, votre fonds de retraite et vos origines restent entre vos mains.'
 date: 2026-12-27
 author: Quanhex
 tags:

@@ -9,7 +9,7 @@ import {
 } from '../../src/main/fill/english';
 import { labelKey } from '../../src/main/fill/field-labels';
 import { mayPlace, resolveField, type FormField } from '../../src/main/fill/resolve';
-import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { isNeverDrafted, isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { mayKeep } from '../../src/main/personal/draft';
 import { item } from '../fixtures/forms/common-fields';
 
@@ -724,4 +724,36 @@ describe('what the review of the four countries found', () => {
     expect(line('IE')).toContain('Flat 2, 14 Park Row');
     expect(line('US')).not.toContain('Flat 2');
   });
+});
+
+describe('on forms of any country', () => {
+  it.each([
+    'NHS number',
+    'CHI number',
+    'DBS certificate number',
+    'Share code',
+    'BRP number',
+    'IRP number',
+    'GNIB number',
+    'Visa number',
+    'Employment permit number',
+  ])('an answer to "%s" is never kept', (label) => expect(mayKeep(label, 'AB123456')).toBe(false));
+
+  it.each([
+    'What is your community background?',
+    'Did you grow up in care?',
+    'Are you a care leaver?',
+    'Are you bankrupt?',
+    'Do you have any debts?',
+    'Any charges pending?',
+    'Have you ever been the subject of a Garda investigation?',
+    'Have you had a workers compensation claim?',
+  ])('no model drafts "%s"', (label) => expect(isNeverDrafted(label)).toBe(true));
+
+  it.each([
+    'Describe your experience in bankruptcy law',
+    'Tell us about your experience with care leavers',
+    'Describe your experience processing workers compensation claims',
+    'Describe a time you made reasonable adjustments for a colleague',
+  ])('"%s" is still drafted', (label) => expect(isNeverDrafted(label)).toBe(false));
 });

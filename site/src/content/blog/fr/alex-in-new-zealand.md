@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures en Nouvelle-Zélande
-description: "Alex remplit les formulaires néo-zélandais : quartier, ville et code postal. Votre IRD number, votre iwi et votre origine ethnique restent entre vos mains."
+description: 'Alex remplit les formulaires néo-zélandais : quartier, ville et code postal. Votre IRD number, votre iwi et votre origine ethnique restent entre vos mains.'
 date: 2026-12-27
 author: Quanhex
 tags:

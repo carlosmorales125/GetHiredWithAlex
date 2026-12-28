@@ -1008,6 +1008,13 @@ function saysMore(name: string): boolean {
   );
 }
 
+/**
+ * "Lodge" sends an application in Australia and New Zealand, and is also a hotel. It sends as the whole
+ * name, and beside any word that would lead on ("Proceed to lodge", "Next: lodge").
+ */
+const LODGES = /(?<![\p{L}\p{N}])lodge(?:ment|d|s)?(?![\p{L}\p{N}])/u;
+const ONLY_LODGES = /^lodge(?:ment)?(?: (?:now|form|it|this|online))?$/u;
+
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
 
 /** Whether a name is an apply word in some language, such as "Apply for this job". */
@@ -1039,6 +1046,9 @@ export function clickKind(element: {
   const cover = lists.goOn.flatMap((phrase) => spans(text, phrase));
   // Words are checked for every role: a page can give its send button any role it likes.
   if (standsAlone(text, lists.send, cover)) return 'submit';
+  if (!FIELD_ROLES.has(element.role) && LODGES.test(text)) {
+    if (cover.length > 0 || ONLY_LODGES.test(text)) return 'submit';
+  }
   // A link to "#" goes nowhere: only the page's own script says what it does.
   const navigates =
     element.role === 'link' && /^https?:\/\/[^#]*(?:#.+)?$/i.test(element.href ?? '');

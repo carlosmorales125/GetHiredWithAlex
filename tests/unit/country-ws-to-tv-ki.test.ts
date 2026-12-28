@@ -680,6 +680,33 @@ describe('personal words in any wording', () => {
     'Years of experience in health. Any medical conditions?',
     'Do you have experience with church groups as a member?',
   ];
+  /** Also questions about work on other forms (a nurse, a lawyer, a debt collector): only the four refuse them. */
+  const WORK_ELSEWHERE = [
+    'Have you appeared in the Supreme Court?',
+    'Do you have experience managing debts?',
+    'Describe your experience managing diabetes',
+    'Describe your experience in deportation',
+    'Describe your experience with tuberculosis',
+    'Experience in debt',
+  ];
+  /** Convictions are kept on other countries' forms, as before these countries. */
+  const KEPT_AS_BEFORE = /prison|arrested|convicted/;
+  // More than one clause, however it is joined: never let off as work.
+  const TWO_CLAUSES = [
+    'Experience working with patients, or do you have diabetes?',
+    'Experience working with patients / do you have diabetes?',
+    'Experience working with patients - diabetes?',
+    'Experience working with patients – diabetes',
+    'Experience working with patients (diabetes)',
+    'Experience working with patients [diabetes]',
+    'Experience working with patients\nDiabetes',
+    'Experience working with patients; diabetes',
+    'Experience working with patients & diabetes',
+    'Experience working with patients or diabetes',
+    'Experience working with patients and tuberculosis',
+    'Experience with diabetes from community programs',
+    'Describe your experience with church groups and matai title',
+  ];
   // Never drafted or kept, whatever the job's country.
   const ON_ANY_FORM = [
     ...[
@@ -710,6 +737,9 @@ describe('personal words in any wording', () => {
   ];
   // Clearly about work from the first words, on the four forms too.
   const FRAMED = [
+    'Describe your experience with patients with diabetes',
+    'Experience working with church groups',
+
     ...['Describe your experience in public health', 'Have you worked for the Ministry of Health?'],
     ...[
       'Describe your experience working with church groups',
@@ -728,6 +758,8 @@ describe('personal words in any wording', () => {
   ];
   // Work too, but not clearly from the first words: the person's on the four, ordinary elsewhere.
   const UNFRAMED = [
+    'Do you have experience with any vaccination campaign?',
+    'Do you have cancer research experience?',
     ...['Describe a vaccination campaign you organized', 'Do you have a medical degree?'],
     ...['Are you a registered health worker?', 'Have you managed church accounts?'],
     ...['Tell us about a court case you managed as a lawyer', 'Medical school attended'],
@@ -738,7 +770,7 @@ describe('personal words in any wording', () => {
 
   it('are left to the person on the four forms', () => {
     for (const code of CODES)
-      for (const label of [...PERSONAL, ...ON_ANY_FORM, ...UNFRAMED]) {
+      for (const label of [...PERSONAL, ...ON_ANY_FORM, ...UNFRAMED, ...TWO_CLAUSES]) {
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBe('sensitive');
         expect(fill(label, profileOf(code)), `${code} ${label}`).toBe('yourself');
       }
@@ -749,12 +781,17 @@ describe('personal words in any wording', () => {
       expect(isNeverDrafted(label), label).toBe(true);
       expect(mayKeep(label, 'Some words'), label).toBe(false);
     }
-    expect(isNeverDrafted('Have you ever been convicted while working with children?')).toBe(true);
+    for (const label of TWO_CLAUSES.filter((one) => one.includes('do you have')))
+      expect(isNeverDrafted(label), label).toBe(true);
+    for (const label of PERSONAL.filter((one) => !WORK_ELSEWHERE.includes(one))) {
+      expect(isNeverDrafted(label), label).toBe(true);
+      if (!KEPT_AS_BEFORE.test(label)) expect(mayKeep(label, 'Some words'), label).toBe(false);
+    }
   });
 
   it('change no field on another country’s form', () => {
     for (const country of OTHERS)
-      for (const label of [...PERSONAL, ...ON_ANY_FORM, ...FRAMED, ...UNFRAMED])
+      for (const label of [...PERSONAL, ...ON_ANY_FORM, ...FRAMED, ...UNFRAMED, ...TWO_CLAUSES])
         expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
           yourselfReason(label, 'en', country, { packs: without }),
         );

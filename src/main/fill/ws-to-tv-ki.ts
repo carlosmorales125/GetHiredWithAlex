@@ -120,36 +120,41 @@ const WORK_FRAME = new RegExp(
 );
 /** What turns the rest on the person: a word for them or theirs, what befell them, or a second question. */
 const TURNS_ON_THE_PERSON = new RegExp(
-  "(?<!\\p{L})(?:you|your|yours|yourself|you're|you've|i|i'm|i've|my|me|mine|myself|own|personal\\p{L}*|family|relatives?|household|parents?|against|deport\\p{L}*|bankrupt\\p{L}*|arrest\\p{L}*|convict\\p{L}*|imprison\\p{L}*|prison|jail|banish\\p{L}*|suffer\\p{L}*|diagnos\\p{L}*|treat(?:ed|ment)|liv(?:e|ed|ing)|while|when|because|being|been|having|since|after|are|were|was|is|have|has|had|do|does|did|if|as|any|member|attendance|which|who|what|why)(?!\\p{L})|[?!.;:]\\s*\\S|[/(]",
+  "(?<!\\p{L})(?:you|your|yours|yourself|you're|you've|i|i'm|i've|my|me|mine|myself|own|personal\\p{L}*|family|relatives?|household|parents?|against|deport\\p{L}*|bankrupt\\p{L}*|arrest\\p{L}*|convict\\p{L}*|imprison\\p{L}*|prison|jail|banish\\p{L}*|suffer\\p{L}*|diagnos\\p{L}*|treat(?:ed|ment)|liv(?:e|ed|ing)|while|when|because|being|been|having|since|after|are|were|was|is|have|has|had|do|does|did|if|as|any|member|attendance|which|who|what|why)(?!\\p{L})",
   'u',
 );
-/**
- * "Experience with tuberculosis" and "experience managing diabetes" may be the person's own; with one of these
- * in it, it is work.
- */
-const WORKED_WITH =
-  /(?<!\p{L})(?:patients|clients|customers|children|programs?|programmes?|projects?|campaigns?|control|systems?|collection|councils?|communities|groups|organi[sz]ations?|research|software|equipment|nursing|bad debts)(?!\p{L})/u;
+/** A second clause: a separator, a dash with a space, a line break, or anything joined with "and" or "or". */
+const SECOND_CLAUSE =
+  /[,;:/|()[\]{}&+•·\n\r–—―]|\s-|-\s|[?!.]\s*\S|(?<!\p{L})(?:and|or|plus|then|but)(?!\p{L})/u;
+const WORK_NOUN =
+  '(?:patients|clients|customers|children|programs?|programmes?|projects?|campaigns?|control|systems?|collection|councils?|communities|groups|organi[sz]ations?|research|software|equipment|nursing)';
+const WORKED_WITH = new RegExp(`(?<!\\p{L})(?:${WORK_NOUN}|bad debts)(?!\\p{L})`, 'u');
+/** After "experience in" these may be the person's own ("Experience in debt"). */
+const OWN =
+  '(?:tuberculosis|tb|hepatitis|hiv|aids|diabetes|hypertension|epilepsy|asthma|cancer|malaria|dengue|leprosy|filariasis|covid|illness(?:es)?|diseases?|sickness|medications?|surgery|pregnancy|vaccin\\p{L}*|immuni[sz]\\p{L}*|bapti[sz]\\p{L}*|debts?|offen[cs]es?|crimes?|court|police)';
+const OWN_TOO = new RegExp(`(?<!\\p{L})${OWN}(?!\\p{L})`, 'u');
+/** The same words as part of the work itself: "tuberculosis control", "patients with diabetes", "bad debts". */
+const OWN_AT_WORK = new RegExp(
+  `(?<!\\p{L})(?:${OWN} (?:records )?${WORK_NOUN}|(?:patients|clients) with ${OWN}|bad debts)(?!\\p{L})`,
+  'gu',
+);
 
-/** After "experience in" these too may be the person's own ("Experience in debt"). */
-const OWN_TOO =
-  /(?<!\p{L})(?:tuberculosis|tb|hepatitis|hiv|aids|diabetes|hypertension|epilepsy|asthma|cancer|malaria|dengue|leprosy|filariasis|covid|illness(?:es)?|diseases?|sickness|medications?|surgery|pregnancy|vaccin\p{L}*|immuni[sz]\p{L}*|bapti[sz]\p{L}*|debts?|offen[cs]es?|crimes?|court|police)(?!\p{L})/u;
-
 /**
- * Whether a label that holds a personal word (`pacific-personal-words`) is about work all the same: it
- * starts as such a question, and nothing after that speaks of the person. Anything else is left to them.
+ * Whether a label that holds a personal word (`pacific-personal-words`) is about work all the same: one
+ * clause that starts as such a question and says nothing of the person after it. Anything else is left to
+ * them.
  */
 export function isFramedWork(label: string): boolean {
   const text = label
     .normalize('NFKC')
     .replace(/[’`´]/g, "'")
-    .replace(/\s+/g, ' ')
     .trim()
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[^\S\n\r]+/g, ' ');
   const frame = WORK_FRAME.exec(text)?.[0];
   if (!frame) return false;
   const rest = text.slice(frame.length);
-  return (
-    !TURNS_ON_THE_PERSON.test(rest) &&
-    (WORKED_WITH.test(rest) || (/ (?:in|for)$/.test(frame) && !OWN_TOO.test(rest)))
-  );
+  if (SECOND_CLAUSE.test(rest) || TURNS_ON_THE_PERSON.test(rest)) return false;
+  if (OWN_TOO.test(rest.replace(OWN_AT_WORK, ' '))) return false;
+  return / (?:in|for)$/.test(frame) || WORKED_WITH.test(rest);
 }

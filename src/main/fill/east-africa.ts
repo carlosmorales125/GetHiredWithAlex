@@ -53,7 +53,7 @@ export const PAY_IN_PARTS = word(
 
 /** "Constituency", "Ward", "Sub-county": public forms ask them of the county a person comes from. */
 export const asksKenyanOriginPart = (text: string): boolean =>
-  /(?<!\p{L})(?:constituency|ward|sub-? ?county)(?!\p{L})/u.test(text);
+  /(?<!\p{L})(?:constituency|ward|sub-? ?county|sub-? ?location|division)(?!\p{L})/u.test(text);
 
 /** "County of residence", "County where you live": where the person lives, whatever stands beside it. */
 export const asksWhereTheyLive = (text: string): boolean =>

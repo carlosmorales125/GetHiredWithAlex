@@ -812,6 +812,38 @@ describe('the mock forms', () => {
 });
 
 describe('what the joining of the groups changed', () => {
+  it('never drafts or keeps a personal question put as a sentence, and still drafts one about work', () => {
+    for (const label of [
+      ...[
+        'What ethnic community are you from?',
+        'Which community do you belong to?',
+        'Are you on ARVs?',
+      ],
+      ...['Have you been subjected to disciplinary action?', 'Are you listed on CRB?'],
+      ...['Are you a Muslim or Christian?', 'What is your NYSC status?', 'Who did you vote for?'],
+      'Are you related within the third degree to the appointing authority?',
+    ]) {
+      expect(isNeverDrafted(label), label).toBe(true);
+      expect(mayKeep(label, 'Yes'), label).toBe(false);
+    }
+    for (const label of [
+      'Which community projects are you most proud of?',
+      'Describe a time you handled a disciplinary case in your team',
+      'What does your ideal team do?',
+      'Is your degree related to this field?',
+      'Which technologies are you on top of?',
+    ])
+      expect(isNeverDrafted(label), label).toBe(false);
+  });
+
+  it('reads no work permission of another country into a city, and no South African town into Surrey', () => {
+    for (const place of ['Kempton Park, Surrey', 'Kempton Park Racecourse'])
+      expect(at(place), place).toBe(null);
+    expect(at('Kempton Park, Gauteng')).toBe('ZA');
+    expect(at('Kwale, Nigeria')).toBe('NG');
+    expect(at('Agbor, Delta')).toBe('NG');
+  });
+
   it('never keeps an answer to a label that names a number, on any form', () => {
     for (const label of [
       'SSC number',

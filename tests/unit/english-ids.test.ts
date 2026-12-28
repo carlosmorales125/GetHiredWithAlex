@@ -146,6 +146,10 @@ const PHONES: [CountryCode, string[]][] = [
     'NG',
     [
       '080########',
+      '234819#######',
+      '234719#######',
+      '234919#######',
+      '2340803#######',
       '0803 ### ####',
       '070########',
       '09#########',
@@ -255,6 +259,18 @@ describe('the scan', () => {
       ['GH', 'I hold GHA-123456789-0'],
       ['PH', 'My SSS number is 34-1234567-8'],
       ['NG', 'My BVN is 22212345678'],
+      ['KE', 'Jane Wanjiru, ID No. 12345678, Nairobi'],
+      ['KE', 'ID: 12345678'],
+      ['PH', 'SSS ID: 34-1234567-8'],
+      ['PH', 'PHIC No.: 12-345678901-2'],
+      ['GH', 'SSNIT ID C018501234567'],
+      ['BW', 'Omang card number: 123412345'],
+      ['ZA', 'Tax No: 1234567890'],
+      ['NG', 'Acct No: 1012345678 Zenith'],
+      ['NG', 'Union Bank of Nigeria 0123456789'],
+      ['NG', 'GTBank Plc 0123456789'],
+      ['GH', 'GHA - 712345678 - 9'],
+      ['KE', 'NSSF: 2012345678'],
     ] as const)
       expect(
         isNeverKept('Why do you want to work here?', text, { countries: [country] }),
@@ -266,6 +282,21 @@ describe('the scan', () => {
     for (const line of [
       'Part number A012345678Z',
       'PMP (ID #1234567890)',
+      'Scopus Author ID: 57200123456',
+      'ORCID 0000-0002-1825-0097 | Scopus ID: 57200123456',
+      'Credential ID: 12345678901',
+      'NREMT, National Registration No. E1234567',
+      'Registered Dietitian, CDR National Registration No. 86012345',
+      'Reference: Jane Smith, First Bank 2125551234',
+      'Teller, First Bank 9045551234, 2015-2019',
+      'Branch manager, Union Bank, 9876543210',
+      'League of Women Voters, voter registration: 2016-2020',
+      'Voter registration: 12345 new voters in Maricopa County',
+      'Zenith Bank 1200000000 loan book',
+      'Certificate A123456789C issued by Coursera',
+      'EAN 8001015009087',
+      'SSC No. 123456',
+      'NHIS number 12345678 records of patients analysed',
       'ServSafe, ID # 123456789',
       'Model CM90123456ABCD',
       'Project ID number 27123456, delivered on time',
@@ -284,6 +315,13 @@ describe('the scan', () => {
       expect(removeForbidden(`Jo Murphy\n${line}\nSales`), line).toContain(line);
   });
 
+  it('reads several IDs under their names, in a table and in lines', () => {
+    const left = removeForbidden(
+      'SSS | PhilHealth | Pag-IBIG\n34-1234567-8 | 12-345678901-2 | 1234-5678-9012\n\nPag-IBIG No.\n1234-5678-9013',
+    );
+    expect(left).not.toMatch(/\d{4}/);
+  });
+
   it('stays fast on long lines', () => {
     const started = performance.now();
     for (const piece of [
@@ -296,6 +334,7 @@ describe('the scan', () => {
       'DBS ',
       'ID number ',
       'voter ',
+      'VIN ',
       'A0123',
       '900515 5042 ',
       'GHA-',

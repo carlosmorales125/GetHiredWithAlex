@@ -11,7 +11,7 @@ import {
 } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
-import { isPrivateTopic, isWrittenText } from './private-topics';
+import { asksOwnLife, isPrivateTopic, isWrittenText } from './private-topics';
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 const is = <K extends PersonalKind>(item: PersonalItem, kind: K): item is Of<K> =>
@@ -253,6 +253,7 @@ export function mayKeep(label: string, answer?: string): boolean {
     !(key === null && inUnlistedCyrillic(label)) &&
     !(answer !== undefined && key === null && unknownCyrillicDateOrId(label, answer)) &&
     !asksPermitStatus(label) &&
+    !asksOwnLife(label) &&
     !isNeverKept(label, label) &&
     !isSensitiveLabel(label) &&
     !(answer !== undefined && namesReservation(label, answer))

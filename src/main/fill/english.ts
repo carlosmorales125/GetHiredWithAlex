@@ -430,6 +430,11 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
     /₱|(?<!\p{L})(?:php(?! (?:developer|engineer|programmer|role|job|position|lead))|(?:philippine )?pesos?)(?!\p{L})/u,
     'PHP',
   ],
+  // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
+  [
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won)(?!\p{L})/u,
+    'other',
+  ],
   // "C$", "S$", "HK$".
   [/(?<!\p{L})(?!(?:us|au?|nz) ?\$)\p{L}{1,3}\$/u, 'other'],
 ];
@@ -500,6 +505,8 @@ export function englishPay(
   );
   if (named.size === 0 && DOLLARS.test(written))
     named.add(forms.money.endsWith('D') ? forms.money : 'USD');
+  // "(R)", "(P)": rand and pula, in a country with neither.
+  if (own.length === 0 && /\( ?[rp] ?\)/u.test(written)) named.add('other');
   if (named.size === 0 && SHILLINGS.test(written))
     named.add(SHILLING_CODES.has(forms.money) ? forms.money : 'other');
   const [currency = forms.money] = named;

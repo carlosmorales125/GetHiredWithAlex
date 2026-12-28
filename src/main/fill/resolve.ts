@@ -172,6 +172,8 @@ export interface PageParts {
   distrito?: boolean;
   /** A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. */
   originParts?: boolean;
+  /** The page asks the home town and no "State of origin": a bare "State" there may be that (Nigeria). */
+  homeTown?: boolean;
   /** The suburb in a field of its own: "City" beside it in Australia is the big city. */
   suburb?: boolean;
   /**
@@ -643,6 +645,9 @@ function lookUp(
       const country = countryCodeOf(address.data.country) ?? '';
       // "Island" there: a region of another country is none of its islands.
       if (profile.jobCountry === 'KE' && profile.page?.originParts && !asksWhereTheyLive(label))
+        return null;
+      // "State" beside "LGA" and "Home Town" is the state of origin.
+      if (profile.jobCountry === 'NG' && profile.page?.homeTown && !asksWhereTheyLive(label))
         return null;
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
       const found = text(regionIn(country, address.data.region, language), address);

@@ -75,6 +75,33 @@ export const isWrittenText = (answer: string): boolean =>
 const DISABILITY =
   /(?<!\p{L})(?:rqth|(?:suis|[êe]tes|[êe]tre) (?:en situation de handicap|handicap[ée]\p{L}*)|(?:mon|votre) handicap|(?:un|d.un) handicap|travailleu(?:r|se) handicap[ée]e?|(?:my|your) (?:\p{L}+ )?disability|an? (?:\p{L}+ )?disability|(?:i am|i'm|are you) disabled|(?:una|mi|tu|su) discapacidad|(?:uma|minha|sua) deficiência|schwerbehindert\p{L}*|schwerbehinderung)(?!\p{L})/iu;
 
+/**
+ * Personal questions put as whole sentences, which no pack's label holds: a community of birth, discipline at
+ * work, a treatment, a debt list, a faith, a vote, a relative in the office. Never drafted, and an answer is never
+ * kept. Only as asked of the person ("your", "you"), so a question about work with such things stays ordinary.
+ */
+const OWN_LIFE = new RegExp(
+  '(?<!\\p{L})(?:' +
+    [
+      '(?:what|which) (?:ethnic (?:community|group|background)|tribe|clan|community) (?:are you|do you (?:come|belong|identify)|were you)',
+      '(?:have you|are you|were you)(?: \\p{L}+){0,3} (?:disciplined|dismissed for|terminated for|(?:subject(?:ed)? to|under|facing)(?: \\p{L}+){0,2} disciplinary)',
+      'are you (?:currently )?(?:on|taking) (?:arvs?|antiretrovirals?|hiv)|your last menstrual period',
+      '(?:are you|is your name|have you been|been) (?:black)?listed (?:on|by|with|in) (?:the |any )?(?:crb|credit)|any debts? you (?:have|owe)|(?:do you|did you) owe',
+      'are you (?:an? )?(?:muslim|christian|hindu|catholic|protestant|pagan|traditionalist|saved(?= ?\\?| ?$))|which church do you',
+      '(?:who|which party) (?:did|do|will) you (?:vote|support)|what does your (?:father|mother|husband|wife|spouse) do',
+      '(?:were|are) you (?:previously|historically) disadvantaged|are you related (?:within|by|to)(?!.{0,40}(?:field|industry))',
+      'your nysc|(?:did|have) you complete(?:d)? (?:your )?(?:nysc|national service)',
+    ].join('|') +
+    ')(?!\\p{L})',
+  'iu',
+);
+/** Whether a question asks of the person's own life in one of these ways. */
+export const asksOwnLife = (text: string): boolean =>
+  readings(text).some((one) => OWN_LIFE.test(one));
+
 /** Whether a question or answer never goes into a request for a draft. */
 export const isPrivateTopic = (text: string): boolean =>
-  namesConvictions(text) || namesStatus(text) || readings(text).some((one) => DISABILITY.test(one));
+  namesConvictions(text) ||
+  namesStatus(text) ||
+  asksOwnLife(text) ||
+  readings(text).some((one) => DISABILITY.test(one));

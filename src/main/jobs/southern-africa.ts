@@ -26,7 +26,7 @@ export const SOUTH_AFRICAN_CITIES = [
   ...['eThekwini', 'Ekurhuleni', 'Gqeberha', 'Port Elizabeth', 'Nelson Mandela Bay'],
   ...['Bloemfontein', 'Mangaung', 'Polokwane', 'Pietersburg', 'Mbombela', 'Nelspruit'],
   ...['Pietermaritzburg', 'Msunduzi', 'Stellenbosch', 'Sandton', 'Midrand', 'Randburg'],
-  ...['Roodepoort', 'Soweto', 'Kempton Park', 'Boksburg', 'Benoni', 'Germiston', 'Krugersdorp'],
+  ...['Roodepoort', 'Soweto', 'Boksburg', 'Benoni', 'Germiston', 'Krugersdorp'],
   ...['Vereeniging', 'Vanderbijlpark', 'Rustenburg', 'Potchefstroom', 'Klerksdorp', 'Mahikeng'],
   ...['Mafikeng', 'Welkom', 'eMalahleni', 'Witbank', 'Secunda', 'Richards Bay', 'Umhlanga'],
   ...['Mthatha', 'Umtata', 'Makhanda', 'Grahamstown', 'Paarl', 'Somerset West', 'Upington'],
@@ -49,6 +49,7 @@ export const BOTSWANAN_CITIES = [
 /** Whole locations that several countries share, by the country of the job's site (`SHARED_NAMES`). */
 export const SOUTHERN_AFRICAN_SHARED_NAMES: Readonly<Record<string, CountryCode[]>> = {
   'east london': ['ZA', 'GB'],
+  'kempton park': ['ZA', 'GB'],
   kimberley: ['ZA', 'CA', 'AU'],
   george: ['ZA'],
   worcester: ['ZA', 'GB'],

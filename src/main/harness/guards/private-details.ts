@@ -1139,7 +1139,7 @@ const isFrenchPhoneAfter00 = (text: string) =>
  * with their code and no "+" ("2348031234567"), as people there write them: phones in a phone field for a job there.
  */
 const MOBILE_WITH_CODE =
-  /^(?:27[6-8]\d{8}|2648\d{8}|2677\d{7}|234[7-9]\d{9}|233[25]\d{8}|639\d{9}|254[17]\d{8}|2567\d{8}|255[67]\d{8})$/;
+  /^(?:270?[6-8]\d{8}|2640?8\d{8}|2677\d{7}|2340?[7-9]\d{9}|2330?[25]\d{8}|630?9\d{9}|2540?[17]\d{8}|2560?7\d{8}|2550?[67]\d{8})$/;
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/[ .-]/.test(run.text[prefix.length] ?? '');
@@ -2968,8 +2968,19 @@ export function isNeverKept(
   // CUIL's eleven digits may be a phone: any country's of that length in a phone field, a South African
   // one (27, sharing a CUIL's first digits) too.
   const cuilPhones = [...ANY_PHONE, /^27[1-8]\d{8}$/];
+  // A Nigerian mobile written with its code ("2348191496249") passes other countries' check digits now and then.
+  const alone = value.trim().replace(/[ .()-]/g, '');
+  const mobileThere =
+    MOBILE_WITH_CODE.test(alone) &&
+    ownCountryPhone(
+      { text: value.trim(), digits: alone, start: value.length - value.trimStart().length },
+      value,
+      question,
+      options.countries ?? [],
+    );
   if (
     !options.certification &&
+    !mobileThere &&
     (idLines(answer).includes(true) ||
       // A number alone answers whatever its question names ("Celular o identidad").
       (BARE_NUMBER.test(answer) && idLines(`${question}: ${answer}`).includes(true)) ||
@@ -3003,7 +3014,7 @@ export function isNeverKept(
     if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
     if (isFrenchPhoneAfter00(found.trim())) return false;
     if (
-      (digits.startsWith('0') || /^22[59][ .-]/.test(found) || /^234[7-9]\d{9}$/.test(digits)) &&
+      (digits.startsWith('0') || /^22[59][ .-]/.test(found) || /^2340?[7-9]\d{9}$/.test(digits)) &&
       ownCountryPhone(
         { text: found, digits, start: index },
         value,

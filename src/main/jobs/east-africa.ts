@@ -106,6 +106,8 @@ const NAMESAKES: Readonly<Record<string, readonly CountryCode[]>> = {
   kasese: ['CD'],
   malindi: ['TZ'],
   mbale: ['KE'],
+  kwale: ['NG'],
+  kagera: ['RW'],
 };
 const key = (text: string) => text.toLowerCase().replace(/\s+/g, ' ').trim();
 

@@ -74,7 +74,22 @@ export const WEST_AFRICAN_AND_PHILIPPINE_TOWNS: Readonly<
   Record<'NG' | 'GH' | 'PH', { towns: Set<string>; regions: Set<string> }>
 > = {
   NG: {
-    towns: new Set(['Jos', 'Aba', 'Ota', 'Sapele', 'Ughelli', 'Yaba', 'Bonny'].map(normalize)),
+    towns: new Set(
+      [
+        'Jos',
+        'Aba',
+        'Ota',
+        'Sapele',
+        'Ughelli',
+        'Yaba',
+        'Bonny',
+        'Agbor',
+        'Eleme',
+        'Bukuru',
+        'Kwale',
+        'Warri',
+      ].map(normalize),
+    ),
     regions: new Set(['Plateau', 'Delta', 'Rivers', 'Abia', 'Edo', 'Ogun'].map(normalize)),
   },
   GH: {
@@ -106,7 +121,16 @@ export const WEST_AFRICAN_AND_PHILIPPINE_TOWNS: Readonly<
           'Bauang',
           'Victoria',
         ],
-        ...['Santa Maria', 'San Pablo', 'Makati City', 'San Mateo'],
+        ...[
+          'Santa Maria',
+          'San Pablo',
+          'Makati City',
+          'San Mateo',
+          'Santiago City',
+          'Cauayan City',
+          'Ilagan City',
+          'Alicia',
+        ],
       ].map(normalize),
     ),
     regions: new Set(

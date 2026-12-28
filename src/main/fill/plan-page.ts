@@ -276,6 +276,9 @@ export function planPage(input: {
       secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
       distrito: labels.some(namesDistrito),
       originParts: labels.some((label) => asksKenyanOriginPart(normalizeLabel(label))),
+      homeTown:
+        labels.some((label) => /(?<!\p{L})home ?town(?!\p{L})/iu.test(label)) &&
+        !labels.some((label) => /(?<!\p{L})state of origin(?!\p{L})/iu.test(label)),
       suburb: labels.some((label) => asksSuburbAlone(normalizeLabel(label))),
       arabicSurname: labels.some((label) => asksArabicSurname(label, jobCountry)),
       // "Tipo de documento", then a bare "Número": the document's, unless the page asks for that

@@ -65,7 +65,7 @@ const NAMED = new RegExp(
       `${any('(?:sort code|s/c)')}${GAP}\\d\\d[ -]?\\d\\d[ -]?\\d\\d${THEN_ACCOUNT}`,
       // New Zealand. "VAT / Tax No: 12345678" is a company's.
       `${any('(?:ird|inland revenue)')}${SAID}(?:\\d{8,9}|\\d{2,3}([ .-])\\d{3}\\1\\d{3})${END}`,
-      `(?<!${any('vat')} ?[/&] ?)${any('tax')}${NAMED_SAID}(?:\\d{8,9}|\\d{2,3}-\\d{3}-\\d{3})${END}`,
+      `(?<!${any('vat')} ?[/&] ?)${any('tax')}${NAMED_SAID}(?:\\d{8,10}|\\d{2,3}-\\d{3}-\\d{3})${END}`,
       `IRD ?\\d{2,3}-\\d{3}-\\d{3}${END}`,
       `${any('(?:nhi|national health index)')}${GAP}[A-HJ-NP-Z]{3} ?(?:\\d{4}|\\d{2}[A-HJ-NP-Z]{2})${END}`,
       `${any('(?:account|a/c|acct?\\.?)')}${GAP}\\d{2}[ -]\\d{4}[ -]\\d{7}[ -]\\d{2,3}${END}`,

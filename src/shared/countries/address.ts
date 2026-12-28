@@ -505,6 +505,32 @@ const TANZANIAN_REGIONS: readonly (readonly string[])[] = [
   ['Kusini Pemba', 'Pemba South', 'South Pemba'],
 ];
 
+/** Zambia's ten provinces, Zimbabwe's ten (UPU) and Malawi's twenty-eight districts (Wikipedia). */
+const ZAMBIAN_PROVINCES: readonly (readonly string[])[] = [
+  ...[
+    ['Central'],
+    ['Copperbelt'],
+    ['Eastern'],
+    ['Luapula'],
+    ['Lusaka'],
+    ['Muchinga'],
+    ['Northern'],
+  ],
+  ...[['North-Western', 'Northwestern'], ['Southern'], ['Western']],
+];
+const ZIMBABWEAN_PROVINCES: readonly (readonly string[])[] = [
+  ...[['Bulawayo'], ['Harare'], ['Manicaland'], ['Mashonaland Central'], ['Mashonaland East']],
+  ...[['Mashonaland West'], ['Masvingo'], ['Matabeleland North'], ['Matabeleland South']],
+  ['Midlands'],
+];
+const MALAWIAN_DISTRICTS: readonly (readonly string[])[] = [
+  ...[['Balaka'], ['Blantyre'], ['Chikwawa', 'Chikhwawa'], ['Chiradzulu'], ['Chitipa'], ['Dedza']],
+  ...[['Dowa'], ['Karonga'], ['Kasungu'], ['Likoma'], ['Lilongwe'], ['Machinga'], ['Mangochi']],
+  ...[['Mchinji'], ['Mulanje'], ['Mwanza'], ['Mzimba'], ['Neno'], ['Nkhata Bay', 'Nkhatabay']],
+  ...[['Nkhotakota', 'Nkhota Kota'], ['Nsanje'], ['Ntcheu'], ['Ntchisi'], ['Phalombe'], ['Rumphi']],
+  ...[['Salima'], ['Thyolo'], ['Zomba']],
+];
+
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
@@ -521,6 +547,9 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   RW: RWANDAN_PROVINCES,
   KE: KENYAN_COUNTIES,
   TZ: TANZANIAN_REGIONS,
+  ZM: ZAMBIAN_PROVINCES,
+  ZW: ZIMBABWEAN_PROVINCES,
+  MW: MALAWIAN_DISTRICTS,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   CM: CAMEROONIAN_REGIONS,
@@ -564,9 +593,11 @@ const foldRegion = (text: string) =>
 const EAST_AFRICAN_WORDS: Readonly<Record<string, RegExp>> = {
   KE: /^county (?:government )?of |(?: city)? county$/,
   UG: /^district of | district$/,
+  MW: /^district of | district$/,
 };
 const foldName = (country: string, text: string): string => {
-  if (country !== 'KE' && country !== 'UG' && country !== 'TZ') return foldRegion(text);
+  if (country !== 'KE' && country !== 'UG' && country !== 'TZ' && country !== 'MW')
+    return foldRegion(text);
   const name = foldRegion(text.replace(/^\s*\d{1,3}(?:\s*[-–.:]\s*|\s+)/u, ''));
   return Object.hasOwn(EAST_AFRICAN_WORDS, country)
     ? name.replace(EAST_AFRICAN_WORDS[country]!, '')
@@ -696,6 +727,35 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'region',
     k: TANZANIAN_REGIONS.map((names) => [...names]),
   },
+  // Zambia: the province, and the compound or suburb ("Northmead"), which the bundled layout leaves out.
+  // Codes were "not yet assigned" (UPU, 2013), so nobody must give one.
+  ZM: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'suburb',
+    s: 'province',
+    r: 'AC',
+    k: ZAMBIAN_PROVINCES.map((names) => [...names]),
+  },
+  // Zimbabwe: no bundled layout and no postcode (UPU); the suburb stands before the town.
+  ZW: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'suburb',
+    s: 'province',
+    r: 'AC',
+    k: ZIMBABWEAN_PROVINCES.map((names) => [...names]),
+  },
+  // Malawi: the area ("Chichiri", "Area 47"), the six-digit postcode of 2021 before the town (UPU), and
+  // the district, which forms ask.
+  MW: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'district',
+    r: 'AC',
+    z: '\\d{6}',
+    k: MALAWIAN_DISTRICTS.map((names) => [...names]),
+  },
+  // Mauritius: the locality, and the postcode after the town or village (UPU, 2026). No region.
+  MU: { f: '%N%n%O%n%A%n%D%n%C %Z', a: 'locality', r: 'AC' },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
   NE: {

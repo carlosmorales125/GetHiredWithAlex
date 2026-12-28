@@ -777,7 +777,7 @@ describe('the country of a job', () => {
       ['Rue de Praslin, Paris', 'FR'],
       ['Mahé, Inde', 'IN'],
       // The governor Mahé de La Bourdonnais, whose streets are in Mauritius and Brittany.
-      ['Rue Mahé de La Bourdonnais, Port Louis', null],
+      ['Rue Mahé de La Bourdonnais, Port Louis', 'MU'],
       ['Rue Mahé de La Bourdonnais, Saint-Malo, France', 'FR'],
       ['Mahé, Puducherry', 'IN'],
       ['Madagascar or Mauritius', null],

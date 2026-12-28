@@ -114,15 +114,27 @@ const key = (text: string) => text.toLowerCase().replace(/\s+/g, ' ').trim();
 /** Where a list goes on to the next place. A hyphen counts only between spaces. */
 const NEXT = /[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu;
 
+/** Null where a location names Kenya, Uganda or Tanzania and another country too (`besideOthers`). */
+export const besideEastAfrica = (
+  location: string,
+  countryOf: (place: string) => CountryCode | null,
+  named: (text: string) => CountryCode | null,
+  cityOf: (text: string) => CountryCode | null,
+  isState: (text: string) => boolean,
+): null | undefined =>
+  besideOthers(EAST_AFRICAN, NAMESAKES, location, countryOf, named, cityOf, isState);
+
 /**
- * Null where a location names Kenya, Uganda or Tanzania and another country too ("Nairobi or Kampala",
+ * Null where a location names a country of `group` and another country too ("Nairobi or Kampala",
  * "Kenya, Uganda, Tanzania", "Kigali, Nairobi"), whichever of them comes last. Undefined otherwise: read
  * as any other.
  *
  * `countryOf` reads one place of a list, `named` a country's name or code, `cityOf` the country that
  * lists a city, and `isState` a state of the US or a province of Canada ("Nairobi, TX").
  */
-export function besideEastAfrica(
+export function besideOthers(
+  group: ReadonlySet<CountryCode>,
+  namesakes: Readonly<Record<string, readonly CountryCode[]>>,
   location: string,
   countryOf: (place: string) => CountryCode | null,
   named: (text: string) => CountryCode | null,
@@ -133,7 +145,7 @@ export function besideEastAfrica(
   if (location.length > 400) return undefined;
   const severalWith = (found: (CountryCode | null)[]) => {
     const countries = new Set(found.filter((code) => code !== null));
-    return countries.size > 1 && [...countries].some((code) => EAST_AFRICAN.has(code));
+    return countries.size > 1 && [...countries].some((code) => group.has(code));
   };
   const places = location.split(NEXT).filter((place) => place.trim() !== '');
   const placeCountry = (place: string) => {
@@ -154,8 +166,8 @@ export function besideEastAfrica(
   const isNamesake = (part: string) => {
     const name = key(part);
     return (
-      Object.hasOwn(NAMESAKES, name) &&
-      countries.some((code) => code && NAMESAKES[name]!.includes(code))
+      Object.hasOwn(namesakes, name) &&
+      countries.some((code) => code && namesakes[name]!.includes(code))
     );
   };
   const found = all.map((part, at) =>

@@ -39,6 +39,12 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   // Ghana: no bundled format; the postcode or digital address after the town, the region last (UPU).
   GH: '%A%n%D%n%C %Z%n%S',
   GN: '%A%n%D%n%Z %C',
+  // Zambia, Zimbabwe, Malawi and Mauritius: the suburb before the town, and the codes as the UPU writes
+  // them ("LUSAKA 12345", "309070 BLANTYRE", "PORT LOUIS 11213").
+  ZM: '%A%n%D%n%C %Z',
+  ZW: '%A%n%D%n%C',
+  MW: '%A%n%D%n%Z %C',
+  MU: '%A%n%D%n%C %Z',
   // Uganda: no bundled format; the postcode of 2026 goes before the town (UPU: "10000 KAMPALA").
   UG: '%A%n%Z %C',
 };
@@ -71,6 +77,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'KE',
   'TZ',
   'UG',
+  // UPU: "21 Independence Avenue", "12 Kamuzu Highway", "10, rue Claude Delaître"; "4 Lucie Lane" in Harare.
+  'ZM',
+  'ZW',
+  'MW',
+  'MU',
   // UPU: "12, rue Kakamoueka".
   'CG',
   // UPU: "1 AVENUE DE L HERMITAGE".

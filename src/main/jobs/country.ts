@@ -29,6 +29,12 @@ import {
   NAMED_AFTER_EAST_AFRICA,
 } from './east-africa';
 import {
+  fromSouthCentralAfrica,
+  NAMED_AFTER_SOUTH_CENTRAL_AFRICA,
+  SOUTH_CENTRAL_AFRICAN_CITIES,
+  SOUTH_CENTRAL_AFRICAN_SHARED_NAMES,
+} from './south-central-africa';
+import {
   AFTER_LAGUNA,
   AMBIGUOUS_THERE,
   fromNigeriaGhanaPhilippines,
@@ -54,6 +60,8 @@ const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script
 const CITIES: Record<CountryCode, string[]> = {
   // Kenya's, Uganda's and Tanzania's: which count alone, and why (`east-africa.ts`).
   ...EAST_AFRICAN_CITIES,
+  // Zambia's, Zimbabwe's, Malawi's and Mauritius' (`south-central-africa.ts`).
+  ...SOUTH_CENTRAL_AFRICAN_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2993,6 +3001,10 @@ const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
   'TZ',
   'UG',
   'VU',
+  // "Central", "Eastern", "Midlands", and Malawi's "Mwanza", a bigger city in Tanzania.
+  'MW',
+  'ZM',
+  'ZW',
 ]);
 
 /** Nigeria's Benin City and its university, and the bay: none is in the country. */
@@ -3098,6 +3110,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...SOUTHERN_AFRICAN_SHARED_NAMES,
   // Kenya's, Uganda's and Tanzania's.
   ...EAST_AFRICAN_SHARED_NAMES,
+  ...SOUTH_CENTRAL_AFRICAN_SHARED_NAMES,
   // Nigeria's, Ghana's and the Philippines'.
   ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
@@ -3747,6 +3760,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_AUSTRALASIA, ' ')
     .replace(NAMED_AFTER_SOUTHERN_AFRICA, ' ')
     .replace(NAMED_AFTER_EAST_AFRICA, ' ')
+    .replace(NAMED_AFTER_SOUTH_CENTRAL_AFRICA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4226,6 +4240,14 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
     ) === null
   )
     return null;
+  const southCentral = fromSouthCentralAfrica(
+    input.location,
+    (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+    codeOf,
+    listedCityOf,
+    isStateOrProvince,
+  );
+  if (southCentral !== undefined) return southCentral;
   const british = readsBritishIsles
     ? fromBritishIsles(input.location, {
         place: (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
@@ -4322,7 +4344,7 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH)|af[-_](ZA|NA))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU)|af[-_](ZA|NA))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

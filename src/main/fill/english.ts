@@ -5,6 +5,15 @@ import { asksUnkeptInEastAfrica, PAY_IN_PARTS } from './east-africa';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
+import {
+  MALAWIAN_MONEY,
+  MAURITIAN_MONEY,
+  mauritianKey,
+  PAY_IN_THE_FOUR,
+  southCentralKey,
+  ZAMBIAN_MONEY,
+  ZIMBABWEAN_MONEY,
+} from './south-central-africa';
 import { ghanaianKey, nigerianKey, PAY_THERE, philippineKey } from './nigeria-ghana-philippines';
 
 /**
@@ -41,6 +50,8 @@ interface EnglishForms {
    * words, besides those of `PAY_OTHERWISE`.
    */
   payOtherwise?: RegExp;
+  /** Several kinds of money are paid there: a label that names none, or only "$", is asked. */
+  moneyIsNamed?: true;
 }
 
 const SOUTHERN_PAY = { currencies: SOUTHERN_CURRENCIES, payOtherwise: SOUTHERN_PAY_OTHERWISE };
@@ -56,6 +67,19 @@ const eastAfrican = (money: string, places: Readonly<Record<string, Place>>): En
         ? null
         : undefined,
   payOtherwise: PAY_IN_PARTS,
+});
+
+/** A row of Zambia, Zimbabwe, Malawi or Mauritius, which have no states or counties. */
+const southCentral = (
+  money: string,
+  currencies: NonNullable<EnglishForms['currencies']>,
+  places: Readonly<Record<string, Place>>,
+): EnglishForms => ({
+  money,
+  currencies,
+  places: { state: 'asked', county: 'asked', territory: 'asked', region: 'asked', ...places },
+  own: southCentralKey,
+  payOtherwise: PAY_IN_THE_FOUR,
 });
 
 /**
@@ -84,6 +108,15 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   KE: eastAfrican('KES', { county: 'region', region: 'asked' }),
   UG: eastAfrican('UGX', { district: 'region', county: 'asked', region: 'asked' }),
   TZ: eastAfrican('TZS', { region: 'region', county: 'asked' }),
+  // Your details keep the province of a Zambian or Zimbabwean address, the district of a Malawian one, and no
+  // region of a Mauritian one, whose districts and postal regions are asked.
+  ZM: southCentral('ZMW', ZAMBIAN_MONEY, {}),
+  ZW: { ...southCentral('USD', ZIMBABWEAN_MONEY, {}), moneyIsNamed: true },
+  MW: southCentral('MWK', MALAWIAN_MONEY, { district: 'region', province: 'asked' }),
+  MU: {
+    ...southCentral('MUR', MAURITIAN_MONEY, { province: 'asked', locality: 'area' }),
+    own: mauritianKey,
+  },
   // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
   // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
   NG: {
@@ -432,7 +465,7 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   ],
   // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
   [
-    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won)(?!\p{L})/u,
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won)(?!\p{L})/u,
     'other',
   ],
   // "C$", "S$", "HK$".
@@ -503,6 +536,7 @@ export function englishPay(
         ]
       : CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),
   );
+  if (named.size === 0 && forms.moneyIsNamed) return null;
   if (named.size === 0 && DOLLARS.test(written))
     named.add(forms.money.endsWith('D') ? forms.money : 'USD');
   // "(R)", "(P)": rand and pula, in a country with neither.

@@ -82,6 +82,16 @@ const EAST_AFRICAN_NAMES = [
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
 /**
+ * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
+ * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
+ * are never here.
+ */
+const SOUTH_CENTRAL_AFRICAN_NAMES = [
+  ...['zambian-names', 'zimbabwean-names', 'malawian-names', 'mauritian-names'],
+  'village-and-chief-names',
+  'malawian-village',
+];
+/**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
  * model, in any country, unless it clearly speaks only of others or of work.
@@ -116,6 +126,12 @@ const PERSONAL_THERE = [
   'philippine-citizenship',
   'protected-groups',
   'administrative-record',
+  // Zambia's, Zimbabwe's, Malawi's and Mauritius' (`south-central-africa.ts` and `mu.ts`).
+  'south-central-citizenship',
+  'village-and-chief',
+  'caste-and-creed',
+  'investigations',
+  'financial-commitments',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -172,6 +188,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...BRITISH_AND_IRISH_NAMES,
   ...EAST_AFRICAN_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
+  ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -188,6 +205,7 @@ const ONLY_THERE = new Set([
   ...SOUTHERN_AFRICAN_NAMES,
   ...EAST_AFRICAN_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
+  ...SOUTH_CENTRAL_AFRICAN_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

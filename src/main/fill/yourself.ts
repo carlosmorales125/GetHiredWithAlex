@@ -48,6 +48,25 @@ const BRITISH_AND_IRISH_NAMES = [
   'first-language',
   'irish-first-language',
 ];
+/** The same on South African, Namibian and Botswanan forms: a bank's branch, "SARS", "SSC number", "ID". */
+const SOUTHERN_AFRICAN_NAMES = ['south-african-names', 'namibian-names', 'botswana-names'];
+/**
+ * Personal questions of South Africa's, Namibia's and Botswana's forms, read as `PERSONAL_THERE`: a
+ * dismissal, a pending case, a citizenship. The equity groups (`employment-equity-group`,
+ * `affirmative-action-group`), HIV and the home village, ward and clan aren't here: an answer to them is never kept.
+ */
+const SOUTHERN_AFRICAN_PERSONAL = [
+  'dismissals',
+  'pending-cases',
+  'medical-discharge',
+  'credit-record',
+  'refugee',
+  'kind-of-marriage',
+  'political-office',
+  'south-african-citizenship',
+  'namibian-citizenship',
+  'botswana-citizenship',
+];
 /**
  * Personal questions of the four countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
@@ -63,6 +82,7 @@ const PERSONAL_THERE = [
   'nine-grounds',
   'barred-lists',
   'vetting-disclosures',
+  ...SOUTHERN_AFRICAN_PERSONAL,
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -118,6 +138,9 @@ const ORDINARY_ELSEWHERE = new Set([
   'irish-citizenship',
   ...BRITISH_AND_IRISH_NAMES,
   ...PERSONAL_THERE,
+  // South Africa's, Namibia's and Botswana's.
+  'southern-home-language',
+  ...SOUTHERN_AFRICAN_NAMES,
 ]);
 /**
  * Words that change nothing at all on other countries' forms, drafts included: US forms ask for
@@ -127,6 +150,7 @@ const ONLY_THERE = new Set([
   'english-adjustments',
   ...AUSTRALASIAN_NAMES,
   ...BRITISH_AND_IRISH_NAMES,
+  ...SOUTHERN_AFRICAN_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
@@ -137,6 +161,9 @@ const OF_OTHERS_TOO = new Set([
   // "Barred from working with children" holds such words itself, so it always counts.
   ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
   'employment-equity',
+  'employment-equity-group',
+  'affirmative-action-group',
+  'hiv',
   'equity-ethnicity',
   'equity-disability',
   'equity-orientation',

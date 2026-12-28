@@ -13,6 +13,15 @@ import {
   NEW_ZEALAND_TOWN_AND_REGION,
 } from './australasia';
 import { BRITISH_CITIES, fromBritishIsles, IRISH_CITIES } from './british-isles';
+import {
+  BOTSWANAN_CITIES,
+  fromSouthernAfrica,
+  NAMED_AFTER_SOUTHERN_AFRICA,
+  NAMIBIAN_CITIES,
+  SOUTH_AFRICAN_CITIES,
+  SOUTHERN_AFRICAN_AMBIGUOUS,
+  SOUTHERN_AFRICAN_SHARED_NAMES,
+} from './southern-africa';
 
 const normalize = (text: string) =>
   text
@@ -31,6 +40,9 @@ const CITIES: Record<CountryCode, string[]> = {
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
   IE: IRISH_CITIES,
+  ZA: SOUTH_AFRICAN_CITIES,
+  NA: NAMIBIAN_CITIES,
+  BW: BOTSWANAN_CITIES,
   IN: [
     'Bengaluru',
     'Bangalore',
@@ -2911,7 +2923,10 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // address.
 // "DJ" is a disc jockey, and "KM" kilometres.
 // "CF" is Cardiff's postcode and a chief's or a carbon fibre's letters, and "GN" a general notice's.
+// "NA" is "not applicable" and North America, and "BW" Baden-Württemberg.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
+  'NA',
+  'BW',
   'BF',
   'BI',
   'BJ',
@@ -3052,6 +3067,8 @@ const SHARED_WITH_INDIA = new Set(['punjab']);
 const SHARED_NAMES: Record<string, CountryCode[]> = {
   // Australia's and New Zealand's, with the countries of their namesakes.
   ...AUSTRALASIAN_SHARED_NAMES,
+  // South Africa's, Namibia's and Botswana's.
+  ...SOUTHERN_AFRICAN_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
   niger: ['NE', 'NG'],
   luxembourg: ['LU', 'BE'],
@@ -3163,6 +3180,7 @@ const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira', 'nice', 'tou
  */
 const AMBIGUOUS_PLACES = new Set(
   [
+    ...SOUTHERN_AFRICAN_AMBIGUOUS,
     // A state of Australia, and its capital territory's "ACT", a word (`australasia.ts`).
     'victoria',
     'act',
@@ -3690,6 +3708,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER, ' ')
     .replace(NAMED_AFTER_CANADA, ' ')
     .replace(NAMED_AFTER_AUSTRALASIA, ' ')
+    .replace(NAMED_AFTER_SOUTHERN_AFRICA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4132,6 +4151,12 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   if (inBothCanadaAndUs(input)) return null;
   const canadianHint = host === 'CA' || isTaggedCanadian(input.formLanguage);
+  const southern = fromSouthernAfrica(
+    input.location,
+    (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+    isStateOrProvince,
+  );
+  if (southern !== undefined) return southern;
   const british = readsBritishIsles
     ? fromBritishIsles(input.location, {
         place: (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
@@ -4218,8 +4243,13 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
-  // A posting tagged as Australian, New Zealand, British or Irish English.
-  const tagged = /^en[-_](AU|NZ|GB|IE)$/i.exec(input.formLanguage)?.[1]?.toUpperCase() ?? null;
+  // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
+  const tagged =
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW)|af[-_](ZA|NA))$/i
+      .exec(input.formLanguage)
+      ?.slice(1)
+      .find(Boolean)
+      ?.toUpperCase() ?? null;
   return (
     fromHost(input.url) ??
     canadian ??

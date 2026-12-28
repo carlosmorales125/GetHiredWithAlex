@@ -1,0 +1,122 @@
+import type { CountryCode } from '@shared/countries';
+import { addressLayout } from '@shared/countries/address';
+import { countryCodeOf } from '@shared/countries/names';
+import { normalizeLabel, type FieldKey } from './field-labels';
+
+/**
+ * What forms for a job in South Africa, Namibia and Botswana ask in ways of their own; the rest is as in every
+ * country whose forms are in English (`english.ts`).
+ */
+
+const SOUTHERN: ReadonlySet<CountryCode> = new Set(['ZA', 'NA', 'BW']);
+/** Whether a job is in one of the three. */
+export const inSouthernAfrica = (code: CountryCode | null | undefined): boolean =>
+  code !== null && code !== undefined && SOUTHERN.has(code);
+
+/** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */
+const CELLPHONE =
+  /^(?:(?:your|my|personal|contact|primary) )?(?:cell(?:ular)?[ -]?(?:tele)?phone|cell(?:ular)?|cellphone)(?: ?(?:number|numbers|no|nr|no s))?$/u;
+/**
+ * A box or a private bag as often as the home: "Postal address", "Private Bag". The address Your details keep is
+ * where the person lives, so it is asked.
+ */
+const POST_BOX =
+  /(?<!\p{L})(?:(?:postal|mailing|correspondence|post) address|p ?\.? ?o ?\.? ?box|private bag|p ?\/ ?bag|post ?box)(?!\p{L})/u;
+/** "Notice service period", as municipalities ask it. */
+const NOTICE = /^(?:notice service period|period of notice|notice period required)$/u;
+/** "Plot/House number": Your details keep no house number apart there. */
+const PLOT = /(?<!\p{L})(?:plot|stand|erf|lot|farm)(?!\p{L})/u;
+/** "Full names", "Names": the whole name, or the given names where the page asks the surname apart. */
+const FULL_NAMES = /^(?:your )?(?:full |first )?names?(?: s)?(?: \(?in full\)?)?$/u;
+const PLURAL = /(?<!\p{L})names(?!\p{L})|name ?(?:s$|\/s|\(s\))/u;
+
+/** Labels only these forms have, for `ENGLISH_FORMS`: the field, null when asked, undefined for any other. */
+export function southernKey(text: string): FieldKey | null | undefined {
+  if (CELLPHONE.test(text)) return 'phone';
+  if (NOTICE.test(text)) return 'noticePeriod';
+  if (POST_BOX.test(text) || PLOT.test(text)) return null;
+  // "Surname and full names", "Full names (as per ID)": the order and the middle names are the person's to say.
+  if (/^full names?(?: s)?$/u.test(text) && PLURAL.test(text)) return 'fullName';
+  if (/(?<!\p{L})(?:surname|names)(?!\p{L}).*(?<!\p{L})(?:full names?|surname)(?!\p{L})/u.test(text))
+    return null;
+  return undefined;
+}
+
+/**
+ * The name a bare "Name", "Names" or "Full names" asks for on a page with a "Surname" of its own: the
+ * given one, or every given name. "Full name" beside a surname may be either: null, asked. Undefined
+ * for any other label or country.
+ */
+export function givenNameBesideSurname(
+  label: string,
+  jobCountry: CountryCode | null,
+  besideSurname: boolean,
+): 'first' | 'every' | null | undefined {
+  if (!besideSurname || !inSouthernAfrica(jobCountry)) return undefined;
+  const text = normalizeLabel(label);
+  if (!FULL_NAMES.test(text)) return undefined;
+  if (PLURAL.test(text)) return 'every';
+  return /full/u.test(text) ? null : 'first';
+}
+
+const fold = (text: string) =>
+  text
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/ǁ/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+/** The provinces' codes in lists, for a name in Your details. */
+const PROVINCE_CODES: Readonly<Record<string, readonly string[]>> = {
+  'Eastern Cape': ['EC'],
+  'Free State': ['FS'],
+  Gauteng: ['GP', 'GT', 'Gauteng Province'],
+  'KwaZulu-Natal': ['KZN', 'ZN', 'NL'],
+  Limpopo: ['LP', 'LIM'],
+  Mpumalanga: ['MP'],
+  'North West': ['NW'],
+  'Northern Cape': ['NC'],
+  'Western Cape': ['WC'],
+};
+
+/**
+ * The one option of a list that names the province or region of a South African or Namibian address, by its whole name
+ * or code ("KZN", "Kwazulu Natal", "Gauteng (GP)", "!Karas"); null when none or several do, and for an address
+ * anywhere else, whose "NC" is North Carolina.
+ */
+export function southernRegionOption(
+  address: { region: string; country: string },
+  jobCountry: CountryCode,
+  options: readonly string[],
+): string | null {
+  const home = countryCodeOf(address.country);
+  if (home !== jobCountry) return null;
+  const saved = fold(address.region);
+  const region = addressLayout(home).regions.find(({ key, names }) =>
+    [...names, ...(PROVINCE_CODES[key] ?? [])].some((name) => fold(name) === saved),
+  );
+  if (!region || !saved) return null;
+  const wanted = new Set(
+    [...region.names, ...(home === 'ZA' ? (PROVINCE_CODES[region.key] ?? []) : [])].map(fold),
+  );
+  const found = options.filter((option) => {
+    const names = option
+      .split(/[()|,;]|\s[-–—/]\s/u)
+      .map((part) => fold(part.replace(/ (?:province|region)$/iu, '')))
+      .filter(Boolean);
+    return names.length > 0 && names.every((name) => wanted.has(name));
+  });
+  return found.length === 1 ? found[0]! : null;
+}
+
+/** Money as labels there write it: "R", "ZAR", "N$", "NAD", "P", "BWP". */
+export const SOUTHERN_CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
+  [/(?<![\p{L}\p{N}&/.-])r(?![\p{L}&/.-])|(?<!\p{L})(?:zar|rands?|sa rands?)(?!\p{L})/u, 'ZAR'],
+  [/(?<!\p{L})n ?\$|(?<!\p{L})(?:nad|namibian? dollars?)(?!\p{L})/u, 'NAD'],
+  [/(?<![\p{L}\p{N}&/.-])p(?![\p{L}&/.-]| ?[/.] ?[am])|(?<!\p{L})(?:bwp|pulas?)(?!\p{L})/u, 'BWP'],
+];
+/**
+ * Pay that isn't the plain figure: a total cost to company holds the pension and medical aid, and a gross or
+ * basic one isn't told in Your details.
+ */
+export const SOUTHERN_PAY_OTHERWISE =
+  /(?<!\p{L})(?:ctc|tctc|cost to company|total cost|cost|gross|nett|basic|before tax|deductions?|13th|thirteenth|housing|per notch|notch|level|hourly|market)(?!\p{L})/u;

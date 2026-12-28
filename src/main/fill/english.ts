@@ -3,6 +3,7 @@ import type { PersonalData } from '@shared/personal';
 import { withoutMaori } from './australasia';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
+import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
 
 /**
  * How forms are read for a job in the countries whose forms are in English (`ENGLISH_FORMS`). US forms
@@ -31,7 +32,22 @@ interface EnglishForms {
   own?: (text: string) => FieldKey | null | undefined;
   /** A normalized label as it is read, without what this country's forms write in another language. */
   clean?: (text: string) => string;
+  /** How this country's forms ask for pay, where it isn't as in the others. */
+  pay?: {
+    /** Money the shared list (`CURRENCIES`) doesn't hold. */
+    currencies: readonly (readonly [pattern: RegExp, code: string])[];
+    /** More words that make a figure another one than the pay saved (`PAY_OTHERWISE`). */
+    otherwise: RegExp;
+    /** Jobs there are advertised by the month and by the year, so a label with no period is asked. */
+    periodNamed: true;
+  };
 }
+
+const SOUTHERN_PAY: EnglishForms['pay'] = {
+  currencies: SOUTHERN_CURRENCIES,
+  otherwise: SOUTHERN_PAY_OTHERWISE,
+  periodNamed: true,
+};
 
 /**
  * The countries whose forms are read here. A new one needs a row, and a pack with
@@ -49,6 +65,11 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   // An Australian address has the suburb where others have the town.
   AU: { money: 'AUD', places: { suburb: 'city', region: 'asked' } },
   NZ: { money: 'NZD', places: { region: 'asked' }, clean: withoutMaori },
+  // "Region" on a South African form is where a job is, or a district; the province is kept.
+  ZA: { money: 'ZAR', places: { region: 'asked' }, own: southernKey, pay: SOUTHERN_PAY },
+  NA: { money: 'NAD', places: { province: 'asked' }, own: southernKey, pay: SOUTHERN_PAY },
+  // Botswana's address keeps no region.
+  BW: { money: 'BWP', own: southernKey, pay: SOUTHERN_PAY },
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -384,7 +405,8 @@ const PERIODS = [
 /**
  * The saved pay a label there asks for, as a number, or null when it must be asked: only the pay
  * wanted, in the saved currency and period, and the plain figure (`PAY_OTHERWISE`). A label with no
- * currency means the country's own, and one with no period a year, as jobs there are advertised.
+ * currency means the country's own, and one with no period a year, as jobs there are advertised, unless its
+ * row says that the period must be named.
  * Undefined for a job in any other country.
  */
 export function englishPay(
@@ -401,15 +423,27 @@ export function englishPay(
   const written = label.normalize('NFKC').toLowerCase();
   const text = read(label, forms);
   if (!PAY_WANTED.test(text) || PAY_OTHERWISE.test(text) || THOUSANDS.test(written)) return null;
+  if (forms.pay?.otherwise.test(written)) return null;
+  const own = (forms.pay?.currencies ?? [])
+    .filter(([pattern]) => pattern.test(written))
+    .map(([, code]) => code);
+  // "N$" is no unknown dollar where the row knows it.
   const named = new Set(
-    CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),
+    own.length > 0
+      ? [
+          ...own,
+          ...CURRENCIES.filter(([pattern, code]) => code !== 'other' && pattern.test(written)).map(
+            ([, code]) => code,
+          ),
+        ]
+      : CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),
   );
   if (named.size === 0 && DOLLARS.test(written))
     named.add(forms.money.endsWith('D') ? forms.money : 'USD');
   const [currency = forms.money] = named;
   if (named.size > 1 || pay.salaryCurrency.trim().toUpperCase() !== currency) return null;
   const periods = PERIODS.filter(([, pattern]) => pattern.test(written)).map(([period]) => period);
-  if (periods.length > 1) return null;
+  if (periods.length > 1 || (periods.length === 0 && forms.pay?.periodNamed)) return null;
   const [period = 'year'] = periods;
   if (period === 'hour') return pay.hourlyRate;
   return pay.salaryPeriod === period ? pay.salaryAmount : null;

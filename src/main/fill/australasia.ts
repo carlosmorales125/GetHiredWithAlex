@@ -2,6 +2,7 @@ import type { CountryCode } from '@shared/countries';
 import { addressLayout } from '@shared/countries/address';
 import { countryCodeOf } from '@shared/countries/names';
 import { normalizeLabel } from './field-labels';
+import { inSouthernAfrica } from './southern-africa';
 
 /**
  * What forms for a job in Australia and New Zealand ask in ways of their own; the rest is as in every
@@ -76,7 +77,13 @@ export function withUnitFirst(
   unitApart: boolean,
 ): string {
   const here = (code: CountryCode | null) =>
-    code === 'AU' || code === 'NZ' || code === 'GB' || code === 'IE';
+    code === 'AU' ||
+    code === 'NZ' ||
+    code === 'GB' ||
+    code === 'IE' ||
+    // UPU: "1023 Collet Heights" on the line before the street. Only on forms there, so that no other
+    // country's form gets another value.
+    (inSouthernAfrica(jobCountry) && inSouthernAfrica(code));
   if (!here(jobCountry) || !here(countryCodeOf(country)) || unitApart || !unit.trim())
     return street;
   // "4/18 King Street", as the posts of Australia and New Zealand write a bare number. In the United

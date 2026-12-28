@@ -77,6 +77,9 @@ import { UY_PACK } from './uy';
 import { VE_PACK } from './ve';
 import { VN_PACK } from './vn';
 import { VU_PACK } from './vu';
+import { ZA_PACK } from './za';
+import { NA_PACK } from './na';
+import { BW_PACK } from './bw';
 
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 export { LANGUAGE_COUNTRIES } from './targets';
@@ -158,6 +161,9 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   VE: countryPackSchema.parse(VE_PACK),
   VN: countryPackSchema.parse(VN_PACK),
   VU: countryPackSchema.parse(VU_PACK),
+  ZA: countryPackSchema.parse(ZA_PACK),
+  NA: countryPackSchema.parse(NA_PACK),
+  BW: countryPackSchema.parse(BW_PACK),
 });
 
 export function packFor(code: CountryCode): CountryPack | null {

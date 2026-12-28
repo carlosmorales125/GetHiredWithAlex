@@ -271,6 +271,7 @@ export function planPage(input: {
       building: keys.has('building'),
       unit: keys.has('unit'),
       firstName: keys.has('firstName'),
+      lastName: keys.has('lastName'),
       secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
       distrito: labels.some(namesDistrito),
       suburb: labels.some((label) => asksSuburbAlone(normalizeLabel(label))),

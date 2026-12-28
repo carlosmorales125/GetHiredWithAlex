@@ -23,6 +23,7 @@ import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
+import { givenNameBesideSurname, southernRegionOption } from './southern-africa';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
@@ -168,19 +169,27 @@ export interface PageParts {
    * may be the given name alone, so it is asked. A page without the field reads it as false.
    */
   arabicSurname?: boolean;
+  /**
+   * The family name in a field of its own ("Surname"): on a form in South Africa, Namibia or Botswana a bare "Name" beside it
+   * is the given name. A page without the field reads it as false.
+   */
+  lastName?: boolean;
 }
 
 /**
  * Every way a page may ask for the parts of an address and the name, for checking a value without
  * the page.
  */
-export const ALL_PAGE_PARTS: readonly PageParts[] = [false, true].flatMap((streetNumber) =>
-  [false, true].flatMap((building) =>
-    [false, true].flatMap((unit) =>
-      [false, true].map((firstName) => ({ streetNumber, building, unit, firstName })),
+export const ALL_PAGE_PARTS: readonly PageParts[] = [
+  ...[false, true].flatMap((streetNumber) =>
+    [false, true].flatMap((building) =>
+      [false, true].flatMap((unit) =>
+        [false, true].map((firstName) => ({ streetNumber, building, unit, firstName })),
+      ),
     ),
   ),
-);
+  { streetNumber: false, unit: false, lastName: true },
+];
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 type YesNo = 'yes' | 'no';
@@ -473,6 +482,11 @@ function lookUp(
   // written so in Your details; a name in Han characters is never spelled out by Alex.
   const nameIn = (name: string | undefined) =>
     asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
+  const besideSurname = givenNameBesideSurname(
+    written,
+    profile.jobCountry ?? null,
+    profile.page?.lastName === true,
+  );
   switch (key) {
     case 'firstName':
       // "Nombres" and "Nombre(s)", and the French "Prénoms", ask for every given name.
@@ -481,7 +495,8 @@ function lookUp(
           (language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)) ||
             (language === 'fr' && FRENCH_GIVEN_NAMES.test(label)) ||
             asksGivenNames(label, profile.jobCountry ?? null) ||
-            asksEveryGivenName(written, profile.jobCountry)
+            asksEveryGivenName(written, profile.jobCountry) ||
+            besideSurname === 'every'
             ? givenNames(person?.data)
             : person?.data.firstName,
         ),
@@ -620,6 +635,13 @@ function lookUp(
       // "Island" there: a region of another country is none of its islands.
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
       const found = text(regionIn(country, address.data.region, language), address);
+      if (found?.kind === 'text' && (profile.jobCountry === 'ZA' || profile.jobCountry === 'NA')) {
+        const { jobCountry } = profile;
+        return {
+          ...found,
+          option: (options) => southernRegionOption(address.data, jobCountry, options),
+        };
+      }
       if (found?.kind === 'text' && profile.jobCountry === 'AU')
         return { ...found, option: (options) => australianStateOption(address.data, options) };
       // "Extrême-Nord" is never the option "Nord".
@@ -1250,6 +1272,10 @@ function bareNameKey(
   page: PageParts | undefined,
   jobCountry: CountryCode | null,
 ): FieldKey | null {
+  if (key === 'fullName') {
+    const given = givenNameBesideSurname(label, jobCountry, page?.lastName === true);
+    if (given !== undefined) return given && 'firstName';
+  }
   if (key !== 'fullName' || !page?.firstName) return key;
   // A bare "Name" has no language of its own, so a German form is told by the job's country.
   const formIn = (code: FormLanguage) =>

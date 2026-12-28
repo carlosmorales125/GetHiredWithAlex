@@ -41,6 +41,36 @@ interface Entry {
 }
 const DATA = snapshot as Record<string, Entry>;
 
+/** South Africa's provinces: the name, then the other ways lists and job postings write it, its code last. */
+export const SOUTH_AFRICAN_PROVINCES = [
+  ['Eastern Cape', 'EC'],
+  ['Free State', 'FS'],
+  ['Gauteng', 'GP', 'GT'],
+  ['KwaZulu-Natal', 'KwaZulu Natal', 'Kwa-Zulu Natal', 'KZN', 'ZN'],
+  ['Limpopo', 'LP', 'L'],
+  ['Mpumalanga', 'MP'],
+  ['North West', 'North-West', 'North West Province', 'NW'],
+  ['Northern Cape', 'NC'],
+  ['Western Cape', 'WC'],
+] as const;
+/** Namibia's regions (ISO 3166-2). ǁKaras is written with the click's letter, or without. */
+export const NAMIBIAN_REGIONS = [
+  ['Erongo'],
+  ['Hardap'],
+  ['Karas', 'ǁKaras', '//Karas', '||Karas', '!Karas'],
+  ['Kavango East'],
+  ['Kavango West'],
+  ['Khomas'],
+  ['Kunene'],
+  ['Ohangwena'],
+  ['Omaheke'],
+  ['Omusati'],
+  ['Oshana'],
+  ['Oshikoto'],
+  ['Otjozondjupa'],
+  ['Zambezi', 'Caprivi'],
+] as const;
+
 /** Canada's provinces and territories: the code, the English name and the French one. */
 export const CANADIAN_PROVINCES = [
   ['AB', 'Alberta'],
@@ -379,6 +409,24 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // United Kingdom: the county, which the bundled layout leaves out since the post doesn't need it, but
   // forms still ask ("County"). Optional: nobody must have one.
   GB: { f: '%N%n%O%n%A%n%C%n%S%n%Z', s: 'county' },
+  // South Africa: the province, which the bundled layout leaves out since the post needs it only without a
+  // code, but forms ask for it. Optional, like the suburb.
+  ZA: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S%n%Z',
+    a: 'suburb',
+    s: 'province',
+    // Without the codes, which are other countries' too.
+    k: SOUTH_AFRICAN_PROVINCES.map((names) => names.filter((name) => name.length > 3)),
+  },
+  // Namibia: the suburb and the region, which mail leaves out (UPU).
+  NA: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S%n%Z',
+    a: 'suburb',
+    s: 'region',
+    k: NAMIBIAN_REGIONS.map((names) => [...names]),
+  },
+  // Botswana: no postcode (UPU) and no region; the ward or suburb is the area.
+  BW: { f: '%N%n%O%n%A%n%D%n%C', a: 'neighborhood', r: 'AC' },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
   NE: {

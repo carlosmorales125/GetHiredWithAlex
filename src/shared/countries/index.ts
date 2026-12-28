@@ -41,6 +41,7 @@ import { ID_PACK } from './id';
 import { IE_PACK } from './ie';
 import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
+import { KE_PACK } from './ke';
 import { KG_PACK } from './kg';
 import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
@@ -72,6 +73,8 @@ import { DJ_PACK } from './dj';
 import { KM_PACK } from './km';
 import { TD_PACK } from './td';
 import { TL_PACK } from './tl';
+import { TZ_PACK } from './tz';
+import { UG_PACK } from './ug';
 import { US_PACK } from './us';
 import { UY_PACK } from './uy';
 import { VE_PACK } from './ve';
@@ -122,6 +125,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   IE: countryPackSchema.parse(IE_PACK),
   IN: countryPackSchema.parse(IN_PACK),
   JP: countryPackSchema.parse(JP_PACK),
+  KE: countryPackSchema.parse(KE_PACK),
   KG: countryPackSchema.parse(KG_PACK),
   KZ: countryPackSchema.parse(KZ_PACK),
   LI: countryPackSchema.parse(LI_PACK),
@@ -153,6 +157,8 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   DJ: countryPackSchema.parse(DJ_PACK),
   KM: countryPackSchema.parse(KM_PACK),
   TL: countryPackSchema.parse(TL_PACK),
+  TZ: countryPackSchema.parse(TZ_PACK),
+  UG: countryPackSchema.parse(UG_PACK),
   US: countryPackSchema.parse(US_PACK),
   UY: countryPackSchema.parse(UY_PACK),
   VE: countryPackSchema.parse(VE_PACK),

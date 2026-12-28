@@ -49,7 +49,12 @@ const BRITISH_AND_IRISH_NAMES = [
   'irish-first-language',
 ];
 /**
- * Personal questions of the four countries' forms whose saved answers other forms use again (an injury,
+ * The same on Kenyan, Ugandan and Tanzanian forms: funds that are employers too, a PIN, a TIN, a passport.
+ * Entries that name the number (`kenyan-funds`, `mobile-money`, `bare-names`) are never here.
+ */
+const EAST_AFRICAN_NAMES = ['kenyan-names', 'ugandan-names', 'tanzanian-names'];
+/**
+ * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
  * model, in any country, unless it clearly speaks only of others or of work.
  */
@@ -63,6 +68,14 @@ const PERSONAL_THERE = [
   'nine-grounds',
   'barred-lists',
   'vetting-disclosures',
+  // Kenya's, Uganda's and Tanzania's (`shared/countries/east-africa.ts`): the tribe or the home county, the
+  // citizenship, the HIV status, a registered disability, and loans and clearances.
+  'home-origin',
+  'east-african-nationals',
+  'hiv-status',
+  'living-with-disability',
+  'clearances-and-loans',
+  'swahili-questions',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -117,6 +130,7 @@ const ORDINARY_ELSEWHERE = new Set([
   'british-citizenship',
   'irish-citizenship',
   ...BRITISH_AND_IRISH_NAMES,
+  ...EAST_AFRICAN_NAMES,
   ...PERSONAL_THERE,
 ]);
 /**
@@ -127,6 +141,7 @@ const ONLY_THERE = new Set([
   'english-adjustments',
   ...AUSTRALASIAN_NAMES,
   ...BRITISH_AND_IRISH_NAMES,
+  ...EAST_AFRICAN_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

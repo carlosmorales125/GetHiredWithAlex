@@ -1,6 +1,7 @@
 import type { CountryCode } from '@shared/countries';
 import type { PersonalData } from '@shared/personal';
 import { withoutMaori } from './australasia';
+import { asksUnkeptInEastAfrica, PAY_IN_PARTS } from './east-africa';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
 
@@ -29,9 +30,28 @@ interface EnglishForms {
    * be asked, or undefined for any other label. Read before everything else here.
    */
   own?: (text: string) => FieldKey | null | undefined;
+  /**
+   * Pay there is spoken of by the month, and by gross and basic: a label that names no period, or one of
+   * these, is asked. Elsewhere no period means a year.
+   */
+  payByMonth?: boolean;
   /** A normalized label as it is read, without what this country's forms write in another language. */
   clean?: (text: string) => string;
 }
+
+/** A row of Kenya, Uganda or Tanzania, which have no states or provinces now. */
+const eastAfrican = (money: string, places: Readonly<Record<string, Place>>): EnglishForms => ({
+  money,
+  places: { state: 'asked', province: 'asked', territory: 'asked', ...places },
+  // "Names" alone beside a "Surname" is the given ones: asked.
+  own: (text) =>
+    /^(?:(?:your|applicant's) )?(?:full names|names in full)$/u.test(text)
+      ? 'fullName'
+      : asksUnkeptInEastAfrica(text)
+        ? null
+        : undefined,
+  payByMonth: true,
+});
 
 /**
  * The countries whose forms are read here. A new one needs a row, and a pack with
@@ -49,6 +69,11 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   // An Australian address has the suburb where others have the town.
   AU: { money: 'AUD', places: { suburb: 'city', region: 'asked' } },
   NZ: { money: 'NZD', places: { region: 'asked' }, clean: withoutMaori },
+  // Your details keep the county of a Kenyan address, the district of a Ugandan one and the region of a
+  // Tanzanian one. Uganda's counties and regions, and Tanzania's districts, are other places.
+  KE: eastAfrican('KES', { county: 'region', region: 'asked' }),
+  UG: eastAfrican('UGX', { district: 'region', county: 'asked', region: 'asked' }),
+  TZ: eastAfrican('TZS', { region: 'region', county: 'asked' }),
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -353,10 +378,16 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   [/(?<!\p{L})au?\$|(?<!\p{L})(?:aud|australian dollars?)(?!\p{L})/u, 'AUD'],
   [/(?<!\p{L})nz ?\$|(?<!\p{L})(?:nzd|new zealand dollars?)(?!\p{L})/u, 'NZD'],
   [/(?<!\p{L})us ?\$|(?<!\p{L})(?:usd|us dollars?|american dollars?)(?!\p{L})/u, 'USD'],
+  [/(?<!\p{L})(?:kes|k\.? ?shs?|kenyan? shillings?)(?!\p{L})/u, 'KES'],
+  [/(?<!\p{L})(?:ugx|u\.? ?shs?|ugandan? shillings?)(?!\p{L})/u, 'UGX'],
+  [/(?<!\p{L})(?:tzs|t\.? ?shs?|tanzanian? shillings?)(?!\p{L})/u, 'TZS'],
   // "C$", "S$", "HK$".
   [/(?<!\p{L})(?!(?:us|au?|nz) ?\$)\p{L}{1,3}\$/u, 'other'],
 ];
 const DOLLARS = /(?<!\p{L})\$|(?<!(?:australian|zealand|us|american) )(?<!\p{L})dollars?(?!\p{L})/u;
+/** "Shs", "shillings": the country's own where it has them. */
+const SHILLINGS = /(?<!\p{L})(?:shs?|shillings?)(?!\p{L})/u;
+const SHILLING_CODES: ReadonlySet<string> = new Set(['KES', 'UGX', 'TZS']);
 /** "£k", "$'000", "e.g. 35k", "in thousands". */
 const THOUSANDS =
   /[£€$] ?k(?!\p{L})|(?<!\p{L})k ?[£€$]|\d ?k(?!\p{L})|(?<!\p{L})ks?(?= ?\)|$)|(?<!\p{L})thousands?(?!\p{L})|(?<!\d)['’‘` ]?000(?:s|'s)?(?!\d)/iu;
@@ -384,7 +415,8 @@ const PERIODS = [
 /**
  * The saved pay a label there asks for, as a number, or null when it must be asked: only the pay
  * wanted, in the saved currency and period, and the plain figure (`PAY_OTHERWISE`). A label with no
- * currency means the country's own, and one with no period a year, as jobs there are advertised.
+ * currency means the country's own, and one with no period a year, as jobs there are advertised
+ * (`payByMonth`: asked).
  * Undefined for a job in any other country.
  */
 export function englishPay(
@@ -406,10 +438,13 @@ export function englishPay(
   );
   if (named.size === 0 && DOLLARS.test(written))
     named.add(forms.money.endsWith('D') ? forms.money : 'USD');
+  if (named.size === 0 && SHILLINGS.test(written))
+    named.add(SHILLING_CODES.has(forms.money) ? forms.money : 'other');
   const [currency = forms.money] = named;
   if (named.size > 1 || pay.salaryCurrency.trim().toUpperCase() !== currency) return null;
   const periods = PERIODS.filter(([, pattern]) => pattern.test(written)).map(([period]) => period);
   if (periods.length > 1) return null;
+  if (forms.payByMonth && (periods.length === 0 || PAY_IN_PARTS.test(text))) return null;
   const [period = 'year'] = periods;
   if (period === 'hour') return pay.hourlyRate;
   return pay.salaryPeriod === period ? pay.salaryAmount : null;

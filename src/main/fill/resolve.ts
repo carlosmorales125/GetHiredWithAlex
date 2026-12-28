@@ -20,6 +20,7 @@ import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
+import { EAST_AFRICAN_ZONE } from './east-africa';
 import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
@@ -255,9 +256,8 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
  * but never for another country than its own.
  */
 const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc)(?!\p{L})/iu;
-/** Those of Burundi and Rwanda, read only on their own forms: "EAC" is something else in other places. */
-const EAST_AFRICAN_ZONE =
-  /(?<!\p{L})(?:eac|comesa|sadc|cepgl|east african|afrique de l['’]est)(?!\p{L})/iu;
+/** The East African Community's members: read only on their forms, since "EAC" is something else elsewhere. */
+const EAST_AFRICAN_COMMUNITY: ReadonlySet<CountryCode> = new Set(['BI', 'KE', 'RW', 'TZ', 'UG']);
 /** The zones Djibouti and the Comoros belong to, or border on; read on their forms only. */
 const EASTERN_ZONE =
   /(?<!\p{L})(?:comesa|igad|sadc|eac|coi|cen-?sad|ligue arabe|arab league|oc[ée]an indien|indian ocean|corne de l['’]afrique|horn of africa|الكوميسا|إيغاد|جامعة الدول العربية)(?!\p{L})/iu;
@@ -269,7 +269,7 @@ function authorizationFor(
   written: string,
 ) {
   const all = ofKind(items, 'authorization');
-  if ((jobCountry === 'BI' || jobCountry === 'RW') && EAST_AFRICAN_ZONE.test(written))
+  if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
     return undefined;
   if (
     jobCountry === 'CA' ||
@@ -1118,7 +1118,7 @@ function registeredKey(
 /**
  * "District" (জেলা) is the region where the job country's address layout calls its region a
  * district (Bangladesh, whose districts come under its divisions), or has neither a region nor an
- * area field: Britain, Germany, France, Kenya, Sri Lanka, Nepal, Singapore, Saudi Arabia and the
+ * area field: Britain, Germany, France, Sri Lanka, Nepal, Singapore, Saudi Arabia and the
  * like. Where the layout has one of them, as in India, Pakistan, China or Korea, or for an
  * unknown country (the generic layout has a region), it is the area.
  */

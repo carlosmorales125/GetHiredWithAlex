@@ -992,6 +992,45 @@ const newZealandProfile = lusophoneProfile(
   'NZD',
   85000,
 );
+const kenyanProfile = lusophoneProfile(
+  { firstName: 'Wanjiru', lastName: 'Kamau' },
+  '+254 712 345678',
+  {
+    street: '14 Ngong Road',
+    city: 'Nairobi',
+    region: 'Nairobi',
+    postalCode: '00100',
+    country: 'KE',
+  },
+  'KES',
+  1800000,
+);
+const ugandanProfile = lusophoneProfile(
+  { firstName: 'Apio', lastName: 'Okello' },
+  '+256 772 123456',
+  {
+    street: '22 Siad Barre Avenue',
+    city: 'Kampala',
+    region: 'Kampala',
+    postalCode: '10000',
+    country: 'UG',
+  },
+  'UGX',
+  36000000,
+);
+const tanzanianProfile = lusophoneProfile(
+  { firstName: 'Neema', lastName: 'Mushi' },
+  '+255 712 345678',
+  {
+    street: '22 Samora Avenue',
+    city: 'Dar es Salaam',
+    region: 'Dar es Salaam',
+    postalCode: '11101',
+    country: 'TZ',
+  },
+  'TZS',
+  24000000,
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -1647,6 +1686,17 @@ const newZealand = {
   profile: newZealandProfile,
   job: jobIn('Acme Aotearoa', 'Christchurch, Canterbury'),
   code: 'nz',
+};
+const kenya = {
+  profile: kenyanProfile,
+  job: jobIn('Acme Kenya', 'Westlands, Nairobi'),
+  code: 'ke',
+};
+const uganda = { profile: ugandanProfile, job: jobIn('Acme Uganda', 'Kampala'), code: 'ug' };
+const tanzania = {
+  profile: tanzanianProfile,
+  job: jobIn('Acme Tanzania', 'Dar es Salaam'),
+  code: 'tz',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -5075,6 +5125,148 @@ test.describe('New Zealand', () => {
       rtlProbe: 'IRD number',
     });
     expect(site.state.forms.nz.mobile?.replace(/\D/g, '')).toContain('211234567');
+  });
+});
+
+test.describe('Kenya', () => {
+  test('fills the county from a list with codes, asks the sub-county, the postal address and pay by the month, and leaves the ID, the PIN, the home county and the personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: kenya,
+      shows: ['Wanjiru', 'Kamau', '14 Ngong Road', 'Nairobi', '047 Nairobi City', '1800000'],
+      yourself: [
+        'Title',
+        'Date of Birth',
+        'ID/Passport No',
+        'PIN NO',
+        'Ethnicity',
+        'Home County',
+        'Home Ward',
+        'Do you suffer from any physical impairment?',
+        'Have you ever been convicted of any criminal offence or a subject of probation order?',
+        'Alternative contact person',
+      ],
+      form: {
+        surname: 'Kamau',
+        firstName: 'Wanjiru',
+        email: 'wanjiru.kamau@example.com',
+        address: '14 Ngong Road',
+        town: 'Nairobi',
+        postcode: '00100',
+        county: '047 Nairobi City',
+        expected: '1800000',
+        postal: '',
+        subCounty: '',
+        gross: '',
+        monthly: '',
+        title: '',
+        dob: '',
+        idNo: '',
+        pin: '',
+        ethnicity: '',
+        homeCounty: '',
+        homeWard: '',
+        impairment: '',
+        convicted: '',
+        contact: '',
+      },
+      note: null,
+      rtlProbe: 'Home County',
+    });
+    expect(site.state.forms.ke.mobile?.replace(/\D/g, '')).toContain('712345678');
+  });
+});
+
+test.describe('Uganda', () => {
+  test('fills the district the person lives in, asks the sub-county, the village and current pay, and leaves the NIN, the home district, the religion and the parents', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: uganda,
+      shows: ['Apio', 'Okello', '22 Siad Barre Avenue', 'Kampala', '36000000'],
+      yourself: [
+        'Sex',
+        'Date of Birth',
+        'Marital Status',
+        'Religion',
+        'National Identification No (NIN)',
+        'Personal Voter Number',
+        'Home District',
+        "Father/Guardian's name",
+      ],
+      form: {
+        surname: 'Okello',
+        firstName: 'Apio',
+        email: 'apio.okello@example.com',
+        address: '22 Siad Barre Avenue',
+        town: 'Kampala',
+        district: 'KAMPALA',
+        expected: '36000000',
+        subCounty: '',
+        village: '',
+        current: '',
+        referee: '',
+        sex: '',
+        dob: '',
+        marital: '',
+        religion: '',
+        nin: '',
+        voter: '',
+        homeDistrict: '',
+        father: '',
+      },
+      note: null,
+      rtlProbe: 'Home District',
+    });
+    expect(site.state.forms.ug.phone?.replace(/\D/g, '')).toContain('772123456');
+  });
+});
+
+test.describe('Tanzania', () => {
+  test('fills the region, asks the council, the ward and the postal address, and leaves the NIDA number, the index number and a personal question in Swahili', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: tanzania,
+      shows: ['Neema', 'Mushi', '22 Samora Avenue', 'Dar es Salaam', '24000000'],
+      yourself: [
+        'Date of Birth',
+        'NIDA Number',
+        'Form IV Index Number',
+        'Kabila',
+        'Marital Status',
+        'Next of Kin Mobile',
+      ],
+      form: {
+        firstName: 'Neema',
+        surname: 'Mushi',
+        email: 'neema.mushi@example.com',
+        address: '22 Samora Avenue',
+        city: 'Dar es Salaam',
+        region: 'Dar es Salaam',
+        expected: '24000000',
+        postal: '',
+        council: '',
+        ward: '',
+        current: '',
+        dob: '',
+        nida: '',
+        index: '',
+        tribe: '',
+        marital: '',
+        kin: '',
+      },
+      note: null,
+      rtlProbe: 'NIDA Number',
+    });
+    expect(site.state.forms.tz.mobile?.replace(/\D/g, '')).toContain('712345678');
   });
 });
 

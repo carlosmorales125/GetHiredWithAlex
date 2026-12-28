@@ -1638,6 +1638,92 @@ const NEW_ZEALAND_FIELDS = [
 ];
 
 /**
+ * Kenya: labels of two county boards' forms (surname and other names, ID, PIN, ethnicity, home county and ward,
+ * postal address, impairment, gross monthly pay), with where the person lives.
+ */
+const KENYAN_FIELDS = [
+  select('title', 'Title', ['Prof', 'Dr', 'Mr', 'Mrs', 'Miss', 'Ms', 'Rev']),
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('idNo', 'ID/Passport No'),
+  text('pin', 'PIN NO'),
+  text('ethnicity', 'Ethnicity'),
+  text('homeCounty', 'Home County'),
+  text('homeWard', 'Home Ward'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile No.', 'tel'),
+  text('postal', 'Postal Address'),
+  text('address', 'Physical Address'),
+  text('town', 'Town/City'),
+  text('postcode', 'Postal Code'),
+  select('county', 'County of Residence', ['001 Mombasa', '045 Kisii', '047 Nairobi City']),
+  text('subCounty', 'Sub-County'),
+  select('impairment', 'Do you suffer from any physical impairment?', ['Yes', 'No']),
+  select(
+    'convicted',
+    'Have you ever been convicted of any criminal offence or a subject of probation order?',
+    ['Yes', 'No'],
+  ),
+  text('gross', 'Gross Salary (monthly) Ksh'),
+  text('expected', 'Expected annual salary (KES)'),
+  text('monthly', 'Expected salary (KES)'),
+  text('contact', 'Alternative contact person'),
+];
+
+/**
+ * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
+ * residence, NIN, voter number, parents), with the district the person lives in.
+ */
+const UGANDAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('sex', 'Sex'),
+  text('dob', 'Date of Birth', 'date'),
+  text('marital', 'Marital Status'),
+  text('religion', 'Religion'),
+  text('nin', 'National Identification No (NIN)'),
+  text('voter', 'Personal Voter Number'),
+  text('homeDistrict', 'Home District'),
+  text('email', 'Email Address', 'email', true),
+  text('phone', 'Telephone Contact', 'tel'),
+  text('address', 'Residential Address'),
+  text('town', 'Town/City'),
+  select('district', 'District of Residence', ['Gulu', 'KAMPALA', 'Kampala Central', 'Wakiso']),
+  text('subCounty', 'Sub-county'),
+  text('village', 'Village/LCI'),
+  text('father', "Father/Guardian's name"),
+  text('current', 'Current Salary'),
+  text('expected', 'Expected annual salary (UGX)'),
+  text('referee', 'Name of referee'),
+];
+
+/**
+ * Tanzania: labels of the Ministry of Health's and the Prisons Service's portals (NIDA number, region,
+ * council, index number, next of kin), and one in Swahili.
+ */
+const TANZANIAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('surname', 'Surname', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('nida', 'NIDA Number'),
+  text('index', 'Form IV Index Number'),
+  text('tribe', 'Kabila'),
+  select('marital', 'Marital Status', ['Single', 'Married', 'Divorced', 'Widowed']),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('postal', 'Postal Address'),
+  text('address', 'Physical Address'),
+  text('city', 'City/Town'),
+  select('region', 'Region of Residence', ['Arusha', 'Dar es Salaam', 'Mara', 'Pwani']),
+  text('council', 'Council'),
+  text('ward', 'Ward'),
+  text('kin', 'Next of Kin Mobile', 'tel'),
+  text('expected', 'Expected annual salary (TZS)'),
+  text('current', 'Current salary (TZS)'),
+];
+
+/**
  * United Kingdom: labels of two councils' forms (Forename(s), Post Code, NI Number, care leaver, referees),
  * with the county and Northern Ireland's community background.
  */
@@ -2484,6 +2570,27 @@ const COUNTRY_FORMS = {
     fields: NEW_ZEALAND_FIELDS,
     submit: 'Submit application',
   },
+  ke: {
+    lang: 'en-KE',
+    title: 'Application – Acme Kenya',
+    heading: 'Senior Engineer',
+    fields: KENYAN_FIELDS,
+    submit: 'Submit application',
+  },
+  ug: {
+    lang: 'en-UG',
+    title: 'Application – Acme Uganda',
+    heading: 'Senior Engineer',
+    fields: UGANDAN_FIELDS,
+    submit: 'Submit application',
+  },
+  tz: {
+    lang: 'en-TZ',
+    title: 'Application – Acme Tanzania',
+    heading: 'Senior Engineer',
+    fields: TANZANIAN_FIELDS,
+    submit: 'Submit application',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -2756,6 +2863,9 @@ export async function startMockAts(
       mg: {},
       au: {},
       nz: {},
+      ke: {},
+      ug: {},
+      tz: {},
       gb: {},
       ie: {},
       sc: {},
@@ -2999,7 +3109,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3051,6 +3161,9 @@ export async function startMockAts(
             mg: ['Madagascar', 'Antananarivo'],
             au: ['Australia', 'Parramatta NSW 2150'],
             nz: ['Aotearoa', 'Christchurch, Canterbury'],
+            ke: ['Kenya', 'Westlands, Nairobi'],
+            ug: ['Uganda', 'Kampala'],
+            tz: ['Tanzania', 'Dar es Salaam'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3118,6 +3231,9 @@ export async function startMockAts(
             | 'mg'
             | 'au'
             | 'nz'
+            | 'ke'
+            | 'ug'
+            | 'tz'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -3182,7 +3298,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

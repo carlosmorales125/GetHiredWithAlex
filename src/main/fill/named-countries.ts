@@ -47,6 +47,12 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   bujumbura: 'BI',
   gitega: 'BI',
   kigali: 'RW',
+  nairobi: 'KE',
+  mombasa: 'KE',
+  kampala: 'UG',
+  'dar es salaam': 'TZ',
+  'mainland tanzania': 'TZ',
+  // Zanzibar isn't here: it gives work permits of its own, so a question about it is asked.
   bangui: 'CF',
   antananarivo: 'MG',
   tananarive: 'MG',

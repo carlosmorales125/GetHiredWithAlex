@@ -261,6 +261,97 @@ describe('other countries’ forms', () => {
     }
   });
 
+  it('leave a personal question to the person however it goes on, never drafted or kept', () => {
+    for (const label of [
+      'Have you ever been diagnosed with a serious illness?',
+      'Please list any serious illnesses',
+      'Do you suffer from any illness or injury that affects your work?',
+      'Have you been fully vaccinated?',
+      'Are you fully vaccinated, and when was your last dose?',
+      'How many doses of the COVID-19 vaccine have you had?',
+      "Have you been paid workers' compensation?",
+      'Are you a member of the Methodist Church?',
+      'Are you an active member of your church?',
+      'Are you baptised, and in which church?',
+      'What vaccinations have you had?',
+      'Vaccination details',
+      'Have you had malaria, TB or hepatitis?',
+      'Do you have any medical illnesses?',
+      'Do you originate from Malaita?',
+      'Are you related to a chief?',
+      'Clan and tribe of your mother',
+      'What mataqali or yavusa are you registered in?',
+      'Do any of your wantoks work here?',
+      'Village and district of your father',
+      'Name of pastor or church leader',
+      'Do you chew betel nut or smoke?',
+      'Do you drink kava or alcohol?',
+      'Any police charges against you?',
+      'Do you hold a chiefly title or land rights?',
+      'iTaukei / Indo-Fijian / Rotuman / Other (please specify)',
+      'iTaukei, Indo-Fijian, Rotuman or Other',
+      'Are you iTaukei, and if so from which mataqali?',
+      'Which church do you attend, and who is your pastor?',
+      'Are you a Christian, and which denomination?',
+      'Are you a practising Catholic or Methodist?',
+      'Are you a landowner in the project area?',
+      'Are you Fijian by descent?',
+      'Are you from Bougainville or the Highlands?',
+      'Are you from Malaita Province?',
+      'Is your family from Rotuma?',
+      'Name of your chief and village',
+      'Who is the chief of your village?',
+      'Do you identify as Melanesian or Polynesian?',
+      'Are you a Papua New Guinean by birth or naturalisation?',
+    ]) {
+      for (const code of CODES)
+        expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBe('sensitive');
+      // Asked there as before, but never drafted or kept.
+      for (const country of ['US', 'GB', 'AU', 'IN', null]) {
+        expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
+          yourselfReason(label, 'en', country, { packs: without }),
+        );
+        expect(
+          resolveField({ label, type: 'textarea' }, profileOf('FJ', country)).kind,
+          `${country} ${label}`,
+        ).not.toBe('draft');
+      }
+      expect(isNeverDrafted(label), label).toBe(true);
+      expect(draftRefusal(label), label).not.toBeNull();
+      expect(mayKeep(label, 'Some words'), label).toBe(false);
+    }
+    for (const label of [
+      'Describe a serious illness outbreak you managed',
+      'How do you care for patients with serious illness?',
+      'How would you increase the COVID vaccination rate?',
+      'Describe a COVID-19 vaccination campaign you ran',
+      'Describe your work on the COVID-19 vaccine',
+      'Are you a Christian counsellor?',
+      'Describe your work vaccinating children',
+      'Tell us how you organised church fundraising',
+      'Do you have experience with malaria programs?',
+      'Are you a chief engineer?',
+      'Are you a landowner liaison officer?',
+      'Are you an expatriate tax specialist?',
+      'Are you from the Highlands office?',
+      'Describe your chief achievement',
+      'What is your chief strength?',
+      'Are you a Fijian cuisine chef?',
+      'Are you PNG registered?',
+      'Are you a national accounts manager?',
+      'Are you a Solomon Islands based contractor?',
+      'Are you a Papua New Guinean law graduate?',
+      'Tell us about your work with iTaukei communities',
+      'How do you work with iTaukei, Rotuman and Indo-Fijian communities?',
+    ]) {
+      for (const country of [...CODES, 'US', null])
+        expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBeNull();
+      expect(isNeverDrafted(label), label).toBe(false);
+      expect(draftRefusal(label), label).toBeNull();
+      expect(mayKeep(label, 'Some words'), label).toBe(true);
+    }
+  });
+
   it('read places and pay by their own rules', () => {
     for (const country of ['US', null])
       expect(fill('Mailing Address', profileOf('FJ', country))).toBe('14 Viria Street');
@@ -913,7 +1004,13 @@ describe('long labels', () => {
   it('are read fast', () => {
     for (const text of [
       ...['Are you a citizen of Fiji or ', 'expected salary fj$ ', '$ ', 'province '],
-      ...['Are you from ', 'village / ', 'phone number 2 ', 'papua new '],
+      ...[
+        'Are you from ',
+        'are you iTaukei affairs ',
+        'village / ',
+        'phone number 2 ',
+        'papua new ',
+      ],
     ])
       for (const code of CODES) {
         const label = text.repeat(Math.ceil(30_000 / text.length));

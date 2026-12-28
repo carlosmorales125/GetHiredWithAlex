@@ -52,22 +52,228 @@ const ISLANDS_AND_PROVINCES = [
 ];
 
 /**
- * What a person is, in words that jobs have too: "Are you a Christian counsellor?", "Are you a landowner liaison
- * officer?" ask about work, so these count only where the question ends with them.
+ * Words about the person that jobs have too. They count anywhere in a label, and only the work named here
+ * is let off ("Are you a Christian counsellor?", "Are you from the Highlands office?"): any other wording is
+ * left to the person.
  */
-const askedWhole = (traits: readonly string[]) => [...traits, ...askedOfTraits(traits)];
+const askedButNot = (
+  id: string,
+  labels: readonly string[],
+  words: readonly string[],
+  work: readonly string[],
+  more: readonly string[] = [],
+): Questions[number] => ({
+  ...there(id, labels),
+  except: { en: [...words.flatMap((one) => work.map((what) => `${one} ${what}`)), ...more] },
+});
+
 const BELIEFS = [
   ...['Christian', 'Catholic', 'Methodist', 'Hindu', 'Muslim', 'Sikh', 'Adventist', 'Baptist'],
   ...['Seventh-day Adventist', 'Anglican', 'Lutheran', 'Pentecostal'],
 ];
-const COVID = ['COVID-19', 'COVID 19', 'COVID'];
+/** The peoples of the three, by the names their censuses and forms use. */
 const PEOPLES = [
-  ...['Melanesian', 'Polynesian', 'Micronesian', 'Papuan', 'Bougainvillean', 'Highlander'],
-  ...['Malaitan', 'expatriate', 'landowner', 'chief', 'village chief', 'landowner group'],
-  ...['landowner family', 'landowning clan', 'landowning group'],
+  ...['iTaukei', 'i-Taukei', 'Taukei', 'Indo-Fijian', 'Fijian Indian', 'Indian Fijian', 'Rotuman'],
+  ...['indigenous Fijian', 'Fijian of Indian descent', 'Banaban', 'I-Kiribati', 'part-European'],
+  ...['mixed race', 'Melanesian', 'Polynesian', 'Micronesian', 'Papuan', 'Bougainvillean'],
+  ...['Highlander', 'Malaitan', 'wantok', 'Fijian'],
+];
+const PEOPLES_WORK = [
+  ...['counsellor', 'counselor', 'chaplain', 'minister', 'teacher', 'school', 'charity', 'author'],
+  ...['chef', 'cook', 'cuisine', 'language', 'interpreter', 'translator', 'speaker', 'studies'],
+  ...['registered', 'licensed', 'qualified', 'based', 'law', 'tax'],
+  ...['music', 'history', 'art', 'dance', 'affairs officer', 'affairs specialist'],
+];
+/** "iTaukei / Indo-Fijian / Rotuman / Other": the choices of a form as its label. */
+const LISTED_PEOPLES = ['iTaukei', 'i-Taukei', 'Indo-Fijian', 'Fijian', 'Rotuman', 'Melanesian'];
+const PEOPLES_LISTED = LISTED_PEOPLES.flatMap((one) =>
+  [...LISTED_PEOPLES, 'Indian', 'Polynesian', 'Micronesian', 'European', 'Chinese', 'Other']
+    .filter((other) => other !== one)
+    .flatMap((other) => [`${one} / ${other}`, `${one}/${other}`, `${one}, ${other}`]),
+);
+const COMMUNITIES = [
+  ...[
+    'communities',
+    'community',
+    'villages',
+    'people',
+    'clients',
+    'customers',
+    'staff',
+    'students',
+  ],
+  ...['families', 'women', 'youth', 'children', 'languages', 'cultures', 'cuisine', 'and'],
+];
+
+/** Who the person is in a village or a project: "Are you a chief?", "Are you a landowner?". */
+const STANDING = ['chief', 'landowner', 'expatriate', 'landowning clan', 'landowning group'];
+const STANDING_WORK = [
+  ...[
+    'engineer',
+    'executive',
+    'financial',
+    'finance',
+    'operating',
+    'accountant',
+    'officer',
+    'cook',
+  ],
+  ...['technology', 'information', 'of staff', 'mate', 'steward', 'chef', 'nurse', 'inspector'],
+  ...['pilot', 'editor', 'geologist', 'surveyor', 'architect', 'economist', 'liaison', 'relations'],
+  ...['tax', 'recruitment', 'recruiter', 'payroll', 'mobility', 'manager', 'consultant'],
+];
+
+const FROM = [
+  ...['are you from', 'you are from', 'i am from', "i'm from", 'are you originally from'],
+  ...['is your family from', 'are your parents from', 'do you come from', 'were you born in'],
+  ...['do you originate from', 'do you originally come from'],
+  ...['does your family come from', 'your family is from', 'your family comes from'],
+];
+/** What follows a place at work: "Are you from the Highlands office?". */
+const PLACES_OF_WORK = [
+  ...['office', 'branch', 'team', 'depot', 'site', 'operation', 'operations', 'mine', 'project'],
+  ...['regional office', 'provincial office', 'sales team'],
+];
+const CHIEFS = [
+  ...['Name of your chief', 'Name of the chief', 'Name of chief', "Chief's name"],
+  ...['Who is your chief', 'Who is the chief', 'Your village chief', 'Your paramount chief'],
+  ...[
+    'Village chief',
+    'Paramount chief',
+    'Related to a chief',
+    'Related to the chief',
+    'Chiefly title',
+    'Chiefly family',
+    'Chief of your village',
+    'Chief of your clan',
+  ],
+  ...['Chief and village', 'Village and chief', 'Chief/village', 'Village/chief'],
+  ...['Chief / village', 'Village / chief', 'Your chief and', 'Your chief or'],
+];
+
+/** What an essay says of illness and vaccines at work, on every country's forms. */
+const ILLNESS = [
+  ...['serious illness', 'serious illnesses', 'any illness', 'any illnesses', 'illness or injury'],
+  ...['medical illness', 'medical illnesses', 'illnesses have you', 'illness have you'],
+  ...['illness or injuries', 'illnesses or injuries'],
+];
+const ILLNESS_WORK = [
+  ...['outbreak', 'outbreaks', 'prevention', 'management', 'insurance', 'cover', 'claims'],
+  ...['policy', 'policies', 'care', 'research', 'reporting', 'investigation', 'investigations'],
+  ...['notification', 'conversations', 'program', 'programs', 'programme', 'rate', 'rates'],
+  ...['among', 'in patients', 'in children'],
+];
+const PATIENTS = [
+  ...['patients', 'people', 'clients', 'residents', 'children', 'families', 'those', 'staff'],
+  ...['employees', 'workers', 'customers'],
+].flatMap((who) =>
+  ['serious illness', 'serious illnesses', 'a serious illness', 'any illness'].map(
+    (what) => `${who} with ${what}`,
+  ),
+);
+const COVID = ['COVID-19', 'COVID 19', 'COVID', 'coronavirus'];
+const VACCINES = COVID.flatMap((one) =>
+  ['vaccine', 'vaccines', 'vaccination', 'vaccinations', 'booster', 'jab'].map(
+    (what) => `${one} ${what}`,
+  ),
+);
+const VACCINE_WORK = [
+  ...['rate', 'rates', 'campaign', 'campaigns', 'program', 'programs', 'programme', 'programmes'],
+  ...['rollout', 'roll-out', 'clinic', 'clinics', 'drive', 'drives', 'site', 'sites', 'team'],
+  ...['trial', 'trials', 'research', 'development', 'production', 'logistics', 'supply'],
+  ...['distribution', 'delivery', 'coverage', 'hesitancy', 'uptake', 'outreach', 'policy'],
+  ...['centre', 'center', 'project', 'projects'],
+];
+/** An injury at work the person was paid for, and not a claim the person handles as a job. */
+const COMPENSATION = ["workers' compensation", "worker's compensation", 'workers compensation'];
+const HANDLED = [
+  ...['handle', 'handled', 'handling', 'process', 'processed', 'processing', 'manage', 'managed'],
+  ...['managing', 'administer', 'administered', 'administering', 'investigate', 'investigated'],
+  ...['with', 'reduce', 'reduced'],
+].flatMap((did) => ['', 'a ', 'any ', 'the '].map((article) => `${did} ${article}`));
+const COMPENSATION_WORK = [
+  ...['insurance', 'law', 'policy', 'policies', 'experience', 'specialist', 'adjuster', 'cases'],
+  ...['administration', 'claims experience', 'claims officer', 'claims manager', 'legislation'],
+];
+
+/**
+ * These are asked only of the person, so an answer to one is never kept and no model drafts one, on any
+ * country's forms (`ORDINARY_ELSEWHERE` in `fill/yourself.ts` doesn't name them).
+ */
+const OWN_LIFE: Questions = [
+  there('melanesian-asked-of-you', [
+    ...BELIEFS.map((one) => `member of the ${one} church`),
+    ...['Member of your church', 'Member of any church', 'Member of a church', 'Are you baptised'],
+    ...['Are you baptized', 'Been baptised', 'Been baptized', 'Your baptism', 'Date of baptism'],
+    ...['Church do you attend', 'Church you attend', 'Do you attend church', 'Do you go to church'],
+    ...['Church do you belong to', 'Belong to a church', 'Belong to any church'],
+    ...['Name of pastor', 'Name of priest', 'Name of your pastor', 'Name of your priest'],
+    ...['Clan', 'Tribe', 'Village', 'District', 'Province', 'Island'].flatMap((place) =>
+      ['father', 'mother', 'parents', 'family'].map((whose) => `${place} of your ${whose}`),
+    ),
+    ...['Your mataqali', 'Mataqali are you', 'Mataqali do you', 'Belong to a mataqali'],
+    ...['Mataqali or yavusa', 'Mataqali/yavusa', 'Your yavusa', 'Registered in the VKB'],
+    ...['Your wantoks', 'Your wantok', 'Do you have wantoks', 'Do you have any wantoks'],
+    ...['You chew betel nut', 'You chew betelnut', 'You chew buai', 'You drink kava'],
+    ...['You drink grog', 'Had malaria', 'Had tuberculosis', 'You have malaria'],
+    ...['You have tuberculosis', 'Charges against you', 'Cases pending against you'],
+  ]),
+  askedButNot(
+    'melanesian-people-and-faith',
+    [
+      ...askedOfTraits([
+        ...PEOPLES,
+        ...BELIEFS,
+        ...['practising', 'practicing', 'devout'].flatMap((how) =>
+          BELIEFS.map((one) => `${how} ${one}`),
+        ),
+      ]),
+      ...['Who is your pastor', 'Who is your priest', 'Your pastor or priest'],
+    ],
+    [...PEOPLES, ...BELIEFS],
+    PEOPLES_WORK,
+  ),
+  askedButNot(
+    'melanesian-peoples-listed',
+    PEOPLES_LISTED,
+    [...LISTED_PEOPLES, 'Indian', 'Polynesian', 'Micronesian', 'European', 'Chinese'],
+    COMMUNITIES,
+  ),
+  askedButNot('melanesian-standing', askedOfTraits(STANDING), STANDING, STANDING_WORK),
+  askedButNot('melanesian-chief', CHIEFS, ['chief'], STANDING_WORK),
+  askedButNot(
+    'melanesian-home',
+    FROM.flatMap((asked) => ISLANDS_AND_PROVINCES.map((place) => `${asked} ${place}`)),
+    ISLANDS_AND_PROVINCES,
+    PLACES_OF_WORK,
+  ),
+  askedButNot('melanesian-illness', ILLNESS, ILLNESS, ILLNESS_WORK, PATIENTS),
+  askedButNot(
+    'melanesian-vaccines',
+    [
+      ...VACCINES,
+      ...['Fully vaccinated', 'Been vaccinated', 'Are you vaccinated', 'I am vaccinated'],
+      ...['Vaccination details', 'Vaccination record', 'Vaccination history', 'Vaccination status'],
+      ...['Vaccinations have you', 'Vaccines have you', 'Vaccinations do you', 'Vaccines do you'],
+      ...['Vaccinated against', 'Your vaccination', 'Your vaccinations', 'Your vaccine'],
+    ],
+    VACCINES,
+    VACCINE_WORK,
+    COVID.flatMap((one) =>
+      ['work on the', 'worked on the', 'working on the'].map((on) => `${on} ${one} vaccine`),
+    ),
+  ),
+  askedButNot(
+    'melanesian-injury-claims',
+    [...COMPENSATION, "Worker's comp", "Workers' comp"],
+    COMPENSATION,
+    COMPENSATION_WORK,
+    HANDLED.flatMap((did) => COMPENSATION.map((one) => `${did}${one}`)),
+  ),
 ];
 
 export const MELANESIAN_QUESTIONS: Questions = [
+  ...OWN_LIFE,
   // The clan and the mother tongue; the body, the family, the courts and debts; the parents.
   ...TRIBE_AND_TONGUE,
   ...BODY_FAMILY_AND_RECORD,
@@ -104,23 +310,12 @@ export const MELANESIAN_QUESTIONS: Questions = [
       'Where were you raised',
       'Where did you grow up',
       'Name of your village',
-      'Name of village chief',
-      'Village chief',
-      'Paramount chief',
     ],
     {
       nouns: ['Ancestral village'],
       exact: [
-        // "Are you from the Highlands office?" is about work.
-        ...ISLANDS_AND_PROVINCES.flatMap((place) => [
-          `Are you from ${place}`,
-          `I am from ${place}`,
-        ]),
         'Chief',
         'Your chief',
-        'Who is your chief',
-        'Name of chief',
-        'Name of your chief',
         'Home town',
         'Hometown',
         'Home-town',
@@ -146,18 +341,14 @@ export const MELANESIAN_QUESTIONS: Questions = [
       'Tokatoka',
     ],
     {
-      traits: [
-        ...['iTaukei', 'i-Taukei', 'Taukei', 'Indo-Fijian', 'Fijian Indian', 'Indian Fijian'],
-        ...['indigenous Fijian', 'Fijian of Indian descent', 'Rotuman', 'Banaban', 'I-Kiribati'],
-        ...['part-European', 'mixed race', 'a wantok'],
-      ],
       nouns: [
         ...['Wantok', 'Wantoks', 'Clan', 'Sub-clan', 'Subclan', 'Tribe', 'Totem', 'Skin colour'],
         ...['Traditional name', 'Traditional title', 'Chiefly title', 'Landowner status'],
       ],
       exact: [
         ...[
-          ...askedWhole(PEOPLES),
+          ...[...PEOPLES, ...STANDING],
+          'Wantoks working here',
           'Ethnic groups',
           'Ethnic group(s)',
           'VKB',
@@ -221,7 +412,7 @@ export const MELANESIAN_QUESTIONS: Questions = [
         'Parish priest',
       ],
       exact: [
-        ...askedWhole(BELIEFS),
+        ...BELIEFS,
         ...['Religion/denomination', 'Religion (denomination)', 'Church', 'Church affiliation'],
         ...['Baptism', 'Baptised', 'Baptized', 'Pastor', 'Name of church', 'Place of worship'],
       ],
@@ -231,28 +422,8 @@ export const MELANESIAN_QUESTIONS: Questions = [
   monitoring(
     'melanesian-health',
     [
-      ...['Had any serious illness', 'Had any serious illnesses', 'Had a serious illness'],
-      ...['Had serious illnesses', 'Suffered a serious illness', 'Suffered from a serious illness'],
-      ...['Have a serious illness', 'Have any serious illness', 'Suffer from any serious illness'],
-      ...['Suffered from any serious illness', 'Details of any serious illness'],
-      ...['Illness or condition requiring medical attention', 'Any illness or condition'],
-      ...['You have any illness', 'You had any illness', 'You suffer from any illness'],
-      ...COVID.flatMap((one) => [
-        ...[`Received a ${one} vaccine`, `Received the ${one} vaccine`, `Had the ${one} vaccine`],
-        ...[`Received any ${one} vaccine`, `Had a ${one} vaccine`, `Vaccinated for ${one}`],
-        ...[`Your ${one} vaccination`, `${one} vaccination status`, `${one} vaccination card`],
-        ...[`Vaccinated against ${one}`, `${one} vaccination certificate`],
-      ]),
-      ...['You fully vaccinated', 'I am fully vaccinated'],
-      ...['made', 'lodged', 'filed', 'submitted', 'had', 'received'].flatMap((did) =>
-        ["workers'", "worker's", 'workers', 'worker'].flatMap((whose) => [
-          `Ever ${did} a ${whose} compensation claim`,
-          `Ever ${did} any ${whose} compensation claim`,
-          `You ${did} a ${whose} compensation claim`,
-          `Ever ${did} ${whose} compensation`,
-        ]),
-      ),
-      ...["workers'", "worker's", 'workers'].map((whose) => `Ever claimed ${whose} compensation`),
+      'Illness or condition requiring medical attention',
+      'Illness or condition',
       'Do you have tuberculosis',
       'Had tuberculosis',
       'Had malaria',
@@ -326,6 +497,13 @@ const STATUSES = [
   ...['foreign national', 'non-national', 'national', 'refugee', 'asylum seeker', 'dual citizen'],
 ];
 
+/** Work a citizen's or a resident's name stands in: "Are you a national accounts manager?", "Are you PNG registered?". */
+const STATUS_WORK = [
+  ...['account', 'accounts', 'sales', 'manager', 'director', 'coordinator', 'trainer', 'champion'],
+  ...['registered', 'licensed', 'certified', 'qualified', 'based', 'law', 'tax', 'cuisine', 'chef'],
+  ...['cook', 'language', 'team', 'office', 'engineer', 'contractor', 'history', 'market'],
+];
+
 /** Citizenship of one of the three. "Fijian" is a citizen of any descent, and the people too. */
 export const melanesianCitizenship = (
   id: string,
@@ -348,8 +526,7 @@ export const melanesianCitizenship = (
     ...there(
       'melanesian-statuses',
       [
-        // "Are you a Fijian or a permanent resident?"; "Are you a Fijian cuisine chef?" is about work.
-        ...askedOfTraits([...people, ...STATUSES].map((one) => `${one} or`)),
+        ...askedOfTraits([...people, ...people.map((one) => `non-${one}`), ...STATUSES]),
         'Hold permanent residency',
         'Hold permanent residence',
         'Permanent residency status',
@@ -367,12 +544,22 @@ export const melanesianCitizenship = (
             ...[`${one} citizen/Expatriate`, `${one}/Expatriate`, `${one} citizen/Non-citizen`],
             ...[`${one} citizen/Other`, `${one} citizen/Permanent resident`],
           ]),
-          ...askedWhole([...people, ...people.map((one) => `non-${one}`), ...STATUSES]),
+          ...[...people, ...STATUSES],
         ],
       },
     ),
     // "Are you a permanent resident or do you hold a work permit?" is about leave to work: asked.
-    except: { en: ['permanent resident or', 'resident or do you', 'national or do you'] },
+    except: {
+      en: [
+        ...[
+          'permanent resident or do',
+          'permanent resident or permit',
+          'resident or do you',
+          'national or do you',
+        ],
+        ...[...people, ...STATUSES].flatMap((one) => STATUS_WORK.map((what) => `${one} ${what}`)),
+      ],
+    },
   },
 ];
 

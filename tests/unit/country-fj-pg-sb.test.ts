@@ -8,7 +8,7 @@ import { countryCodeOf } from '@shared/countries/names';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_LABELS } from '../../src/main/fill/field-labels';
-import { asksAboutWorkWithOthers } from '../../src/main/fill/fiji-png-solomons';
+import { asksOnlyAboutWork } from '../../src/main/fill/pacific-questions';
 import { planPage } from '../../src/main/fill/plan-page';
 import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import {
@@ -386,7 +386,7 @@ describe('other countries’ forms', () => {
       'Have you worked with Christian schools?',
       'Have you ever worked in COVID-19 vaccination clinics?',
     ]) {
-      expect(asksAboutWorkWithOthers(label), label).toBe(true);
+      expect(asksOnlyAboutWork(label), label).toBe(true);
       for (const code of CODES)
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
       expect(isNeverDrafted(label), label).toBe(false);
@@ -399,7 +399,7 @@ describe('other countries’ forms', () => {
       'Have you worked with patients against you',
       `Describe your work with ${'iTaukei '.repeat(5000)}`,
     ])
-      expect(asksAboutWorkWithOthers(label), label.slice(0, 80)).toBe(false);
+      expect(asksOnlyAboutWork(label), label.slice(0, 80)).toBe(false);
   });
 
   it('read places and pay by their own rules', () => {

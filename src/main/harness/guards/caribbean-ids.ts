@@ -1,4 +1,4 @@
-import { BY_PHONE, FIRST, NO_FIGURE, NO_MONEY, NOT_COUNTED } from './african-maltese-ids';
+import { BY_PHONE, FIRST, NO_DATE, NO_MONEY, NOT_COUNTED } from './african-maltese-ids';
 import {
   any,
   CODE,
@@ -93,7 +93,7 @@ const CARIBBEAN_NAMED = new RegExp(
       `${FIRST}${any('skills certificate')}${NAMED_SAID}${SHORT}(?= ?(?:$|[|\\n]))`,
       `(?:${any('(?:cxc|csec)')}|CAPE) ${any('(?:candidate|registration)')}${NAMED_SAID}${CODE}`,
       // Accounts.
-      `${BANK}${any(' (?:(?:savings|chequing|checking|current) )?(?:account|acc(?:t|oun)?\\.?|a\\/c)')}${GAP}${NO_FIGURE}\\d(?:[ -]?\\d){5,15}${END}${NOT_COUNTED}${NO_MONEY}`,
+      `${BANK}${any(' (?:(?:savings|chequing|checking|current) )?(?:account|acc(?:t|oun)?\\.?|a\\/c)')}${GAP}${NO_DATE}\\d(?:[ -]?\\d){5,15}${END}${NOT_COUNTED}${NO_MONEY}`,
       `${WALLET}${SAID}${ITS_PHONE}${BY_PHONE}`,
       `${FIRST}${WALLET}${GAP}${ITS_PHONE}${BY_PHONE}`,
     ].join('|') +

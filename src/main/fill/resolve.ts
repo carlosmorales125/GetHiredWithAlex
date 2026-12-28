@@ -28,6 +28,7 @@ import {
   latinFormLanguage,
 } from './arabic';
 import { namesCaribbeanZone } from './jm-bs-bz-gy';
+import { namesPacificZone as namesNorthPacificZone } from './nauru-marshall-micronesia-palau';
 import { namesZoneThere } from './lesotho-eswatini-sudans';
 import { namesPacificZone } from './ws-to-tv-ki';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
@@ -40,6 +41,7 @@ import {
   asksEveryGivenName,
   englishPay,
   readsEnglishForms,
+  withCountryNames,
 } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
@@ -107,6 +109,7 @@ const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['FJ', 'PG', 'SB'],
   // Tonga's, Tuvalu's and Kiribati's islands.
   ...['WS', 'TO', 'TV', 'KI'],
+  ...['NR', 'FM', 'PW'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL', 'PG', 'SB']);
@@ -326,7 +329,8 @@ function authorizationFor(
     namesPacificZone(written, jobCountry) ||
     namesCaribbeanZone(written, jobCountry) ||
     namesEasternCaribbeanZone(written, jobCountry) ||
-    namesMelanesianZone(written, jobCountry)
+    namesMelanesianZone(written, jobCountry) ||
+    namesNorthPacificZone(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
@@ -339,7 +343,7 @@ function authorizationFor(
   ) {
     if ((jobCountry === 'DJ' || jobCountry === 'KM') && EASTERN_ZONE.test(written))
       return undefined;
-    const read = namedPlaces(written);
+    const read = namedPlaces(withCountryNames(written, jobCountry));
     // "Congo" alone is the job's own country where the job is in one of the two.
     const own = read.eitherCongo && CONGOS.has(jobCountry!);
     const countries = own ? new Set([...read.countries, jobCountry!]) : read.countries;
@@ -1600,7 +1604,8 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     if (isNeverKept(field.label, field.label)) return { kind: 'yourself', reason: 'id' };
     if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
     // An answer Alex may keep and use again, but no model writes or reads it (a conviction).
-    if (isNeverDrafted(field.label)) return { kind: 'ask', key: null, reason: 'unknown' };
+    if (isNeverDrafted(field.label, profile.jobCountry ?? null))
+      return { kind: 'ask', key: null, reason: 'unknown' };
     return { kind: 'draft', question: field.label };
   }
   const model = placedKey(field.label, language, placed, profile.jobCountry);

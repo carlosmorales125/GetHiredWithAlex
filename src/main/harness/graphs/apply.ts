@@ -1035,7 +1035,7 @@ export function buildApply({
           const setup = state.fill!;
           const question = state.questions[0]!;
           // A question Alex never drafts reaches no model: an empty draft the person writes.
-          if (draftRefusal(question))
+          if (draftRefusal(question, setup.jobCountry ?? null))
             return {
               drafted: { ...state.drafted, [questionKey(question)]: { text: '', problems: [] } },
               questions: state.questions.slice(1),

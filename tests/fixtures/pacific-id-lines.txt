@@ -1,4 +1,10 @@
 ## fj-catch
+BSP account number 12345600
+ANZ Bank a/c no. 1234500
+Westpac savings account: 98 7654 3200
+M-PAiSA account 9991200
+M-PAiSA number: 7012300
+MyCash wallet no. 7012300
 FNPF No: 1234567
 FNPF Number\n1234567
 FNPF # 12345678

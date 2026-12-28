@@ -24,13 +24,20 @@ export const FIRST = '(?<=(?:^|[|•·]) ?)';
 const OWN_ID =
   '(?<=(?:^|[|,;:(.•·-]) ?|(?:[Mm]y|[Tt]he|[Yy]our|[Nn]ational|[Ss]wazi|[Mm]altese|[Mm]alawi(?:an)?|[Zz]imbabwean) )';
 export const NOT_COUNTED = '(?! ?(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3})';
-/** Years worked, a date, a round figure or an amount after a bank's or an operator's name: "Orange Money 2018-2021". */
+/**
+ * `NO_DATE` after a word that says an account's number follows, which may end in 00 too, but isn't 1000000. `NO_FIGURE` where nothing does:
+ * years worked, a date, a round figure or an amount after a bank's or an operator's name: "Orange Money 2018-2021".
+ */
+export const NO_DATE =
+  '(?! ?(?:[1-9]0{4,}(?!\\d)|(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)))';
 export const NO_FIGURE =
   '(?! ?(?:(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)|\\d[\\d .,]*00(?!\\d)))';
 export const NO_MONEY =
   '(?! ?(?:[%+$€£]|(?:FCFA|F ?CFA|CFA|XOF|XAF|USD|EUR|GBP|ZMW|MWK|MUR|SDG|SSP|LRD|SLE|SLL|GMD|JMD|TTD|BBD|XCD|BSD|BZD|GYD|CAD)(?!\\p{L})))';
 /** A phone as a mobile money account's name goes by it: seven digits or more. */
 export const BY_PHONE = `${NO_FIGURE}\\+?\\d(?:[ .-]?\\d){6,13}${END}${NOT_COUNTED}${NO_MONEY}`;
+/** The same after "account" or a number word. */
+export const BY_NUMBER = `${NO_DATE}\\+?\\d(?:[ .-]?\\d){6,13}${END}${NOT_COUNTED}${NO_MONEY}`;
 /** "Orange Money" right before a phone is an employer beside a person's name: the account needs a colon, a number word, or the line's start. */
 const ACCOUNT = '(?: (?:account|a\\/c|wallet))?';
 /** Zimbabwe's: the district, six or seven digits, a letter and the district of origin. */
@@ -101,7 +108,7 @@ const AFRICAN_MALTESE_NAMED = new RegExp(
       `(?:ال)?بطاق[ةه] (?:ال)?قومي[ةه](?: رقم)? ?[:.-]? ?\\d{6,11}${END}`,
       `بطاق[ةه] الخدم[ةه] الوطني[ةه](?: رقم)? ?[:.-]? ?\\d{5,11}${END}`,
       `(?:MCB ${any('juice')}|${FIRST}${any('juice')})${SAID}5\\d{3} ?\\d{4}${END}${NOT_COUNTED}`,
-      `(?:${any('bank')}(?: of \\p{Lu}\\p{L}+)?|MCB|BOV|SBM|HSBC)${any(' account')}${GAP}${NO_FIGURE}\\d(?:[ -]?\\d){6,15}${END}${NOT_COUNTED}${NO_MONEY}`,
+      `(?:${any('bank')}(?: of \\p{Lu}\\p{L}+)?|MCB|BOV|SBM|HSBC)${any(' account')}${GAP}${NO_DATE}\\d(?:[ -]?\\d){6,15}${END}${NOT_COUNTED}${NO_MONEY}`,
       `(?:Commercial|Trust|Savings) Bank ?[:–-]? ?\\d{13,18}${END}`,
     ].join('|') +
     ')',

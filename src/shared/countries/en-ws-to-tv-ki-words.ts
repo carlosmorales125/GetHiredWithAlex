@@ -59,7 +59,7 @@ const FROM_AN_ISLAND = each(
 /**
  * Personal words on the forms of Samoa, Tonga, Tuvalu and Kiribati. A form may put them in any wording, so
  * there they count anywhere in a label. The one way out is a label that starts as a question about work and
- * says nothing of the person after it (`isFramedWork` in `fill/ws-to-tv-ki.ts`): a work question left to the
+ * says nothing of the person after it (`asksOnlyAboutWork` in `fill/pacific-questions.ts`): a work question left to the
  * person costs them a moment, and a personal one drafted or kept can't be taken back. Only names of jobs
  * and offices that hold such a word are cut out (`except`). On other countries' forms the bare
  * words are ordinary.

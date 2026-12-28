@@ -1,5 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import { namedPlaces } from './named-countries';
+import { withNamesWrittenOut } from './nauru-marshall-micronesia-palau';
 
 /** The four countries called Guinea. "Guinea" alone is the one whose capital is Conakry. */
 export const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG']);
@@ -22,6 +23,8 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['FJ', 'SB'],
   // Samoa is never American Samoa, and may be "Western Samoa"; the other three stand beside it in lists.
   ...['WS', 'AS', 'TO', 'TV', 'KI'],
+  // "Micronesia (Federated States of)", "RMI", "Belau", "Naoero"; never Micronesia for one of the other three.
+  ...['NR', 'MH', 'FM', 'PW'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
@@ -34,6 +37,8 @@ function countryOf(option: string): CountryCode | null {
   // "Samoa, American", "American Samoa (US)".
   if (/american samoa|samoa[ ,(]+(?:american|us)(?!\p{L})/iu.test(option)) return 'AS';
   if (/^\s*(?:saint|st\.?)[ -]vincent(?!\p{L}|['’])/iu.test(option)) return 'VC';
+  // Alone in a list of countries, the letters are the country: "RMI", "FSM".
+  if (/^\s*(?:the )?(?:RMI|FSM|ROP)\s*$/iu.test(option)) option = withNamesWrittenOut(option);
   const { countries } = namedPlaces(option);
   return countries.size === 1 ? [...countries][0]! : null;
 }

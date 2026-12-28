@@ -101,6 +101,18 @@ import {
   NAMED_AFTER_ANTIGUA_TO_LUCIA,
 } from './antigua-dominica-kitts-lucia';
 import {
+  CITIES_BESIDE_NAURU_TO_PALAU,
+  fromNorthPacificHost,
+  IN_A_NORTH_PACIFIC_LIST,
+  inNorthPacificNames,
+  NAMED_AFTER_NAURU_TO_PALAU,
+  NAMESAKES_OF_NAURU_TO_PALAU,
+  NAURU_TO_PALAU,
+  NAURU_TO_PALAU_SHARED_NAMES,
+  NAURUAN_TO_PALAUAN_CITIES,
+  NAURUAN_TO_PALAUAN_TOWNS,
+} from './nauru-marshall-micronesia-palau';
+import {
   AFTER_LAGUNA,
   AMBIGUOUS_THERE,
   fromNigeriaGhanaPhilippines,
@@ -153,6 +165,8 @@ const CITIES: Record<CountryCode, string[]> = {
   ...FIJIAN_TO_SOLOMON_CITIES,
   // Samoa's, Tonga's, Tuvalu's and Kiribati's (`samoa-tonga-tuvalu-kiribati.ts`).
   ...SAMOAN_TO_KIRIBATI_CITIES,
+  // Nauru's, the Marshall Islands', Micronesia's and Palau's (`nauru-marshall-micronesia-palau.ts`).
+  ...NAURUAN_TO_PALAUAN_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2607,6 +2621,10 @@ const WORLD_TLDS = new Set([
   // Kiribati's: "KI" is artificial intelligence in German. `.gov.ki`, and Samoa's, Tonga's and Tuvalu's
   // `.gov.ws`, `.gov.to` and `.gov.tv`, are their governments'.
   'ki',
+  // Palau's, sold worldwide, and Nauru's, taken to be the same; `.gov.pw` and `.gov.nr` are their governments'.
+  // Micronesia's `.fm` stands above.
+  'pw',
+  'nr',
 ]);
 
 /** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
@@ -2711,6 +2729,7 @@ const PLACES: Record<CountryCode, string[]> = {
   ...ANTIGUAN_TO_LUCIAN_TOWNS,
   ...FIJIAN_TO_SOLOMON_TOWNS,
   ...SAMOAN_TO_KIRIBATI_TOWNS,
+  ...NAURUAN_TO_PALAUAN_TOWNS,
   DE: [
     'Berlin',
     'Hamburg',
@@ -3089,6 +3108,7 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // "FJ" is Fujian, "PG" Perugia and Penang, and "SB" Santa Barbara.
 // "TO" is a word, Turin, Tocantins and Toronto, "TV" television and Treviso, "WS" Warsaw's plates and a
 // workshop, and "KI" Kiel's plates and artificial intelligence in German.
+// "MH" is Maharashtra, "FM" Fermo, facilities management and the radio, "NR" "not rated" and "PW" Powys.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   ...SAMOA_TO_KIRIBATI,
   // A Bachelor of Science, Bolzano's code and Guernsey's postcodes.
@@ -3096,6 +3116,7 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'BZ',
   'GY',
   ...SOUTHERN_CARIBBEAN,
+  ...NAURU_TO_PALAU,
   'AG',
   'DM',
   'KN',
@@ -3163,6 +3184,8 @@ const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
   'LC',
   // "Central", "Western", "Gulf"; Lae, Madang; Choiseul, Isabel.
   ...FIJI_TO_SOLOMONS,
+  // Nauru's "Ewa", Micronesia's "Yap" and "Truk": `nauru-marshall-micronesia-palau.ts` lists what counts.
+  ...NAURU_TO_PALAU,
   'GM',
   'LR',
   'SL',
@@ -3310,6 +3333,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   // Fiji's, Papua New Guinea's and the Solomon Islands'.
   ...FIJI_TO_SOLOMONS_SHARED_NAMES,
   ...SAMOA_TO_KIRIBATI_SHARED_NAMES,
+  ...NAURU_TO_PALAU_SHARED_NAMES,
   // Nigeria's, Ghana's and the Philippines'.
   ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
@@ -3350,7 +3374,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   loja: ['EC', 'ES'],
   esmeraldas: ['EC'],
   // Uruguay's departments, which are also surnames, common words and other countries' towns.
-  colonia: ['UY'],
+  colonia: ['UY', 'FM'],
   florida: ['UY'],
   maldonado: ['UY'],
   rivera: ['UY'],
@@ -3730,6 +3754,9 @@ function regionLookup(): Lookup {
   for (const country of ADDRESS_COUNTRIES) {
     if (REGIONS_ONLY_WITH_COUNTRY.has(country)) continue;
     for (const { names } of addressLayout(country).regions) {
+      // The bundled US states hold three countries the US post serves.
+      if (country === 'US' && ['Marshall Islands', 'Micronesia', 'Palau'].includes(names.at(-1)!))
+        continue;
       for (const name of names) add(name, country);
     }
   }
@@ -3969,6 +3996,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_ANTIGUA_TO_LUCIA, ' ')
     .replace(NAMED_AFTER_FIJI_TO_SOLOMONS, ' ')
     .replace(NAMED_AFTER_SAMOA_TO_KIRIBATI, ' ')
+    .replace(NAMED_AFTER_NAURU_TO_PALAU, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4085,6 +4113,8 @@ function fromHost(url: string): CountryCode | null {
   if (host && /(?:^|\.)(?:com|gov|edu|org|net)\.sb$/.test(host)) return 'SB';
   const pacific = /(?:^|\.)(?:gov|edu)\.(ws|to|tv|ki)$/.exec(host ?? '')?.[1];
   if (pacific) return pacific.toUpperCase();
+  const northPacific = host && fromNorthPacificHost(host);
+  if (northPacific) return northPacific;
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -4430,13 +4460,18 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     /^en(?![a-z])/i.test(asked.formLanguage) && !/^(?:GT|ES)$/.test(fromHost(asked.url) ?? '');
   const input = {
     ...asked,
-    location: inMelanesianNames(
-      inCaribbeanNames(
-        withoutCaribbeanNamesakes(
-          withoutNamesakes(tidySouthernCaribbean(inPacificNames(asked.location))),
+    location: inNorthPacificNames(
+      inMelanesianNames(
+        inCaribbeanNames(
+          withoutCaribbeanNamesakes(
+            withoutNamesakes(tidySouthernCaribbean(inPacificNames(asked.location))),
+          ),
+          english,
         ),
-        english,
       ),
+      fromHost(asked.url) === 'IN' || /^(?:en[-_]IN|hi|mr|te)(?:[-_]|$)/i.test(asked.formLanguage),
+      /^(?:it|es|ca)(?:[-_]|$)/i.test(asked.formLanguage) &&
+        !/^(?:IT|ES|MX)$/.test(fromHost(asked.url) ?? ''),
     ),
   };
   const language = singleCountryTag(input.formLanguage);
@@ -4463,9 +4498,10 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const vanity = /\.(bz|gy|vc|gd)$/i.exec(URL.parse(input.url)?.hostname ?? '')?.[1]?.toUpperCase();
   if (vanity && shared?.includes(vanity)) return vanity;
   // "Kingston" in a posting tagged `en-JM`, "Georgetown" in one tagged `en-GY`.
-  const tag = /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI)$/i.exec(
-    input.formLanguage,
-  )?.[1];
+  const tag =
+    /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW)$/i.exec(
+      input.formLanguage,
+    )?.[1];
   if (tag && shared?.includes(tag.toUpperCase())) return tag.toUpperCase();
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   const caribbean = fromSouthernCaribbean(
@@ -4579,6 +4615,22 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     ) === null
   )
     return null;
+  if (
+    besideNeighbors(
+      {
+        here: NAURU_TO_PALAU,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE_NAURU_TO_PALAU },
+        inList: IN_A_NORTH_PACIFIC_LIST,
+        namesakes: NAMESAKES_OF_NAURU_TO_PALAU,
+      },
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      codeOf,
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
   const british = readsBritishIsles
     ? fromBritishIsles(input.location, {
         place: (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
@@ -4675,7 +4727,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

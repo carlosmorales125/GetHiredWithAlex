@@ -748,6 +748,30 @@ const KIRIBATI_ISLANDS: readonly (readonly string[])[] = [
   ...[['Tabuaeran', 'Fanning Island', 'Fanning'], ['Tamana'], ['Teraina', 'Washington Island']],
 ];
 
+/** Nauru's fourteen districts, as the UPU and the bundled data write them, and the FSM's four states. */
+const NAURUAN_DISTRICTS: readonly (readonly string[])[] = [
+  ...[['Aiwo'], ['Anabar'], ['Anetan'], ['Anibare', 'Anabare'], ['Baitsi', 'Baiti'], ['Boe']],
+  ...[['Buada'], ['Denigomodu', 'Denig'], ['Ewa'], ['Ijuw'], ['Meneng'], ['Nibok'], ['Uaboe']],
+  ['Yaren'],
+].map((names) => names.flatMap((name) => [name, `${name} District`]));
+const MICRONESIAN_STATES: readonly (readonly string[])[] = [
+  ...[
+    ['Chuuk', 'Chuuk State', 'Truk'],
+    ['Kosrae', 'Kosrae State', 'Kusaie'],
+  ],
+  ...[
+    ['Pohnpei', 'Pohnpei State', 'Ponape'],
+    ['Yap', 'Yap State'],
+  ],
+];
+/** Palau's sixteen states (the bundled names, and Wikipedia's spellings). */
+const PALAUAN_STATES: readonly (readonly string[])[] = [
+  ...[['Aimeliik'], ['Airai'], ['Angaur', 'Ngeaur'], ['Hatohobei', 'Tobi'], ['Kayangel']],
+  ...[['Koror'], ['Melekeok'], ['Ngaraard'], ['Ngarchelong'], ['Ngardmau']],
+  ...[['Ngeremlengui', 'Ngaremlengui'], ['Ngatpang'], ['Ngchesar'], ['Ngiwal']],
+  ...[['Peleliu', 'Beliliou'], ['Sonsorol']],
+].map((names) => names.flatMap((name) => [name, `${name} State`]));
+
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
@@ -785,6 +809,9 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   TO: TONGAN_ISLANDS,
   TV: TUVALUAN_ISLANDS,
   KI: KIRIBATI_ISLANDS,
+  NR: NAURUAN_DISTRICTS,
+  FM: MICRONESIAN_STATES,
+  PW: PALAUAN_STATES,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   LS: LESOTHO_DISTRICTS,
@@ -852,6 +879,9 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   TV: /^(?:island|atoll) of | (?:island|atoll)$/,
   KI: /^(?:island|atoll) of | (?:island|atoll)$/,
   LC: /^(?:district|quarter) of | (?:district|quarter)$/,
+  NR: /^district of | district$/,
+  FM: /^state of | state$/,
+  PW: /^state of | state$/,
 };
 /** Countries whose lists may number the names, or write such a word beside them. */
 const NUMBERED_NAMES: ReadonlySet<string> = new Set([
@@ -875,6 +905,9 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'TO',
   'TV',
   'KI',
+  'NR',
+  'FM',
+  'PW',
 ]);
 const foldName = (country: string, text: string): string => {
   if (!NUMBERED_NAMES.has(country)) return foldRegion(text);
@@ -1190,6 +1223,22 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     r: 'ACS',
     k: KIRIBATI_ISLANDS.map((names) => [...names]),
   },
+  // Nauru: the bundled district, with the UPU's spellings, and the country's one postcode of 2026, NRU68, which
+  // nobody must give. Its new name may change the letters. No towns.
+  NR: {
+    f: '%N%n%O%n%A%n%S%n%Z',
+    s: 'district',
+    r: 'AS',
+    z: 'NR[UO] ?\\d{2}',
+    k: NAURUAN_DISTRICTS.map((names) => [...names]),
+  },
+  // The Marshall Islands: the bundled town and ZIP code, without a state, which there are none of. ZIP codes run
+  // from 96960 to 96970 (UPU).
+  MH: { f: '%N%n%O%n%A%n%C %Z', r: 'ACZ' },
+  // The Federated States of Micronesia and Palau: the bundled layouts, with the states in the ways lists write them.
+  // Mail in Palau doesn't write the state, so nobody must give one.
+  FM: { k: MICRONESIAN_STATES.map((names) => [...names]) },
+  PW: { r: 'ACZ', k: PALAUAN_STATES.map((names) => [...names]) },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
   NE: {

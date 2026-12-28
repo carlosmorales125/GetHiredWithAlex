@@ -74,7 +74,7 @@ const COMPENSATION = ['worker', 'workers', "worker's", "workers'"].flatMap((whos
 
 /**
  * Words about the person's own life. On these countries' forms each counts anywhere in a label, whatever
- * follows it, and only `asksAboutWorkWithOthers` (`fill/fiji-png-solomons.ts`) lets one off, so a wording
+ * follows it, and only `asksOnlyAboutWork` (`fill/pacific-questions.ts`) lets one off, so a wording
  * nobody thought of is left to the person ("Are you a chief engineer?" too). On other countries' forms they
  * are ordinary words.
  */

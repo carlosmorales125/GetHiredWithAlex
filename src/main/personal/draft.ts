@@ -1,5 +1,6 @@
 export { companyClaims } from './company-claims';
 import type { ResumeForRun } from '@shared/application';
+import type { CountryCode } from '@shared/countries/schema';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import { FORM_LANGUAGE_CODES } from '@shared/languages';
 import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels';
@@ -83,10 +84,18 @@ function detailOf(item: PersonalItem): string | null {
   return null;
 }
 
-/** Why a question can't be drafted, or null. It may not be saved yet, so it is checked here. */
-export function draftRefusal(question: string): 'no_question' | 'forbidden' | null {
+/**
+ * Why a question can't be drafted, or null. It may not be saved yet, so it is checked here. With no job's country
+ * (a question of Your details), one that may ask about the person's own health is refused too.
+ */
+export function draftRefusal(
+  question: string,
+  jobCountry: CountryCode | null = null,
+): 'no_question' | 'forbidden' | null {
   if (!question.trim()) return 'no_question';
-  return isNeverKept(question, question) || isNeverDrafted(question) ? 'forbidden' : null;
+  return isNeverKept(question, question) || isNeverDrafted(question, jobCountry)
+    ? 'forbidden'
+    : null;
 }
 
 /** The facts from Your details a draft may use, one per line. */

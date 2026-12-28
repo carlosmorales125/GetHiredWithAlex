@@ -32,6 +32,12 @@ import { MELANESIAN_MONEY, MELANESIAN_PAY, melanesianKey } from './fiji-png-solo
 import { namedPlaces } from './named-countries';
 import { atollKey, PACIFIC_MONEY, PACIFIC_PAY, samoanKey, tonganKey } from './ws-to-tv-ki';
 import {
+  NORTH_PACIFIC_PAY,
+  northPacificKey,
+  NORTH_PACIFIC_MONEY,
+  withNamesWrittenOut,
+} from './nauru-marshall-micronesia-palau';
+import {
   gambianKey,
   LEONES_AND_DALASIS,
   LIBERIAN_DOLLARS,
@@ -84,6 +90,8 @@ interface EnglishForms {
   own?: (text: string) => FieldKey | null | undefined;
   /** A normalized label as it is read, without what this country's forms write in another language. */
   clean?: (text: string) => string;
+  /** A question about leave to work, with the letters the country goes by written out ("the FSM"). */
+  names?: (label: string) => string;
   /** Money the shared list (`CURRENCIES`) doesn't hold. */
   currencies?: readonly (readonly [pattern: RegExp, code: string])[];
   /**
@@ -187,6 +195,19 @@ const samoaToKiribati = (
   own,
   payOtherwise: PACIFIC_PAY,
   ...more,
+});
+
+/** A row of Nauru, the Marshall Islands, the Federated States of Micronesia or Palau. */
+const northPacific = (money: string, places: Readonly<Record<string, Place>>): EnglishForms => ({
+  money,
+  currencies: NORTH_PACIFIC_MONEY,
+  places: {
+    ...{ region: 'asked', county: 'asked', state: 'asked', province: 'asked', territory: 'asked' },
+    ...places,
+  },
+  own: northPacificKey,
+  names: withNamesWrittenOut,
+  payOtherwise: NORTH_PACIFIC_PAY,
 });
 
 /**
@@ -405,6 +426,12 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   TO: samoaToKiribati('TOP', tonganKey, { asksDollars: true }),
   TV: samoaToKiribati('AUD', atollKey, { asksDollars: true }),
   KI: samoaToKiribati('AUD', atollKey),
+  // Which part of the address each of the four keeps: `nauru-marshall-micronesia-palau.ts`. "$" is the US dollar in
+  // three, as in the vacancies read. Nauru's money is Australia's, but no form was read: "$" is asked.
+  NR: { ...northPacific('AUD', { district: 'region' }), asksDollars: true },
+  MH: northPacific('USD', {}),
+  FM: northPacific('USD', { state: 'region' }),
+  PW: northPacific('USD', { state: 'region' }),
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -412,6 +439,10 @@ export const asksEircode = (label: string, jobCountry: CountryCode | null): bool
   readsEnglishForms(jobCountry) &&
   /(?<!\p{L})eircode(?!\p{L})/iu.test(label) &&
   !/post(?:al)? ?code/iu.test(label);
+
+/** A question about leave to work, with the letters a country goes by on its own forms written out. */
+export const withCountryNames = (label: string, jobCountry: CountryCode | null): string =>
+  formsOf(jobCountry)?.names?.(label) ?? label;
 
 const formsOf = (jobCountry: CountryCode | null): EnglishForms | null =>
   jobCountry !== null && Object.hasOwn(ENGLISH_FORMS, jobCountry)
@@ -660,7 +691,7 @@ export function englishKey(
   const own = forms.own?.(text);
   if (own !== undefined) return own;
 
-  if (RIGHT_TO_WORK.test(namedPlaces(label).plain)) return 'authorized';
+  if (RIGHT_TO_WORK.test(namedPlaces(forms.names?.(label) ?? label).plain)) return 'authorized';
   if (key === 'sponsorship')
     return PLAIN_SPONSORSHIP.test(text) && !SPONSORSHIP_CONDITION.test(text) ? key : null;
   if (key === 'authorized' || LEAVE_TO_WORK.test(text)) return null;

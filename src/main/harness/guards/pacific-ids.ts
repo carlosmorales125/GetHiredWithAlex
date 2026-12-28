@@ -1,4 +1,4 @@
-import { BY_PHONE, FIRST, NO_FIGURE, NO_MONEY, NOT_COUNTED } from './african-maltese-ids';
+import { BY_NUMBER, BY_PHONE, FIRST, NO_DATE, NO_MONEY, NOT_COUNTED } from './african-maltese-ids';
 import {
   any,
   ASIDE,
@@ -62,9 +62,10 @@ const PACIFIC_NAMED = new RegExp(
       `${any("seam(?:a|e)n(?:'|’)?s?(?:'|’)?(?: (?:discharge|record))? book")}${NAMED_SAID}${SHORT}`,
       `I-94${NAMED_SAID}(?:${CODE}|${MIXED})`,
       // Accounts.
-      `${BANK}${any(' (?:(?:savings|cheque|checking|current) )?(?:account|acc(?:t|oun)?\\.?|a\\/c)')}${GAP}${NO_FIGURE}\\d(?:[ -]?\\d){5,15}${END}${NOT_COUNTED}${NO_MONEY}`,
+      `${BANK}${any(' (?:(?:savings|cheque|checking|current) )?(?:account|acc(?:t|oun)?\\.?|a\\/c)')}${GAP}${NO_DATE}\\d(?:[ -]?\\d){5,15}${END}${NOT_COUNTED}${NO_MONEY}`,
       `${WALLET}${any('(?: (?:account|wallet|a\\/c))?')}${SAID}${BY_PHONE}`,
-      `${WALLET}${any(' (?:account|wallet|a\\/c)')}${GAP}${BY_PHONE}`,
+      `${WALLET}${any('(?: (?:account|wallet|a\\/c))?')}${NAMED_SAID}${BY_NUMBER}`,
+      `${WALLET}${any(' (?:account|wallet|a\\/c)')}${GAP}${BY_NUMBER}`,
       `${FIRST}${WALLET}${GAP}${BY_PHONE}`,
     ].join('|') +
     ')',

@@ -185,7 +185,8 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   // A model never wrote the answer to a question Alex never keeps or drafts.
   if (
     source.kind === 'draft' &&
-    (isNeverDrafted(field.label) || isNeverKept(field.label, field.label))
+    (isNeverDrafted(field.label, context.jobCountry ?? null) ||
+      isNeverKept(field.label, field.label))
   )
     return block('left_to_person');
   if (notAnOption) return block('not_an_option');

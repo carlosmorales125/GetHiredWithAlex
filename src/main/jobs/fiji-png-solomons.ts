@@ -102,6 +102,8 @@ export const IN_A_MELANESIAN_LIST: Readonly<Record<string, CountryCode>> = {
 export const NAMESAKES_OF_THE_THREE: Readonly<Record<string, readonly CountryCode[]>> = {
   // Kosovo's Suva Reka and the Swiss insurer.
   suva: ['CH'],
+  // An atoll of the Marshall Islands.
+  lae: ['MH'],
   wau: ['SS'],
 };
 /** Cities that make a list of places one of several countries beside the three's. */

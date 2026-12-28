@@ -16,9 +16,15 @@ import {
   PORTUGUESE_FALSE_FRIENDS,
   YES_NO,
 } from './field-labels';
-import { asksAboutWorkWithOthers } from './fiji-png-solomons';
+import {
+  asksOnlyAboutWork,
+  asksPacificLife,
+  mayAskOwnHealth,
+  PACIFIC,
+  PACIFIC_WORDS,
+  questionsIn,
+} from './pacific-questions';
 import type { FormField } from './resolve';
-import { isFramedWork } from './ws-to-tv-ki';
 import { scriptOf } from '../harness/guards/script';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
@@ -106,6 +112,12 @@ const SOUTHERN_CARIBBEAN_NAMES = [
 const EASTERN_CARIBBEAN_NAMES = [
   ...['antiguan-names', 'dominica-names', 'kittitian-names', 'saint-lucian-names'],
 ];
+/** The same on Nauruan, Marshallese, Micronesian and Palauan forms: "NRO", "MISSA", "Social Security", "Photo ID". */
+const NORTH_PACIFIC_NAMES = [
+  ...['nauruan-names', 'marshallese-names', 'micronesian-names', 'palauan-names'],
+  // "Diabetes", "church", "clan" anywhere in a label.
+  'north-pacific-words',
+];
 /**
  * The same on Fijian, Papua New Guinean and Solomon Islands forms: "FNPF", "NPF" and "IRC" are employers too.
  * Entries that name the number (`fijian-number-names`) are never here.
@@ -132,6 +144,12 @@ const SOUTH_CENTRAL_AFRICAN_NAMES = [
   ...['zambian-names', 'zimbabwean-names', 'malawian-names', 'mauritian-names'],
   'village-and-chief-names',
   'malawian-village',
+];
+/** Nauru's, the Marshall Islands', Micronesia's and Palau's whole personal questions (`en-nr-mh-fm-pw.ts`). */
+const NORTH_PACIFIC_PERSONAL = [
+  ...['north-pacific-origin', 'north-pacific-life', 'north-pacific-nationals'],
+  ...['nauruan-citizenship', 'marshallese-citizenship', 'micronesian-citizenship'],
+  'palauan-citizenship',
 ];
 /**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
@@ -251,6 +269,7 @@ const PERSONAL_THERE = [
   'tongan-citizenship',
   'tuvaluan-citizenship',
   'kiribati-citizenship',
+  ...NORTH_PACIFIC_PERSONAL,
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -315,6 +334,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...EASTERN_CARIBBEAN_NAMES,
   ...FIJIAN_TO_SOLOMON_NAMES,
   ...SAMOAN_TO_KIRIBATI_NAMES,
+  ...NORTH_PACIFIC_NAMES,
   ...PERSONAL_THERE,
   'melanesian-own-life',
   // South Africa's, Namibia's and Botswana's.
@@ -342,6 +362,7 @@ const ONLY_THERE = new Set([
   // Bare words, ordinary elsewhere. The questions are in `PERSONAL_THERE` (`melanesian-asked-outright`).
   'melanesian-own-life',
   ...SAMOAN_TO_KIRIBATI_NAMES,
+  ...NORTH_PACIFIC_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
@@ -428,17 +449,16 @@ function isWorkWithOthers(label: string, field: Labelled[number]): boolean {
   return rest !== text && !names(rest, [field]);
 }
 
-/** Every mention of the person's own life on forms in Fiji, Papua New Guinea and the Solomon Islands. */
-const MELANESIAN_OWN_LIFE = 'melanesian-own-life';
-
 /** The sensitive questions of a pack that a label asks, on a form where they count. */
 const asksOne = (label: string, fields: Labelled): boolean => {
   const asked = fields.filter((field) => names(label, [field]));
   return asked.some(
     (field) =>
       !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
-      !(field.id === MELANESIAN_OWN_LIFE && asksAboutWorkWithOthers(label)) &&
-      !(field.id === 'pacific-personal-words' && isFramedWork(label)),
+      !(
+        (PACIFIC_WORDS.has(field.id) || field.id === 'pacific-asked-of-you') &&
+        asksOnlyAboutWork(label)
+      ),
   );
 };
 
@@ -801,16 +821,49 @@ export function isSensitiveLabel(
   use: Use = 'keep',
 ): boolean {
   const rule = use === 'fill' ? ANYWHERE : KEEPING;
+  // "Have you ever worked with deported migrants?" asks about work, on any form.
+  const onlyWork = asksOnlyAboutWork(label);
   return (
     namesFamilyMember(label) ||
     namesEmergencyContact(label) ||
     asksBirth(label) ||
     listsFormsOfAddress(label) ||
     Object.values(packs).some((pack) =>
-      names(label, countingFor(use, label, pack.sensitiveQuestions), rule),
+      names(
+        label,
+        countingFor(use, label, pack.sensitiveQuestions).filter(
+          ({ id }) => !(onlyWork && id === 'pacific-asked-of-you'),
+        ),
+        rule,
+      ),
     )
   );
 }
+
+/** The Pacific countries' personal questions, which no form drafts: not their bare words or names of numbers. */
+const PACIFIC_QUESTIONS = [...PACIFIC].map((code) =>
+  COUNTRY_PACKS[code]!.sensitiveQuestions.filter(
+    ({ id }) => PERSONAL_THERE.includes(id) || id === 'pacific-asked-of-you',
+  ),
+);
+/** One of them with other words around it ("Do you have TB? If yes, please explain"). */
+const holdsPacificQuestion = (label: string): boolean => {
+  const questions = questionsIn(label);
+  // Too long to read whole: it may hold one.
+  if (questions === null) return true;
+  return questions.some((question) =>
+    PACIFIC_QUESTIONS.some((fields) => asksOne(question, fields)),
+  );
+};
+/** What the forms of one of these countries leave to the person, each question of the label by itself. */
+const asksPacificPerson = (label: string, fields: Labelled): boolean => {
+  const questions = questionsIn(label);
+  return (
+    questions === null ||
+    asksPacificLife(label) ||
+    [label, ...questions].some((question) => asksOne(question, fields))
+  );
+};
 
 /**
  * Whether a question is never drafted, nor its saved answer read by a model: any sensitive question
@@ -818,8 +871,13 @@ export function isSensitiveLabel(
  * or work pass status, and convictions and arrests, which may still be kept and used again
  * (`isSensitiveLabel`).
  */
-export const isNeverDrafted = (question: string): boolean =>
+export const isNeverDrafted = (question: string, jobCountry: CountryCode | null = null): boolean =>
   isSensitiveLabel(question, undefined, 'draft') ||
+  holdsPacificQuestion(question) ||
+  (jobCountry === null && mayAskOwnHealth(question)) ||
+  (jobCountry !== null &&
+    PACIFIC.has(jobCountry) &&
+    asksPacificPerson(question, COUNTRY_PACKS[jobCountry]!.sensitiveQuestions)) ||
   asksPermitStatus(question) ||
   isPrivateTopic(question);
 
@@ -1677,6 +1735,17 @@ export function yourselfReason(
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
   if (pack && asksOne(label, pack.sensitiveQuestions)) return 'sensitive';
+  // "Citizen? If yes, please explain": each question by itself, on the forms of the Pacific.
+  if (pack && PACIFIC.has(pack.code)) {
+    if (asksPacificLife(label)) return 'sensitive';
+    const questions = questionsIn(label);
+    if (questions === null) return 'sensitive';
+    for (const question of questions) {
+      if (asksOne(question, pack.sensitiveQuestions)) return 'sensitive';
+      if (!yesNo && names(question, pack.idFields) && !asksCardAddress(label, language))
+        return 'id';
+    }
+  }
   // Convictions and arrests, in any words, where an answer to them is never used again.
   if (
     (jobCountry === null || pack?.sensitiveQuestions.some(({ id }) => RECORD_IDS.has(id))) &&

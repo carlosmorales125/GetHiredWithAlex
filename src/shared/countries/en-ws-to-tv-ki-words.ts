@@ -49,46 +49,28 @@ const after = (nouns: readonly string[], work: readonly string[]) =>
 const before = (work: readonly string[], nouns: readonly string[]) =>
   work.flatMap((one) => nouns.map((noun) => `${one} ${noun}`));
 
-const CARE = [
-  ...['program', 'programs', 'programme', 'programmes', 'project', 'projects', 'campaign'],
-  ...['campaigns', 'control', 'research', 'nursing', 'prevention', 'patients', 'clinic', 'care'],
-];
-/** What the words mean at work. Longer phrases first: each is taken out of the label in turn. */
-const AT_WORK = [
-  ...['occupational health and safety', 'workplace health and safety', 'health and safety'],
-  ...['health & safety', 'public health', 'community health', 'environmental health'],
-  ...['primary health care', 'primary health', 'animal health', 'plant health', 'soil health'],
-  ...['mental health services', 'mental health nursing', 'mental health worker'],
+/**
+ * Names of jobs, offices and subjects: work even in a question to the person ("Are you a Christian
+ * counsellor?", "Are you a chief engineer?").
+ */
+const JOBS = [
+  ...['health and safety', 'health & safety', 'public health', 'community health worker'],
+  ...['environmental health', 'animal health', 'plant health', 'soil health', 'work in health'],
   ...['ministry of health', 'department of health', 'health ministry', 'health department'],
   ...after(
     ['health', 'medical'],
     [
-      ...['care', 'sector', 'services', 'service', 'worker', 'workers', 'officer', 'officers'],
-      ...['centre', 'centres', 'center', 'centers', 'clinic', 'facility', 'facilities', 'board'],
-      ...['education', 'promotion', 'professional', 'professionals', 'policy', 'systems', 'system'],
-      ...['degree', 'school', 'equipment', 'supplies', 'supply', 'records', 'terminology', 'staff'],
-      ...['laboratory', 'coding', 'billing', 'assistant', 'practice', 'council', 'research'],
-      ...['program', 'programs', 'project', 'projects', 'insurance', 'benefits', 'students'],
+      ...['sector', 'worker', 'workers', 'officer', 'officers', 'professional', 'professionals'],
+      ...['education', 'promotion', 'policy', 'degree', 'school', 'terminology', 'laboratory'],
+      ...['coding', 'billing', 'assistant', 'registration'],
     ],
   ),
-  ...before(['treating', 'patients with', 'training in', 'trained in'], ILLNESSES),
-  ...after(ILLNESSES, CARE),
-  ...after(['vaccination', 'vaccine', 'immunization', 'immunisation'], CARE),
-  ...['vaccine storage', 'vaccine delivery', 'surgery ward', 'disease surveillance'],
+  ...['giving vaccines', 'administering vaccines', 'disease surveillance'],
   ...after(FAITHS, [
-    ...['counsellor', 'counselor', 'chaplain', 'teacher', 'school', 'schools', 'school teacher'],
-    ...['youth worker', 'charity', 'publisher', 'hospital', 'university', 'college'],
+    ...['counsellor', 'counselor', 'chaplain', 'teacher', 'school teacher', 'youth worker'],
+    ...['hospital'],
   ]),
-  ...after(
-    ['church', 'faith', 'religious'],
-    [
-      ...['groups', 'group leaders', 'organizations', 'organisations', 'organization', 'schools'],
-      ...['organisation', 'school', 'administration', 'administrator', 'accounts', 'leaders'],
-      ...['education', 'studies', 'based organizations', 'based organisations', 'networks'],
-    ],
-  ),
-  ...['faith based', 'work in health', 'medical registration', 'court experience'],
-  ...['in good faith', 'good faith', 'cash denominations', 'note denominations'],
+  ...['in good faith', 'good faith', 'cash denominations', 'note denominations', 'faith based'],
   ...after(
     ['chief'],
     [
@@ -100,33 +82,55 @@ const AT_WORK = [
       ...['electoral officer', 'superintendent', 'supervisor', 'architect', 'scientist'],
     ],
   ),
-  ...['in chief', 'noble gas', 'noble gases', 'noble metals'],
-  ...after(
-    ['criminal'],
-    ['law', 'justice', 'justice system', 'investigation', 'investigations', 'procedure'],
-  ),
-  ...['crime prevention', 'fraud offences', 'traffic offences'],
-  ...after(
-    ['police'],
-    ['officer', 'officers', 'service', 'services', 'force', 'records systems', 'department'],
-  ),
-  ...['prison officer', 'prison service', 'prison services', 'supreme court', 'magistrates court'],
-  ...after(
-    ['court'],
-    ['clerk', 'reporter', 'registry', 'registrar', 'interpreter', 'documents', 'procedures'],
-  ),
-  ...['tennis court', 'food court', 'land court', 'court case you managed'],
-  ...after(['debt'], ['collection', 'collector', 'recovery', 'management']),
-  ...['bad debts', 'bad debt', 'giving vaccines', 'give vaccines', 'administering vaccines'],
-  // Work with a community, never "your church" or "your chief".
-  ...before(
-    [
-      ...['working with', 'work with', 'worked with', 'experience with', 'engage', 'engaging'],
-      ...['supporting', 'consulting', 'consulted', 'and', 'councils and', 'traditional'],
-    ],
-    ['churches', 'chiefs', 'nobles', 'village chiefs', 'matai and village councils'],
-  ),
+  ...['editor in chief', 'noble gas', 'noble gases', 'noble metals', 'criminal law'],
+  ...['crime prevention', 'court clerk', 'court reporter', 'court interpreter', 'tennis court'],
+  ...['food court', 'police records systems', 'court experience'],
 ];
+/**
+ * What a job deals with, and a person's own life too ("Are you receiving diabetes care?", "Do you have bad
+ * debts?"): work only right after a phrase of `DOING`.
+ */
+const DEALT_WITH = [
+  ...after(ILLNESSES, [
+    ...['program', 'programs', 'programme', 'programmes', 'project', 'projects', 'control'],
+    ...['control programs', 'control programmes', 'campaigns', 'research', 'patients', 'care'],
+  ]),
+  ...after(['vaccination', 'vaccine', 'immunization'], ['campaign', 'campaigns', 'program']),
+  ...after(
+    ['health', 'medical'],
+    [
+      ...['care', 'services', 'project', 'projects', 'program', 'programs', 'records', 'equipment'],
+      ...['supplies', 'staff', 'clinic', 'centre', 'center', 'research', 'insurance'],
+    ],
+  ),
+  ...after(['church'], ['groups', 'leaders', 'accounts', 'organizations', 'schools']),
+  ...['churches', 'religious organizations', 'chiefs', 'village chiefs', 'nobles'],
+  ...['village councils and chiefs', 'matai and village councils', 'traditional chiefs'],
+  ...['criminal investigations', 'criminal justice', 'police officers', 'police services'],
+  ...['court documents', 'court case', 'court cases', 'traffic offences', 'fraud offences'],
+  ...['debt', 'debts', 'bad debts', 'debt collection', 'debt recovery', 'debt management'],
+];
+/** Never "experience with" an illness, which may be the person's own. */
+const DOING = [
+  ...['experience in', 'experience working with', 'working with', 'worked with', 'managing'],
+  ...['managed', 'your work with', 'organizing', 'organised', 'organized', 'coordinating'],
+  ...['coordinated', 'led', 'leading', 'supervising', 'processing', 'collecting'],
+  ...['experience on', 'worked on', 'working on'],
+];
+const WITH_OTHERS = DEALT_WITH.filter(
+  (one) => one.endsWith('patients') || !ILLNESSES.some((illness) => one.startsWith(illness)),
+);
+/** Longer phrases first: each is taken out of the label in turn. */
+const AT_WORK = [
+  ...JOBS,
+  ...before(
+    DOING.flatMap((one) => [one, `${one} a`]),
+    DEALT_WITH,
+  ),
+  ...before(['experience with'], WITH_OTHERS),
+  ...['about a court case you managed', 'describe a vaccination campaign'],
+  ...['describe a health project', 'describe a church project'],
+].sort((a, b) => b.length - a.length);
 
 const FAMILY = [
   ...['your family', 'your father', 'your mother', 'your parents', 'your grandparents'],
@@ -181,6 +185,29 @@ const ASKED_OF_THE_PERSON: Questions[number] = {
         [...['deported', 'overstayed', 'banished']],
       ),
       ...each(HAD, ILLNESSES),
+      ...each(['live with', 'lived with', 'exposed to'], ILLNESSES),
+      ...each(['you appeared', 'you been to', 'you been taken to'], ['court', 'supreme court']),
+      // "Are you receiving diabetes care?", "Do you have any traffic offences?", "Do you have bad debts?"
+      ...each(
+        ['are you', 'do you receive', 'do you need', 'i am', "i'm"],
+        [...ILLNESSES, 'medical care', 'medical treatment', 'health program', 'mental health'],
+      ),
+      ...each(
+        ['do you have', 'have you', 'are you', 'i have', 'your'],
+        [
+          ...['offence', 'offences', 'offense', 'offenses', 'debt', 'debts', 'medical records'],
+          ...['criminal investigation', 'police record', 'court case', 'court cases'],
+        ],
+      ),
+      // "Do you identify as Catholic?", "Are you a practising Methodist?", "I'm LDS".
+      ...each(
+        ['are you', 'you are', 'i am', "i'm", 'you identify', 'i identify', 'were you', 'raised'],
+        FAITHS,
+      ),
+      ...each(
+        ['are you in', 'you belong to', 'member of', 'you attend'],
+        [...['church groups', 'church group', 'religious organizations', 'church']],
+      ),
       ...each(['past', 'any', 'previous'], ['illness', 'illnesses']),
       ['court', 'ordered you'],
       ...each(['health reason', 'health reasons'], ['you', 'your']),
@@ -239,4 +266,25 @@ const OWN_PEOPLE: Questions[number] = {
   },
 };
 
-export const PACIFIC_WORDS: Questions = [ANY_MENTION, ASKED_OF_THE_PERSON, OWN_PEOPLE];
+/** Asked of the person whatever work the label also names: nothing is let off. */
+const PLAINLY_THEIR_OWN: Questions[number] = there(
+  'pacific-plainly-own',
+  ['Are you managing', 'How do you manage', 'Have you managed'].flatMap((how) =>
+    ['debts', 'bad debts', 'a debt', 'your debts', 'your illness', 'your health'].map(
+      (what) => `${how} ${what}`,
+    ),
+  ),
+  {
+    words: each(
+      ['against you', 'your own', 'you personally', 'have you personally', 'about you'],
+      [...ILLNESSES, 'court case', 'court cases', 'debts', 'offences', 'medical records'],
+    ),
+  },
+);
+
+export const PACIFIC_WORDS: Questions = [
+  ANY_MENTION,
+  ASKED_OF_THE_PERSON,
+  OWN_PEOPLE,
+  PLAINLY_THEIR_OWN,
+];

@@ -318,6 +318,12 @@ const ONLY_THERE = new Set([
   ...EASTERN_CARIBBEAN_NAMES,
   ...SAMOAN_TO_KIRIBATI_NAMES,
 ]);
+/** Questions that ask of the person (`en-ws-to-tv-ki-words.ts`): unlike `PERSONAL_THERE`, never kept on any form. */
+const ASKED_OF_THE_PERSON = new Set([
+  'pacific-asked-of-you',
+  'pacific-peoples',
+  'pacific-plainly-own',
+]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
  * youth", work at Ancestry or ONA, direct deposit payroll). They count unless the label clearly
@@ -326,8 +332,7 @@ const ONLY_THERE = new Set([
 const OF_OTHERS_TOO = new Set([
   // "Barred from working with children" holds such words itself, so it always counts.
   ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
-  'pacific-asked-of-you',
-  'pacific-peoples',
+  ...ASKED_OF_THE_PERSON,
   'employment-equity',
   'employment-equity-group',
   'race-group',
@@ -379,7 +384,11 @@ const ASKS_WHAT_HAPPENED =
 /** Whether an entry's words in a label clearly speak only of others, or of work. */
 function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
   const text = label.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
-  if (PERSONAL_THERE.includes(field.id) && ASKS_WHAT_HAPPENED.test(text)) return false;
+  if (
+    (PERSONAL_THERE.includes(field.id) || ASKED_OF_THE_PERSON.has(field.id)) &&
+    ASKS_WHAT_HAPPENED.test(text)
+  )
+    return false;
   const rest = text.replace(TARGET_GROUP, ' ').replace(OF_OTHERS, ' ');
   return rest !== text && !OF_SELF.test(text) && !names(rest, [field]);
 }

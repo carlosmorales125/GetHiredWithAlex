@@ -195,10 +195,6 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       ],
       exact: [
         ...['Church', 'Denomination', 'Congregation', 'Church/denomination', 'Religion/church'],
-        // On other forms whole questions only; any mention on these (`PACIFIC_WORDS`).
-        ...['Christian', 'Catholic', 'Methodist', 'LDS', 'Mormon', 'Seventh-day Adventist'].flatMap(
-          (faith) => [faith, `Are you ${faith}`, `Are you a ${faith}`, `I am a ${faith}`],
-        ),
         ...[
           'Denominations',
           'Church activities',

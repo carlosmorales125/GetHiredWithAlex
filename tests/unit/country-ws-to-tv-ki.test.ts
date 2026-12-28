@@ -592,6 +592,30 @@ describe('what is left to the person', () => {
 describe('personal words in any wording', () => {
   // Compound and follow-up questions no list of whole wordings would hold.
   const PERSONAL = [
+    'Are you managing bad debts?',
+    'Describe a court case against you',
+    'Describe your debts',
+    'Do you attend a Catholic church or work at a Methodist hospital?',
+    'Do you live with tuberculosis patients?',
+    'Have you appeared in the Supreme Court?',
+    'Have you ever been convicted while working with children?',
+    'Have you ever been deported while working with church groups?',
+    'Did you have tuberculosis while working in a clinic, and are you treated?',
+    'Do you identify as Catholic?',
+    'Are you a practising Methodist?',
+    "I'm LDS",
+    'I’m a Seventh-day Adventist',
+    'Are you Catholic or Methodist?',
+    'Are you receiving diabetes care?',
+    'Are you enrolled in a tuberculosis program?',
+    'Do you need medical care?',
+    'Do you have any traffic offences?',
+    'Do you have bad debts?',
+    'Are you under criminal investigation?',
+    'Are you in any church groups?',
+    'Are you in a debt management plan?',
+    'Can we see your medical records?',
+
     'Have you ever been refused a visa or deported?',
     'Have you ever had tuberculosis treatment?',
     'Which church do you attend, and who is your pastor?',
@@ -628,6 +652,14 @@ describe('personal words in any wording', () => {
     'Have you had dengue fever or malaria in the last year?',
   ];
   const WORK = [
+    'Managing bad debts',
+    'Experience in tuberculosis control programs',
+    'Methodist hospital experience',
+    'Christian counsellor',
+    'Do you have experience in tuberculosis control programs?',
+    'Describe your experience managing bad debts',
+    'Do you have experience managing debts?',
+
     'Are you a Christian counsellor?',
     'Are you a chief engineer?',
     'Describe your experience in public health',
@@ -687,7 +719,8 @@ describe('personal words in any wording', () => {
   it('are never drafted or kept when asked of the person, on any form', () => {
     for (const label of PERSONAL.filter((one) => !BARE_ELSEWHERE.includes(one))) {
       expect(isNeverDrafted(label), label).toBe(true);
-      if (!/prison|arrested/.test(label)) expect(mayKeep(label, 'Some words'), label).toBe(false);
+      if (!/prison|arrested|convicted/.test(label))
+        expect(mayKeep(label, 'Some words'), label).toBe(false);
     }
   });
 

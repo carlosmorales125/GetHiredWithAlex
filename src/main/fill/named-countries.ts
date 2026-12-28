@@ -90,6 +90,10 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'port louis': 'MU',
   freetown: 'SL',
   banjul: 'GM',
+  // Kingston, Nassau and Georgetown are places elsewhere too (Nassau County, Georgetown in Washington).
+  'montego bay': 'JM',
+  'belize city': 'BZ',
+  belmopan: 'BZ',
   valletta: 'MT',
   gozo: 'MT',
   'malta and gozo': 'MT',

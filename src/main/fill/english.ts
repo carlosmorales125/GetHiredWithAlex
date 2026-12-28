@@ -4,6 +4,16 @@ import { withoutMaori } from './australasia';
 import { asksUnkeptInEastAfrica, PAY_IN_PARTS } from './east-africa';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import {
+  BAHAMIAN_DOLLARS,
+  bahamianKey,
+  BELIZE_DOLLARS,
+  belizeanKey,
+  GUYANESE_DOLLARS,
+  guyaneseKey,
+  JAMAICAN_DOLLARS,
+  jamaicanKey,
+} from './jm-bs-bz-gy';
+import {
   ESWATINI_CURRENCIES,
   LESOTHO_CURRENCIES,
   LESOTHO_ESWATINI_PAY,
@@ -234,6 +244,62 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
       territory: 'asked',
     },
     own: malteseKey,
+    payOtherwise: PAY_THERE,
+  },
+  // Your details keep the parish of a Jamaican address, the island of a Bahamian one (`bahamianKey`), the
+  // district of a Belizean one and the region of a Guyanese one; other parts are asked
+  // (`jm-bs-bz-gy.ts`). A label that names no money, or only "$", is asked: US dollars are usual beside the
+  // own ones in the Bahamas and Belize, and some jobs in the other two are paid in them.
+  JM: {
+    money: 'JMD',
+    paidInTwo: true,
+    places: {
+      parish: 'region',
+      region: 'asked',
+      county: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: jamaicanKey,
+    currencies: JAMAICAN_DOLLARS,
+    payOtherwise: PAY_THERE,
+  },
+  BS: {
+    money: 'BSD',
+    paidInTwo: true,
+    places: {
+      region: 'asked',
+      county: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: bahamianKey,
+    currencies: BAHAMIAN_DOLLARS,
+    payOtherwise: PAY_THERE,
+  },
+  BZ: {
+    money: 'BZD',
+    paidInTwo: true,
+    places: {
+      district: 'region',
+      region: 'asked',
+      county: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: belizeanKey,
+    currencies: BELIZE_DOLLARS,
+    payOtherwise: PAY_THERE,
+  },
+  GY: {
+    money: 'GYD',
+    paidInTwo: true,
+    places: { county: 'asked', state: 'asked', province: 'asked', territory: 'asked' },
+    own: guyaneseKey,
+    currencies: GUYANESE_DOLLARS,
     payOtherwise: PAY_THERE,
   },
 };
@@ -569,7 +635,7 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   ],
   // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
   [
-    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?)(?!\p{L})/u,
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|jmd|bzd|gyd|(?:jamaican?|bahamian|belize(?:an)?|guyan(?:a|ese)) dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?)(?!\p{L})/u,
     'other',
   ],
   // "C$", "S$", "HK$".

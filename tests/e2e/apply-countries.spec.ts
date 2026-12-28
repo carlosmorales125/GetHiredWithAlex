@@ -1404,6 +1404,55 @@ const saintLucianProfile = lusophoneProfile(
   4500,
   'month',
 );
+const nauruanProfile = lusophoneProfile(
+  { firstName: 'Eidawa', lastName: 'Harris' },
+  '+674 555 1234',
+  {
+    street: '12 Ring Road',
+    region: 'Boe',
+    country: 'NR',
+  },
+  'AUD',
+  19000,
+);
+const marshalleseProfile = lusophoneProfile(
+  { firstName: 'Jorelik', lastName: 'Lanki' },
+  '+692 455 1234',
+  {
+    street: '8 Lagoon Road',
+    city: 'Majuro',
+    postalCode: '96960',
+    country: 'MH',
+  },
+  'USD',
+  21000,
+);
+const micronesianProfile = lusophoneProfile(
+  { firstName: 'Mayleen', lastName: 'Ehsa' },
+  '+691 920 1234',
+  {
+    street: '5 Kaselehlie Street',
+    city: 'Kolonia',
+    region: 'Pohnpei',
+    postalCode: '96941',
+    country: 'FM',
+  },
+  'USD',
+  18000,
+);
+const palauanProfile = lusophoneProfile(
+  { firstName: 'Tutii', lastName: 'Rengiil' },
+  '+680 775 1234',
+  {
+    street: '3 Lebuu Street',
+    city: 'Koror',
+    region: 'Koror',
+    postalCode: '96940',
+    country: 'PW',
+  },
+  'USD',
+  24000,
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -2198,6 +2247,18 @@ const saintLucia = {
   job: jobIn('Acme St. Lucia', 'Castries'),
   code: 'lc',
 };
+const nauru = { profile: nauruanProfile, job: jobIn('Acme Nauru', 'Yaren, Nauru'), code: 'nr' };
+const marshallIslands = {
+  profile: marshalleseProfile,
+  job: jobIn('Acme Majuro', 'Majuro, MH 96960'),
+  code: 'mh',
+};
+const micronesia = {
+  profile: micronesianProfile,
+  job: jobIn('Acme Pohnpei', 'Kolonia, Pohnpei FM 96941'),
+  code: 'fm',
+};
+const palau = { profile: palauanProfile, job: jobIn('Acme Palau', 'Koror, Palau'), code: 'pw' };
 const unitedKingdom = {
   profile: britishProfile,
   job: jobIn('Acme UK', 'Manchester, England'),
@@ -7109,6 +7170,152 @@ test.describe('Saint Lucia', () => {
       rtlProbe: 'Police Record',
     });
     expect(site.state.forms.lc.mobile?.replace(/\D/g, '')).toContain('7584841234');
+  });
+});
+
+test.describe('Nauru', () => {
+  test('fills the district, not the village, and the pay a year in Australian dollars, and leaves the TIN and nationality', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: nauru,
+      shows: ['Eidawa', 'Harris', '12 Ring Road', 'Boe', '19000'],
+      yourself: ['Gender', 'Nationality', 'Date of Birth', 'Tax Identification Number'],
+      form: {
+        forename: 'Eidawa',
+        surname: 'Harris',
+        email: 'eidawa.harris@example.com',
+        address: '12 Ring Road',
+        district: 'Boe District',
+        expected: '19000',
+        village: '',
+        expectations: '',
+        gender: '',
+        nationality: '',
+        dob: '',
+        tin: '',
+      },
+      note: null,
+      rtlProbe: 'Nationality',
+    });
+    expect(site.state.forms.nr.telephone?.replace(/\D/g, '')).toContain('6745551234');
+  });
+});
+
+test.describe('Marshall Islands', () => {
+  test('fills the city and ZIP code, asks the country or state, and leaves both Social Security numbers and the citizenship', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: marshallIslands,
+      shows: ['Jorelik Lanki', '8 Lagoon Road', 'Majuro', '96960', '21000'],
+      yourself: [
+        'Social Security No.',
+        'RMI SSN',
+        'Date of Birth',
+        'Place of Birth',
+        'Citizen of Marshall Islands?',
+        'Marital Status',
+      ],
+      form: {
+        fullName: 'Jorelik Lanki',
+        email: 'jorelik.lanki@example.com',
+        street: '8 Lagoon Road',
+        city: 'Majuro',
+        zip: '96960',
+        expected: '21000',
+        state: '',
+        ssn: '',
+        rmiSsn: '',
+        dob: '',
+        birthplace: '',
+        citizen: '',
+        marital: '',
+      },
+      note: null,
+      rtlProbe: 'Marital Status',
+    });
+    expect(site.state.forms.mh.cell?.replace(/\D/g, '')).toContain('6924551234');
+  });
+});
+
+test.describe('Micronesia', () => {
+  test('fills the state and ZIP code, asks the municipality and the mailing address, and leaves health and citizenship', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: micronesia,
+      shows: ['Mayleen', 'Ehsa', '5 Kaselehlie Street', 'Kolonia', '96941', '18000'],
+      yourself: [
+        'Maiden',
+        'Social Security Number',
+        'Citizenship',
+        'Have you ever had a nervous breakdown?',
+      ],
+      form: {
+        firstName: 'Mayleen',
+        lastName: 'Ehsa',
+        email: 'mayleen.ehsa@example.com',
+        address: '5 Kaselehlie Street',
+        city: 'Kolonia',
+        state: 'Pohnpei State',
+        zip: '96941',
+        expected: '18000',
+        municipality: '',
+        mailing: '',
+        maiden: '',
+        ssn: '',
+        citizenship: '',
+        breakdown: '',
+      },
+      note: null,
+      rtlProbe: 'Citizenship',
+    });
+    expect(site.state.forms.fm.cell?.replace(/\D/g, '')).toContain('6919201234');
+  });
+});
+
+test.describe('Palau', () => {
+  test('fills the state and the pay a year, asks the hamlet and pay with no period, and leaves the Social Security number and the clan', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: palau,
+      shows: ['Tutii', 'Rengiil', '3 Lebuu Street', 'Koror', '96940', '24000'],
+      yourself: [
+        'Social Security # (ROP)',
+        'Date of Birth',
+        'Clan',
+        'Have you ever been convicted of or pled guilty to a felony?',
+      ],
+      form: {
+        firstName: 'Tutii',
+        lastName: 'Rengiil',
+        email: 'tutii.rengiil@example.com',
+        present: '3 Lebuu Street',
+        city: 'Koror',
+        state: 'Koror State',
+        zip: '96940',
+        yearly: '24000',
+        hamlet: '',
+        desired: '',
+        ssn: '',
+        dob: '',
+        clan: '',
+        felony: '',
+      },
+      note: null,
+      rtlProbe: 'Clan',
+    });
+    expect(site.state.forms.pw.mobile?.replace(/\D/g, '')).toContain('6807751234');
   });
 });
 

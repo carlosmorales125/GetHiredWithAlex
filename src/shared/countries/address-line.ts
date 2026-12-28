@@ -67,6 +67,11 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   DM: '%A%n%C',
   KN: '%A%n%C%n%S%n%Z',
   LC: '%A%n%C, %Z',
+  // The Marshall Islands, Micronesia and Palau: the US postal system's letters before the ZIP code ("MAJURO MH 96960",
+  // UPU), and the state in Micronesia, as its college writes it ("Colonia, Yap FM 96943").
+  MH: '%A%n%C, MH %Z',
+  FM: '%A%n%C, %S FM %Z',
+  PW: '%A%n%C, PW %Z',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -133,6 +138,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'DM',
   'KN',
   'LC',
+  // Streets named in English, as in the United States: taken to be written the same way.
+  'NR',
+  'MH',
+  'FM',
+  'PW',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

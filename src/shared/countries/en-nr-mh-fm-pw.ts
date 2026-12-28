@@ -1,0 +1,453 @@
+import { numbersOf } from './east-africa';
+import { askedInFull, PARENTS_AND_CASES, WAYS_TO_BE_A_CITIZEN, yourCards } from './en-lr-sl-gm-mt';
+import {
+  bareNames,
+  BODY_FAMILY_AND_RECORD,
+  citizenship,
+  documentNumbers,
+  PASSPORT_AND_LICENCE,
+  TRIBE_AND_TONGUE,
+} from './en-ng-gh-ph';
+import { ENGLISH_FORM_QUESTIONS, monitoring, there } from './en-questions';
+import { joinLabels } from './es-questions';
+import type { CountryPack } from './schema';
+
+type Questions = CountryPack['sensitiveQuestions'];
+type IdFields = CountryPack['idFields'];
+
+/**
+ * What the forms of Nauru, the Marshall Islands, the Federated States of Micronesia and Palau ask beyond
+ * the shared questions (`ENGLISH_FORM_QUESTIONS`), and their ID numbers. The wordings come from the forms
+ * named in each pack; plurals, synonyms and the questions put as whole sentences were added by hand. Everything
+ * here counts only on forms for a job in one of the four (`onlyOn`) and takes no line out of a resume. US forms use
+ * many of the same words, so nothing here may count on them.
+ */
+
+/** Parts of the four a family is from. */
+const PLACES_OF_A_FAMILY = [
+  ...['Atoll', 'Island', 'Islet', 'Municipality', 'Village', 'Hamlet', 'District', 'State'],
+  ...['Community', 'Town'],
+];
+/** How a question asks whether the person has or had an illness, never whether they treat it. */
+const suffered = (...conditions: readonly string[]): string[] =>
+  conditions.flatMap((condition) =>
+    [
+      ...['Have you ever had', 'Have you had', 'Do you have', 'Did you have', 'Did you ever have'],
+      ...['Do you suffer from', 'Have you ever suffered from', 'Have you suffered from'],
+      ...['Are you suffering from', 'Been diagnosed with', 'Been treated for', 'Tested for'],
+    ].flatMap((ask) => ['', ' a', ' any'].map((article) => `${ask}${article} ${condition}`)),
+  );
+const CHURCHES = [
+  ...['Catholic', 'Roman Catholic', 'Protestant', 'Congregational', 'Congregationalist'],
+  ...['Seventh-day Adventist', 'Seventh Day Adventist', 'Adventist', 'Mormon', 'Baptist'],
+  ...["Jehovah's Witness", 'Latter-day Saint', 'Christian', 'born again Christian', "Baha'i"],
+  ...['baptized', 'baptised'],
+];
+
+const NORTH_PACIFIC_QUESTIONS: Questions = [
+  monitoring(
+    'north-pacific-origin',
+    [
+      ...PLACES_OF_A_FAMILY.flatMap((place) => [
+        `${place} of origin`,
+        `${place} of birth`,
+        `Home ${place}`,
+        `Native ${place}`,
+        `Ancestral ${place}`,
+        `${place} are you from`,
+        `${place} are you originally from`,
+        `${place} do you come from`,
+        `${place} were you born`,
+        `${place} is your family from`,
+        `${place} does your family come from`,
+        `${place} do your parents come from`,
+      ]),
+      ...['atolls', 'islands', 'municipalities', 'villages', 'states'].flatMap((places) => [
+        `${places} are you from`,
+        `${places} is your family from`,
+      ]),
+      'Where are you from',
+      'Where do you come from',
+      'Where is your family from',
+      'Your home town',
+      'Your hometown',
+      'Are you a member of a clan',
+      'Which clan do you',
+      'What clan do you',
+      'Do you belong to a clan',
+      'Do you hold a traditional title',
+      'Do you have a traditional title',
+      'Do you hold a chiefly title',
+      'Do you have land rights',
+      'Do you hold land rights',
+      'Do you own land in',
+      'Do you own any land',
+      'Name of your iroij',
+      'Name of your alap',
+      "Your mother's clan",
+      "Your father's clan",
+      "Your mother's tribe",
+      "Your father's tribe",
+    ],
+    {
+      traits: ['iroij', 'iroijlaplap', 'alap', 'a landowner', 'a traditional leader', 'a chief'],
+      nouns: [
+        ...['Iroij', 'Iroijlaplap', 'Alap', 'Senior dri jerbal', 'Traditional title'],
+        ...['Chiefly title', 'Clan affiliation', 'Clan name', 'Clan membership', 'Land rights'],
+      ],
+      exact: [
+        ...[
+          'Home town',
+          'Hometown',
+          'Home-town',
+          'Origin',
+          'Place of origin',
+          'Traditional leader',
+        ],
+        ...['Weto', 'Wato', 'Clan/tribe', 'Social status'],
+      ],
+    },
+  ),
+  // The islands' own churches and the pastor who vouches for the person. "Which church …?" is in the
+  // shared list.
+  {
+    ...monitoring(
+      'north-pacific-church',
+      [
+        'Your pastor',
+        "Your pastor's",
+        "Pastor's name",
+        'Name of pastor',
+        'Name of your pastor',
+        'Reference from your pastor',
+        'Letter from your pastor',
+        'Do you attend church',
+        'Do you go to church',
+        'Are you a member of a church',
+        'Are you a member of any church',
+        'Are you a member of the church',
+        'Which church',
+        'What church',
+        'Have you been baptized',
+        'Have you been baptised',
+        'Observe the Sabbath',
+        'Keep the Sabbath',
+      ],
+      {
+        traits: [...CHURCHES, 'Modekngei', 'a church member'],
+        nouns: ['Church affiliation', 'Church membership'],
+        exact: [
+          ...['Place of worship', 'Name of church', 'Pastor', "Pastor's reference"],
+          ...["Pastor's recommendation", 'Pastoral reference', 'Pastor reference', 'Baptism'],
+        ],
+      },
+    ),
+    // "Are you a Christian school teacher?" is a job.
+    except: {
+      en: CHURCHES.flatMap((one) =>
+        ['school', 'schools', 'mission', 'charity', 'organization', 'counselor'].map(
+          (what) => `${one} ${what}`,
+        ),
+      ),
+    },
+  },
+  // The supreme court of the FSM asks for a nervous breakdown and tuberculosis; the public service of the
+  // Marshall Islands for a medical clearance. The tests in the Marshall Islands left illness and claims.
+  monitoring(
+    'north-pacific-health',
+    [
+      ...suffered(
+        ...['nervous breakdown', 'tuberculosis', 'TB', 'chronic disease', 'chronic diseases'],
+        ...['chronic illness', 'chronic illnesses', 'communicable disease', 'leprosy', 'diabetes'],
+        ...[
+          'communicable diseases',
+          'contagious disease',
+          'contagious diseases',
+          'high blood pressure',
+        ],
+        ...["Hansen's disease", 'physical handicap', 'physical handicaps', 'mental illness'],
+        ...['dengue', 'hepatitis', 'cancer'],
+      ),
+      'Medical clearance certificate',
+      'Certificate of medical clearance',
+      'Copy of medical clearance',
+      'Your medical clearance',
+      'Drug testing clearance',
+      'Drug test clearance',
+      'Your drug test',
+      'Do you chew betel nut',
+      'Do you chew betelnut',
+      'Do you chew tobacco',
+      'Do you use tobacco',
+      'Do you use drugs',
+      'Do you use any drugs',
+      'Do you use illegal drugs',
+      'Do you use any illegal drugs',
+      'Do you drink sakau',
+      'Were you exposed to radiation',
+      'Have you been exposed to radiation',
+      'Have you ever been exposed to radiation',
+      'Affected by the nuclear tests',
+      'Affected by nuclear testing',
+      'Nuclear claims award',
+      'Nuclear claims tribunal award',
+      'Award from the Nuclear Claims Tribunal',
+    ],
+    {
+      traits: ['handicapped', 'physically handicapped', 'a nuclear victim', 'a nuclear survivor'],
+      nouns: ['Physical handicap', 'Physical handicaps', 'Handicap', 'Chronic disease'],
+      exact: [
+        ...['Medical clearance', 'Tuberculosis', 'TB test', 'TB test result', 'TB clearance'],
+        ...['Nervous breakdown', 'Chronic diseases', 'Communicable disease', 'Smoker/betel nut'],
+        ...['Betel nut use', 'Tobacco use', 'Height (ft)', 'Weight (lbs)', 'Height/Weight'],
+      ],
+    },
+  ),
+  // Joined with the shared family questions by the id.
+  there(
+    'family-details',
+    [
+      "Children's ages",
+      "Children's names",
+      "Children's dates of birth",
+      'Family members who will accompany',
+      'Family members accompanying',
+      'Dependents who will accompany',
+      'Dependents accompanying',
+      'Accompanying dependents',
+      'Accompanying family members',
+      'Who will accompany you',
+      'Who do you live with',
+      'Whom do you live with',
+      'Number of dependents',
+      'Is your spouse employed',
+      'Were you adopted',
+      'Are you adopted',
+    ],
+    { exact: ['Children', 'Household members', 'Accompanying family'] },
+  ),
+  there('maiden-name', ['Other names known by', 'Names you have been known by'], {
+    exact: ['Maiden', 'Other names used', 'Other names you have used'],
+  }),
+  there(
+    'court-outcomes',
+    [
+      'Forfeited bail',
+      'Forfeited any bail',
+      'Forfeited collateral',
+      'Pled guilty',
+      'Pleaded guilty',
+      'Plead guilty',
+      'Pleaded no contest',
+      'Pled no contest',
+      'Pleaded nolo contendere',
+      'Crime involving moral turpitude',
+      'Crimes involving moral turpitude',
+      'Been deported',
+      'Were you deported',
+      'Were you ever deported',
+      'Deported from the',
+      'Removed from the United States',
+      'Been removed from the US',
+      'Are you on probation',
+      'Are you on parole',
+      'Are you a registered sex offender',
+      'Do you have a police record',
+      'Do you have any police record',
+      'Your police record',
+      'Copy of police clearance',
+    ],
+    {
+      exact: [
+        ...['Police record', 'Police report', 'Deportation', 'Deported', 'Felony', 'Felonies'],
+        ...['Police clearance certificate', 'Criminal clearance', 'Court clearance'],
+      ],
+    },
+  ),
+  there('north-pacific-voter', ['Are you a registered voter', 'Where are you registered to vote'], {
+    exact: ['Registered voter', 'Voting district', 'Voter registration'],
+  }),
+];
+
+/** People told by a citizenship. Which of them may work without a permit is asked apart. */
+const NATIONALS = [
+  ...['COFA citizen', 'citizen of a COFA', 'citizen of a Compact', 'COFA national', 'FAS citizen'],
+  ...['citizen of a Freely Associated State', 'citizen of the Freely Associated States'],
+  ...['US citizen', 'U.S. citizen', 'United States citizen', 'American citizen', 'US national'],
+  ...['U.S. national', 'citizen of the United States', 'citizen of the US', 'citizen of the U.S.'],
+  ...['non-citizen', 'noncitizen', 'foreign national', 'non-national', 'foreigner', 'alien'],
+  ...['permanent resident', 'habitual resident', 'refugee', 'asylum seeker', 'COFA migrant'],
+  ...['Pacific Islander', 'naturalized citizen', 'naturalised citizen', 'citizen'],
+];
+const NATIONALS_ALONE = [
+  ...[
+    'Citizen',
+    'Non-citizen',
+    'Noncitizen',
+    'Citizen/Non-citizen',
+    'Alien',
+    'Foreigner',
+    'National',
+  ],
+  ...[
+    'Non-national',
+    'Foreign national',
+    'COFA citizen',
+    'FAS citizen',
+    'US citizen',
+    'U.S. citizen',
+  ],
+  ...['Permanent resident', 'Habitual resident', 'Refugee', 'Local/Expatriate', 'Expatriate'],
+  ...['COFA status', 'Pacific Islander', 'If no, nationality', 'Local', 'Naturalized citizen'],
+];
+
+/**
+ * How a form names a citizenship: by the people ("Palauan"), or by letters or a country's name that count only with
+ * the word beside them ("RMI citizen").
+ */
+const statusesOf = (
+  people: readonly string[],
+  codes: readonly string[],
+  countries: readonly string[],
+): string[] => [
+  ...people.flatMap((one) => [one, `${one} by birth`, `non-${one}`]),
+  ...[...people, ...codes].flatMap((one) => [`${one} citizen`, `${one} national`]),
+  ...countries.flatMap((country) =>
+    ['citizen of', 'national of', 'born in', 'resident citizen of'].map((of) => `${of} ${country}`),
+  ),
+];
+
+/**
+ * All the questions one of the four's forms may ask: the shared ones, those above, and its citizenship by the
+ * people's names and the country's ("Are you a RMI Citizen?", "Citizen of Marshall Islands?").
+ */
+export const northPacificQuestions = (
+  id: string,
+  people: readonly string[],
+  codes: readonly string[],
+  ...countries: readonly string[]
+): Questions =>
+  joinLabels(
+    ENGLISH_FORM_QUESTIONS,
+    BODY_FAMILY_AND_RECORD,
+    TRIBE_AND_TONGUE,
+    PARENTS_AND_CASES,
+    NORTH_PACIFIC_QUESTIONS,
+    citizenship(id, statusesOf(people, codes, countries), [
+      ...[...people, ...codes].map((one) => `${one} citizenship`),
+      'Proof of citizenship',
+      ...WAYS_TO_BE_A_CITIZEN,
+    ]),
+    citizenship('north-pacific-nationals', NATIONALS, [
+      'How did you acquire your citizenship',
+      'How did you acquire citizenship',
+      'How did you obtain your citizenship',
+      'Do you hold dual citizenship',
+      'Do you hold US citizenship',
+      'Do you have US citizenship',
+    ]),
+    [
+      {
+        ...there('north-pacific-nationals', [], {
+          exact: [
+            ...NATIONALS_ALONE,
+            ...people.flatMap((one) => [
+              one,
+              `Non-${one}`,
+              `${one}/Non-${one}`,
+              `${one} or non-${one}`,
+            ]),
+            ...[...people, ...codes].flatMap((one) => [
+              ...[`${one} citizen`, `${one} national`, `Non-${one} citizen`],
+            ]),
+            ...countries.flatMap((one) => [`Citizen of ${one}`, `National of ${one}`]),
+          ],
+        }),
+        // "Are you a permanent resident or permit holder?" asks for leave to work.
+        except: {
+          en: ['permanent resident', 'habitual resident', 'refugee', 'foreign national'].flatMap(
+            (one) => [
+              `${one} or permit`,
+              `${one} or work permit`,
+              `${one} or do you`,
+              `${one} or hold`,
+            ],
+          ),
+        },
+      },
+    ],
+  );
+
+/** Cards by their names. A bare "Identity card" is kept on other countries' forms (`bareNames`). */
+const CARDS = [
+  ...['Identity card', 'ID card', 'National ID', 'National ID card', 'Government ID', 'Photo ID'],
+  ...['Government photo ID', 'Voter ID card', 'Social Security card'],
+];
+const PAPERS = [
+  ...['Work permit', 'Entry permit', 'Residence permit', 'Birth certificate', 'Visa', 'I-94'],
+  ...['Labor permit', 'Alien registration', 'Green card', 'Permanent resident card'],
+];
+
+/**
+ * The ID numbers of one of the four: what each fund's number is called there (`funds`), names of the number
+ * itself (`numbers`), and bare names that mean something else on other countries' forms (`bare`).
+ */
+export const northPacificIds = (
+  names: string,
+  people: string,
+  {
+    funds,
+    numbers,
+    bare,
+  }: { funds: readonly string[]; numbers: readonly string[]; bare: readonly string[] },
+): IdFields => [
+  ...PASSPORT_AND_LICENCE,
+  ...documentNumbers(
+    [
+      ...yourCards(...CARDS),
+      ...numbersOf(...CARDS, ...funds, ...PAPERS, 'Social Security', 'Soc Sec', 'SS'),
+      ...numbersOf('Taxpayer', 'Tax account', 'Voter registration', 'Bank routing', 'Routing'),
+      'Copy of ID',
+      'Copy of your ID',
+      'Copy of Social Security card',
+      'Copy of your Social Security card',
+      'Copy of passport',
+      'Copy of your passport',
+    ],
+    [
+      ...funds.map((fund) => `${fund} card`),
+      ...askedInFull(people, ...CARDS, ...funds, 'ID', 'TIN', 'Voter ID', 'SSN'),
+      ...['ID or passport', 'ID/passport', 'Passport/ID', 'SSN', 'IBAN', 'SWIFT code', 'I-94'],
+      ...[
+        'National ID/passport',
+        'ID (type and number)',
+        'Credit union account',
+        'Checking account',
+      ],
+      ...['Savings account', 'Direct deposit account'],
+    ],
+  ),
+  {
+    // These name a number wherever they stand, so an answer to one is never kept.
+    id: `${names}-number-names`,
+    onlyOn: 'country',
+    formOnly: true,
+    labels: {},
+    exact: { en: ['Social Security card', ...numbers] },
+  },
+  ...bareNames(
+    `${names}-names`,
+    [],
+    [
+      ...['Identity card', 'ID card', 'National ID', 'National ID card', 'Social Security', 'ID'],
+      ...[
+        'Voter ID',
+        'Government ID',
+        'Photo ID',
+        'Government photo ID',
+        'Government issued ID card',
+      ],
+      ...bare,
+    ],
+  ),
+];

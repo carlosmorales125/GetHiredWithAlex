@@ -104,6 +104,10 @@ const SOUTHERN_CARIBBEAN_NAMES = [
 const EASTERN_CARIBBEAN_NAMES = [
   ...['antiguan-names', 'dominica-names', 'kittitian-names', 'saint-lucian-names'],
 ];
+/** The same on Nauruan, Marshallese, Micronesian and Palauan forms: "NRO", "MISSA", "Social Security", "Photo ID". */
+const NORTH_PACIFIC_NAMES = [
+  ...['nauruan-names', 'marshallese-names', 'micronesian-names', 'palauan-names'],
+];
 /**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
  * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
@@ -211,6 +215,16 @@ const PERSONAL_THERE = [
   'dominica-citizenship',
   'kittitian-citizenship',
   'saint-lucian-citizenship',
+  // Nauru's, the Marshall Islands', Micronesia's and Palau's (`en-nr-mh-fm-pw.ts`).
+  'north-pacific-origin',
+  'north-pacific-church',
+  'north-pacific-health',
+  'north-pacific-voter',
+  'north-pacific-nationals',
+  'nauruan-citizenship',
+  'marshallese-citizenship',
+  'micronesian-citizenship',
+  'palauan-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -273,6 +287,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...NORTH_PACIFIC_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -295,6 +310,7 @@ const ONLY_THERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...NORTH_PACIFIC_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

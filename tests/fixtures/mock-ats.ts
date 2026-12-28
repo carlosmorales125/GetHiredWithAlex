@@ -2357,6 +2357,91 @@ const SAINT_LUCIAN_FIELDS = [
 ];
 
 /**
+ * Nauru: no employer's form was found. The labels are those of the government's business name form (surname, forename,
+ * gender, usual residential address, nationality, tax number), with the district of the 2011 census.
+ */
+const NAURUAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('forename', 'Forename', 'text', true),
+  text('gender', 'Gender'),
+  text('nationality', 'Nationality'),
+  text('dob', 'Date of Birth', 'date'),
+  text('address', 'Usual residential address'),
+  select('district', 'District', ['Boe District', 'Meneng District', 'Yaren District']),
+  text('village', 'Village'),
+  text('email', 'Email address', 'email', true),
+  text('telephone', 'Telephone number', 'tel'),
+  text('tin', 'Tax Identification Number'),
+  text('expected', 'Expected salary per annum (AUD)'),
+  text('expectations', 'Salary expectations'),
+];
+
+/**
+ * The Marshall Islands: labels of the Public Service Commission's application of 2026 (one full name, Social Security
+ * number, "Country / State", "Citizen of Marshall Islands?") and the college's ("RMI SSN").
+ */
+const MARSHALLESE_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('ssn', 'Social Security No.'),
+  text('rmiSsn', 'RMI SSN'),
+  text('dob', 'Date of Birth', 'date'),
+  text('birthplace', 'Place of Birth'),
+  text('email', 'Email Address', 'email', true),
+  text('cell', 'Cell No.', 'tel'),
+  text('street', 'Street Address'),
+  text('city', 'City'),
+  text('state', 'Country / State'),
+  text('zip', 'ZIP'),
+  text('citizen', 'Citizen of Marshall Islands?'),
+  text('marital', 'Marital Status'),
+  text('expected', 'Expected annual salary ($)'),
+];
+
+/**
+ * The Federated States of Micronesia: labels of the national government's form No. 3002 and the college's (last,
+ * first and middle names, state, municipality, citizenship, a nervous breakdown).
+ */
+const MICRONESIAN_FIELDS = [
+  text('lastName', 'Last Name', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('maiden', 'Maiden'),
+  text('ssn', 'Social Security Number'),
+  text('mailing', 'Mailing Address'),
+  text('address', 'Physical Address'),
+  text('municipality', 'Municipality'),
+  text('city', 'City'),
+  select('state', 'State', ['Chuuk State', 'Kosrae State', 'Pohnpei State', 'Yap State']),
+  text('zip', 'ZIP Code'),
+  text('citizenship', 'Citizenship'),
+  text('email', 'Email', 'email', true),
+  text('cell', 'Cell Phone', 'tel'),
+  text('breakdown', 'Have you ever had a nervous breakdown?'),
+  text('expected', 'Desired salary per year ($)'),
+];
+
+/**
+ * Palau: labels of the national government's employment application and the Protected Areas Network Fund's ("Social
+ * Security # (ROP)", present address, mobile phone).
+ */
+const PALAUAN_FIELDS = [
+  text('lastName', 'Last Name', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('ssn', 'Social Security # (ROP)'),
+  text('dob', 'Date of Birth', 'date'),
+  text('present', 'Present Address'),
+  text('city', 'City'),
+  select('state', 'State', ['Airai State', 'Koror State', 'Melekeok State']),
+  text('zip', 'Zip Code'),
+  text('hamlet', 'Hamlet'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Phone #', 'tel'),
+  text('clan', 'Clan'),
+  text('felony', 'Have you ever been convicted of or pled guilty to a felony?'),
+  text('desired', 'Salary Desired'),
+  text('yearly', 'Salary Desired per year ($)'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -3548,6 +3633,34 @@ const COUNTRY_FORMS = {
     fields: SAINT_LUCIAN_FIELDS,
     submit: 'Submit application',
   },
+  nr: {
+    lang: 'en-NR',
+    title: 'Application – Acme Nauru',
+    heading: 'Senior Engineer',
+    fields: NAURUAN_FIELDS,
+    submit: 'Submit application',
+  },
+  mh: {
+    lang: 'en-MH',
+    title: 'Application – Acme Majuro',
+    heading: 'Senior Engineer',
+    fields: MARSHALLESE_FIELDS,
+    submit: 'Submit application',
+  },
+  fm: {
+    lang: 'en-FM',
+    title: 'Application – Acme Pohnpei',
+    heading: 'Senior Engineer',
+    fields: MICRONESIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  pw: {
+    lang: 'en-PW',
+    title: 'Application – Acme Palau',
+    heading: 'Senior Engineer',
+    fields: PALAUAN_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3925,6 +4038,10 @@ export async function startMockAts(
       dm: {},
       kn: {},
       lc: {},
+      nr: {},
+      mh: {},
+      fm: {},
+      pw: {},
       gb: {},
       ie: {},
       sc: {},
@@ -4168,7 +4285,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|nr|mh|fm|pw)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -4254,6 +4371,10 @@ export async function startMockAts(
             dm: ['Dominica', 'Roseau, Dominica'],
             kn: ['St. Kitts', 'Basseterre'],
             lc: ['St. Lucia', 'Castries'],
+            nr: ['Nauru', 'Yaren, Nauru'],
+            mh: ['Majuro', 'Majuro, MH 96960'],
+            fm: ['Pohnpei', 'Kolonia, Pohnpei FM 96941'],
+            pw: ['Palau', 'Koror, Palau'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -4355,6 +4476,10 @@ export async function startMockAts(
             | 'dm'
             | 'kn'
             | 'lc'
+            | 'nr'
+            | 'mh'
+            | 'fm'
+            | 'pw'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -4419,7 +4544,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|nr|mh|fm|pw)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

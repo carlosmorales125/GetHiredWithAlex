@@ -22,6 +22,8 @@ const NAMES_APART: ReadonlySet<CountryCode> = new Set([
   ...['TT', 'BB', 'GD', 'VC'],
   // Antigua and Barbuda, Dominica, Saint Kitts and Nevis, and Saint Lucia.
   ...['AG', 'DM', 'KN', 'LC'],
+  // Nauru, the Marshall Islands, the Federated States of Micronesia and Palau.
+  ...['NR', 'MH', 'FM', 'PW'],
 ]);
 
 /** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */

@@ -27,6 +27,7 @@ import {
   latinFormLanguage,
 } from './arabic';
 import { namesCaribbeanZone } from './jm-bs-bz-gy';
+import { namesPacificZone } from './nauru-marshall-micronesia-palau';
 import { namesZoneThere } from './lesotho-eswatini-sudans';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
@@ -38,6 +39,7 @@ import {
   asksEveryGivenName,
   englishPay,
   readsEnglishForms,
+  withCountryNames,
 } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
@@ -96,12 +98,13 @@ import {
   type YourselfReason,
 } from './yourself';
 
-/** Countries whose forms take a region only from an address there: Zambia to Malta, Kenya and the Caribbean's. */
+/** Countries whose forms take a region only from an address there: Zambia to Malta, Kenya, the Caribbean's and the Pacific's. */
 const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
   ...['JM', 'BS', 'BZ', 'GY'],
   ...['TT', 'BB', 'GD', 'VC'],
   ...['AG', 'DM', 'KN', 'LC'],
+  ...['NR', 'FM', 'PW'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);
@@ -319,7 +322,8 @@ function authorizationFor(
   if (
     namesZoneThere(written, jobCountry) ||
     namesCaribbeanZone(written, jobCountry) ||
-    namesEasternCaribbeanZone(written, jobCountry)
+    namesEasternCaribbeanZone(written, jobCountry) ||
+    namesPacificZone(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
@@ -332,7 +336,7 @@ function authorizationFor(
   ) {
     if ((jobCountry === 'DJ' || jobCountry === 'KM') && EASTERN_ZONE.test(written))
       return undefined;
-    const read = namedPlaces(written);
+    const read = namedPlaces(withCountryNames(written, jobCountry));
     // "Congo" alone is the job's own country where the job is in one of the two.
     const own = read.eitherCongo && CONGOS.has(jobCountry!);
     const countries = own ? new Set([...read.countries, jobCountry!]) : read.countries;

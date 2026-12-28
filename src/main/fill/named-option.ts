@@ -1,5 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import { namedPlaces } from './named-countries';
+import { withNamesWrittenOut } from './nauru-marshall-micronesia-palau';
 
 /** The four countries called Guinea. "Guinea" alone is the one whose capital is Conakry. */
 export const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG']);
@@ -18,6 +19,8 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
   // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
   ...['AG', 'DM', 'KN', 'LC'],
+  // "Micronesia (Federated States of)", "RMI", "Belau", "Naoero"; never Micronesia for one of the other three.
+  ...['NR', 'MH', 'FM', 'PW'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
@@ -28,6 +31,8 @@ function countryOf(option: string): CountryCode | null {
   if (/(?<!\p{L})(?:s\.?|south(?:ern)?) ?sudan|sudan ?[,(-]+ ?(?:s|south)(?!\p{L})/iu.test(option))
     return 'SS';
   if (/^\s*(?:saint|st\.?)[ -]vincent(?!\p{L}|['’])/iu.test(option)) return 'VC';
+  // Alone in a list of countries, the letters are the country: "RMI", "FSM".
+  if (/^\s*(?:the )?(?:RMI|FSM|ROP)\s*$/iu.test(option)) option = withNamesWrittenOut(option);
   const { countries } = namedPlaces(option);
   return countries.size === 1 ? [...countries][0]! : null;
 }

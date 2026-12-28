@@ -91,6 +91,18 @@ export const JM_PACK: CountryPack = {
       ],
       [...caribbeanDocuments('Jamaican', ...CARDS, 'TRN', 'NIS', 'NIDS', 'Voter ID', 'TIN', 'NHT')],
     ),
+    // Names that mean nothing else in any country: on every form, and on a resume's lines.
+    {
+      id: 'caribbean-full-names',
+      labels: {
+        en: [
+          ...['Taxpayer Registration Number', 'National Insurance Scheme number'],
+          ...['National Insurance Board number', 'National Insurance Corporation number'],
+          ...['Medical Benefits Scheme number', 'Guyana Unique Identification Number'],
+          ...['Resident Identification Number', 'CARICOM passport number'],
+        ],
+      },
+    },
     // These name a number wherever they stand, so an answer to one is never kept.
     {
       id: 'jamaican-number-names',

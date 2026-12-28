@@ -98,6 +98,13 @@ const SOUTHERN_CARIBBEAN_NAMES = [
   ...['trinidadian-names', 'barbadian-names', 'grenadian-names', 'vincentian-names'],
 ];
 /**
+ * The same on Antiguan, Dominica, Kittitian and Saint Lucian forms: "NIC" is also a network card, "MBS" a
+ * security, "SSB" and "IRD" employers. Entries that name the number (`antiguan-number-names`) are never here.
+ */
+const EASTERN_CARIBBEAN_NAMES = [
+  ...['antiguan-names', 'dominica-names', 'kittitian-names', 'saint-lucian-names'],
+];
+/**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
  * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
  * are never here.
@@ -192,6 +199,16 @@ const PERSONAL_THERE = [
   'barbadian-citizenship',
   'grenadian-citizenship',
   'vincentian-citizenship',
+  // Antigua and Barbuda's, Dominica's, Saint Kitts and Nevis's and Saint Lucia's (`en-ag-dm-kn-lc.ts`).
+  'caribbean-age',
+  'caribbean-origin',
+  'caribbean-belief',
+  'caribbean-nationals',
+  'kalinago',
+  'antiguan-citizenship',
+  'dominica-citizenship',
+  'kittitian-citizenship',
+  'saint-lucian-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -253,6 +270,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...LIBERIAN_TO_MALTESE_NAMES,
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
+  ...EASTERN_CARIBBEAN_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -274,6 +292,7 @@ const ONLY_THERE = new Set([
   ...LIBERIAN_TO_MALTESE_NAMES,
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
+  ...EASTERN_CARIBBEAN_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

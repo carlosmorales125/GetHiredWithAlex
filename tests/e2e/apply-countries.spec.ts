@@ -1360,6 +1360,50 @@ const vincentianProfile = lusophoneProfile(
   4800,
   'month',
 );
+const antiguanProfile = lusophoneProfile(
+  { firstName: 'Asha', lastName: 'Joseph' },
+  '+1 268 464 1234',
+  { street: '14 Factory Road', city: "St. John's", region: 'Saint John', country: 'AG' },
+  'XCD',
+  4200,
+  'month',
+);
+const dominicaProfile = lusophoneProfile(
+  { firstName: 'Kellan', lastName: 'Baptiste' },
+  '+1 767 275 1234',
+  { street: '9 Bath Road', city: 'Roseau', region: 'Saint George', country: 'DM' },
+  'XCD',
+  3600,
+  'month',
+);
+const kittitianProfile = lusophoneProfile(
+  { firstName: 'Tameka', lastName: 'Browne' },
+  '+1 869 662 1234',
+  {
+    street: '2 Fern Street',
+    city: 'Basseterre',
+    region: 'St. Kitts',
+    postalCode: 'KN0101',
+    country: 'KN',
+  },
+  'XCD',
+  3900,
+  'month',
+);
+const saintLucianProfile = lusophoneProfile(
+  { firstName: 'Marcus', lastName: 'Charlemagne' },
+  '+1 758 484 1234',
+  {
+    street: '7 Bridge Street',
+    city: 'Castries',
+    region: 'Castries',
+    postalCode: 'LC04 101',
+    country: 'LC',
+  },
+  'XCD',
+  4500,
+  'month',
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -2133,6 +2177,26 @@ const saintVincent = {
   profile: vincentianProfile,
   job: jobIn('Acme Kingstown', 'Kingstown, St. Vincent'),
   code: 'vc',
+};
+const antigua = {
+  profile: antiguanProfile,
+  job: jobIn('Acme Antigua', "St. John's, Antigua"),
+  code: 'ag',
+};
+const dominica = {
+  profile: dominicaProfile,
+  job: jobIn('Acme Dominica', 'Roseau, Dominica'),
+  code: 'dm',
+};
+const saintKitts = {
+  profile: kittitianProfile,
+  job: jobIn('Acme St. Kitts', 'Basseterre'),
+  code: 'kn',
+};
+const saintLucia = {
+  profile: saintLucianProfile,
+  job: jobIn('Acme St. Lucia', 'Castries'),
+  code: 'lc',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -6898,6 +6962,153 @@ test.describe('Saint Vincent and the Grenadines', () => {
       rtlProbe: 'NIS NUMBER',
     });
     expect(site.state.forms.vc.cell?.replace(/\D/g, '')).toContain('7845550142');
+  });
+});
+
+test.describe('Antigua', () => {
+  test('fills the parish, the town and the pay in EC dollars, asks the postal address and the gross pay, and leaves the CARICOM question and the Social Security number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: antigua,
+      shows: ['Asha', 'Joseph', '14 Factory Road', "St. John's", '4200'],
+      yourself: [
+        'Date of Birth',
+        'Nationality',
+        'Are you a CARICOM national?',
+        'Social Security Number',
+        'Medical Benefits Number',
+      ],
+      form: {
+        firstName: 'Asha',
+        lastName: 'Joseph',
+        email: 'asha.joseph@example.com',
+        homeAddress: '14 Factory Road',
+        town: "St. John's",
+        parish: 'Parish of St. John',
+        expected: '4200',
+        postal: '',
+        gross: '',
+        dob: '',
+        nationality: '',
+        caricom: '',
+        socialSecurity: '',
+        medicalBenefits: '',
+      },
+      note: null,
+      rtlProbe: 'Medical Benefits Number',
+    });
+    expect(site.state.forms.ag.cell?.replace(/\D/g, '')).toContain('2684641234');
+  });
+});
+
+test.describe('Dominica', () => {
+  test('fills the parish and the pay in EC dollars, asks the constituency, the polling district and a bare dollar, and leaves the citizenship', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: dominica,
+      shows: ['Kellan', 'Baptiste', '9 Bath Road', 'Roseau', '3600'],
+      yourself: ['Age', 'Are you a citizen of Dominica?', 'Social Security No.'],
+      form: {
+        firstNames: 'Kellan',
+        surname: 'Baptiste',
+        email: 'kellan.baptiste@example.com',
+        address: '9 Bath Road',
+        town: 'Roseau',
+        parish: 'Saint George',
+        expected: '3600',
+        constituency: '',
+        polling: '',
+        dollars: '',
+        age: '',
+        citizen: '',
+        socialSecurity: '',
+      },
+      note: null,
+      rtlProbe: 'Social Security No.',
+    });
+    expect(site.state.forms.dm.telephone?.replace(/\D/g, '')).toContain('7672751234');
+  });
+});
+
+test.describe('Saint Kitts and Nevis', () => {
+  test('fills the island and the postcode, asks the parish and the present salary, and leaves the family and the Social Security number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: saintKitts,
+      shows: ['Tameka', 'Browne', '2 Fern Street', 'Basseterre', 'KN0101', '3900'],
+      yourself: [
+        'Sex',
+        'Age at last Birthday',
+        'Social Security Number',
+        'Marital Status',
+        "Spouse's nationality at birth",
+        'Number of Children',
+      ],
+      form: {
+        christianNames: 'Tameka',
+        surname: 'Browne',
+        email: 'tameka.browne@example.com',
+        address: '2 Fern Street',
+        town: 'Basseterre',
+        island: 'Saint Kitts',
+        postcode: 'KN0101',
+        expected: '3900',
+        parish: '',
+        salary: '',
+        sex: '',
+        age: '',
+        socialSecurity: '',
+        maritalStatus: '',
+        spouse: '',
+        children: '',
+      },
+      note: null,
+      rtlProbe: 'Number of Children',
+    });
+    expect(site.state.forms.kn.mobile?.replace(/\D/g, '')).toContain('8696621234');
+  });
+});
+
+test.describe('Saint Lucia', () => {
+  test('fills the district and the postcode, asks the home phone and pay with no period, and leaves the NIS number and the police record', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: saintLucia,
+      shows: ['Marcus', 'Charlemagne', '7 Bridge Street', 'Castries', 'LC04 101', '4500'],
+      yourself: ['Maiden Name', 'Date of Birth', 'Nationality', 'NIS No.', 'Police Record'],
+      form: {
+        forenames: 'Marcus',
+        surname: 'Charlemagne',
+        email: 'marcus.charlemagne@example.com',
+        contactAddress: '7 Bridge Street',
+        town: 'Castries',
+        district: 'Castries District',
+        postcode: 'LC04 101',
+        expected: '4500',
+        home: '',
+        expectations: '',
+        maidenName: '',
+        dob: '',
+        nationality: '',
+        nis: '',
+        police: '',
+      },
+      note: null,
+      rtlProbe: 'Police Record',
+    });
+    expect(site.state.forms.lc.mobile?.replace(/\D/g, '')).toContain('7584841234');
   });
 });
 

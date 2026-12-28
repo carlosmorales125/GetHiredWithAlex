@@ -596,7 +596,7 @@ const MALAWIAN_DISTRICTS: readonly (readonly string[])[] = [
 ];
 
 /** Barbados' eleven parishes (the bundled names first) and Grenada's six (Wikipedia), each as forms write it. */
-const saints = (...names: string[]) =>
+const saints = (...names: readonly string[]): readonly (readonly string[])[] =>
   names.map((name) => [`Saint ${name}`, `St. ${name}`, `St ${name}`]);
 const BARBADIAN_PARISHES: readonly (readonly string[])[] = [
   ['Christ Church'],
@@ -612,6 +612,31 @@ const GRENADIAN_PARISHES: readonly (readonly string[])[] = [
     'Carriacou and Petite Martinique',
     ...['Carriacou & Petite Martinique', 'Carriacou', 'Carriacou and Petit Martinique'],
   ],
+];
+
+/** Antigua and Barbuda's six parishes and two dependencies, and Dominica's ten parishes (Wikipedia). */
+const ANTIGUAN_PARISHES: readonly (readonly string[])[] = [
+  ...saints('George', 'John', 'Mary', 'Paul', 'Peter', 'Philip'),
+  ...[['Barbuda'], ['Redonda']],
+];
+const DOMINICA_PARISHES = saints(
+  ...['Andrew', 'David', 'George', 'John', 'Joseph', 'Luke', 'Mark', 'Patrick', 'Paul', 'Peter'],
+);
+/** The two islands of Saint Kitts and Nevis, and Saint Lucia's ten districts (UPU). */
+const KITTITIAN_ISLANDS: readonly (readonly string[])[] = [
+  [
+    'St. Kitts',
+    'Saint Kitts',
+    'St Kitts',
+    'St. Christopher',
+    'Saint Christopher',
+    'St Christopher',
+  ],
+  ['Nevis'],
+];
+const SAINT_LUCIAN_DISTRICTS: readonly (readonly string[])[] = [
+  ...[['Anse la Raye'], ['Canaries'], ['Castries'], ['Choiseul'], ['Dennery']],
+  ...[['Gros Islet'], ['Laborie'], ['Micoud'], ['Soufrière'], ['Vieux Fort']],
 ];
 
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
@@ -642,6 +667,10 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   GY: GUYANESE_REGIONS_IN_LISTS,
   BB: BARBADIAN_PARISHES,
   GD: GRENADIAN_PARISHES,
+  AG: ANTIGUAN_PARISHES,
+  DM: DOMINICA_PARISHES,
+  KN: KITTITIAN_ISLANDS,
+  LC: SAINT_LUCIAN_DISTRICTS,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   LS: LESOTHO_DISTRICTS,
@@ -702,6 +731,10 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   BZ: /^district of | district$/,
   BB: /^parish of | parish$/,
   GD: /^parish of | parish$/,
+  AG: /^parish of | parish$/,
+  DM: /^parish of | parish$/,
+  KN: /^island of | island$/,
+  LC: /^(?:district|quarter) of | (?:district|quarter)$/,
 };
 /** Countries whose lists may number the names, or write such a word beside them. */
 const NUMBERED_NAMES: ReadonlySet<string> = new Set([
@@ -718,6 +751,10 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'BZ',
   'BB',
   'GD',
+  'AG',
+  'DM',
+  'KN',
+  'LC',
 ]);
 const foldName = (country: string, text: string): string => {
   if (!NUMBERED_NAMES.has(country)) return foldRegion(text);
@@ -970,6 +1007,36 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'parish',
     r: 'AC',
     k: GRENADIAN_PARISHES.map((names) => names.filter((name) => !name.endsWith("'s"))),
+  },
+  // Antigua and Barbuda, and Dominica: no postcode (UPU). The parish is kept, under the label "Region",
+  // since Your details have no word for a parish; nobody must give one.
+  AG: {
+    f: '%N%n%O%n%A%n%C%n%S',
+    s: 'parish',
+    r: 'AC',
+    k: ANTIGUAN_PARISHES.map((names) => [...names]),
+  },
+  DM: {
+    f: '%N%n%O%n%A%n%C%n%S',
+    s: 'parish',
+    r: 'AC',
+    k: DOMINICA_PARISHES.map((names) => [...names]),
+  },
+  // Saint Kitts and Nevis: the bundled layout with its postcode, KN and four digits (UPU: "KN0101").
+  KN: {
+    f: '%N%n%O%n%A%n%C%n%S%n%Z',
+    s: 'island',
+    z: 'KN ?\\d{4}',
+    r: 'ACS',
+    k: KITTITIAN_ISLANDS.map((names) => [...names]),
+  },
+  // Saint Lucia: no bundled layout. The postcode after the town (UPU: "CASTRIES, LC04 101"), and the district.
+  LC: {
+    f: '%N%n%O%n%A%n%C%n%S%n%Z',
+    s: 'district',
+    z: 'LC ?\\d{2} {0,2}\\d{3}',
+    r: 'AC',
+    k: SAINT_LUCIAN_DISTRICTS.map((names) => [...names]),
   },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).

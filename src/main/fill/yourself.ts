@@ -170,6 +170,7 @@ const PERSONAL_THERE = [
   'caribbean-household',
   'caribbean-health',
   'caribbean-photo',
+  'caribbean-photo-of-you',
   'caribbean-statuses',
   'trinidadian-citizenship',
   'barbadian-citizenship',

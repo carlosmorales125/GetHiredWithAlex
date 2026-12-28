@@ -217,14 +217,84 @@ describe('other countries’ forms', () => {
   it('may have a text drafted for a question about work that holds such a word', () => {
     for (const label of [
       'Are you a Christian counsellor?',
+      'Do you teach Hindu music?',
+      'Do you speak Garifuna?',
+      'Do you cook East Indian food?',
+      'Are you separated from employment?',
+      'Have you separated from your previous job?',
+      'Attach a photo of your best work',
+      'Are you party to a non-disclosure agreement?',
+      'Are you a party to any restrictive covenants?',
+      'Are you a party to any agreement that limits your work?',
+      'Describe your experience with litigation',
+      'Describe a lawsuit you worked on',
+      'How do you handle claims against you or your team?',
+      'Are you involved in legal case management?',
+      'Have you ever been involved in any litigation support?',
+      'Are you party to a union contract?',
+      'Are you single-handedly running projects?',
+      'Attach a photo of a completed project',
+      'Include a photo gallery link',
       'Are you a Garifuna language teacher?',
       'Are you an East Indian chef?',
       'Are you separated from your last employer?',
       'Attach a photograph of your work',
       'Are you a party to any non-compete agreement?',
       'Are you a single point of contact for vendors?',
-    ])
+    ]) {
       expect(draftRefusal(label), label).toBeNull();
+      expect(isNeverDrafted(label), label).toBe(false);
+      expect(mayKeep(label, 'Yes'), label).toBe(true);
+    }
+  });
+
+  it('are never drafted or kept on a religion, a people, a separation or a court case, however asked', () => {
+    const asked = [
+      ...['Hindu', 'Muslim', 'Christian', 'East Indian', 'Garifuna'].flatMap((one) => [
+        ...[`Are you ${one}?`, `Are you a ${one}?`, `Are you an ${one}?`, `I am a ${one}`],
+        ...[`Do you identify as ${one}?`, `Do you consider yourself ${one}?`],
+        ...[`Do you consider yourself to be ${one}?`, `Do you consider yourself to be a ${one}?`],
+        ...[`Are you a practising ${one}?`, `Are you ${one}? Please specify`],
+        ...[`Were you raised ${one}?`, `Are you ${one} by birth?`],
+        ...[`Are you a ${one}, a Baptist or neither?`, `Are you ${one} or of another religion?`],
+      ]),
+      ...['lawsuits', 'pending lawsuits', 'pending litigation', 'pending legal proceedings'].map(
+        (what) => `Are you a party to any ${what}?`,
+      ),
+      ...['court cases', 'pending court cases', 'claims', 'claims against a former employer'].map(
+        (what) => `Are you currently party to any ${what}?`,
+      ),
+      'Have you ever been a party to a lawsuit?',
+      'Are you a party to any agreement or lawsuit?',
+      'Are you a party to any pending dispute with an employer?',
+      'Are you involved in any litigation?',
+      'Have you ever been involved in a lawsuit?',
+      'Are there any pending claims against you?',
+      ...['I am separated', 'Are you separated?', 'Are you separated or divorced?'],
+      ...['spouse', 'husband', 'wife', 'partner'].map(
+        (who) => `Are you separated from your ${who}?`,
+      ),
+      'Are you married, separated or widowed?',
+      'Are you legally separated?',
+      'Are you separated from your last employer or from your spouse?',
+    ];
+    for (const label of asked) {
+      expect(isNeverDrafted(label), label).toBe(true);
+      expect(mayKeep(label, 'Yes'), label).toBe(false);
+      for (const code of CODES)
+        expect(yourselfReason(label, 'en', code), `${label} ${code}`).toBe('sensitive');
+    }
+  });
+
+  it('are never drafted on a photo of the person or a single parent', () => {
+    for (const label of [
+      ...['Attach a photograph', 'Affix a recent photograph', 'Attach a photo of yourself'],
+      ...['Are you single?', 'Are you single or married?', 'Are you a single mother?'],
+    ]) {
+      expect(isNeverDrafted(label), label).toBe(true);
+      for (const code of CODES)
+        expect(yourselfReason(label, 'en', code), `${label} ${code}`).toBe('sensitive');
+    }
   });
 
   it('may have a text drafted for a word that is only work there', () => {
@@ -236,7 +306,7 @@ describe('other countries’ forms', () => {
     for (const label of [
       ...['Are you Trinidadian?', 'Are you a CARICOM national?', 'Home parish', 'Belonger', 'DP'],
       ...['BIR', 'PP', 'NRN', 'Trident', 'Common-law', 'Identity card'],
-      ...['Rastafarian', 'Are you a party to any litigation?', 'National registration'],
+      ...['Rastafarian', 'National registration'],
       ...['Valid identification', 'Two forms of ID'],
     ])
       expect(mayKeep(label, 'Some words'), label).toBe(true);

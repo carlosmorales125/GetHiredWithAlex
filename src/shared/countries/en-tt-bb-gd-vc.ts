@@ -12,7 +12,7 @@ import {
   documentNumbers,
   PASSPORT_AND_LICENCE,
 } from './en-ng-gh-ph';
-import { ENGLISH_FORM_QUESTIONS, monitoring, there } from './en-questions';
+import { askedOfTraits, ENGLISH_FORM_QUESTIONS, monitoring, there } from './en-questions';
 import { joinLabels } from './es-questions';
 import { numbersOf } from './east-africa';
 import type { CountryPack } from './schema';
@@ -22,6 +22,71 @@ type IdFields = CountryPack['idFields'];
 
 /** Parts of the islands a person is from: a home there, not where one lives now. */
 const HOME_PLACES = ['Parish', 'Village', 'Island', 'Town', 'Community', 'District', 'Borough'];
+
+/** Peoples and religions that are also the name of a food, a language or a kind of work. */
+const PEOPLES = ['Hindu', 'Muslim', 'Christian', 'East Indian', 'Garifuna'];
+/**
+ * Work those words name: "Are you a Christian counsellor?", "Are you a Garifuna language teacher?". Any other
+ * word after them leaves the question to the person.
+ */
+const WORK_WITH_PEOPLES = [
+  ...['counsellor', 'counselor', 'chaplain', 'minister', 'pastor', 'teacher', 'school', 'schools'],
+  ...['school teacher', 'youth worker', 'charity', 'publisher', 'bookshop', 'ministry', 'author'],
+  ...['therapist', 'education', 'studies', 'music', 'musician', 'art', 'history', 'literature'],
+  ...['chef', 'cook', 'cuisine', 'cooking', 'food', 'restaurant', 'dance', 'dancer', 'language'],
+  ...['interpreter', 'translator', 'speaker', 'radio', 'broadcaster'],
+];
+
+const OWN = ['your', 'my', 'the', 'a', 'an', 'any', ''];
+const phrase = (...parts: readonly string[]) => parts.filter(Boolean).join(' ');
+/** "Are you separated from your last employer?": work, not a marriage. */
+const LEFT_A_JOB = OWN.flatMap((own) =>
+  ['', 'last', 'previous', 'prior', 'former', 'current', 'present', 'most recent'].flatMap((when) =>
+    [
+      ...['employer', 'employers', 'employment', 'job', 'company', 'position', 'role', 'work'],
+      ...['workplace', 'organization', 'organisation', 'military', 'military service', 'service'],
+      ...['army', 'navy', 'armed forces', 'defence force', 'police service'],
+    ].map((what) => phrase('separated from', own, when, what)),
+  ),
+);
+
+/** How a form asks whether the person is in a case. */
+const PARTY_TO = [
+  ...['are you', 'you are', 'i am', 'were you', 'i was', 'have you been', 'have you ever been'],
+  ...['are you currently', 'are you now', 'are you presently', 'are you or have you been'],
+  ...['you ever been', 'i have been'],
+].flatMap((asked) => [`${asked} a party`, `${asked} party`]);
+const CASES = [
+  ...['litigation', 'lawsuit', 'lawsuits', 'legal proceeding', 'legal proceedings', 'legal action'],
+  ...['legal actions', 'legal case', 'legal cases', 'legal matter', 'legal matters', 'court case'],
+  ...['court cases', 'court matter', 'court matters', 'court action', 'court proceedings'],
+  ...['proceedings', 'claim', 'claims', 'suit', 'suits', 'dispute', 'disputes', 'arbitration'],
+];
+/** What a person signs for work: "Are you a party to any non-compete agreement?". */
+const AGREEMENTS = [
+  'party to any',
+  'party to a',
+  'party to an',
+  'party to the',
+  'party to',
+].flatMap((party) =>
+  ['', 'current', 'existing', 'other', 'written', 'signed', 'union'].flatMap((which) =>
+    [
+      ...['non-compete', 'noncompete', 'non-competition', 'non-disclosure', 'nondisclosure'],
+      ...['non-solicitation', 'non-solicit', 'confidentiality', 'restrictive covenant'],
+      ...['restrictive covenants', 'nda', 'ndas', 'agreement', 'agreements', 'contract'],
+      ...['contracts', 'employment agreement', 'employment contract', 'collective agreement'],
+      'collective bargaining agreement',
+      ...['exclusivity', 'covenant', 'covenants'],
+    ].map((what) => phrase(party, which, what)),
+  ),
+);
+
+/** "Attach a photograph of your work" is a portfolio, and any other thing isn't the person either. */
+const PHOTOS_OF_THINGS = ['photograph', 'photo'].flatMap((picture) => [
+  ...['a', 'an', 'the', 'your', 'any', 'one', 'some', 'work'].map((one) => `${picture} of ${one}`),
+  ...['gallery', 'essay', 'album', 'portfolio', 'release'].map((what) => `${picture} ${what}`),
+]);
 
 /**
  * What forms in Trinidad and Tobago, Barbados, Grenada and Saint Vincent and the Grenadines ask beyond the
@@ -58,73 +123,97 @@ const CARIBBEAN_QUESTIONS: Questions = [
       ...['Kalinago', 'Black Carib', 'Rastafarian', 'Rastafari'],
       ...['of African descent', 'of East Indian descent', 'of mixed descent'],
     ],
-    // Whole labels only: "Are you a Christian counsellor?" is about work.
-    exact: [
-      ...['African descent', 'East Indian descent', 'Mixed descent', 'Creed'],
-      ...['Hindu', 'Muslim', 'Christian', 'East Indian', 'Garifuna'].flatMap((one) => [
-        one,
-        ...['', 'a ', 'a practicing ', 'a practising '].map((how) => `Are you ${how}${one}`),
-      ]),
-    ],
+    exact: ['African descent', 'East Indian descent', 'Mixed descent', 'Creed', ...PEOPLES],
   }),
-  monitoring(
-    'caribbean-household',
-    [
-      ...["Spouse's", "Husband's", "Wife's", "Partner's"].flatMap((whose) => [
-        `${whose} place of birth`,
-        `${whose} maiden name`,
-        `${whose} full name`,
-        `${whose} full maiden name`,
-        `${whose} name`,
+  {
+    ...there('caribbean-peoples', [
+      ...askedOfTraits([
+        ...PEOPLES,
+        ...['practicing', 'practising', 'devout'].flatMap((how) =>
+          PEOPLES.map((one) => `${how} ${one}`),
+        ),
+        ...PEOPLES.map((one) => `of the ${one} faith`),
       ]),
-      // Never "Are you a single point of contact?".
-      'Are you single',
-      'I am single',
-      'Living in a common-law',
-      'Living common-law',
-      'In a common-law',
-      'In a visiting relationship',
-      'Date of marriage',
-      'How many sons',
-      'How many daughters',
-      'Number of sons',
-      'Number of daughters',
-      'Ages of sons',
-      'Ages of daughters',
-      'Name and age of dependents',
-      'Name and age of dependants',
-      'Names and ages of dependents',
-      'Names and ages of dependants',
-      'Name and age of children',
-      'Persons in your household',
-      'People in your household',
-      'Head of the household',
-      'Your household income',
-      'Receiving public assistance',
-      'Receive public assistance',
-      'Recipient of public assistance',
-    ],
-    {
-      // Never "Are you separated from your last employer?".
-      traits: ['Divorced', 'Widowed', 'Legally separated'],
-      exact: [
-        ...[
-          'Single',
-          'Separated',
-          'Are you separated?',
-          'Sons',
-          'Daughters',
-          'Sons and daughters',
-          'Common-law',
-          'Common law',
-          'Widow',
-        ],
-        ...['Common-law union', 'Common law union', 'Common-law spouse', 'Common-law partner'],
-        ...['Widower', 'Widow(er)', 'Single/Married', 'Married/Single', 'Household size'],
-        ...['Household income', 'Public assistance', 'Single/Married/Widow(er)/Divorced'],
+      ...PEOPLES.flatMap((one) => [`raised ${one}`, `raised as a ${one}`, `raised a ${one}`]),
+    ]),
+    except: { en: PEOPLES.flatMap((one) => WORK_WITH_PEOPLES.map((what) => `${one} ${what}`)) },
+  },
+  {
+    ...monitoring(
+      'caribbean-household',
+      [
+        ...["Spouse's", "Husband's", "Wife's", "Partner's"].flatMap((whose) => [
+          `${whose} place of birth`,
+          `${whose} maiden name`,
+          `${whose} full name`,
+          `${whose} full maiden name`,
+          `${whose} name`,
+        ]),
+        // Never "Are you a single point of contact?".
+        ...['are you', 'i am', "i'm", 'consider yourself', 'identify as'].map(
+          (one) => `${one} single`,
+        ),
+        ...['parent', 'mother', 'father'].flatMap((one) => askedOfTraits([`single ${one}`])),
+        'Living in a common-law',
+        'Living common-law',
+        'In a common-law',
+        'In a visiting relationship',
+        'Date of marriage',
+        'How many sons',
+        'How many daughters',
+        'Number of sons',
+        'Number of daughters',
+        'Ages of sons',
+        'Ages of daughters',
+        'Name and age of dependents',
+        'Name and age of dependants',
+        'Names and ages of dependents',
+        'Names and ages of dependants',
+        'Name and age of children',
+        'Persons in your household',
+        'People in your household',
+        'Head of the household',
+        'Your household income',
+        'Receiving public assistance',
+        'Receive public assistance',
+        'Recipient of public assistance',
       ],
-    },
-  ),
+      {
+        // "Separated" has entries of its own below.
+        traits: ['Divorced', 'Widowed', 'Legally separated'],
+        exact: [
+          ...[
+            'Single',
+            'Separated',
+            'Sons',
+            'Daughters',
+            'Sons and daughters',
+            'Common-law',
+            'Common law',
+            'Widow',
+          ],
+          ...['Common-law union', 'Common law union', 'Common-law spouse', 'Common-law partner'],
+          ...['Widower', 'Widow(er)', 'Single/Married', 'Married/Single', 'Household size'],
+          ...['Household income', 'Public assistance', 'Single/Married/Widow(er)/Divorced'],
+        ],
+      },
+    ),
+    except: { en: ['single-handedly', 'single handedly', 'single-handed'] },
+  },
+  {
+    ...there('caribbean-separated', askedOfTraits(['separated', 'legally separated'])),
+    except: { en: LEFT_A_JOB },
+  },
+  // Read whatever else the label names: "separated from your last employer or your spouse".
+  there('caribbean-separated-from', ['Separated from your spouse', 'Separated from my spouse'], {
+    words: ['are you', 'i am', "i'm", 'were you', 'have you been', 'have you separated'].flatMap(
+      (asked) =>
+        [
+          ...['spouse', 'husband', 'wife', 'partner', 'married', 'divorced', 'widowed', 'single'],
+          ...["child's father", "child's mother", "children's father", "children's mother"],
+        ].map((other) => [asked, 'separated', other]),
+    ),
+  }),
   monitoring('caribbean-health', [
     'Serious health condition',
     'Serious medical condition',
@@ -157,24 +246,71 @@ const CARIBBEAN_QUESTIONS: Questions = [
       ...['Summonses pending', 'Summons pending', 'Pending summons', 'Pending summonses'],
       ...['Judgement against you', 'Judgements against you', 'Judgement(s) against you'],
       ...['Judgment against you', 'Judgments against you', 'Judgment(s) against you'],
-      // Never "a party to any non-compete agreement".
-      ...['litigation', 'lawsuit', 'legal proceedings', 'legal action', 'court case'].flatMap(
-        (what) => [`Are you a party to any ${what}`, `Are you party to any ${what}`],
-      ),
       'Been a party to any litigation',
       ...['Been party to any litigation', 'Party to any litigation', 'Party to litigation'],
       ...['Charged or convicted', 'Warrants outstanding against you', 'Bound over to keep'],
     ],
     { exact: ['Outstanding warrants'] },
   ),
-  // The shared entry for the photo knows "Passport photo".
-  there('caribbean-photo', ['Photograph of yourself'], {
-    exact: [
-      ...['Affix photograph', 'Attach a photograph', 'Attach photograph'],
-      'Passport picture',
-      'Passport-size picture',
-    ],
+  // "Are you a party to any pending dispute with an employer?", but not "… to any non-compete agreement?".
+  {
+    ...there(
+      'caribbean-party-to',
+      PARTY_TO.map((one) => `${one} to`),
+    ),
+    except: { en: AGREEMENTS },
+  },
+  // Read whatever else the label names: "a party to any agreement or lawsuit".
+  there('caribbean-court-cases', ['Party to any pending'], {
+    words: [
+      ...PARTY_TO.map((asked) => [asked]),
+      ...['are there', 'is there', 'pending', 'have any'].map((one) => [one, 'against you']),
+    ].flatMap((asked) => CASES.map((what) => [...asked, what])),
   }),
+  {
+    ...there(
+      'caribbean-in-court',
+      [
+        'are you involved in',
+        'are you currently involved in',
+        'you been involved in',
+        'you ever been involved in',
+      ].flatMap((asked) =>
+        ['any', 'a', 'any pending', 'any current', 'any ongoing', ''].flatMap((which) =>
+          [
+            ...['litigation', 'lawsuit', 'lawsuits', 'legal proceedings', 'legal action'],
+            ...['court case', 'court cases', 'court proceedings'],
+          ].map((what) => phrase(asked, which, what)),
+        ),
+      ),
+    ),
+    except: { en: ['litigation support'] },
+  },
+  // The shared entry for the photo knows "Passport photo".
+  {
+    ...there(
+      'caribbean-photo',
+      ['attach', 'affix', 'upload', 'provide'].flatMap((one) =>
+        ['a', 'your', 'one', 'a recent', 'recent', 'a passport-size', 'a passport-sized'].flatMap(
+          (which) => ['photograph', 'photo'].map((what) => phrase(one, which, what)),
+        ),
+      ),
+      {
+        exact: [
+          ...['Affix photograph', 'Attach photograph', 'Affix photo', 'Attach photo'],
+          ...['Passport picture', 'Passport-size picture'],
+        ],
+      },
+    ),
+    except: { en: PHOTOS_OF_THINGS },
+  },
+  // Read before the words above are taken out.
+  there(
+    'caribbean-photo-of-you',
+    ['photograph', 'photo', 'picture'].flatMap((what) =>
+      ['yourself', 'you', 'your face', 'the applicant'].map((whom) => `${what} of ${whom}`),
+    ),
+  ),
 ];
 
 /**

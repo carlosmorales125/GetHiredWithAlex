@@ -410,7 +410,17 @@ describe('what is left to the person', () => {
           'Are you a matai?',
         ],
         ...['Do you hold any matai titles?', 'Are you a chief?', 'Are you a noble?', 'Noble title'],
-        ...['Do you hold any positions (including matai titles)?', 'Community Status', 'Noble'],
+        ...[
+          'Do you hold any positions (including matai titles)?',
+          'Community Status',
+          'Who is your noble?',
+          'Village chief',
+          'Titles',
+          'Are you a Christian?',
+          'Church activities',
+          'Are you an active church member?',
+          'Noble',
+        ],
         ...[
           'Religion',
           'Church',
@@ -457,7 +467,16 @@ describe('what is left to the person', () => {
       ['WS'],
     );
     everyone(
-      ['Are you Tongan?', 'Are you a Tongan national?', 'Are you a citizen of Tonga?', 'Tongan'],
+      [
+        'Are you Tongan?',
+        'Are you a Tongan national?',
+        'Are you of Tongan heritage?',
+        'Do you hold a Tongan passport?',
+        'Are your parents Tongan?',
+        'Are you a naturalised Tongan?',
+        'Are you a citizen of Tonga?',
+        'Tongan',
+      ],
       'sensitive',
       ['TO'],
     );

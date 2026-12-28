@@ -79,16 +79,36 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
     [
       ...['matai title', 'chiefly title', 'noble title', 'title of nobility', 'traditional title'],
       ...['matai titles', 'chiefly titles', 'noble titles', 'traditional titles'],
-    ].flatMap((title) => [
-      `Do you hold a ${title}`,
-      `Do you hold any ${title}`,
-      `Do you have a ${title}`,
-      `Do you have any ${title}`,
-      `Have you been given a ${title}`,
-      `Been bestowed a ${title}`,
-      `Your ${title}`,
-      `Including ${title}`,
-    ]),
+    ]
+      .flatMap((title) => [
+        `Do you hold a ${title}`,
+        `Do you hold any ${title}`,
+        `Do you have a ${title}`,
+        `Do you have any ${title}`,
+        `Have you been given a ${title}`,
+        `Been bestowed a ${title}`,
+        `Your ${title}`,
+        `Including ${title}`,
+      ])
+      .concat([
+        ...['Name of your noble', 'Who is your noble', 'Which noble do you', 'What noble do you'],
+        ...[
+          'Which noble estate do you',
+          'Which estate do you live on',
+          'Name of your village chief',
+        ],
+        ...[
+          'Who is your village chief',
+          'Are you related to a noble',
+          'Are you related to a chief',
+        ],
+        ...[
+          'What is your kāinga',
+          'What is your kainga',
+          'Name of your kāinga',
+          'Name of your kainga',
+        ],
+      ]),
     {
       traits: [
         ...['a matai', 'matai', 'a chief', 'a high chief', 'a paramount chief', 'a noble'],
@@ -101,6 +121,14 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       ],
       exact: [
         ...['Matai', 'Matai (if any)', 'Chief', 'High chief', 'Noble', 'Nobility', 'Estate'],
+        ...[
+          'Name of noble',
+          'Village chief',
+          'Name of village chief',
+          'Titles',
+          'Kāinga',
+          'Kainga',
+        ],
         ...["Noble's estate", 'Noble’s estate', 'Which estate are you from', 'Royal family'],
         ...['Titles held in the village', 'Positions held in the village'],
       ],
@@ -125,6 +153,9 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       'Do you attend church',
       'Which church',
       'What church',
+      'Which denominations',
+      'Which denomination',
+      'What denomination',
       'Name of your pastor',
       'Your pastor',
       "Pastor's name",
@@ -135,13 +166,29 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       'Been baptised',
     ],
     {
-      traits: ['a church member', 'a member of a church', 'baptized', 'baptised', 'a churchgoer'],
+      traits: [
+        'a church member',
+        'a member of a church',
+        'baptized',
+        'baptised',
+        'a churchgoer',
+        ...['an active church member', 'an active member of a church', 'a Christian', 'Christian'],
+        ...['Catholic', 'a Catholic', 'Methodist', 'a Methodist', 'LDS', 'a Mormon', 'Mormon'],
+        ...['a Seventh-day Adventist', 'Seventh-day Adventist', 'a Protestant', 'Protestant'],
+      ],
       nouns: [
         ...['Church affiliation', 'Church membership', 'Church denomination', 'Home church'],
         ...['Religious denomination', 'Christian denomination', 'Church positions'],
       ],
       exact: [
         ...['Church', 'Denomination', 'Congregation', 'Church/denomination', 'Religion/church'],
+        ...[
+          'Denominations',
+          'Church activities',
+          'Church involvement',
+          'Ward/Church',
+          'Church/Ward',
+        ],
         ...['Church/religion', 'Name of church', 'Pastor', 'Baptism', 'Church minister'],
       ],
     },
@@ -169,6 +216,7 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
         ...['Police record', 'Police report', 'Police clearance', 'Police clearance certificate'],
         ...['Discipline record', 'Disciplinary record', 'Character certificate', 'Deportation'],
         ...['Good conduct certificate', 'Court proceedings', 'Legal proceedings'],
+        ...['Court cases', 'Any court cases', 'Have you been involved in a court case'],
       ],
     },
   ),
@@ -191,6 +239,7 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       traits: ['medically fit', 'in good health'],
       exact: [
         ...['State of health', 'Medical certificate', 'Medical report', 'Medical clearance'],
+        ...['Health certificate', 'Medical clearance certificate', 'Medical check-up'],
         ...['Physical examination', 'Medical examination', 'Medical check', 'HIV/AIDS', 'Health'],
       ],
     },
@@ -225,12 +274,25 @@ export const pacificCitizenship = (
     [
       ...people.flatMap((one) => [one, `${one} citizen`, `${one} national`, `${one} by birth`]),
       ...people.flatMap((one) => [`non-${one}`, `of ${one} descent`, `of ${one} origin`]),
+      ...people.flatMap((one) => [`of ${one} heritage`, `of ${one} ancestry`]),
+      ...people.flatMap((one) => [`naturalised ${one}`, `naturalized ${one}`]),
       ...countries.flatMap((country) =>
         ['citizen of', 'national of', 'born in'].map((of) => `${of} ${country}`),
       ),
     ],
     [
-      ...people.flatMap((one) => [`${one} citizenship`, `${one} descent`]),
+      ...people.flatMap((one) => [
+        `${one} citizenship`,
+        `${one} descent`,
+        `${one} heritage`,
+        `${one} ancestry`,
+        `Do you hold a ${one} passport`,
+        `Do you have a ${one} passport`,
+        `Are your parents ${one}`,
+        `Is your father ${one}`,
+        `Is your mother ${one}`,
+        `${one} passport holder`,
+      ]),
       'Proof of citizenship',
       ...WAYS_TO_BE_A_CITIZEN,
     ],

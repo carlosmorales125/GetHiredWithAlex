@@ -70,6 +70,9 @@ const CARIBBEAN_QUESTIONS: Questions = [
         `${whose} full maiden name`,
         `${whose} name`,
       ]),
+      // Never "Are you a single point of contact?".
+      'Are you single',
+      'I am single',
       'Living in a common-law',
       'Living common-law',
       'In a common-law',
@@ -95,9 +98,17 @@ const CARIBBEAN_QUESTIONS: Questions = [
       'Recipient of public assistance',
     ],
     {
-      traits: ['Single', 'Separated', 'Divorced', 'Widowed', 'Legally separated'],
+      traits: ['Separated', 'Divorced', 'Widowed', 'Legally separated'],
       exact: [
-        ...['Sons', 'Daughters', 'Sons and daughters', 'Common-law', 'Common law', 'Widow'],
+        ...[
+          'Single',
+          'Sons',
+          'Daughters',
+          'Sons and daughters',
+          'Common-law',
+          'Common law',
+          'Widow',
+        ],
         ...['Common-law union', 'Common law union', 'Common-law spouse', 'Common-law partner'],
         ...['Widower', 'Widow(er)', 'Single/Married', 'Married/Single', 'Household size'],
         ...['Household income', 'Public assistance', 'Single/Married/Widow(er)/Divorced'],
@@ -236,7 +247,7 @@ export const caribbeanIds = (
       ],
       [
         ...people.flatMap((one) => askedInFull(one, ...names, 'ID', 'I.D.')),
-        ...['ID or passport', 'ID/passport', 'Passport/ID', 'NIS#', 'NIS #', 'ID#', 'ID #'],
+        ...['ID or passport', 'ID/passport', 'Passport/ID'],
         ...['Two forms of ID', 'Two forms of identification', 'Valid identification'],
         ...exact,
       ],
@@ -246,7 +257,7 @@ export const caribbeanIds = (
       onlyOn: 'country',
       formOnly: true,
       labels: {},
-      exact: { en: ['I.D. No', 'ID/Passport No', 'ID/NIS number', 'Passport #', 'Passport#'] },
+      exact: { en: ['I.D. No', 'ID/Passport No', 'ID/NIS number'] },
     },
     ...bareNames(
       `${id}-names`,

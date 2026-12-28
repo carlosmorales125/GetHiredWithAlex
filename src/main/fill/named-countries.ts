@@ -96,8 +96,8 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'malta or gozo': 'MT',
   'malta / gozo': 'MT',
   'port of spain': 'TT',
-  't&t': 'TT',
-  't & t': 'TT',
+  // "T&T", normalized.
+  't t': 'TT',
   bridgetown: 'BB',
   kingstown: 'VC',
   svg: 'VC',

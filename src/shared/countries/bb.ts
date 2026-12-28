@@ -28,7 +28,7 @@ export const BB_PACK: CountryPack = {
     cards: ['Trident ID', 'Trident ID card', 'Trident card'],
     numbered: ['National Registration', 'NRN', 'Registration/NIS', 'Trident', 'Land tax'],
     exact: [
-      ...['NATIONAL REGISTRATION#', 'National Registration', 'NRN#', 'National Registration No.'],
+      ...['National Registration', 'National Registration No.'],
       'National ID/Registration number',
     ],
     bare: ['NRN', 'Trident', 'BRA TIN'],

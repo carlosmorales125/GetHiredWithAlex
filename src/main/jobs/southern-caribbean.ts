@@ -90,7 +90,6 @@ export const SOUTHERN_CARIBBEAN_TOWN_AND_REGION: Readonly<
 /** Whole locations other places share, by the country of the job's site (`SHARED_NAMES`), normalized. */
 export const SOUTHERN_CARIBBEAN_SHARED_NAMES: Readonly<Record<string, CountryCode[]>> = {
   trinidad: ['TT', 'BO', 'UY', 'CO', 'CU', 'HN', 'PY'],
-  'san fernando': ['TT', 'PH', 'CL', 'ES', 'AR', 'MX', 'VE'],
   scarborough: ['TT', 'GB', 'CA'],
   arima: ['TT'],
   'st augustine': ['TT'],

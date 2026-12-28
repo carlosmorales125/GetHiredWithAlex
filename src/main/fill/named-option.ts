@@ -46,14 +46,14 @@ export function namedOption(
     !read.some(([, code]) => code === jobCountry)
   )
     return null;
-  const own = read.filter(([, code]) => code === country);
-  // "Granada" is Grenada only in a list in Spanish: in an English one it is the city.
-  if (
-    country === 'GD' &&
-    own.some(([option]) => /granada/iu.test(option)) &&
-    !options.some((option) => /españa|estados unidos|alemania|francia/iu.test(option))
-  )
-    return null;
+  // "Granada" is Grenada only in a list in Spanish: in any other it is the city.
+  const inSpanish = options.some((option) =>
+    /españa|estados unidos|alemania|francia/iu.test(option),
+  );
+  const own = read.filter(
+    ([option, code]) =>
+      code === country && (inSpanish || code !== 'GD' || !/granada/iu.test(option)),
+  );
   if (own.length === 1) return own[0]![0];
   // A list with both of Eswatini's names: the one it has now.
   const now = own.filter(([option]) => /eswatini/iu.test(option));

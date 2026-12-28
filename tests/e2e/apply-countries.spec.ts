@@ -1273,6 +1273,50 @@ const malteseProfile = lusophoneProfile(
   'EUR',
   28000,
 );
+const trinidadianProfile = lusophoneProfile(
+  { firstName: 'Anjali', lastName: 'Mohammed' },
+  '+1 868 555 0142',
+  {
+    street: '135 Southern Main Road',
+    area: 'Longdenville',
+    city: 'Chaguanas',
+    postalCode: '500234',
+    country: 'TT',
+  },
+  'TTD',
+  14000,
+  'month',
+);
+const barbadianProfile = lusophoneProfile(
+  { firstName: 'Shanice', lastName: 'Brathwaite' },
+  '+1 246 555 0142',
+  {
+    street: '64 Seclusion Terrace',
+    city: 'Bridgetown',
+    region: 'Saint Michael',
+    postalCode: 'BB11000',
+    country: 'BB',
+  },
+  'BBD',
+  90000,
+  'year',
+);
+const grenadianProfile = lusophoneProfile(
+  { firstName: 'Kerlyn', lastName: 'Charles' },
+  '+1 473 555 0142',
+  { street: '12 Church Street', city: 'Grenville', region: 'Saint Andrew', country: 'GD' },
+  'XCD',
+  5200,
+  'month',
+);
+const vincentianProfile = lusophoneProfile(
+  { firstName: 'Jenelle', lastName: 'Browne' },
+  '+1 784 555 0142',
+  { street: '8 Halifax Street', city: 'Kingstown', postalCode: 'VC0120', country: 'VC' },
+  'XCD',
+  4800,
+  'month',
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -2011,6 +2055,26 @@ const sierraLeone = {
 };
 const theGambia = { profile: gambianProfile, job: jobIn('Acme Gambia', 'Banjul'), code: 'gm' };
 const malta = { profile: malteseProfile, job: jobIn('Acme Malta', 'Sliema, Malta'), code: 'mt' };
+const trinidadAndTobago = {
+  profile: trinidadianProfile,
+  job: jobIn('Acme Trinidad', 'San Fernando, Trinidad'),
+  code: 'tt',
+};
+const barbados = {
+  profile: barbadianProfile,
+  job: jobIn('Acme Barbados', 'Warrens, St. Michael'),
+  code: 'bb',
+};
+const grenada = {
+  profile: grenadianProfile,
+  job: jobIn('Acme Grenada', "St. George's, Grenada"),
+  code: 'gd',
+};
+const saintVincent = {
+  profile: vincentianProfile,
+  job: jobIn('Acme Kingstown', 'Kingstown, St. Vincent'),
+  code: 'vc',
+};
 const unitedKingdom = {
   profile: britishProfile,
   job: jobIn('Acme UK', 'Manchester, England'),
@@ -6431,6 +6495,185 @@ test.describe('Malta', () => {
       rtlProbe: 'Identity Card Number',
     });
     expect(site.state.forms.mt.mobile?.replace(/\D/g, '')).toContain('79123456');
+  });
+});
+
+test.describe('Trinidad and Tobago', () => {
+  test('fills the town and the pay in TT dollars, asks the borough, the home phone and pay by the fortnight, and leaves the NIS and BIR numbers, the summonses and the CARICOM question', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: trinidadAndTobago,
+      shows: ['Anjali', 'Mohammed', '135 Southern Main Road', 'Chaguanas', '14000'],
+      yourself: [
+        'Any other names by which you are known',
+        'Date of Birth',
+        'City of Birth',
+        'Nationality at Birth',
+        'National Insurance Number',
+        'B.I.R. File Number',
+        'I.D/DP/PP Number',
+        'Do you have any demerit points on your driving permit?',
+        'Do you have any summonses pending?',
+        'Are you a CARICOM national?',
+      ],
+      form: {
+        surname: 'Mohammed',
+        firstName: 'Anjali',
+        email: 'anjali.mohammed@example.com',
+        address: '135 Southern Main Road',
+        town: 'Chaguanas',
+        expected: '14000',
+        borough: '',
+        mailing: '',
+        home: '',
+        fortnight: '',
+        known: '',
+        dob: '',
+        birthCity: '',
+        nationality: '',
+        nis: '',
+        bir: '',
+        idCard: '',
+        demerit: '',
+        summons: '',
+        caricom: '',
+      },
+      note: null,
+      rtlProbe: 'B.I.R. File Number',
+    });
+    expect(site.state.forms.tt.mobile?.replace(/\D/g, '')).toContain('8685550142');
+  });
+});
+
+test.describe('Barbados', () => {
+  test('fills the parish from a list, asks the permanent address, the work phone and pay in a bare "$", and leaves the National Registration Number and the police certificate', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: barbados,
+      shows: ['Shanice', 'Brathwaite', '64 Seclusion Terrace', 'St. Michael', 'BB11000', '90000'],
+      yourself: [
+        'Age last birthday',
+        'Single/Married/Widow(er)/Divorced',
+        'NATIONAL REGISTRATION#',
+        'NIS#',
+        'Citizenship and/or resident status',
+        'Police Certificate of Character',
+      ],
+      form: {
+        surname: 'Brathwaite',
+        firstName: 'Shanice',
+        email: 'shanice.brathwaite@example.com',
+        address: '64 Seclusion Terrace',
+        parish: 'St. Michael',
+        postcode: 'BB11000',
+        expected: '90000',
+        permanent: '',
+        work: '',
+        present: '',
+        dollars: '',
+        age: '',
+        marital: '',
+        registration: '',
+        nis: '',
+        status: '',
+        character: '',
+      },
+      note: GERMAN_NOTE('Barbados'),
+      rtlProbe: 'NATIONAL REGISTRATION#',
+    });
+    expect(site.state.forms.bb.cell?.replace(/\D/g, '')).toContain('2465550142');
+  });
+});
+
+test.describe('Grenada', () => {
+  test('fills the name beside the surname, the parish and the pay in EC dollars, asks the village and the home phone, and leaves the home parish and the NIS number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: grenada,
+      shows: ['Kerlyn', 'Charles', '12 Church Street', 'St. Andrew', '5200'],
+      yourself: [
+        'Sex',
+        'Date of Birth',
+        'Nationality',
+        'Are you a Grenadian national?',
+        'NIS No.',
+        'Home Parish',
+        'Emergency Contact',
+      ],
+      form: {
+        surname: 'Charles',
+        name: 'Kerlyn',
+        email: 'kerlyn.charles@example.com',
+        address: '12 Church Street',
+        parish: 'St. Andrew',
+        expected: '5200',
+        village: '',
+        home: '',
+        sex: '',
+        dob: '',
+        nationality: '',
+        category: '',
+        nis: '',
+        homeParish: '',
+        emergency: '',
+      },
+      note: null,
+      rtlProbe: 'Home Parish',
+    });
+    expect(site.state.forms.gd.mobile?.replace(/\D/g, '')).toContain('4735550142');
+  });
+});
+
+test.describe('Saint Vincent and the Grenadines', () => {
+  test('fills the address, the cell and the pay in EC dollars, asks the island and the postal address, and leaves the ID and NIS numbers and the health and police questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: saintVincent,
+      shows: ['Jenelle', 'Browne', '8 Halifax Street', 'Kingstown', '4800'],
+      yourself: [
+        'Title',
+        'Date of Birth',
+        'Marital Status',
+        'ID NUMBER',
+        'NIS NUMBER',
+        'Do you have a serious health condition?',
+        'Do you have a police record?',
+        'Next of kin',
+      ],
+      form: {
+        firstName: 'Jenelle',
+        lastName: 'Browne',
+        email: 'jenelle.browne@example.com',
+        address: '8 Halifax Street',
+        town: 'Kingstown',
+        expected: '4800',
+        island: '',
+        postal: '',
+        title: '',
+        dob: '',
+        marital: '',
+        idNumber: '',
+        nis: '',
+        health: '',
+        police: '',
+        kin: '',
+      },
+      note: null,
+      rtlProbe: 'NIS NUMBER',
+    });
+    expect(site.state.forms.vc.cell?.replace(/\D/g, '')).toContain('7845550142');
   });
 });
 

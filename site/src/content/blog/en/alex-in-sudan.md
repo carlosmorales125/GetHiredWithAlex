@@ -9,7 +9,7 @@ translatedFrom: null
 draft: true
 ---
 
-Looking for work in Sudan is hard at the moment. The country has been at war since April 2023, and [more than 14 million people](https://www.ecoi.net/en/file/local/2139482/Sudan+Emergency_3+Year+Update_Final_April+2026.pdf) had been forced to leave their homes by March 2026, the UN refugee agency says. No app changes that. What Alex can do is a small thing: make each application take less of your time.
+Looking for work in Sudan is hard at the moment. The country has been at war since April 2023, and millions of people have been forced to leave their homes. No app changes that. What Alex can do is a small thing: make each application take less of your time.
 
 Alex could already write your CV and cover letter for a job in Sudan. Now Alex fills the application form too, in English or in Arabic, and hands some questions back to you on purpose. Here is what works, what Alex leaves to you and why, and how you can help.
 

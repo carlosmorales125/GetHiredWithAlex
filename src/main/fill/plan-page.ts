@@ -9,6 +9,7 @@ import { asksSuburbAlone } from './australasia';
 import { asksKenyanOriginPart } from './east-africa';
 import { asksVillagePart } from './south-central-africa';
 import { asksSouthSudaneseOriginPart } from './lesotho-eswatini-sudans';
+import { asksChiefdom } from './liberia-sierra-leone-gambia-malta';
 import { countryKey, namesDistrito } from './country-keys';
 import {
   asksOneSurname,
@@ -278,9 +279,11 @@ export function planPage(input: {
       secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
       distrito: labels.some(namesDistrito),
       originParts: labels.some((label) =>
-        (jobCountry === 'SS' ? asksSouthSudaneseOriginPart : asksKenyanOriginPart)(
-          normalizeLabel(label),
-        ),
+        (jobCountry === 'SS'
+          ? asksSouthSudaneseOriginPart
+          : jobCountry === 'LR' || jobCountry === 'SL'
+            ? asksChiefdom
+            : asksKenyanOriginPart)(normalizeLabel(label)),
       ),
       villageParts: labels.some((label) => asksVillagePart(normalizeLabel(label))),
       homeTown:

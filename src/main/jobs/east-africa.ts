@@ -141,10 +141,13 @@ export function besideNeighbors(
   {
     here,
     cities,
+    inList = {},
     namesakes,
   }: {
     here: ReadonlySet<CountryCode>;
     cities: Readonly<Record<string, CountryCode>>;
+    /** Names that count only in a list of places. */
+    inList?: Readonly<Record<string, CountryCode>>;
     namesakes: Readonly<Record<string, readonly CountryCode[]>>;
   },
   location: string,
@@ -159,9 +162,15 @@ export function besideNeighbors(
     const countries = new Set(found.filter((code) => code !== null));
     return countries.size > 1 && [...countries].some((code) => here.has(code));
   };
+  const all = location
+    .split(/[,()]|[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu)
+    .map((part) => part.trim())
+    .filter((part) => part !== '');
+  const hasState = all.some(isState);
   const places = location.split(NEXT).filter((place) => place.trim() !== '');
   const placeCountry = (place: string) => {
     const name = key(place);
+    if (!hasState && Object.hasOwn(inList, name)) return inList[name]!;
     return (Object.hasOwn(cities, name) && cities[name]) || null;
   };
   if (
@@ -169,11 +178,7 @@ export function besideNeighbors(
     severalWith(places.map((place) => placeCountry(place) ?? countryOf(place)))
   )
     return null;
-  const all = location
-    .split(/[,()]|[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu)
-    .map((part) => part.trim())
-    .filter((part) => part !== '');
-  if (all.length < 2 || all.some(isState)) return undefined;
+  if (all.length < 2 || hasState) return undefined;
   const countries = all.map(named);
   const isNamesake = (part: string) => {
     const name = key(part);

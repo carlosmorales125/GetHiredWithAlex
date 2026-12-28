@@ -246,7 +246,7 @@ describe('other countries’ forms', () => {
       'Describe your experience working with chiefs and payam administrators',
       'Describe your work with returnees in Upper Nile',
       'Why do you want to work in Darfur?',
-      'Tell us about your chiefdom outreach work',
+      'Tell us about chiefdom outreach work you have done',
     ])
       for (const country of ['US', 'GB', 'SS', 'SD'])
         expect(

@@ -85,6 +85,10 @@ const LESOTHO_ESWATINI_SUDANS_NAMES = [
 ];
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
+/** The same on Liberian, Sierra Leonean, Gambian and Maltese forms: "Mobile money", "Voter ID", "PE", "NI". */
+const LIBERIAN_TO_MALTESE_NAMES = [
+  ...['liberian-names', 'sierra-leonean-names', 'gambian-names', 'maltese-names'],
+];
 /**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
  * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
@@ -146,6 +150,16 @@ const PERSONAL_THERE = [
   'caste-and-creed',
   'investigations',
   'financial-commitments',
+  // Liberia's, Sierra Leone's, The Gambia's and Malta's (`en-lr-sl-gm-mt.ts` and their packs).
+  'west-african-origin',
+  'war-and-ebola',
+  'west-african-statuses',
+  'liberian-citizenship',
+  'sierra-leonean-citizenship',
+  'gambian-citizenship',
+  'maltese-citizenship',
+  'maltese-statuses',
+  'maltese-disability',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -204,6 +218,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...LESOTHO_ESWATINI_SUDANS_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
+  ...LIBERIAN_TO_MALTESE_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -222,6 +237,7 @@ const ONLY_THERE = new Set([
   ...LESOTHO_ESWATINI_SUDANS_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
+  ...LIBERIAN_TO_MALTESE_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

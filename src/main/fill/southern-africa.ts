@@ -14,7 +14,11 @@ export const inSouthernAfrica = (code: CountryCode | null | undefined): boolean 
   code !== null && code !== undefined && SOUTHERN.has(code);
 
 /** And the countries whose forms ask names the same way: "Surname" and "Full Names" apart. */
-const NAMES_APART: ReadonlySet<CountryCode> = new Set([...SOUTHERN, 'LS', 'SZ']);
+const NAMES_APART: ReadonlySet<CountryCode> = new Set([
+  ...[...SOUTHERN, 'LS', 'SZ'],
+  // Malta's employment agency asks "Name" and "Surname" too; the other three are read alike.
+  ...['GM', 'LR', 'MT', 'SL'],
+]);
 
 /** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */
 const CELLPHONE =

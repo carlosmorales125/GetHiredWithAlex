@@ -94,6 +94,9 @@ import {
   type YourselfReason,
 } from './yourself';
 
+/** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
+const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);
+
 /** One field of an application form, as the page shows it. */
 export interface FormField {
   label: string;
@@ -180,7 +183,10 @@ export interface PageParts {
    * municipios, not the town. A page without the field reads it as false.
    */
   distrito?: boolean;
-  /** A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. */
+  /**
+   * A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. In Liberia
+   * and Sierra Leone, a chiefdom or clan beside "County" or "District".
+   */
   originParts?: boolean;
   /** A village, chief or "T/A": "District" beside it in Malawi, Zambia or Zimbabwe is where a family is from. */
   villageParts?: boolean;
@@ -194,8 +200,8 @@ export interface PageParts {
    */
   arabicSurname?: boolean;
   /**
-   * The family name in a field of its own ("Surname"): on a form in South Africa, Namibia or Botswana a bare "Name" beside it
-   * is the given name. A page without the field reads it as false.
+   * The family name in a field of its own ("Surname"): on a form in South Africa, Namibia, Botswana, Malta, Liberia,
+   * Sierra Leone or The Gambia a bare "Name" beside it is the given name. A page without the field reads it as false.
    */
   lastName?: boolean;
 }
@@ -658,7 +664,7 @@ function lookUp(
       const country = countryCodeOf(address.data.country) ?? '';
       // "Island" there: a region of another country is none of its islands.
       if (
-        (profile.jobCountry === 'KE' || profile.jobCountry === 'SS') &&
+        ORIGIN_BESIDE.has(profile.jobCountry ?? '') &&
         profile.page?.originParts &&
         !asksWhereTheyLive(label)
       )

@@ -78,6 +78,13 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   lilongwe: 'MW',
   blantyre: 'MW',
   'port louis': 'MU',
+  freetown: 'SL',
+  banjul: 'GM',
+  valletta: 'MT',
+  gozo: 'MT',
+  'malta and gozo': 'MT',
+  'malta or gozo': 'MT',
+  'malta / gozo': 'MT',
   // Zanzibar isn't here: it gives work permits of its own, so a question about it is asked.
   bangui: 'CF',
   antananarivo: 'MG',

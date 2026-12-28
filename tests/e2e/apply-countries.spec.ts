@@ -1235,6 +1235,44 @@ const sudaneseProfile = lusophoneProfile(
   600000,
   'month',
 );
+const liberianProfile = lusophoneProfile(
+  { firstName: 'Hawa', lastName: 'Kollie' },
+  '+231 770 554 538',
+  {
+    street: '15 Broad Street',
+    area: 'Sinkor',
+    city: 'Monrovia',
+    region: 'Montserrado',
+    postalCode: '1000',
+    country: 'LR',
+  },
+  'USD',
+  900,
+  'month',
+);
+const sierraLeoneanProfile = lusophoneProfile(
+  { firstName: 'Fatmata', lastName: 'Kamara' },
+  '+232 76 123456',
+  { street: '7A Ross Road', city: 'Freetown', region: 'Western Area Urban', country: 'SL' },
+  'SLE',
+  9000,
+  'month',
+);
+const gambianProfile = lusophoneProfile(
+  { firstName: 'Isatou', lastName: 'Ceesay' },
+  '+220 301 2345',
+  { street: '21 Liberation Avenue', city: 'Bakau', region: 'Kanifing', country: 'GM' },
+  'GMD',
+  25000,
+  'month',
+);
+const malteseProfile = lusophoneProfile(
+  { firstName: 'Maria', lastName: 'Borg' },
+  '+356 7912 3456',
+  { street: '38 Triq it-Tempji Neolitici', city: 'Hamrun', postalCode: 'HMR 1428', country: 'MT' },
+  'EUR',
+  28000,
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -1961,6 +1999,18 @@ const arabicSudan = {
   job: jobIn('Acme Khartoum', 'Khartoum, Sudan'),
   code: 'sdar',
 };
+const liberia = {
+  profile: liberianProfile,
+  job: jobIn('Acme Liberia', 'Monrovia, Liberia'),
+  code: 'lr',
+};
+const sierraLeone = {
+  profile: sierraLeoneanProfile,
+  job: jobIn('Acme Sierra Leone', 'Freetown'),
+  code: 'sl',
+};
+const theGambia = { profile: gambianProfile, job: jobIn('Acme Gambia', 'Banjul'), code: 'gm' };
+const malta = { profile: malteseProfile, job: jobIn('Acme Malta', 'Sliema, Malta'), code: 'mt' };
 const unitedKingdom = {
   profile: britishProfile,
   job: jobIn('Acme UK', 'Manchester, England'),
@@ -6207,6 +6257,180 @@ test.describe('Sudan', () => {
       rtlProbe: 'الرقم الوطني',
     });
     expect(site.state.forms.sdar.phone?.replace(/\D/g, '')).toContain('912345678');
+  });
+});
+
+test.describe('Liberia', () => {
+  test('fills the county in a list and the pay in US dollars, asks the community and pay with no currency, and leaves the county of origin, the tribe and the NIN', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: liberia,
+      shows: ['Hawa', 'Kollie', '15 Broad Street', 'Montserrado', '900'],
+      yourself: [
+        'Gender',
+        'Date of Birth',
+        'County of Origin',
+        'Tribe',
+        'Citizenship',
+        'National Identification Number (NIN)',
+        'NASSCORP Number',
+        'Mobile Money Number',
+      ],
+      form: {
+        surname: 'Kollie',
+        firstName: 'Hawa',
+        email: 'hawa.kollie@example.com',
+        address: '15 Broad Street',
+        city: 'Monrovia',
+        county: 'Montserrado County',
+        expected: '900',
+        community: '',
+        mailing: '',
+        either: '',
+        gender: '',
+        dob: '',
+        origin: '',
+        tribe: '',
+        citizenship: '',
+        nin: '',
+        nasscorp: '',
+        momo: '',
+      },
+      note: null,
+      rtlProbe: 'NASSCORP Number',
+    });
+    expect(site.state.forms.lr.cell?.replace(/\D/g, '')).toContain('770554538');
+  });
+});
+
+test.describe('Sierra Leone', () => {
+  test('fills the district in a list and the pay in new leones, asks the province, old leones and a second phone, and leaves the chiefdom, the NIN and the age group', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: sierraLeone,
+      shows: ['Fatmata Kamara', '7A Ross Road', 'Freetown', 'Western Area Urban', '9000'],
+      yourself: [
+        'Gender',
+        'Age Group',
+        'District of Birth',
+        'Home Chiefdom',
+        'NIN',
+        'NASSIT Number',
+      ],
+      form: {
+        fullName: 'Fatmata Kamara',
+        email: 'fatmata.kamara@example.com',
+        address: '7A Ross Road',
+        town: 'Freetown',
+        district: 'Western Area Urban',
+        expected: '9000',
+        second: '',
+        province: '',
+        old: '',
+        gender: '',
+        ageGroup: '',
+        birthDistrict: '',
+        chiefdom: '',
+        nin: '',
+        nassit: '',
+      },
+      note: null,
+      rtlProbe: 'Home Chiefdom',
+    });
+    expect(site.state.forms.sl.mobile?.replace(/\D/g, '')).toContain('76123456');
+  });
+});
+
+test.describe('The Gambia', () => {
+  test('fills the region from a list of short names and the first phone, asks the district, the settlement and the digital address, and leaves the NIN and the ethnic group', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: theGambia,
+      shows: ['Isatou', 'Ceesay', '21 Liberation Avenue', 'Bakau', '25000'],
+      yourself: [
+        'Sex',
+        'Date of Birth',
+        'Nationality',
+        'Ethnic Group',
+        'National Identification Number',
+        'TIN',
+      ],
+      form: {
+        firstName: 'Isatou',
+        lastName: 'Ceesay',
+        email: 'isatou.ceesay@example.com',
+        address: '21 Liberation Avenue',
+        region: 'KMC',
+        expected: '25000',
+        tel2: '',
+        digital: '',
+        settlement: '',
+        district: '',
+        current: '',
+        sex: '',
+        dob: '',
+        nationality: '',
+        ethnicity: '',
+        nin: '',
+        tin: '',
+      },
+      note: null,
+      rtlProbe: 'Ethnic Group',
+    });
+    expect(site.state.forms.gm.tel?.replace(/\D/g, '')).toContain('3012345');
+  });
+});
+
+test.describe('Malta', () => {
+  test('fills the name beside the surname, the locality and the postcode, asks the residence and the gross pay, and leaves the identity card, the NI number and the conduct certificate', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: malta,
+      shows: ['Maria', 'Borg', '38 Triq it-Tempji Neolitici', 'Hamrun', 'HMR 1428', '28000'],
+      yourself: [
+        'Identity Card Number',
+        'Social Security (N.I.) Number',
+        'Date of Birth',
+        'Nationality(s)',
+        'Maltese / EU / Non-EU',
+        'Do you require a work permit to legally work in Malta?',
+        'Police Conduct Certificate',
+      ],
+      form: {
+        name: 'Maria',
+        surname: 'Borg',
+        email: 'maria.borg@example.com',
+        street: '38 Triq it-Tempji Neolitici',
+        locality: 'Hamrun',
+        postcode: 'HMR 1428',
+        expected: '28000',
+        house: '',
+        home: '',
+        gross: '',
+        idCard: '',
+        ni: '',
+        dob: '',
+        nationality: '',
+        status: '',
+        permit: '',
+        conduct: '',
+      },
+      note: null,
+      rtlProbe: 'Identity Card Number',
+    });
+    expect(site.state.forms.mt.mobile?.replace(/\D/g, '')).toContain('79123456');
   });
 });
 

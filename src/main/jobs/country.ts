@@ -24,6 +24,8 @@ import {
 } from './southern-africa';
 import {
   besideEastAfrica,
+  besideNeighbors,
+  CITIES_ELSEWHERE,
   EAST_AFRICAN_CITIES,
   EAST_AFRICAN_SHARED_NAMES,
   NAMED_AFTER_EAST_AFRICA,
@@ -41,6 +43,16 @@ import {
   LESOTHO_ESWATINI_SUDANS_TOWNS,
   NAMED_AFTER_LESOTHO_ESWATINI_SUDANS,
 } from './lesotho-eswatini-sudans';
+import {
+  IN_A_LIST,
+  NAMESAKES_BESIDE,
+  withoutNamesakes,
+  LIBERIA_TO_MALTA,
+  LIBERIA_TO_MALTA_SHARED_NAMES,
+  LIBERIAN_TO_MALTESE_CITIES,
+  LIBERIAN_TO_MALTESE_TOWNS,
+  NAMED_AFTER_LIBERIA_TO_MALTA,
+} from './liberia-sierra-leone-gambia-malta';
 import {
   AFTER_LAGUNA,
   AMBIGUOUS_THERE,
@@ -71,6 +83,8 @@ const CITIES: Record<CountryCode, string[]> = {
   ...SOUTH_CENTRAL_AFRICAN_CITIES,
   // Lesotho's, Eswatini's, South Sudan's and Sudan's (`lesotho-eswatini-sudans.ts`).
   ...LESOTHO_ESWATINI_SUDANS_CITIES,
+  // Liberia's, Sierra Leone's, The Gambia's and Malta's (`liberia-sierra-leone-gambia-malta.ts`).
+  ...LIBERIAN_TO_MALTESE_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2605,6 +2619,7 @@ const CENTRAL_AFRICAN_TOWNS = [
  */
 const PLACES: Record<CountryCode, string[]> = {
   ...LESOTHO_ESWATINI_SUDANS_TOWNS,
+  ...LIBERIAN_TO_MALTESE_TOWNS,
   DE: [
     'Berlin',
     'Hamburg',
@@ -2965,7 +2980,12 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // "CF" is Cardiff's postcode and a chief's or a carbon fibre's letters, and "GN" a general notice's.
 // "NA" is "not applicable" and North America, and "BW" Baden-Württemberg.
 // "SD" is South Dakota and San Diego, "SS" Sassari, "SZ" Schwyz and Shenzhen, and "LS" Leeds' postcode.
+// "MT" is Montana, Mato Grosso and Matera, "LR" La Rochelle, "SL" Saarland and "GM" a general manager.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
+  'GM',
+  'LR',
+  'MT',
+  'SL',
   'NA',
   'BW',
   'LS',
@@ -3002,10 +3022,14 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
  * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime";
  * Madagascar's "Sofia" and "Diana", Vanuatu's "Torba", Rwanda's "Eastern Province", Ghana's "Central" and
- * "Savannah", Lesotho's "Berea", South Sudan's "Unity" and Sudan's "Red Sea", Kenya's "Meru" and Tanzania's "Mara" and "Tanga"): read as places only before the country's
+ * "Savannah", Lesotho's "Berea", South Sudan's "Unity" and Sudan's "Red Sea", Kenya's "Meru" and Tanzania's "Mara"
+ * and "Tanga", Liberia's "Maryland" and The Gambia's "North Bank"): read as places only before the country's
  * code (`PLACES`), or by the lists of `east-africa.ts`.
  */
 const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
+  'GM',
+  'LR',
+  'SL',
   'BJ',
   'CM',
   'KE',
@@ -3132,6 +3156,8 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...SOUTH_CENTRAL_AFRICAN_SHARED_NAMES,
   // Lesotho's, Eswatini's, South Sudan's and Sudan's.
   ...LESOTHO_ESWATINI_SUDANS_SHARED_NAMES,
+  // Liberia's, Sierra Leone's, The Gambia's and Malta's.
+  ...LIBERIA_TO_MALTA_SHARED_NAMES,
   // Nigeria's, Ghana's and the Philippines'.
   ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
@@ -3783,6 +3809,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_EAST_AFRICA, ' ')
     .replace(NAMED_AFTER_SOUTH_CENTRAL_AFRICA, ' ')
     .replace(NAMED_AFTER_LESOTHO_ESWATINI_SUDANS, ' ')
+    .replace(NAMED_AFTER_LIBERIA_TO_MALTA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4230,7 +4257,8 @@ const isStateOrProvince = (text: string) =>
   PROVINCE_NAMES.has(normalize(text));
 
 /** The country of a location with no Ukrainian or disputed place in it. */
-function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode | null {
+function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode | null {
+  const input = { ...asked, location: withoutNamesakes(asked.location) };
   const language = singleCountryTag(input.formLanguage);
   const countries = language ? LANGUAGE_COUNTRIES[language] : [];
   const brazilHint =
@@ -4275,6 +4303,23 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
       input.location,
       (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
       codeOf,
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
+  if (
+    besideNeighbors(
+      {
+        here: LIBERIA_TO_MALTA,
+        cities: CITIES_ELSEWHERE,
+        inList: IN_A_LIST,
+        namesakes: NAMESAKES_BESIDE,
+      },
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      // "Bo" is a city of Sierra Leone, not Bolivia's code.
+      (text) => (text === 'Bo' ? null : codeOf(text)),
       listedCityOf,
       isStateOrProvince,
     ) === null
@@ -4376,7 +4421,7 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

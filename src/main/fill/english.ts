@@ -13,6 +13,14 @@ import {
   sudansKey,
 } from './lesotho-eswatini-sudans';
 import { namedPlaces } from './named-countries';
+import {
+  gambianKey,
+  LEONES_AND_DALASIS,
+  LIBERIAN_DOLLARS,
+  liberianKey,
+  malteseKey,
+  sierraLeoneanKey,
+} from './liberia-sierra-leone-gambia-malta';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
 import {
   MALAWIAN_MONEY,
@@ -59,8 +67,8 @@ interface EnglishForms {
    * words, besides those of `PAY_OTHERWISE`.
    */
   payOtherwise?: RegExp;
-  /** Several kinds of money are paid there: a label that names none, or only "$", is asked. */
-  moneyIsNamed?: true;
+  /** Jobs are paid in several currencies: a label that names none, or only "$", is asked. */
+  paidInTwo?: true;
 }
 
 const SOUTHERN_PAY = { currencies: SOUTHERN_CURRENCIES, payOtherwise: SOUTHERN_PAY_OTHERWISE };
@@ -120,7 +128,7 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   // Your details keep the province of a Zambian or Zimbabwean address, the district of a Malawian one, and no
   // region of a Mauritian one, whose districts and postal regions are asked.
   ZM: southCentral('ZMW', ZAMBIAN_MONEY, {}),
-  ZW: { ...southCentral('USD', ZIMBABWEAN_MONEY, {}), moneyIsNamed: true },
+  ZW: { ...southCentral('USD', ZIMBABWEAN_MONEY, {}), paidInTwo: true },
   MW: southCentral('MWK', MALAWIAN_MONEY, { district: 'region', province: 'asked' }),
   MU: {
     ...southCentral('MUR', MAURITIAN_MONEY, { province: 'asked', locality: 'area' }),
@@ -175,6 +183,57 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
     money: 'PHP',
     places: { region: 'asked', municipality: 'city', barangay: 'area', brgy: 'area', bgy: 'area' },
     own: philippineKey,
+    payOtherwise: PAY_THERE,
+  },
+  // Your details keep the county of a Liberian address, the district of a Sierra Leonean one and the region
+  // of a Gambian one; each country's other parts are asked (`liberia-sierra-leone-gambia-malta.ts`).
+  LR: {
+    money: 'LRD',
+    paidInTwo: true,
+    places: {
+      county: 'region',
+      region: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: liberianKey,
+    currencies: LIBERIAN_DOLLARS,
+    payOtherwise: PAY_THERE,
+  },
+  SL: {
+    money: 'SLE',
+    places: {
+      district: 'region',
+      region: 'asked',
+      county: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: sierraLeoneanKey,
+    currencies: LEONES_AND_DALASIS,
+    payOtherwise: PAY_THERE,
+  },
+  GM: {
+    money: 'GMD',
+    places: { county: 'asked', state: 'asked', province: 'asked', territory: 'asked' },
+    own: gambianKey,
+    currencies: LEONES_AND_DALASIS,
+    payOtherwise: PAY_THERE,
+  },
+  // A Maltese address has no region; its town is the locality.
+  MT: {
+    money: 'EUR',
+    places: {
+      locality: 'city',
+      region: 'asked',
+      county: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: malteseKey,
     payOtherwise: PAY_THERE,
   },
 };
@@ -510,12 +569,14 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   ],
   // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
   [
-    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won)(?!\p{L})/u,
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?)(?!\p{L})/u,
     'other',
   ],
   // "C$", "S$", "HK$".
   [/(?<!\p{L})(?!(?:us|au?|nz) ?\$)\p{L}{1,3}\$/u, 'other'],
 ];
+/** The countries' own dollars, which a bare "$" means there. */
+const OWN_DOLLARS: ReadonlySet<string> = new Set(['AUD', 'NZD', 'NAD']);
 const DOLLARS = /(?<!\p{L})\$|(?<!(?:australian|zealand|us|american) )(?<!\p{L})dollars?(?!\p{L})/u;
 /** "Shs", "shillings": the country's own where it has them. */
 const SHILLINGS = /(?<!\p{L})(?:shs?|shillings?)(?!\p{L})/u;
@@ -586,13 +647,14 @@ export function englishPay(
         ]
       : CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),
   );
-  if (named.size === 0 && forms.moneyIsNamed) return null;
+  const names = named.size > 0;
   if (named.size === 0 && DOLLARS.test(written))
-    named.add(forms.money.endsWith('D') ? forms.money : 'USD');
+    named.add(OWN_DOLLARS.has(forms.money) ? forms.money : 'USD');
   // "(R)", "(P)": rand and pula, in a country with neither.
   if (own.length === 0 && /\( ?[rp] ?\)/u.test(written)) named.add('other');
   if (named.size === 0 && SHILLINGS.test(written))
     named.add(SHILLING_CODES.has(forms.money) ? forms.money : 'other');
+  if (forms.paidInTwo && !names) return null;
   const [currency = forms.money] = named;
   if (named.size > 1 || pay.salaryCurrency.trim().toUpperCase() !== currency) return null;
   const periods = PERIODS.filter(([, pattern]) => pattern.test(written)).map(([period]) => period);

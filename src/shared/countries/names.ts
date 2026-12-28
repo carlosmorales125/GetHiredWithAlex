@@ -150,6 +150,18 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'comoros islands': 'KM',
   'اتحاد جزر القمر': 'KM',
   'الاتحاد القمري': 'KM',
+  // Liberia, Sierra Leone, The Gambia (its own name has the article) and Malta.
+  'republic of liberia': 'LR',
+  'republic of sierra leone': 'SL',
+  'sierra-leone': 'SL',
+  'the gambia': 'GM',
+  'republic of the gambia': 'GM',
+  'republic of gambia': 'GM',
+  'islamic republic of the gambia': 'GM',
+  'gambia the': 'GM',
+  'gambia (the)': 'GM',
+  'republic of malta': 'MT',
+  'malta (gozo)': 'MT',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.

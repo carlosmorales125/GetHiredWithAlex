@@ -1170,7 +1170,8 @@ describe('jobCountryOf, Benin and Togo', () => {
     ['Pobè, Plateau', 'BJ'],
     ['Lomé', 'TG'],
     ['Kara, Togo', 'TG'],
-    ['Benin City', null],
+    // Nigeria's city, which has a pack now.
+    ['Benin City', 'NG'],
     ['Benin City, Nigeria', 'NG'],
     ['Porto-Novo', null],
     ['Frauenfeld, TG', null],

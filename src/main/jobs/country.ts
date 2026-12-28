@@ -13,6 +13,16 @@ import {
   NEW_ZEALAND_TOWN_AND_REGION,
 } from './australasia';
 import { BRITISH_CITIES, fromBritishIsles, IRISH_CITIES } from './british-isles';
+import {
+  AFTER_LAGUNA,
+  AMBIGUOUS_THERE,
+  fromNigeriaGhanaPhilippines,
+  GHANAIAN_CITIES,
+  NIGERIAN_CITIES,
+  PHILIPPINE_CITIES,
+  WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
+  WEST_AFRICAN_AND_PHILIPPINE_TOWNS,
+} from './nigeria-ghana-philippines';
 
 const normalize = (text: string) =>
   text
@@ -31,6 +41,9 @@ const CITIES: Record<CountryCode, string[]> = {
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
   IE: IRISH_CITIES,
+  NG: NIGERIAN_CITIES,
+  GH: GHANAIAN_CITIES,
+  PH: PHILIPPINE_CITIES,
   IN: [
     'Bengaluru',
     'Bangalore',
@@ -2808,6 +2821,7 @@ const PLACES: Record<CountryCode, string[]> = {
  */
 const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<string> }> = {
   NZ: NEW_ZEALAND_TOWN_AND_REGION,
+  ...WEST_AFRICAN_AND_PHILIPPINE_TOWNS,
   PY: {
     towns: new Set(
       [
@@ -2941,12 +2955,13 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
 /**
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
  * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime";
- * Madagascar's "Sofia" and "Diana", Vanuatu's "Torba", and Rwanda's "Eastern Province"): read as places
+ * Ghana's "Central" and "Savannah", Madagascar's "Sofia" and "Diana", Vanuatu's "Torba", and Rwanda's "Eastern Province"): read as places
  * only before the country's code (`PLACES`).
  */
 const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
   'BJ',
   'CM',
+  'GH',
   'MG',
   'RW',
   'TG',
@@ -3052,6 +3067,8 @@ const SHARED_WITH_INDIA = new Set(['punjab']);
 const SHARED_NAMES: Record<string, CountryCode[]> = {
   // Australia's and New Zealand's, with the countries of their namesakes.
   ...AUSTRALASIAN_SHARED_NAMES,
+  // Nigeria's, Ghana's and the Philippines'.
+  ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
   niger: ['NE', 'NG'],
   luxembourg: ['LU', 'BE'],
@@ -3154,7 +3171,11 @@ const LUXEMBOURG_PROVINCE =
   /(?:\b(?:province|provincie)\b.*\bluxemb(?:ourg|urg)\b|\bluxemb(?:ourg|urg)\b.*\b(?:province|provincie)\b)/;
 
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
-const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira', 'nice', 'tours', 'pau']);
+const WHOLE_LOCATION_ONLY = new Set([
+  ...['hcm', 'bsd', 'solo', 'beira', 'nice', 'tours', 'pau'],
+  // A dish, and "topic" in Spanish.
+  ...['tamale', 'tema'],
+]);
 
 /**
  * Names several places share, which give no country on their own: they count only through their
@@ -3163,6 +3184,8 @@ const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira', 'nice', 'tou
  */
 const AMBIGUOUS_PLACES = new Set(
   [
+    // States of Nigeria and provinces of the Philippines (`nigeria-ghana-philippines.ts`).
+    ...AMBIGUOUS_THERE,
     // A state of Australia, and its capital territory's "ACT", a word (`australasia.ts`).
     'victoria',
     'act',
@@ -3737,6 +3760,8 @@ const LONGER_NAME: Readonly<Record<string, ReadonlySet<string>>> = {
   praia: new Set(['da', 'de', 'do', 'das', 'dos']),
   // Papua New Guinea isn't Indonesia's Papua.
   papua: new Set(['new']),
+  // Laguna Beach and Laguna Hills are in California.
+  laguna: AFTER_LAGUNA,
   porto: new Set(
     'de do da rico seguro novo real belo feliz ferreira nacional franco acre cervo torres'.split(
       ' ',
@@ -3752,6 +3777,8 @@ const LONGER_BEFORE: Readonly<Record<string, ReadonlySet<string>>> = {
   salvador: new Set(['el', 'san']),
   // Great Britain in French.
   bretagne: new Set(['grande']),
+  // San Cristóbal de La Laguna, in Spain.
+  laguna: new Set(['la']),
 };
 
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
@@ -4108,6 +4135,12 @@ const isListedOutsideBritishIsles = (text: string) =>
       code !== 'GB' && code !== 'IE' && cities.some((city) => normalize(city) === normalize(text)),
   );
 
+/** Whether a text is a listed city of any country. */
+const isListedCity = (text: string) =>
+  Object.values(CITIES).some((cities) =>
+    cities.some((city) => normalize(city) === normalize(text)),
+  );
+
 /** A state of the US or a province of Canada, by its code in capitals or its name. */
 const isStateOrProvince = (text: string) =>
   US_STATES.has(text) ||
@@ -4154,6 +4187,14 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
     isStateOrProvince,
   );
   if (australasia !== undefined) return australasia;
+  const there = fromNigeriaGhanaPhilippines(
+    input.location,
+    (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+    codeOf,
+    isListedCity,
+    isStateOrProvince,
+  );
+  if (there !== undefined) return there;
   const canada = fromCanada(input.location, canadianHint);
   if (canada !== undefined) return canada;
   // "Arlon, Luxembourg": a Belgian place with the province's name after it.
@@ -4218,8 +4259,9 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
-  // A posting tagged as Australian, New Zealand, British or Irish English.
-  const tagged = /^en[-_](AU|NZ|GB|IE)$/i.exec(input.formLanguage)?.[1]?.toUpperCase() ?? null;
+  // A posting tagged as the English of one of the countries whose forms are in English.
+  const tagged =
+    /^en[-_](AU|NZ|GB|IE|NG|GH|PH)$/i.exec(input.formLanguage)?.[1]?.toUpperCase() ?? null;
   return (
     fromHost(input.url) ??
     canadian ??

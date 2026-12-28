@@ -40,7 +40,6 @@ export const KE_PACK: CountryPack = {
       labels: {
         en: [
           'KRA PIN',
-          'KRA P.I.N',
           ...numbersOf('KRA'),
           'Kenya Revenue Authority PIN',
           'Maisha Namba',
@@ -60,6 +59,7 @@ export const KE_PACK: CountryPack = {
         en: [
           ...numbersOf('PIN', 'PIN.', 'NSSF', 'NHIF', 'SHIF', 'SHA', 'UPI'),
           'PIN certificate',
+          'KRA P.I.N',
           'KRA certificate',
           'Social Health Authority number',
           'Certificate of incorporation number',

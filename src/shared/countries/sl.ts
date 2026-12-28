@@ -1,6 +1,8 @@
 import {
   bareStatuses,
   PARENTS_AND_CASES,
+  askedInFull,
+  yourCards,
   WAYS_TO_BE_A_CITIZEN,
   WEST_AFRICAN_QUESTIONS,
 } from './en-lr-sl-gm-mt';
@@ -17,6 +19,16 @@ import { ENGLISH_FORM_QUESTIONS } from './en-questions';
 import { joinLabels } from './es-questions';
 import { numbersOf } from './east-africa';
 import type { CountryPack } from './schema';
+
+/** Cards by their names. A bare "Identity card" is kept on other countries' forms (`bareNames`). */
+const CARDS = [
+  'Identity card',
+  'ID card',
+  'National ID',
+  'Biometric ID card',
+  'Multipurpose ID card',
+  "Voter's card",
+];
 
 const SIERRA_LEONEAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   ...citizenship(
@@ -52,7 +64,7 @@ const SIERRA_LEONEAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * disability or ethnicity. Whether that second list protects applicants isn't said. A data protection
  * bill was validated in November 2025; no source says it is law.
  *
- * ID numbers (the shapes are for the guard; `ids-lr-sl-gm-mt` lists them):
+ * ID numbers (only the labels are read here: the guard doesn't know these shapes yet):
  * - The National Identification Number of the civil registry (NCRA): one newspaper says eleven digits, no
  *   official text was found.
  * - The NASSIT (social security) number, the tax number and the voter's card: no source for their shape.
@@ -76,6 +88,8 @@ export const SL_PACK: CountryPack = {
     ...PASSPORT_AND_LICENCE,
     ...documentNumbers(
       [
+        ...yourCards(...CARDS),
+        ...numbersOf(...CARDS),
         ...numbersOf('NIN', 'NCRA', 'NASSIT', 'NASSIT ID', 'Social Security', 'NRA TIN'),
         ...numbersOf('Voter registration', 'Birth certificate', 'Work permit', 'Residence permit'),
         ...numbersOf('Mobile money', 'MoMo', 'Orange Money', 'Afrimoney'),
@@ -88,7 +102,24 @@ export const SL_PACK: CountryPack = {
         'Copy of ID',
         'Copy of your ID',
       ],
-      ['ID or passport', 'ID/passport', 'Passport/ID'],
+      [
+        ...askedInFull(
+          'Sierra Leonean',
+          ...CARDS,
+          'ID',
+          'NIN',
+          'NCRA',
+          'NASSIT',
+          'Voter ID',
+          'TIN',
+          'Mobile money',
+          'Orange Money',
+          'Afrimoney',
+        ),
+        'ID or passport',
+        'ID/passport',
+        'Passport/ID',
+      ],
     ),
     // These name a number or an account wherever they stand, so an answer to one is never kept.
     {
@@ -101,7 +132,7 @@ export const SL_PACK: CountryPack = {
     ...bareNames(
       'sierra-leonean-names',
       [],
-      ['NCRA', 'Mobile money', 'Orange Money', 'Afrimoney', 'Voter ID', 'ID'],
+      [...CARDS, 'NCRA', 'Mobile money', 'Orange Money', 'Afrimoney', 'Voter ID', 'ID'],
     ),
   ],
   sensitiveQuestions: joinLabels(

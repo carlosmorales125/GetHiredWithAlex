@@ -1,4 +1,4 @@
-import { PARENTS_AND_CASES, WAYS_TO_BE_A_CITIZEN } from './en-lr-sl-gm-mt';
+import { PARENTS_AND_CASES, askedInFull, yourCards, WAYS_TO_BE_A_CITIZEN } from './en-lr-sl-gm-mt';
 import {
   bareNames,
   BODY_FAMILY_AND_RECORD,
@@ -10,6 +10,9 @@ import { askedOfTraits, ENGLISH_FORM_QUESTIONS, monitoring, there } from './en-q
 import { joinLabels } from './es-questions';
 import { numbersOf } from './east-africa';
 import type { CountryPack } from './schema';
+
+/** Cards by their names. A bare "Identity card" is kept on other countries' forms (`bareNames`). */
+const CARDS = ['Identity card', 'ID card', 'I.D. card', 'e-ID card', 'eID card', 'Residence card'];
 
 const MALTESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   // Jobsplus's own form has the person tick "Maltese", "Dual Citizen", "EU" or "Non-EU". What gives leave to
@@ -59,14 +62,16 @@ const MALTESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     ],
     { traits: ['registered person with disability', 'RPWD'] },
   ),
-  {
-    // Merged with the shared one: "a recent Police Conduct Certificate" goes with public calls there.
-    ...there('record-of-offences', [
-      ...['Police conduct', 'Conduct certificate', 'Certificate of conduct', 'Good conduct'],
-      ...['Been interdicted', 'Suspended sentence', 'Been placed under probation'],
-      'Protection of minors',
-    ]),
-  },
+  // Merged with the shared ones by the id. "How do you promote good conduct?" is a teacher's question.
+  there(
+    'record-of-offences',
+    [
+      ...['Police conduct certificate', 'Police conduct record', 'Conduct certificate'],
+      ...['Certificate of conduct', 'Clean police conduct', 'Clean conduct', 'Been interdicted'],
+      ...['Given a suspended sentence', 'Been placed under probation'],
+    ],
+    { exact: ['Police conduct', 'Good conduct', 'Conduct', 'Protection of minors'] },
+  ),
   there('political-office', [
     ...askedOfTraits(['politically exposed', 'politically exposed person', 'PEP']),
     'Member of a local council',
@@ -82,7 +87,7 @@ const MALTESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * union membership; the Equality for Men and Women Act by sex, family responsibilities, orientation, age,
  * religion, racial or ethnic origin and gender identity. The GDPR (Art. 9) wasn't read for this pack.
  *
- * ID numbers (the shapes are for the guard; `ids-lr-sl-gm-mt` lists them):
+ * ID numbers (only the labels are read here: the guard doesn't know these shapes yet):
  * - The identity card number: seven digits and one of eight letters (M, G, A, P, L, H, B, Z); zeros at the
  *   start may be left out. The last two digits are the year the birth was registered, so it tells the age.
  *   For Maltese nationals it is the tax number and the social security (NI) number too.
@@ -102,7 +107,9 @@ export const MT_PACK: CountryPack = {
     ...PASSPORT_AND_LICENCE,
     ...documentNumbers(
       [
-        ...numbersOf('Identity card', 'I.D. card', 'I.D.', 'e-ID card', 'eID card', 'ID document'),
+        ...yourCards(...CARDS),
+        ...numbersOf(...CARDS),
+        ...numbersOf('I.D.', 'ID document'),
         ...numbersOf('Social Security', 'Social Security (N.I.)', 'National Insurance', 'NI'),
         ...numbersOf('N.I.', 'PE', 'Income tax', 'IRD', 'IT registration'),
         ...numbersOf('Residence card', 'Residence permit', 'Residence document', 'Work permit'),
@@ -114,7 +121,26 @@ export const MT_PACK: CountryPack = {
         'Copy of your ID',
         'Copy of identity card',
       ],
-      ['ID or passport', 'ID/passport', 'Passport/ID', 'I.D. card', 'BIC', 'BIC/SWIFT'],
+      [
+        ...askedInFull(
+          'Maltese',
+          ...CARDS,
+          'ID',
+          'I.D.',
+          'eID',
+          'e-ID',
+          'NI',
+          'N.I.',
+          'National Insurance',
+          'Social Security',
+          'TIN',
+        ),
+        'ID or passport',
+        'ID/passport',
+        'Passport/ID',
+        'BIC',
+        'BIC/SWIFT',
+      ],
     ),
     // These name a number or an account wherever they stand, so an answer to one is never kept.
     {
@@ -129,8 +155,8 @@ export const MT_PACK: CountryPack = {
       'maltese-names',
       [],
       [
+        ...CARDS,
         'ID',
-        'Identity card',
         'I.D.',
         'eID',
         'e-ID',

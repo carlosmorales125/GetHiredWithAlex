@@ -1,6 +1,8 @@
 import {
   bareStatuses,
   PARENTS_AND_CASES,
+  askedInFull,
+  yourCards,
   WAYS_TO_BE_A_CITIZEN,
   WEST_AFRICAN_QUESTIONS,
 } from './en-lr-sl-gm-mt';
@@ -17,6 +19,16 @@ import { ENGLISH_FORM_QUESTIONS } from './en-questions';
 import { joinLabels } from './es-questions';
 import { numbersOf } from './east-africa';
 import type { CountryPack } from './schema';
+
+/** Cards by their names. A bare "Identity card" is kept on other countries' forms (`bareNames`). */
+const CARDS = [
+  'Identity card',
+  'ID card',
+  'National ID',
+  'Citizen ID card',
+  'Biometric ID card',
+  "Voter's card",
+];
 
 const LIBERIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   ...citizenship(
@@ -52,7 +64,7 @@ const LIBERIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * identity or orientation, marital status, family, pregnancy, age, religion, politics, disability, health
  * with HIV, and irrelevant criminal record. No general data protection law was found.
  *
- * ID numbers (the shapes are for the guard; `ids-lr-sl-gm-mt` lists them):
+ * ID numbers (only the labels are read here: the guard doesn't know these shapes yet):
  * - The National Identification Number of the national registry (NIR): no official length was found.
  * - The tax number (TIN): no page that gives its length could be read.
  * - The NASSCORP (social security) number and the voter's card: no source for their shape.
@@ -76,6 +88,8 @@ export const LR_PACK: CountryPack = {
     ...PASSPORT_AND_LICENCE,
     ...documentNumbers(
       [
+        ...yourCards(...CARDS),
+        ...numbersOf(...CARDS),
         ...numbersOf('NIN', 'NIR', 'NASSCORP', 'Social Security', 'LRA TIN', 'Voter registration'),
         ...numbersOf('Birth certificate', 'Work permit', 'Residence permit', 'Alien permit'),
         ...numbersOf('Mobile money', 'MoMo', 'Orange Money', 'Lonestar MoMo'),
@@ -88,7 +102,23 @@ export const LR_PACK: CountryPack = {
         'Copy of ID',
         'Copy of your ID',
       ],
-      ['ID or passport', 'ID/passport', 'Passport/ID'],
+      [
+        ...askedInFull(
+          'Liberian',
+          ...CARDS,
+          'ID',
+          'NIN',
+          'NIR',
+          'NASSCORP',
+          'Voter ID',
+          'TIN',
+          'Mobile money',
+          'Orange Money',
+        ),
+        'ID or passport',
+        'ID/passport',
+        'Passport/ID',
+      ],
     ),
     // These name a number or an account wherever they stand, so an answer to one is never kept.
     {
@@ -98,7 +128,11 @@ export const LR_PACK: CountryPack = {
       labels: {},
       exact: { en: ['NIN', 'NASSCORP', 'Momo', 'Lonestar MoMo', 'LRA TIN'] },
     },
-    ...bareNames('liberian-names', [], ['NIR', 'Mobile money', 'Orange Money', 'Voter ID', 'ID']),
+    ...bareNames(
+      'liberian-names',
+      [],
+      [...CARDS, 'NIR', 'Mobile money', 'Orange Money', 'Voter ID', 'ID'],
+    ),
   ],
   sensitiveQuestions: joinLabels(
     ENGLISH_FORM_QUESTIONS,

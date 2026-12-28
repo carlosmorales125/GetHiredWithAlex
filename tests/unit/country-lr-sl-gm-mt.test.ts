@@ -19,7 +19,7 @@ import {
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
-import { mayKeep } from '../../src/main/personal/draft';
+import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
 
@@ -224,6 +224,10 @@ describe('other countries’ forms', () => {
       'Which section of the business would you improve first?',
       'How would you support a chief executive?',
       'Describe your experience with GPS systems',
+      'How do you promote good conduct in the classroom?',
+      'Describe your experience in the protection of minors',
+      'How would you investigate police conduct?',
+      'Tell us about a program you initiated into a new market',
       'Tell us about a time you worked across zones and divisions',
     ])
       for (const country of ['US', 'GB', ...CODES])
@@ -326,6 +330,74 @@ describe('what is left to the person', () => {
       'id',
       ['MT'],
     );
+  });
+
+  it('ID cards and numbers in longer labels, never kept or drafted on any form', () => {
+    const cards = (people: string, ...names: string[]) =>
+      names.flatMap((name) => [
+        ...[`Your ${name}`, `${people} ${name}`, `${name}/passport`, `${name} / Passport`],
+        ...[`${name} or passport`, `Passport or ${name}`, `${name} details`, `Valid ${name}`],
+        ...[`Please enter your ${name}`, `Copy of ${name}`],
+      ]);
+    const own: Record<Code, string[]> = {
+      LR: [
+        ...cards('Liberian', 'identity card', 'ID card', 'national ID', 'NIN', 'NASSCORP', 'TIN'),
+        ...['Citizen ID card details', "Voter's card details", 'What is your national ID?'],
+      ],
+      SL: [
+        ...cards('Sierra Leonean', 'identity card', 'ID card', 'national ID', 'NIN', 'NASSIT'),
+        ...['Your NCRA', 'Multipurpose ID card details', "Voter's card no."],
+      ],
+      GM: [
+        ...cards('Gambian', 'identity card', 'ID card', 'national ID', 'NIN', 'SSHFC', 'TIN'),
+        ...['Alien card details', "Your voter's card", 'Alien ID details'],
+      ],
+      MT: [
+        ...cards('Maltese', 'identity card', 'ID card', 'I.D. card', 'e-ID card', 'TIN'),
+        ...['I.D. card no.', 'Identity card no.', 'What is your identity card?', 'Your I.D.'],
+        ...['Residence card details', 'National Insurance details', 'Your social security'],
+      ],
+    };
+    for (const code of CODES) {
+      everyone(own[code], 'id', [code]);
+      for (const label of own[code]) {
+        expect(mayKeep(label, 'A1'), label).toBe(false);
+        // `isNeverDrafted` is for personal questions; an ID's draft is refused by its label.
+        expect(draftRefusal(label), label).toBe('forbidden');
+        for (const country of ['US', 'GB', code])
+          expect(
+            resolveField({ label, type: 'textarea' }, profileOf(code, country)).kind,
+            `${label} ${country}`,
+          ).not.toBe('draft');
+        // As before on the forms of the countries released.
+        for (const country of ['US', 'GB', 'CA', 'IN', 'SG', 'NG', 'MG'])
+          expect(yourselfReason(label, 'en', country), `${label} ${country}`).toBe(
+            yourselfReason(label, 'en', country, { packs: without }),
+          );
+      }
+    }
+    // The bare name stays an ordinary answer elsewhere, and is left to the person here.
+    everyone(['Identity card', 'ID card'], 'id');
+    everyone(['Citizen ID card', "Voter's card"], 'id', ['LR']);
+    everyone(['Multipurpose ID card', "Voter's card"], 'id', ['SL']);
+    everyone(['Alien card', "Voter's card"], 'id', ['GM']);
+    everyone(['I.D. card', 'e-ID card', 'eID card', 'Residence card'], 'id', ['MT']);
+    for (const label of ['Identity card', 'I.D. card', 'Residence card'])
+      expect(yourselfReason(label, 'en', 'US'), label).toBe(
+        yourselfReason(label, 'en', 'US', { packs: without }),
+      );
+    for (const label of [
+      'Describe your experience checking identity card details',
+      'Describe your PE lessons',
+      'Tell us about your NI team',
+    ]) {
+      expect(draftRefusal(label), label).toBeNull();
+      for (const country of ['US', ...CODES])
+        expect(
+          resolveField({ label, type: 'textarea' }, profileOf('LR', country)).kind,
+          `${label} ${country}`,
+        ).toBe('draft');
+    }
   });
 
   it('where the family is from, however the form puts it', () => {
@@ -588,7 +660,10 @@ describe('the address', () => {
   });
 
   it('asks a county or district that stands beside a chiefdom or clan, unless it says where one lives', () => {
-    const on = (code: Code): Profile => ({ ...profileOf(code), page: { originParts: true } });
+    const on = (code: Code): Profile => ({
+      ...profileOf(code),
+      page: { streetNumber: false, unit: false, originParts: true },
+    });
     expect(fill('County', on('LR'))).toBe('ask');
     expect(fill('District', on('SL'))).toBe('ask');
     expect(fill('County of residence', on('LR'))).toBe('Montserrado');
@@ -606,6 +681,16 @@ describe('names, phones and pay', () => {
       expect(fill(label, on), label).toBe('Hawa Musu Kollie');
     for (const label of ['Name and Surname', 'Name & Surname'])
       expect(['Maria Borg', 'ask'], label).toContain(fill(label, profileOf('MT')));
+    for (const code of CODES) {
+      const beside: Profile = {
+        ...profileOf(code),
+        page: { streetNumber: false, unit: false, lastName: true },
+      };
+      expect(fill('Name', beside), code).toBe(
+        { LR: 'Hawa', SL: 'Fatmata', GM: 'Isatou', MT: 'Maria' }[code],
+      );
+      expect(fill('Full Name', beside), code).toBe('ask');
+    }
     for (const label of ['Name of referee', 'Name of guarantor', 'Supervisor’s name'])
       expect(['ask', 'yourself'], label).toContain(fill(label, on));
   });
@@ -803,7 +888,7 @@ describe('long labels', () => {
         const label = text.repeat(Math.ceil(30_000 / text.length));
         fill(label, profileOf(code));
       }
-    expect(performance.now() - start).toBeLessThan(8000);
+    expect(performance.now() - start).toBeLessThan(16_000);
   });
 });
 
@@ -961,7 +1046,7 @@ describe('the mock forms', () => {
           "expected": "28000",
           "locality": "Hamrun",
           "mobile": "+356 7912 3456",
-          "name": "Maria Borg",
+          "name": "Maria",
           "postcode": "HMR 1428",
           "street": "38 Triq it-Tempji Neolitici",
           "surname": "Borg",

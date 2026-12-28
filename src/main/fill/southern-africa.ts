@@ -55,6 +55,8 @@ export function southernKey(text: string): FieldKey | null | undefined {
   return undefined;
 }
 
+/** Malta's employment agency asks "Name" and "Surname" as well; Liberia, Sierra Leone and The Gambia are read alike. */
+const ALSO_NAME_AND_SURNAME: ReadonlySet<CountryCode> = new Set(['GM', 'LR', 'MT', 'SL']);
 /**
  * The name a bare "Name", "Names" or "Full names" asks for on a page with a "Surname" of its own: the
  * given one, or every given name. "Full name" beside a surname may be either: null, asked, as is a bare
@@ -66,7 +68,14 @@ export function givenNameBesideSurname(
   jobCountry: CountryCode | null,
   page: { firstName?: boolean; lastName?: boolean } | undefined,
 ): 'first' | 'every' | null | undefined {
-  if (!page?.lastName || !inSouthernAfrica(jobCountry)) return undefined;
+  if (
+    !page?.lastName ||
+    !(
+      inSouthernAfrica(jobCountry) ||
+      (jobCountry !== null && ALSO_NAME_AND_SURNAME.has(jobCountry))
+    )
+  )
+    return undefined;
   const text = normalizeLabel(label);
   if (!FULL_NAMES.test(text)) return undefined;
   if (page.firstName) return null;

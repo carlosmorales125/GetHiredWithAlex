@@ -188,8 +188,8 @@ export interface PageParts {
    */
   arabicSurname?: boolean;
   /**
-   * The family name in a field of its own ("Surname"): on a form in South Africa, Namibia or Botswana a bare "Name" beside it
-   * is the given name. A page without the field reads it as false.
+   * The family name in a field of its own ("Surname"): on a form in South Africa, Namibia, Botswana, Malta, Liberia,
+   * Sierra Leone or The Gambia a bare "Name" beside it is the given name. A page without the field reads it as false.
    */
   lastName?: boolean;
 }

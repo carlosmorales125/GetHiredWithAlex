@@ -1,6 +1,8 @@
 import {
   bareStatuses,
   PARENTS_AND_CASES,
+  askedInFull,
+  yourCards,
   WAYS_TO_BE_A_CITIZEN,
   WEST_AFRICAN_QUESTIONS,
 } from './en-lr-sl-gm-mt';
@@ -17,6 +19,16 @@ import { ENGLISH_FORM_QUESTIONS } from './en-questions';
 import { joinLabels } from './es-questions';
 import { numbersOf } from './east-africa';
 import type { CountryPack } from './schema';
+
+/** Cards by their names. A bare "Identity card" is kept on other countries' forms (`bareNames`). */
+const CARDS = [
+  'Identity card',
+  'ID card',
+  'National ID',
+  'Biometric ID card',
+  'Alien card',
+  "Voter's card",
+];
 
 const GAMBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   ...citizenship(
@@ -48,7 +60,7 @@ const GAMBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * genetic and biometric data, offenses, racial or ethnic origin, politics, union membership, religion,
  * health and gender. A law firm's review calls it an act of 2025; the act's own text wasn't found.
  *
- * ID numbers (the shapes are for the guard; `ids-lr-sl-gm-mt` lists them):
+ * ID numbers (only the labels are read here: the guard doesn't know these shapes yet):
  * - The National Identification Number (NIN): eleven digits, the first six from the birthday (Canada's
  *   immigration board, from the registry's own site).
  * - The tax number and the SSHFC (social security) number: no source for their shape.
@@ -68,6 +80,8 @@ export const GM_PACK: CountryPack = {
     ...PASSPORT_AND_LICENCE,
     ...documentNumbers(
       [
+        ...yourCards(...CARDS),
+        ...numbersOf(...CARDS),
         ...numbersOf('NIN', 'SSHFC', 'Social Security', 'GRA TIN', 'Voter registration'),
         ...numbersOf('Birth certificate', 'Work permit', 'Residence permit'),
         ...numbersOf('Residential permit', 'Alien ID', 'Alien card'),
@@ -79,7 +93,24 @@ export const GM_PACK: CountryPack = {
         'Copy of ID',
         'Copy of your ID',
       ],
-      ['ID or passport', 'ID/passport', 'Passport/ID'],
+      [
+        ...askedInFull(
+          'Gambian',
+          ...CARDS,
+          'ID',
+          'NIN',
+          'SSHFC',
+          'Alien ID',
+          'Voter ID',
+          'TIN',
+          'Mobile money',
+          'QMoney',
+          'Afrimoney',
+        ),
+        'ID or passport',
+        'ID/passport',
+        'Passport/ID',
+      ],
     ),
     // These name a number or an account wherever they stand, so an answer to one is never kept.
     {
@@ -92,7 +123,7 @@ export const GM_PACK: CountryPack = {
     ...bareNames(
       'gambian-names',
       [],
-      ['Mobile money', 'Afrimoney', 'Voter ID', 'Voters card', 'ID'],
+      [...CARDS, 'Mobile money', 'Afrimoney', 'Voter ID', 'Voters card', 'ID'],
     ),
   ],
   sensitiveQuestions: joinLabels(

@@ -56,7 +56,8 @@ export const WEST_AFRICAN_QUESTIONS: Questions = [
     [
       'Member of a secret society',
       'Member of any secret society',
-      'Initiated into a',
+      'Initiated into a secret',
+      'Initiated into a traditional',
       'Initiated into any',
       'Are you initiated',
       'Have you been initiated',
@@ -145,3 +146,37 @@ export const bareStatuses = (id: string, exact: readonly string[]): Questions =>
     exact: ['Citizen', 'Non-citizen', 'Alien', 'Foreigner', 'Refugee', ...exact],
   }),
 ];
+
+/**
+ * Longer ways a form asks for a document or a number: "Your identity card", "Maltese identity card",
+ * "Identity card/passport", "NIN details". The bare names alone stand in `bareNames`, since other countries'
+ * forms keep them. Each is a whole label, so "Your NI team" and work with such papers stay ordinary; only
+ * "your identity card" counts inside any label (`yourCards`).
+ */
+export const askedInFull = (people: string, ...names: readonly string[]): string[] =>
+  names.flatMap((name) => [
+    ...[
+      ...['Your', "Applicant's", 'Applicant', 'Valid', 'Current', 'Enter', 'Enter your', 'Provide'],
+      ...[
+        'Provide your',
+        'Please enter',
+        'Please enter your',
+        'Please provide',
+        'Please provide your',
+      ],
+      ...['Copy of', 'Copy of your', 'Scan of', 'Upload', 'Upload your', 'National', people],
+      ...[`${people} national`, `Valid ${people}`],
+    ].map((before) => `${before} ${name}`),
+    ...['details', 'detail', 'information', 'info', 'copy', 'reference', 'ref', 'expiry date'].map(
+      (after) => `${name} ${after}`,
+    ),
+    ...['passport', 'passport number', 'passport no', 'residence permit', 'NIN'].flatMap((other) =>
+      ['/', ' / ', ' or ', ' and '].flatMap((between) => [
+        `${name}${between}${other}`,
+        `${other}${between}${name}`,
+      ]),
+    ),
+  ]);
+/** "What is your identity card?", "Please state your ID card": the person's own, in any label. */
+export const yourCards = (...names: readonly string[]): string[] =>
+  names.map((name) => `Your ${name}`);

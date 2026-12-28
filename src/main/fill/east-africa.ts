@@ -25,6 +25,10 @@ const OTHER_ADDRESS = word(
 const ORIGIN = word(
   '(?:home|native|ancestral|rural) (?!address|phone|telephone|number|tel|postcode|postal)\\p{L}+|(?:of|or) (?:origin|birth|domicile)',
 );
+/** Two parts of an address in one field: "Town/County", "City/Region". */
+const TWO_PLACES = word(
+  '(?:town|city)(?: ?\\/ ?| or | and | & )(?:county|region|district|state)|(?:county|region|district|state)(?: ?\\/ ?| or | and | & )(?:town|city)',
+);
 /** Somebody else's details. */
 const SOMEBODY_ELSE = word(
   "fathers?(?:'s)?|mothers?(?:'s)?|husbands?(?:'s)?|wi(?:fe|ves)(?:'s)?|guardians?(?:'s)?|guarantors?(?:'s)?|parents?(?:'s?)?|child(?:ren)?(?:'s)?|contact person(?:'s)?|supervisors?(?:'s)?|chairperson|pastor",
@@ -35,6 +39,7 @@ export const asksUnkeptInEastAfrica = (text: string): boolean =>
   SMALLER_PLACE.test(text) ||
   OTHER_ADDRESS.test(text) ||
   ORIGIN.test(text) ||
+  TWO_PLACES.test(text) ||
   SOMEBODY_ELSE.test(text);
 
 /** The East African Community, the other unions its members belong to, and "East Africa": no one country. */

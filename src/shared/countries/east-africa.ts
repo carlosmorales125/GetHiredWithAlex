@@ -36,7 +36,12 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
           `${place} of birth`,
           `Ancestral ${place}`,
           `Native ${place}`,
+          `${place} do you come from`,
+          `${place} do you hail from`,
+          `${place} are you from`,
         ]),
+        'Where are you from',
+        'Where do you come from',
         'Place of origin',
         'Place of domicile',
         'Ancestral home',
@@ -55,12 +60,26 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Your ethnic community',
         'What is your mother tongue',
         'What is your vernacular',
+        // Kenya's constitution speaks of minorities and marginalised groups; jobs ask about work with them.
+        ...['marginalised', 'marginalized', 'minority', 'arid', 'ASAL'].flatMap((group) => [
+          `Are you from a ${group}`,
+          `Are you from an ${group}`,
+          `Do you come from a ${group}`,
+          `Do you come from an ${group}`,
+          `Do you belong to a ${group}`,
+          `Are you a member of a ${group}`,
+          `I belong to a ${group}`,
+          `I am a member of a ${group}`,
+          `I am from a ${group}`,
+        ]),
       ],
     },
     exact: {
       en: [
         ...['Tribe', 'Sub-tribe', 'Clan', 'Totem', 'Ethnic community', 'Ethnicity/Tribe'],
         ...['Tribe/Ethnicity', 'Community', 'Mother tongue', 'Vernacular', 'Domicile', 'Origin'],
+        ...['First language', 'Minority group', 'Marginalised group', 'Marginalized group'],
+        ...['Marginalised community', 'Marginalized community', 'Minority community'],
         // Swahili, on Tanzanian and Kenyan forms; not checked by a speaker.
         ...['Kabila', 'Kabila lako', 'Ukoo', 'Mahali pa kuzaliwa'],
       ],
@@ -78,6 +97,8 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
           ...['Kenyan', 'Ugandan', 'Tanzanian', 'Zanzibari', 'East African'],
           ...['Kenyan citizen', 'Ugandan citizen', 'Tanzanian citizen', 'citizen of Kenya'],
           ...['citizen of Uganda', 'citizen of Tanzania', 'EAC citizen', 'East African citizen'],
+          ...['Kenyan national', 'Ugandan national', 'Tanzanian national', 'EAC national'],
+          ...['East African national', 'citizen of an EAC', 'citizen of an East African'],
           'refugee',
         ]),
         'Nature of citizenship',
@@ -92,7 +113,12 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Current citizenship',
       ],
     },
-    exact: { en: ['Citizen', 'Refugee', 'Citizenship(s)', 'Uraia'] },
+    exact: {
+      en: [
+        ...['Citizen', 'Refugee', 'Citizenship(s)', 'Uraia', 'Kenyan', 'Ugandan', 'Tanzanian'],
+        ...['Kenyan citizen', 'Ugandan citizen', 'Tanzanian citizen', 'EAC citizen'],
+      ],
+    },
     except: {
       en: [
         ...['Kenyan citizen', 'Ugandan citizen', 'Tanzanian citizen', 'East African citizen'],
@@ -133,15 +159,20 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       en: [
         'Do you suffer from any physical',
         'Do you have any impairment',
+        'Do you suffer from',
+        'Do you have a chronic',
+        'Do you have any chronic',
+        'Do you have any underlying',
+        'NCPWD registration',
         'Nature of impairment',
         'Registered with NCPWD',
         'National Council for Persons with Disabilities',
         'National Council for People with Disabilities',
         'National Fund for the Disabled',
-        ...askedOfTraits(['PWD', 'person living with disability', 'person with albinism']),
+        ...askedOfTraits(['PWD', 'PLWD', 'person living with disability', 'person with albinism']),
       ],
     },
-    exact: { en: ['PWD', 'PWD status', 'NCPWD', 'Ulemavu', 'Albinism'] },
+    exact: { en: ['PWD', 'PLWD', 'PWD status', 'NCPWD', 'Ulemavu', 'Albinism'] },
   },
   {
     // Merged with the shared one: its id makes any wording of a conviction the person's.
@@ -159,6 +190,16 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Involved in criminal charges',
         'Interpol clearance',
         'Do you have a police case',
+        ...['a pending', 'any pending'].flatMap((pending) =>
+          ['court', 'case', 'criminal', 'charges', 'police'].map(
+            (what) => `Do you have ${pending} ${what}`,
+          ),
+        ),
+        'Any pending court case',
+        'Any pending criminal case',
+        'Been charged in court',
+        'Been charged in a court',
+        'Been charged with',
       ],
     },
   },
@@ -259,7 +300,7 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Relationship to next of kin',
       ],
     },
-    exact: { en: ['Relationship', 'NOK'] },
+    exact: { en: ['Relationship', 'NOK', 'Kin'] },
   },
   {
     id: 'honorific',
@@ -337,6 +378,11 @@ export const EAST_AFRICAN_ID_FIELDS: Labels = [
         'Social security number',
         'Work permit number',
         'Work permit No',
+        'Foreigner certificate',
+        'Copy of ID',
+        'Copy of your ID',
+        'ID copy',
+        'Scanned ID',
       ],
     },
   },
@@ -363,10 +409,16 @@ export const EAST_AFRICAN_ID_FIELDS: Labels = [
     onlyOn: 'country',
     formOnly: true,
     labels: {
-      en: numbersOf(
-        ...['M-Pesa', 'MPesa', 'M Pesa', 'Mobile money', 'Airtel Money', 'MTN MoMo', 'MoMo'],
-        ...['Tigo Pesa', 'TigoPesa', 'Mixx by Yas', 'HaloPesa', 'T-Kash', 'Till', 'Paybill'],
-      ),
+      en: [
+        'Registered on M-Pesa',
+        'Registered for M-Pesa',
+        'Registered on mobile money',
+        'Registered for mobile money',
+        ...numbersOf(
+          ...['M-Pesa', 'MPesa', 'M Pesa', 'Mobile money', 'Airtel Money', 'MTN MoMo', 'MoMo'],
+          ...['Tigo Pesa', 'TigoPesa', 'Mixx by Yas', 'HaloPesa', 'T-Kash', 'Till', 'Paybill'],
+        ),
+      ],
     },
   },
   {

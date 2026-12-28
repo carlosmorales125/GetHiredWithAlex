@@ -46,6 +46,8 @@ export const UG_PACK: CountryPack = {
         en: [
           ...numbersOf('TIN', 'NSSF', 'URA', 'Voter', "Voter's", 'Voters', 'Personal voter'),
           ...numbersOf('National ID card'),
+          'URA TIN',
+          'TIN certificate',
           'Voter ID',
           'Voter card',
           "Voter's card",

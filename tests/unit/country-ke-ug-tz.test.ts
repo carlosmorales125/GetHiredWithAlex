@@ -200,6 +200,7 @@ describe('other countries’ forms', () => {
     for (const label of [
       'Describe your experience with NSSF and NIDA registration',
       'Describe your experience working with people living with HIV',
+      'Describe your experience working with marginalised communities',
       'Tell us about your community work',
       'What does community mean to you?',
     ])
@@ -245,6 +246,7 @@ describe('what is left to the person', () => {
         ...['Passport number', 'Passport No.', 'Passport', 'Driving licence number'],
         ...['Driving Permit No', 'Bank Account Number', 'Name of bank', 'M-Pesa number'],
         ...['Mobile money number', 'NSSF No.', 'NSSF', 'Personal/Employment No', 'Index No.'],
+        ...['Foreigner certificate number', 'Copy of ID', 'Phone number registered on M-Pesa'],
         ...['National Identification No', 'National Identity Card Number'],
       ],
       'id',
@@ -253,12 +255,20 @@ describe('what is left to the person', () => {
       [
         ...['KRA PIN', 'KRA PIN No.', 'KRA No', 'PIN NO', 'PIN.NO', 'PIN', 'SHA number', 'SHA'],
         ...['SHIF/NHIF No', 'Maisha Namba', 'UPI', 'NHIF number'],
+        ...['Huduma number', 'iTax PIN', 'Tax PIN'],
       ],
       'id',
       ['KE'],
     );
     everyone(
-      ['NIN', 'National Identification Number (NIN)', 'TIN', 'TIN No', 'Personal Voter Number'],
+      [
+        'NIN',
+        'National Identification Number (NIN)',
+        'TIN',
+        'TIN No',
+        'URA TIN',
+        'Personal Voter Number',
+      ],
       'id',
       ['UG'],
     );
@@ -279,6 +289,13 @@ describe('what is left to the person', () => {
         ...['County of origin', 'District of Origin', 'Region of origin', 'Place of domicile'],
         ...['Tribe', 'Tribe/Clan', 'What is your tribe?', 'Which tribe do you belong to?'],
         ...['Clan', 'Ethnic community', 'Ethnicity', 'What is your ethnicity?', 'Mother tongue'],
+        ...[
+          'Which county do you come from?',
+          'Which district are you from?',
+          'Where are you from?',
+        ],
+        ...['Are you from a marginalised community?', 'Are you a member of a minority?'],
+        ...['Do you belong to a marginalized group?', 'Minority group', 'First language'],
         ...['Village of birth', 'Place of birth', 'Ancestral home', 'Sub-tribe'],
       ],
       'sensitive',
@@ -298,6 +315,12 @@ describe('what is left to the person', () => {
           'Are you a person with albinism?',
           'Are you registered with NCPWD?',
         ],
+        ...[
+          'Are you an EAC national?',
+          'Ugandan citizen?',
+          'Are you a citizen of an EAC member state?',
+        ],
+        ...['NCPWD registration number', 'PLWD', 'Do you have any chronic illness?'],
         ...['HIV status', 'Are you living with HIV?', 'What is your HIV status?', 'Pregnant'],
         ...["Father's name", 'Name of Father', "Father/Guardian's name", "Wife/Husband's name"],
         ...['Names and ages of children', 'Number of dependants', 'Next of Kin'],
@@ -313,6 +336,9 @@ describe('what is left to the person', () => {
       [
         'Have you ever been convicted of any criminal offence or a subject of probation order?',
         'Have you been involved in criminal charges?',
+        'Have you ever been charged in court?',
+        'Do you have any pending court cases?',
+        'Any pending court case?',
         'Do you have a valid certificate of good conduct?',
         ...['Certificate of good conduct', 'Police clearance', 'HELB clearance certificate'],
         ...['Do you have an outstanding HELB loan?', 'CRB clearance', 'Are you listed with CRB?'],
@@ -337,6 +363,10 @@ describe('what is left to the person', () => {
         ...['Have you ever been dismissed or removed from employment?', 'Registration body'],
         ...['Kenyan citizen or valid work permit?', 'Are you a Kenyan citizen or resident?'],
         ...['Describe your experience working with people living with HIV', 'Village', 'Ward'],
+        ...[
+          'How many pending court cases do you handle?',
+          'Your work with marginalised communities',
+        ],
         ...['Which tribal languages have you taught?', 'Community projects you led'],
       ])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
@@ -407,6 +437,7 @@ describe('the address', () => {
       ...['Village/LCI', 'Parish', 'Zone', 'Plot No', 'Estate', 'Council', 'Location'],
       ...['Postal Address', 'P.O. Box', 'P. O. Box', 'P.O Box No', 'Permanent Address'],
       ...['Contact Address', 'Previous address', 'Province', 'Town/Sub-county', 'Mtaa', 'Shehia'],
+      ...['Town / County', 'City/Region', 'Region/City'],
       ...['Preferred county', 'In which district would you like to work?', 'Nearest town'],
     ];
     const own: Record<Code, string[]> = {

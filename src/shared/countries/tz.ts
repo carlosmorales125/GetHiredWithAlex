@@ -69,6 +69,8 @@ export const TZ_PACK: CountryPack = {
           'NIDA/Birth certificate',
           'NIDA or birth certificate',
           'NIDA card',
+          'TRA TIN',
+          'TIN certificate',
           'Voter ID',
           'Zanzibar ID',
           'Namba ya TIN',

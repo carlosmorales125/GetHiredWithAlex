@@ -480,10 +480,14 @@ export function readSymbols(label: string): string[] {
 }
 let lastRead: { label: string; readings: string[] } | undefined;
 
+/** A "#" after a name, with nothing or a mark after it. */
+const NUMBER_SIGN = /(?<=[\p{L}.)]) ?#(?=\s*(?:$|[:*/,)]))/gu;
 function allReadings(label: string): string[] {
   const readings = symbolReadings(label);
   // Hyphens between letters: "Date-of-Birth" is also read "Date of Birth".
   for (const reading of [...readings]) readings.add(reading.replace(JOINED, ' '));
+  // "NIS#" and "ID #:" ask for a number, and `normalizeLabel` would leave only the name.
+  for (const reading of [...readings]) readings.add(reading.replace(NUMBER_SIGN, ' number'));
   return [...readings];
 }
 

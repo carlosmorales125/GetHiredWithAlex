@@ -7,7 +7,7 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
  * Lines people write in the United Kingdom, Ireland, Australia and New Zealand ("## gb-catch",
  * "## gb-keep"; "\n" is a new line). Every number is made up or a source's own example.
  */
-const SETS = ['english', 'african-philippine', 'african-maltese']
+const SETS = ['english', 'african-philippine', 'african-maltese', 'caribbean']
   .map((name) => readFileSync(`tests/fixtures/${name}-id-lines.txt`, 'utf8'))
   .join('\n')
   .split(/^## /m)

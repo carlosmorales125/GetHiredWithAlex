@@ -19,18 +19,18 @@ import type { IdNaming } from './spanish-ids';
  * employers ("NAPSA", "NASSIT", "NRC") or mean much else ("NIC", "TAN", "PE").
  */
 
-const FIRST = '(?<=(?:^|[|•·]) ?)';
+export const FIRST = '(?<=(?:^|[|•·]) ?)';
 /** Before a bare "ID": nothing, or a word that makes it the person's. */
 const OWN_ID =
   '(?<=(?:^|[|,;:(.•·-]) ?|(?:[Mm]y|[Tt]he|[Yy]our|[Nn]ational|[Ss]wazi|[Mm]altese|[Mm]alawi(?:an)?|[Zz]imbabwean) )';
-const NOT_COUNTED = '(?! ?(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3})';
+export const NOT_COUNTED = '(?! ?(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3})';
 /** Years worked, a date, a round figure or an amount after a bank's or an operator's name: "Orange Money 2018-2021". */
-const NO_FIGURE =
+export const NO_FIGURE =
   '(?! ?(?:(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)|\\d[\\d .,]*00(?!\\d)))';
-const NO_MONEY =
+export const NO_MONEY =
   '(?! ?(?:[%+$€£]|(?:FCFA|F ?CFA|CFA|XOF|XAF|USD|EUR|GBP|ZMW|MWK|MUR|SDG|SSP|LRD|SLE|SLL|GMD)(?!\\p{L})))';
 /** A phone as a mobile money account's name goes by it: seven digits or more. */
-const BY_PHONE = `${NO_FIGURE}\\+?\\d(?:[ .-]?\\d){6,13}${END}${NOT_COUNTED}${NO_MONEY}`;
+export const BY_PHONE = `${NO_FIGURE}\\+?\\d(?:[ .-]?\\d){6,13}${END}${NOT_COUNTED}${NO_MONEY}`;
 /** "Orange Money" right before a phone is an employer beside a person's name: the account needs a colon, a number word, or the line's start. */
 const ACCOUNT = '(?: (?:account|a\\/c|wallet))?';
 /** Zimbabwe's: the district, six or seven digits, a letter and the district of origin. */

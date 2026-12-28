@@ -1,0 +1,627 @@
+## jm-catch
+TRN: 123456789
+TRN: 123-456-789
+TRN 123 456 789
+T.R.N. 123456789
+TRN# 123-456-789
+My TRN is 123456789
+Taxpayer Registration Number: 123456789
+Tax Registration Number (TRN)\n123456789
+TRN/NIS: 123456789 / A123456
+NIS: A123456
+NIS No. A 123456
+NIS #: 123456
+National Insurance number A123456
+NIDS number 123456789
+National Identification Number: 123456789
+NHT number 123456789
+Voter ID: 1234567
+Voter ID No. 1234567
+Passport No: A1234567
+Passport #A1234567
+Driver's licence number: 123456789
+Driver's license no. 123-456-789
+National Commercial Bank account 351234567
+NCB savings account 351 234 567
+Lynk: 876-555-0134
+CXC candidate number 1000120345
+Work permit No. 12345
+Date of birth: 12 March 1994
+
+## jm-keep
+876-555-0134
+(876) 555-0134
++1 876 555 0134
+1-876-555-0134
+658 555 0134
+Tel: 876-555-0134 / 876-555-0199
+NCB, teller, 2016-2019
+National Commercial Bank, 876-555-0134
+Scotiabank Jamaica, 876-555-0134
+NHT, loans officer, 2015-2019
+Filed NIS and NHT returns for 1,234 staff
+Issued 12,345 TRNs in 2019
+Filed S01 returns by TRN for 450 clients
+Deployed NIDS sensors, 2014-2016
+PMP, ID No. 1234567
+Registered nurse, licence No. 12345
+JP for St. Andrew since 2015
+CXC, 2012: 8 subjects
+CSEC 2012: Mathematics (1), English (2)
+15 Molynes Road, Kingston 10
+J$12,345,678 budget
+JMD 1,234,567,890 recovered
+TRN 2019 conference paper
+GPA 3.45/4.00
+OSHA 30-hour card, 2021
+
+## bs-catch
+NIB: 12345678
+NIB No: 12345678
+NIB# 12345678
+NIB #: 1234 5678
+N.I.B. No. 12345678
+N.I.B.: 12345678
+My NIB number is 12345678
+NIB card no. 12345678
+National Insurance Board number: 12345678
+National Insurance number 12345678
+National Insurance No.\n12345678
+TIN: 123456789
+Voter's card No. 123456789
+Voter ID: 123456789
+Passport No: AB1234567
+Passport number: 1234567
+Driver's licence number: 123456
+Work permit No. 12345
+Spousal permit number 12345
+Royal Bank of Canada account 1234567
+Commonwealth Bank account number 1234567890
+Date of birth: 12 March 1994
+
+## bs-keep
+242-555-0134
+(242) 555-0134
++1 242 555 0134
+1-242-555-0134
+555-0134
+Tel: 242-555-0134 / 242-555-0199
+Commonwealth Bank, teller, 2016-2019
+Royal Bank of Canada, 242-555-0134
+National Insurance Board, inspector, 2015-2019
+NIB, benefits clerk, 2015-2019
+Paid NIB contributions for 1,234 staff
+NIB audits, 2014-2016
+P.O. Box N-1234, Nassau
+P.O. Box SS-19001
+P.O. Box F-42516, Freeport
+PMP, ID No. 1234567
+Registered nurse, licence No. 12345
+BGCSE 2012: 6 subjects
+B$12,345,678 resort budget
+Trained 7,500 guests in dive safety
+PADI instructor #123456
+12 Shirley Street, Nassau
+GPA 3.45/4.00
+
+## bz-catch
+Social Security No: 123456789
+Social Security #: 000123456
+Social Security number 000-123-456
+SSB No. 123456789
+SSB number: 123456789
+SSN: 123456789
+SS# 123456789
+Social Security card no. 123456789
+My social security is 123456789
+Social Security\n123456789
+TIN: 123456
+TIN: 123456-7
+TIN 1234567
+Tax Identification Number: 123456
+Voter ID: 123456
+Passport No: P1234567
+Passport number: 0123456
+Driver's licence number: 12345
+Work permit No. 12345
+Belize Bank account 123456789
+Atlantic Bank account number 100123456
+Heritage Bank a/c 1234567
+DigiWallet 610-1234
+E-kyash number 6101234
+Date of birth: 12 March 1994
+
+## bz-keep
+610-1234
+610 1234
+6101234
++501 610 1234
++501-610-1234
+Tel: 610-1234 / 223-4567
+Belize Bank, teller, 2016-2019
+Belize Bank, 610-1234
+Atlantic Bank, 223-4567
+Social Security Board, inspector, 2015-2019
+SSB, claims officer, 2015-2019
+Paid SSB contributions for 1,234 staff
+Social Security audits, 2014-2016
+PMP, ID No. 1234567
+Registered nurse, licence No. 12345
+CXC, 2012: 8 subjects
+ATLIB 2014, GPA 3.45/4.00
+SS Yongala dive guide, 2016
+Social studies (SS 101, SS 102)
+2 C Street, Kings Park, Belize City
+BZ$1,234,567 budget
+BZD 12,345,678 in grants
+Tour guide licence No. 1234
+Mile 3 1/2 Philip Goldson Highway
+
+## gy-catch
+National ID No: 123456789
+National ID card number 123456789
+ID card No. 123456789
+National Identification Card\n123456789
+GUIN: 1234567890
+My GUIN is 1234567890
+RIDN 1234567890
+Guyana Unique Identification Number: 1234567890
+Card access number 123456
+NIS: A-1234567
+NIS No. A1234567
+NIS number 1234567
+NIS #: 1234567
+National Insurance number A1234567
+TIN: 123456789
+GRA TIN 123456789
+TIN No. 123-456-789
+Tax Identification Number: 123456789
+NIS/TIN: A1234567 / 123456789
+Passport No: R0123456
+Passport number: R123456
+Driver's licence number: 123456
+Republic Bank account 962-123-4
+GBTI account number 0123456789
+Demerara Bank a/c 1234567
+MMG 609-1234
+Work permit No. 12345
+Date of birth: 12 March 1994
+
+## gy-keep
+609-1234
+609 1234
+6091234
++592 609 1234
+(592) 609-1234
+Tel: 609-1234 / 225-1234
+Republic Bank, teller, 2016-2019
+Republic Bank, 609-1234
+GBTI, 226-1234
+NIS, inspector, 2015-2019
+Filed NIS and PAYE returns for 1,234 staff
+GRA, tax officer, 2015-2019
+TIN registration up 45%
+PMP, ID No. 1234567
+Registered nurse, licence No. 12345
+CXC, 2012: 8 subjects
+45 Robb Street, Georgetown, 4130106
+Georgetown 4130106
+G$12,345,678 budget
+GYD 1,234,567,890 recovered
+Offshore safety card, 2021 (T-BOSIET)
+Produced 645,000 barrels a day
+Stabroek Block, 2019-2023
+GPA 3.45/4.00
+
+## tt-catch
+ID card No: 19900312045
+I.D. No. 19900312045
+National ID 19900312045
+Electoral ID: 19900312045
+Electoral ID card number 19900312045
+ID#: 19900312045
+ID/DP/PP: 19900312045
+DP: 123456A
+D.P. No. 654321
+DP# 1234567
+Driver's permit number: 654321
+Drivers permit 654321K
+BIR No: 1001234567
+BIR file number 100123456-7
+B.I.R. File No. 1001234567
+BIR# 1001234567
+NIS No: 12345678
+NIS# 123456789
+NIS 1234567
+N.I.S. Number: 12 345 678
+National Insurance Number\n12345678
+PIN (Electronic Birth Certificate No.): 1234567890
+EBC PIN 12345678
+Passport No: TB123456
+PP# TA654321
+CARICOM skills certificate No. 12345
+Republic Bank account 123456789012
+First Citizens savings account no. 1234567
+WASA account number 123456789
+Date of birth: 12 March 1990
+
+## tt-keep
+868-625-1225
+(868) 625-1225
++1 868 555 0142
+1-868-625-1225
+625-1225
+Tel: 625-1225 / 789-0123 (Cell)
+Cell: 868 789 0123
+Republic Bank, teller, 2016-2019
+Republic Bank Limited, 625-4411
+First Citizens, 868-624-3178
+WASA, plant operator, 2012-2016
+T&TEC, lineman, 2010-2014
+BIR, tax officer II, 2009-2013
+Filed 1,200 BIR returns
+NIBTT, compliance officer, 2015-2018
+Driver's permit, Class 3 and 4
+DP Class 3 permit
+DP (data protection) lead, 2018-2021
+DP 2018 to 2021
+PIN diode design, 12345 units
+135-137 Southern Main Road, CHAGUANAS 500234
+LP 57 Eastern Main Road, Sangre Grande
+Managed TT$12,345,678 in projects
+BSc, UWI St. Augustine, 2012
+ACCA, member No. 1234567
+PMP, ID No. 1234567
+Cisco ID CSCO12345678
+Certified Welder, Certificate No. 45678
+Employee of the Year, 2016
+Grew sales by $1,234,567 in 2019
+Led 512 volunteers, 2014-2016
+NIS and payroll for 250 employees
+Prepared 1,200 NIS returns a month
+CXC CSEC, 2010: 8 subjects
+GPA 3.45/4.00
+Valid driver's license, class B
+
+## bb-catch
+National Registration Number: 8603290098
+National Registration Number 860329-0098
+NATIONAL REGISTRATION# 8603290098
+National Registration No. 860329 0098
+Nat. Reg. No. 860329-0098
+NRN: 8603290098
+NRN 860329-0098
+Barbados ID 860329-0098
+ID No: 860329-0098
+ID card: 8603290098
+ID# 860329-0098
+Trident ID number: 8603290098
+Trident ID 860329-0098
+National Registration Number\n8603290098
+My registration number is 860329-0098
+TIN: 1234567890123
+TAMIS TIN 1234567890123
+Tax Identification Number: 1234567890123
+NIS No: 123456
+NIS# 1234567
+NIS number 12345678
+Registration/NIS#: 8603290098
+Passport No: B1234567
+Driver's license number: 123456
+Work permit No. 12345
+CIBC account number 1001234567
+Date of birth: 29 March 1986
+
+## bb-keep
+246-316-1357
+(246) 316-1357 (Cell)
++1 246 555 0142
+2465550142
+1-246-436-1234
+436-1234
+Tel: 436-1234 / 231-5678
+NIS, claims officer, 2014-2018
+CIBC FirstCaribbean, teller, 2016-2019
+CIBC FirstCaribbean, 246-367-2300
+Republic Bank, 436-1234
+Trident Insurance, underwriter, 2011-2015
+Registered nurse, registration No. 1234
+Order 860329-0098 shipped in 2 days
+64 Seclusion Terrace, St. Michael, BB11000
+Holetown, St. James BB24000
+TAMIS rollout for 1,234 firms
+Managed BDS$1,234,567 in sales
+BSc, UWI Cave Hill, 2012
+ACCA, member No. 1234567
+PMP, ID No. 1234567
+Cisco ID CSCO12345678
+Certified Welder, Certificate No. 45678
+Employee of the Year, 2016
+Grew sales by $1,234,567 in 2019
+Led 512 volunteers, 2014-2016
+NIS and payroll for 250 employees
+Prepared 1,200 NIS returns a month
+CXC CSEC, 2010: 8 subjects
+GPA 3.45/4.00
+Valid driver's license, class B
+
+## gd-catch
+TIN: 123456
+TIN No. 123-456
+Tax Identification Number: 123456
+Taxpayer ID 123456
+NIS No: 123456
+NIS No. 1234567
+NIS/SOCIAL SECURITY #: 123456
+NIS# 12345
+National Insurance Number 123456
+National Insurance Number\n123456
+Voter ID: 1234567
+Voter's ID card No. 1234567
+National ID number: 1234567
+ID No: 1234567
+ID card 123456
+Passport No: G123456
+Driver's license number: 12345
+Work permit No. 1234
+CSME certificate No. 1234
+Grenada Co-operative Bank account 1234567
+Date of birth: 12 March 1990
+
+## gd-keep
+473-440-2851
+(473) 440-2851
++1 473 555 0142
+1-473-440-2851
+440-2851
+Tel: 440-2851 / 405-1234
+Grenada Co-operative Bank, teller, 2016-2019
+Republic Bank (Grenada), 440-3566
+NIS, compliance officer, 2015-2018
+NIS Grenada, 440-3309
+Registered 123,456 votes
+TIN registration drive, 2016-2019
+Woburn village, ST. GEORGE'S
+Managed EC$1,234,567 in grants
+MD, St. George's University, 2015
+ACCA, member No. 123456
+PMP, ID No. 1234567
+Cisco ID CSCO12345678
+Certified Welder, Certificate No. 45678
+Employee of the Year, 2016
+Grew sales by $1,234,567 in 2019
+Led 512 volunteers, 2014-2016
+NIS and payroll for 250 employees
+Prepared 1,200 NIS returns a month
+CXC CSEC, 2010: 8 subjects
+GPA 3.45/4.00
+Valid driver's license, class B
+
+## vc-catch
+ID NUMBER: 123456
+ID No. 1234567
+National ID: 123456
+National ID card No. 123456
+SVG ID 123456
+ID/NIS: 123456
+NIS NUMBER: 123456
+NIS No. 1234567
+NIS# 123456
+National Insurance Number: 123456
+National Insurance Number\n123456
+TIN: 123456
+TIN No. 1234567
+Tax Identification Number: 123456
+Passport No: R123456
+Driver's licence number: 12345
+Voter ID 123456
+Work permit No. 1234
+Skills certificate number 1234
+BOSVG account 1234567
+Bank of St. Vincent and the Grenadines account no. 1234567
+Date of birth: 12 March 1990
+
+## vc-keep
+784-456-1111
+(784) 456-1111
++1 784 555 0142
+1-784-456-1111
+456-1111
+Tel: 456-1111 / 492-1234
+BOSVG, teller, 2016-2019
+Bank of St. Vincent and the Grenadines, 457-1844
+NIS, benefits clerk, 2015-2018
+IRD, tax officer, 2012-2014
+8 Halifax Street, Kingstown, VC0120
+BEQUIA VC0400
+Managed EC$1,234,567 in grants
+VC funding of $12,345,678 raised
+ACCA, member No. 123456
+PMP, ID No. 1234567
+Cisco ID CSCO12345678
+Certified Welder, Certificate No. 45678
+Employee of the Year, 2016
+Grew sales by $1,234,567 in 2019
+Led 512 volunteers, 2014-2016
+NIS and payroll for 250 employees
+Prepared 1,200 NIS returns a month
+CXC CSEC, 2010: 8 subjects
+GPA 3.45/4.00
+Valid driver's license, class B
+
+## ag-catch
+Social Security No. 123456
+Social Security Number: 123 456
+Social Security Number\n123456
+ABSSB number 1234567
+Antigua and Barbuda Social Security No: 123456
+Medical Benefits No: 123456
+Medical Benefits Number\n123456
+MBS No. 123456
+Medical Benefits card number 123456
+TIN: 1234567
+Taxpayer Identification Number 1234567
+IRD TRN 1234567
+Voter ID: 123456
+Elector identification card No. A123456
+Driver's licence number: 123456
+Driver's license No 123456
+Passport No: AB123456
+Passport number: B1234567
+CARICOM passport No. A1234567
+Work permit No. 12345
+ACB Caribbean account number 100123456
+Eastern Caribbean Amalgamated Bank acc. no. 1234567890
+Date of birth: 12 March 1994
+
+## ag-keep
++1 268 464 1234
+268-464-1234
+464-1234
+Tel: 462 0992 / 464 1234
+Cell: 1 (268) 464-1234 | jane@example.com
+Medical Benefits Scheme, pharmacist, 2015-2019
+Social Security Board, 2012-2016
+Handled 1,250 Medical Benefits claims a month
+MBS, claims officer, 2014
+Front desk, 200-room resort, English Harbour
+P.O. Box 1234, St. John's
+CXC, 2012: 8 passes
+CSEC candidate results, 2016: 7 subjects
+PMP, ID No. 1234567
+Managed EC$1,234,567 in sales
+US$1,250,000 budget
+PADI instructor No. 123456
+STCW 2010, Yacht Master 200 tons
+Led 45 volunteers after Hurricane Irma, 2017
+GPA 3.45/4.00
+
+## dm-catch
+Social Security No. 123456
+Social Security Number: 12345
+DSS number 123456
+DSS No: 123456
+Dominica Social Security\n123456
+TIN: 123456-7
+TIN 1234567
+Taxpayer Identification Number: 123456
+Tax Identification Number\n1234567
+Voter ID: 123456
+Voter ID card number 123456
+Elector registration number 12345
+Driver's licence number: 12345
+Passport No: AA123456
+Passport number: A123456
+CARICOM passport No. A123456
+CSME certificate number 12345
+Work permit No. 1234
+National Bank of Dominica account number 123456789
+Date of birth: 12 March 1994
+
+## dm-keep
++1 767 275 1234
+767-275-1234
+275-1234
+1-767-266-3635
+Tel: 448 1234 / 275 1234
+Dominica Social Security, inspector, 2015-2019
+DSS, 2012-2016
+DOMLEC, line technician, 2014
+Restored power to 12,500 homes after Hurricane Maria, 2017
+Dominica State College, 2010-2012
+CXC, 2012: 8 passes
+PMP, ID No. 1234567
+Managed EC$1,234,567 in grants
+Roseau Valley, 33 kV line
+Waitukubuli Trail guide, 115 miles
+P.O. Box 243, Roseau
+GPA 3.45/4.00
+Invoice TIN checks for 1,200 traders
+
+## kn-catch
+Social Security No. 123456
+Social Security Number: 123-456
+Social Security Number\n123456
+SSB number 123456
+St. Kitts and Nevis Social Security No: 123456
+TIN: 123456
+Taxpayer Identification Number 123456
+Tax account number: 123456
+Driver's licence number: 123456-7
+Driver's license No 123456
+Voter ID: 123456
+National ID card number: 123456
+Passport No: RE0012345
+Passport number: R0123456
+CARICOM passport No. R123456
+Work permit No. 12345
+St. Kitts-Nevis-Anguilla National Bank account number 1234567
+Bank of Nevis acc. no. 123456789
+Date of birth: 12 March 1994
+Born 12 March 1994
+
+## kn-keep
++1 869 662 1234
+869-662-1234
+662-1234
+Tel: 465 2521 / 662 1234
+Phone: 1 (869) 469-1234 | jane@example.com
+Social Security Board, inspector, 2015-2019
+SSB, 2012-2016
+2 Fern Street, Basseterre, KN0101
+Processed 1,234 citizenship by investment files
+Four Seasons Nevis, 196 rooms, 2016-2020
+Clarence Fitzroy Bryant College, 2010-2012
+CXC, 2012: 8 passes
+PMP, ID No. 1234567
+Managed EC$1,234,567 in sales
+US$250,000 fund
+SCUBA instructor No. 12345
+P.O. Box 186, Basseterre
+GPA 3.45/4.00
+
+## lc-catch
+NIS No. 123456
+NIS No: 123456
+NIS Number\n123456
+NIC number 123456
+NIC No. 123-456
+National Insurance No. 123456
+National Insurance Number: 123456
+NIC card no. 123456
+National ID: 123456
+National ID card number: 123456
+ID card No. 1234567
+TIN: 123456
+Tax account number 123456
+Voter ID: 123456
+Driver's licence number: 123456
+Passport No: B123456
+Passport number: R123456
+CARICOM passport No. R123456
+CARICOM skills certificate number 12345
+Work permit No. 12345
+Bank of Saint Lucia account number 123456789
+1st National Bank account no. 12345678
+Date of birth: 12 March 1994
+
+## lc-keep
++1 758 484 1234
+758-484-1234
+484-1234
+Tel: 452 2611 / 484 1234
+Phone: 1 (758) 458-1234 | jane@example.com
+National Insurance Corporation, inspector, 2015-2019
+NIC, claims officer, 2012-2016
+NIC configuration for 120 servers
+Prepared NIC returns for 250 employees
+7 Bridge Street, Castries, LC04 101
+Sir Arthur Lewis Community College, 2010-2012
+CXC, 2012: 8 passes
+PMP, ID No. 1234567
+Managed EC$1,234,567 in sales
+Sandals, 254 rooms, 2016-2020
+P.O. Box 1234, Castries
+Saint Lucia Jazz Festival, 2013: 12,000 guests
+GPA 3.45/4.00
+Bank of Saint Lucia, teller, 2016-2019

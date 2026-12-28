@@ -74,7 +74,10 @@ export const atollKey: Own = keyOf('city', true);
 /** Money, on a lower-case label. "T$" is the pa'anga; "top" alone is a word. */
 type Currencies = readonly (readonly [pattern: RegExp, code: string])[];
 export const PACIFIC_MONEY: Currencies = [
-  [/(?<!\p{L})(?:wst|sat ?\$|ws ?\$|st ?\$|talas?(?!\p{L})|samoan dollars?)/u, 'WST'],
+  [
+    /(?<!\p{L})(?:wst|sat ?\$|ws ?\$|st ?\$|talas?(?!\p{L})|samoan dollars?)|\( ?(?:sat|st) ?\)/u,
+    'WST',
+  ],
   [
     /(?<!\p{L})(?:top ?\$|t ?\$|pa ?['’ʻ‘`]? ?angas?(?!\p{L})|tongan? dollars?)|\( ?top ?\)|(?<!\p{L})in top$/u,
     'TOP',

@@ -2979,6 +2979,8 @@ export function asksSpanishPart(label: string): boolean {
   return SPANISH_ASKED.has(normalizeLabel(label));
 }
 
+const INJURY_PAY =
+  /^(?=.*(?<!\p{L})compensation(?!\p{L})).*(?<!\p{L})(?:injur\p{L}*|accidents?|claims?|work(?:er|men|man)s?['’]?s?['’]? compensation)(?!\p{L})/isu;
 /**
  * What a form field asks for, by its label, so Alex can fill it: in the page's language first,
  * then in English, which many forms use whatever their language. Null when no label fits. A label
@@ -2987,6 +2989,8 @@ export function asksSpanishPart(label: string): boolean {
  * `fieldKey`, which still sees the field under the marker.
  */
 export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey | null {
+  // Money paid for an injury is no pay wanted ("Have you ever received compensation for an injury?").
+  if (INJURY_PAY.test(label)) return null;
   const key = nameKeyOrOther(label, language);
   const text = normalizeLabel(label);
   if (key && asksAnother(key, text, language)) return null;

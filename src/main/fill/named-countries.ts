@@ -211,9 +211,13 @@ const WORK_IN =
  */
 export function namedPlaces(label: string): NamedPlaces {
   // An all-capitals label says nothing by its capitals ("TELL US IF…").
-  const raw = guineasApart(
-    /\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label,
-  ).replace(TOWN_IN_US, '');
+  const raw = guineasApart(/\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label)
+    .replace(TOWN_IN_US, '')
+    // Pictures, a town in North Carolina and ships, never Papua New Guinea, Kiribati or Palau.
+    .replace(
+      /\.png(?!\p{L})|(?<!\p{L})(?:png(?= (?:images?|files?|pictures?|formats?|graphics)(?!\p{L}))|tarawa terrace,?|uss (?:tarawa|peleliu))(?!\p{L})/giu,
+      ' ',
+    );
   const text = normalizeLabel(raw)
     // A state and a region of Nigeria.
     .replace(/(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])/gu, 'nigeria')

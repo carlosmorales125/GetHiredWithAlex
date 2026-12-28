@@ -32,7 +32,9 @@ Alex now fills job applications in these countries, on forms in English. It reco
 ### Fixes
 
 - **US equal-opportunity answers:** a job in "Palau", "Micronesia" or "Marshall Islands" was taken for one in the United States, so your US answers on gender, ethnicity, disability and veteran status could fill its form. They no longer do.
-- **Send buttons:** Alex no longer clicks a button such as "Proceed to submission" or "Next: Submission". It asks you instead.
+- **Right to work:** leave to work saved for Tonga, India or the Dominican Republic could answer a question about another country, such as "Are you legally authorized to work?" on a US form, because their short codes (TO, IN, DO) were read as the words "to", "in" and "do". It no longer does.
+- **Injury pay:** "Have you ever received compensation for an injury?" no longer gets the pay you want.
+- **Send buttons:** Alex no longer clicks a button such as "Proceed to submission", "Next: Submission" or "Skip to submission", in several languages. It asks you instead.
 - **Health questions:** questions such as "Are you fully vaccinated?" and "Have you had a serious illness?" are no longer drafted by an AI model, on any country's forms. Where Alex can't tell the job's country, neither is any other question that may be about your own illnesses or injuries, unless it plainly asks about your work.
 - **Very long questions:** a question of more than 2,000 characters is no longer drafted, since it may hide a personal one. You write the answer.
 - **Imported resumes and saved answers:** Alex catches the ID numbers and accounts of these eleven countries too, a US Social Security number written without a colon ("SSN 123-45-6789"), and a bank account number that ends in 00. "Photo ID", I-94, alien registration and checking account numbers are never saved. Alex can still miss one, or drop an ordinary line, so please check a resume after you import it.

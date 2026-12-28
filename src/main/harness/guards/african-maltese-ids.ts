@@ -25,15 +25,15 @@ const OWN_ID =
   '(?<=(?:^|[|,;:(.•·-]) ?|(?:[Mm]y|[Tt]he|[Yy]our|[Nn]ational|[Ss]wazi|[Mm]altese|[Mm]alawi(?:an)?|[Zz]imbabwean) )';
 export const NOT_COUNTED = '(?! ?(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3})';
 /**
- * `NO_DATE` after a word that says an account's number follows, which may end in 00 too, but isn't 1000000. `NO_FIGURE` where nothing does:
+ * `NO_DATE` after a word that says an account's number follows, which may end in 00 too, but isn't 1000000 or 125000. `NO_FIGURE` where nothing does:
  * years worked, a date, a round figure or an amount after a bank's or an operator's name: "Orange Money 2018-2021".
  */
 export const NO_DATE =
-  '(?! ?(?:[1-9]0{4,}(?!\\d)|(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)))';
+  '(?! ?(?:\\d{1,4}000(?!\\d)|(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)))';
 export const NO_FIGURE =
   '(?! ?(?:(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)|\\d[\\d .,]*00(?!\\d)))';
 export const NO_MONEY =
-  '(?! ?(?:[%+$€£]|(?:FCFA|F ?CFA|CFA|XOF|XAF|USD|EUR|GBP|ZMW|MWK|MUR|SDG|SSP|LRD|SLE|SLL|GMD|JMD|TTD|BBD|XCD|BSD|BZD|GYD|CAD)(?!\\p{L})))';
+  '(?! ?(?:[%+$€£]|(?:FCFA|F ?CFA|CFA|XOF|XAF|USD|EUR|GBP|ZMW|MWK|MUR|SDG|SSP|LRD|SLE|SLL|GMD|JMD|TTD|BBD|XCD|BSD|BZD|GYD|CAD|AUD|NZD|FJD|PGK|SBD|WST|TOP)(?!\\p{L})))';
 /** A phone as a mobile money account's name goes by it: seven digits or more. */
 export const BY_PHONE = `${NO_FIGURE}\\+?\\d(?:[ .-]?\\d){6,13}${END}${NOT_COUNTED}${NO_MONEY}`;
 /** The same after "account" or a number word. */

@@ -133,7 +133,16 @@ const words = (list: string, flags = 'iu') =>
   new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, flags);
 
 /** Kosovo's town and Serbia's mountain, whose first word is "dry". */
-const DRY = words('suva (?:reka|planina)', 'giu');
+const DRY = words('suva (?:reka|planina|(?=kosov[oa]))|suva(?=, ?kosov[oa])', 'giu');
+/** A picture's file name ("og.png"), and ships and a town of the US named after battles there. */
+const NO_PLACE =
+  /\S*\.png(?![\p{L}\p{N}])|(?<!\p{L})(?:uss (?:tarawa|peleliu)|tarawa terrace)(?!\p{L})/giu;
+/** "Island" is Iceland in German: an island by its name alone gives its country's own. */
+const ISLANDS: readonly (readonly [RegExp, string])[] = [
+  [words('manus island', 'giu'), 'Port Moresby'],
+  [words('taro island', 'giu'), 'Honiara'],
+  [words('(?:makin|fanning) island', 'giu'), 'Kiribati'],
+];
 /** The Swiss accident insurer, beside a town of its own country. */
 const SWISS = words(
   'switzerland|schweiz|suisse|luzern|lucerne|z[üu]rich|bern|lausanne|basel|gen[èe]ve',
@@ -160,9 +169,11 @@ export function inMelanesianNames(location: string): string {
   if (location.length > 400) return location;
   let text = location
     .replace(DRY, ' ')
+    .replace(NO_PLACE, ' ')
     .replace(NEW_IRELAND, 'Kavieng')
     .replace(EAST_NEW_BRITAIN, 'Kokopo')
     .replace(WEST_NEW_BRITAIN, 'Kimbe');
+  for (const [island, place] of ISLANDS) text = text.replace(island, place);
   if (SWISS.test(text)) text = text.replace(SUVA, ' ');
   if (PNG.test(text)) text = text.replace(PAPUA, ' ');
   if (SOLOMONS.test(text)) text = text.replace(NEW_GEORGIA, 'Honiara');

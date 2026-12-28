@@ -171,7 +171,8 @@ const easternCaribbean = (
 /** A row of Fiji, Papua New Guinea or the Solomon Islands. */
 const melanesian = (money: string, places: Readonly<Record<string, Place>>): EnglishForms => ({
   money,
-  currencies: MELANESIAN_MONEY,
+  // Its own first, then the names of the neighbors' money that only the second list knows ("(TOP)", "(SAT)").
+  currencies: [...MELANESIAN_MONEY, ...PACIFIC_MONEY],
   places: { region: 'asked', county: 'asked', state: 'asked', territory: 'asked', ...places },
   own: melanesianKey,
   payOtherwise: MELANESIAN_PAY,
@@ -200,7 +201,7 @@ const samoaToKiribati = (
 /** A row of Nauru, the Marshall Islands, the Federated States of Micronesia or Palau. */
 const northPacific = (money: string, places: Readonly<Record<string, Place>>): EnglishForms => ({
   money,
-  currencies: NORTH_PACIFIC_MONEY,
+  currencies: [...NORTH_PACIFIC_MONEY, ...PACIFIC_MONEY],
   places: {
     ...{ region: 'asked', county: 'asked', state: 'asked', province: 'asked', territory: 'asked' },
     ...places,

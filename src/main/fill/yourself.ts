@@ -20,6 +20,7 @@ import {
   asksOnlyAboutWork,
   asksPacificLife,
   mayAskOwnHealth,
+  plain,
   PACIFIC,
   PACIFIC_WORDS,
   questionsIn,
@@ -715,7 +716,11 @@ function readingsOf(label: string): readonly string[] {
   const texts = [
     ...new Set(
       [...foldLabel(label), ...foldLabel(withoutNotes(label))].map((text) =>
-        withoutFrenchHome(withoutManaged(text)),
+        // A "Christian name" is a first name, no belief.
+        withoutFrenchHome(withoutManaged(text)).replace(
+          /(?<!\p{L})christian (?=names?(?!\p{L}))/gu,
+          'first ',
+        ),
       ),
     ),
   ].filter(Boolean);
@@ -859,17 +864,26 @@ const PACIFIC_QUESTIONS = [...PACIFIC].map((code) =>
     ({ id }) => PERSONAL_THERE.includes(id) || id === 'pacific-asked-of-you',
   ),
 );
+const ESSAY =
+  /^\s*(?:please )?(?:describe|tell us|explain|outline|summari[sz]e|what|how|which|give an example)(?!\p{L})/iu;
+const OF_YOU = /(?<!\p{L})(?:you|your|yours)(?!\p{L})/iu;
 /** One of them with other words around it ("Do you have TB? If yes, please explain"). */
 const holdsPacificQuestion = (label: string): boolean => {
   const questions = questionsIn(label);
   // Too long to read whole: it may hold one.
   if (questions === null) return true;
-  return questions.some((question) =>
-    PACIFIC_QUESTIONS.some((fields) => asksOne(question, fields)),
+  // A list in an essay question is no question: "Describe a dashboard you built (KPIs, status, alerts)".
+  const essay = ESSAY.test(label);
+  return questions.some(
+    (question) =>
+      (!essay || OF_YOU.test(question)) &&
+      PACIFIC_QUESTIONS.some((fields) => asksOne(question, fields)),
   );
 };
 /** What the forms of one of these countries leave to the person, each question of the label by itself. */
-const asksPacificPerson = (label: string, fields: Labelled): boolean => {
+const asksPacificPerson = (written: string, fields: Labelled): boolean => {
+  // "100 TB of data" is no illness.
+  const label = plain(written);
   const questions = questionsIn(label);
   return (
     questions === null ||

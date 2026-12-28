@@ -1461,3 +1461,24 @@ describe('the mock forms', () => {
     `);
   });
 });
+
+describe('leave to work saved for Tonga, India or the Dominican Republic', () => {
+  const ASKED = [
+    'Are you legally authorized to work?',
+    'ARE YOU AUTHORIZED TO WORK IN THIS COUNTRY?',
+    'Will you now or in the future require sponsorship to work?',
+    'Do you require sponsorship to work?',
+  ];
+  it.each(['TO', 'IN', 'DO'])('%s: never answers for another country by its code', (code) => {
+    for (const jobCountry of ['US', 'DE'])
+      for (const label of ASKED)
+        expect(
+          fill(yesNo(label), profileOf('WS', jobCountry, [permit(code)])),
+          `${jobCountry} ${label}`,
+        ).toBe('ask');
+  });
+  it('and one for the United States still answers there', () => {
+    const on = profileOf('WS', 'US', [permit('US'), permit('TO')]);
+    expect(fill(yesNo('Are you authorized to work in the US?'), on)).toBe('Yes');
+  });
+});

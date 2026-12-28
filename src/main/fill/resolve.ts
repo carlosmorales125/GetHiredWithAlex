@@ -292,6 +292,18 @@ const namesOf = (country: string) => {
   const name = normalizeLabel(country);
   return COUNTRY_NAMES[name] ?? [name];
 };
+/**
+ * Whether a question names a country. A code of two letters counts only in capitals: "TO", "IN" and "DO" are Tonga,
+ * India and the Dominican Republic, and also words of "authorized to work", "now or in the future", "Do you". "us"
+ * and "uk" are typed so.
+ */
+const namesIt = (label: string, written: string, name: string): boolean =>
+  holds(label, name) &&
+  (!/^[a-z]{2}$/.test(name) ||
+    /^(?:us|uk|eu)$/.test(name) ||
+    // Nothing in a label all in capitals: "AUTHORIZED TO WORK".
+    (/\p{Ll}/u.test(written) &&
+      new RegExp(`(?<!\\p{L})${name.toUpperCase()}(?!\\p{L})`, 'u').test(written)));
 
 const EU_NAME =
   /^(?:the )?(?:e\.?u\.?|u\.?e\.?|eea|eee|ewr|european union|union europ[ée]enne|uni[óo]n europea|uni[ãa]o europeia|europ[äa]ische union)$/iu;
@@ -360,7 +372,8 @@ function authorizationFor(
   // Leave to work in one country says nothing about an economic zone.
   if (ECONOMIC_ZONE.test(written)) return undefined;
   const named = all.filter(
-    ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
+    ({ data }) =>
+      data.country && namesOf(data.country).some((name) => namesIt(label, written, name)),
   );
   const only = named.length === 0 && all.length === 1 ? all[0] : undefined;
   const one = named.length === 1 ? named[0] : only;

@@ -1017,7 +1017,7 @@ const ONLY_LODGES = /^lodge(?:ment)?(?: (?:now|form|it|this|online))?$/u;
 
 /** "Proceed to submission", "Next: submission": may open one more page, or send. Alex can't tell. */
 const LEADS_TO_SUBMISSION =
-  /^(?:proceed|continue|next|go|move|advance)(?: (?:on|to|step|with|the|final|my|your|application|form))* submission$/u;
+  /^(?:proceed|continue|next|go|move|advance|skip|weiter|continuar|siguiente|seguinte|próximo|proximo|avançar|suivant|continuer|далее|продолжить)(?!\p{L}).*(?<!\p{L})(?:submission|submitting|submittal|lodge?ments?|transmit|transmission|hand in|einreichung|übermittlung|envío|envio|soumission|отправк\p{L}*)(?!\p{L})/u;
 
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
 

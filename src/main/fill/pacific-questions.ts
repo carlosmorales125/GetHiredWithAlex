@@ -17,17 +17,64 @@ export const PACIFIC_WORDS: ReadonlySet<string> = new Set([
   'north-pacific-words',
 ]);
 
+/** As read here: plain apostrophes, a christian name only a first name, "100 TB" of data no illness. */
+export const plain = (label: string): string =>
+  label
+    .normalize('NFKC')
+    .replace(/[’‘`´]/gu, "'")
+    .replace(/(?<!\p{L})christian (?=names?(?!\p{L}))/giu, 'first ')
+    .replace(/(?<!\d)\d{1,3} ?TB(?!\p{L})|\((?:in )?TB\)/gu, ' ');
 /** Words for a person's own health and injuries, which no draft is asked for while the job's country is unknown. */
 const OWN_HEALTH =
   /(?<!\p{L})(?:illness(?:es)?|(?:un)?vaccinated|vaccination status|tuberculosis|tb|hepatitis|malaria|betel ?nuts?|buai|pregnan(?:t|cy)|work(?:er|men|man)s?(?:'s|')? comp(?:ensation)?|injury compensation)(?!\p{L})/iu;
-/** The person's clan, on the forms of the eleven only: elsewhere it is also a word of games. */
-const OWN_CLAN = /(?<!\p{L})clans?(?!\p{L})/iu;
+/**
+ * More of the person's own life, for all eleven: their three word lists don't hold the same words. Each counts
+ * anywhere in a label on their forms, unless the label plainly asks about work.
+ */
+const OWN_LIFE = new RegExp(
+  `(?<!\\p{L})(?:${[
+    // Health and injuries.
+    'injur(?:y|ies|ed)|diabet(?:es|ic)|surger(?:y|ies)|x-?rays?|gout|back (?:problems?|pain)|prescri(?:ption|bed)(?: medicines?| medications?)?|expecting a baby|jabbed|heart (?:disease|condition|problems?)|vaccines?|vaccinations?|acc (?:payments?|claims?)|nuclear tests?|(?:your|own) (?:own |general |physical |mental )?health',
+    // Belief.
+    'god|jesus|christ|testimony|bishop|assembl(?:y|ies) of god|efks|lds|congregational|christian (?:walk|life|faith)',
+    // Courts, police and debts.
+    '(?:domestic )?violence orders?|in custody|(?:been|gone|taken) to court|court (?:orders?|cases?|proceedings)|police (?:ever )?(?:questioned|arrested|charged)|outstanding fines|garnishments?|child support|defaulter|(?:have|owe) (?:a|any) loans?|(?:your|outstanding|student) loans?',
+    // Where they and their family are from, and who they are.
+    'clans?|(?:originally|family) (?:come|comes|are|is)?(?: from)?|call home|customary landowners?|fakaleiti|bougainville crisis',
+    "fa'?afafine",
+    '(?:your|of your) (?:spouse|parents?|partner|husband|wife|mother|father)',
+  ].join('|')})(?!\\p{L})`,
+  'iu',
+);
+/** "How do you handle illness on your team?", "Describe a time you testified in court": one clause, of a job. */
+const HOW_YOU_WORK =
+  /^(?:please )?(?:how (?:would|do|did|can) you|(?:can|have) you|what is your experience|describe (?:your (?:research|work|approach)|how you)|(?:tell us about|describe) a time you)(?!\p{L})[^?.!;:,\n]*[?.!]?$/iu;
+/** A word that only a job gives such a question. */
+const OF_A_JOB =
+  /(?<!\p{L})(?:team|staff|crew|workers?|workplace|patients?|clients?|customers?|students?|pupils|cases?|screening|research|clinics?|wards?|campaigns?|data|databases?|storage|testified|reports?|sites?)(?!\p{L})/iu;
+/** What makes it about the person after all: "How do you manage your diabetes?", "a time you had TB". */
+const OF_THEIR_OWN =
+  /(?<!\p{L})(?:my|own|yourself|while|when|during|despite|after|you (?:had|have|suffer\p{L}*|were|are|got|caught)|your (?!team|staff|crew|work(?!\p{L})|workplace|research|approach|experience|patients|clients|students|site|company|organi[sz]ation))/iu;
+const asksHowTheyWork = (text: string): boolean =>
+  HOW_YOU_WORK.test(text.trim()) && OF_A_JOB.test(text) && !OF_THEIR_OWN.test(text);
 /** What each of the eleven leaves to the person, whichever of the three word lists its pack has. */
-export const asksPacificLife = (label: string): boolean =>
-  mayAskOwnHealth(label) || (OWN_CLAN.test(label.normalize('NFKC')) && !asksOnlyAboutWork(label));
-/** Whether a question with no known country may ask about the person's own health. */
-export const mayAskOwnHealth = (label: string): boolean =>
-  OWN_HEALTH.test(label.normalize('NFKC').replace(/[’‘`´]/gu, "'")) && !asksOnlyAboutWork(label);
+export const asksPacificLife = (label: string): boolean => {
+  const text = plain(label);
+  if (asksOnlyAboutWork(label)) return false;
+  return OWN_HEALTH.test(text) || (OWN_LIFE.test(text) && !asksHowTheyWork(text));
+};
+/** A question put to the person of themselves, as a form with no known country may ask it. */
+const OF_YOU =
+  /^tell us about your |(?:^|[.?!:;\n] *)(?:are|do|did|have|has|were|was|is|which|what|who|where) (?:\p{L}+ ){0,2}(?:you|your)(?!\p{L})/iu;
+/** Whether a question with no known country may ask about the person's own health, or their own life outright. */
+export const mayAskOwnHealth = (label: string): boolean => {
+  const text = plain(label);
+  if (asksOnlyAboutWork(label) || asksHowTheyWork(text)) return false;
+  return OWN_HEALTH.test(text) || (OF_YOU.test(text) && OUTRIGHT.test(text));
+};
+/** The few of them that are never about work in a question put to the person. */
+const OUTRIGHT =
+  /(?<!\p{L})(?:diabetic|gout|back problems|expecting a baby|jabbed|heart disease|acc payments|your (?:own )?(?:physical |mental )?health|believe in god|clans? (?:does|do|are|is)|what clan|lds church|congregational christian church|in custody|garnishments?|child support|domestic violence order|doses of)(?!\p{L})/iu;
 
 /** Work, said at the very start: "Describe your experience with…", "Do you have experience in…". */
 const WORK_FRAME =

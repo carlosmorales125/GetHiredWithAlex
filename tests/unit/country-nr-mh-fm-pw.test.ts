@@ -24,6 +24,7 @@ import {
   NAURUAN_TO_PALAUAN_CITIES,
   NAURUAN_TO_PALAUAN_TOWNS,
 } from '../../src/main/jobs/nauru-marshall-micronesia-palau';
+import { isPrivateTopic } from '../../src/main/personal/private-topics';
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
@@ -460,6 +461,8 @@ describe('what is left to the person', () => {
   });
 
   it('but asks what is about work, a license or leave to work', () => {
+    for (const label of ['Are you Marshallese speaking?', 'Are you a Marshallese teacher?'])
+      expect(yourselfReason(label, 'en', 'MH'), label).toBeNull();
     for (const code of CODES)
       for (const label of [
         ...["Do you have a valid driver's license?", 'Job title', 'Department', 'Pay level'],
@@ -832,7 +835,12 @@ describe('the country of a job', () => {
       ...['Palau', 'Republic of Palau', 'Koror', 'Koror, Palau', 'Koror, PW 96940', 'Belau'],
       ...['Koror, PW', 'Melekeok, Palau', 'Ngerulmud', 'Airai, Palau', 'Koror, Palau 96940'],
       ...['Remote - Palau', 'Palau (Hybrid)', 'P.O. Box 6094, Koror, Palau 96940'],
-      ...['Koror, Republic of Palau', 'Palau, Micronesia', 'Palau, PW 96939'],
+      ...[
+        'Koror, Republic of Palau',
+        'Palau, Micronesia',
+        'Palau, Micronesia, Pacific',
+        'Palau, PW 96939',
+      ],
     ]);
   });
 
@@ -860,6 +868,7 @@ describe('the country of a job', () => {
       ...['Marshall, Minnesota', 'Ewa Beach, HI', 'Ewa Beach, Hawaii'],
       ...['Rita Blanca, TX', 'Laura, OH', 'Mili, TX'],
     ]);
+    all('US', ['Kwajalein, Marshall Islands, US', 'Kwajalein Atoll, MH, USA']);
     all('IN', [
       ...['Mumbai, MH', 'Pune, MH', 'Pune, MH, India', 'Nagpur, MH', 'Pune, MH 411001'],
       ...['Navi Mumbai, MH', 'Thane, MH, IN', 'Nashik, Maharashtra', 'Mumbai, MH, IN'],
@@ -898,7 +907,11 @@ describe('the country of a job', () => {
       ...['Palau and Guam', 'Majuro or Honolulu', 'Marshall Islands, Palau', 'Nauru or Fiji'],
       ...['Palau, FSM, RMI', 'Nauru / Kiribati', 'Pohnpei, Chuuk, Palau', 'Koror or Majuro'],
       ...['Micronesia and the Marshall Islands', 'Nauru or Brisbane', 'Suva or Majuro'],
-      ...['Federated States of Micronesia, Marshall Islands and Palau', 'Palau or Saipan'],
+      ...[
+        'Federated States of Micronesia, Marshall Islands and Palau',
+        'Palau or Saipan',
+        'Palau or United States',
+      ],
       ...['Yap or Guam', 'Micronesia region', 'Micronesia, Polynesia and Melanesia', 'Pacific'],
       ...['MH', 'FM', 'PW', 'NR', 'Remote - MH', 'Remote (FM)', 'Springfield, MH', 'RMI', 'FSM'],
       ...['Marshall', 'Marshalls', 'Ewa', 'Boe', 'Yap', 'Kolonia', 'Colonia', 'Arno', 'Laura'],
@@ -1116,5 +1129,107 @@ describe('the mock forms', () => {
         ],
       }
     `);
+  });
+
+  describe('an illness and a removal from a country, asked of the person', () => {
+    const NEVER_KEPT = [
+      ...['Have you ever had tuberculosis treatment?', 'Have you ever had tuberculosis?'],
+      ...['Have you ever been tested for tuberculosis?', 'Have you been screened for TB?'],
+      ...['Are you receiving diabetes care?', 'Do you need asthma management?'],
+      ...['Have you had cancer treatment?', 'Have you ever had mental illness support?'],
+      ...['Are you undergoing cancer treatment?', 'Do you take medication for diabetes?'],
+      ...['Are you being treated for hepatitis?', 'Do you have a chronic disease management plan?'],
+      'Have you ever been denied entry, or been deported from the US?',
+      'Have you ever been refused a visa or deported?',
+      'Has any country ever deported you?',
+      'Were you ever ordered removed from the United States?',
+      'Have you ever been excluded, removed or deported from any country?',
+      'Have you been subject to a deportation order?',
+      ...['Are you in removal proceedings?', 'Have you ever been denied entry to Guam?'],
+    ];
+    /** `private-topics.ts` keeps these from every model; an answer may be saved, as a conviction's. */
+    const SHARED = ['Have you ever been deported?', 'Have you ever been refused a visa?'];
+
+    it('is left to them on every form, never drafted and never kept', () => {
+      for (const label of NEVER_KEPT) {
+        for (const country of ['NR', 'MH', 'FM', 'PW', 'US', 'GB', 'IN', null] as const) {
+          const answer = resolveField({ label, type: 'textarea' }, {
+            items: fullProfile,
+            bank: () => null,
+            language: 'en',
+            now: new Date(2026, 11, 28),
+            jobCountry: country,
+          } as never);
+          expect(answer.kind, `${country} ${label}`).toBe('yourself');
+        }
+        expect(isNeverDrafted(label), label).toBe(true);
+        expect(mayKeep(label, 'No'), label).toBe(false);
+      }
+    }, 60_000);
+
+    it('changes no answer to the disability question of a US form', () => {
+      const chosen = 'Yes, I have a disability, or have had one in the past';
+      const items = [
+        ...fullProfile.filter(({ kind }) => kind !== 'eeo'),
+        item('eeo', {
+          gender: 'female',
+          ethnicity: 'white',
+          disability: 'yes',
+          veteran: 'protected',
+        }),
+      ];
+      for (const label of [
+        'Disability status',
+        'Do you have a disability? Do you have cancer, diabetes or epilepsy?',
+        'Do you have a disability (for example, do you have diabetes)?',
+        'Are you being treated for a disability such as diabetes?',
+        'Do you live with depression, anxiety or another disability?',
+      ]) {
+        const on = (jobCountry: string) =>
+          resolveField(
+            { label, type: 'select', options: [chosen, 'No, I do not have a disability'] },
+            {
+              items,
+              bank: () => null,
+              language: 'en',
+              now: new Date(2026, 11, 28),
+              jobCountry,
+            } as never,
+          );
+        expect(on('US'), label).toMatchObject({ kind: 'fill', value: chosen });
+        for (const country of CODES) expect(on(country).kind, label).toBe('yourself');
+        expect(isNeverDrafted(label), label).toBe(true);
+        expect(mayKeep(label, 'Yes'), label).toBe(false);
+      }
+    });
+
+    it('is never drafted where only the shared list knows it', () => {
+      for (const label of SHARED) {
+        for (const country of ['NR', 'MH', 'FM', 'PW'] as const)
+          expect(yourselfReason(label, 'en', country), label).not.toBeNull();
+        expect(isPrivateTopic(label), label).toBe(true);
+        expect(isNeverDrafted(label), label).toBe(true);
+      }
+    });
+
+    it('stays ordinary in a question about work', () => {
+      for (const label of [
+        ...['Describe your experience in tuberculosis screening', 'Diabetes care certificate'],
+        ...['Do you have a diabetes care certificate?', 'Do you have experience in cancer care?'],
+        ...['Do you have hepatitis testing training?', 'Do you have a tuberculosis ward license?'],
+        'Do you have mental health first aid training?',
+        'Describe your experience with patients who have been treated for cancer',
+        'Describe your experience working with deported people',
+        'Have you ever represented people who were deported?',
+        'Have you ever prepared a removal order for a landlord?',
+        'Have you ever been removed from the payroll by mistake?',
+        ...['Are you a Christian counsellor?', 'Are you a Baptist minister?'],
+      ]) {
+        for (const country of ['MH', 'US', null] as const)
+          expect(yourselfReason(label, 'en', country), label).toBeNull();
+        expect(isNeverDrafted(label), label).toBe(false);
+        expect(mayKeep(label, 'Yes'), label).toBe(true);
+      }
+    }, 60_000);
   });
 });

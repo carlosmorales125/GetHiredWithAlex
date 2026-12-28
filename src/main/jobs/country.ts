@@ -2589,8 +2589,8 @@ const WORLD_TLDS = new Set([
   // their governments'.
   'vc',
   'gd',
-  // Palau's, sold as "professional web", and Nauru's, whose names were given away; `.gov.pw` and `.gov.nr` are their
-  // governments'. Micronesia's `.fm` stands above.
+  // Palau's, sold worldwide, and Nauru's, taken to be the same; `.gov.pw` and `.gov.nr` are their governments'.
+  // Micronesia's `.fm` stands above.
   'pw',
   'nr',
 ]);

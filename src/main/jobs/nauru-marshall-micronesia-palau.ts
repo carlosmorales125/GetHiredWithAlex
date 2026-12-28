@@ -171,10 +171,16 @@ const REGION = words(
 );
 /** ", Micronesia" after one of the other islands: "Koror, Palau, Micronesia", "Tarawa, Kiribati, Micronesia". */
 const PART_OF_MICRONESIA =
-  /(?<=(?:palau|belau|marshall islands|nauru|naoero|kiribati|guam|saipan|mariana islands|marianas|koror|majuro|ebeye|kwajalein|yaren)(?:,? [\d-]+)?)\s*[,(–-]+\s*micronesia\)?\s*$/iu;
+  /(?<=(?:palau|belau|marshall islands|nauru|naoero|kiribati|guam|saipan|mariana islands|marianas|koror|majuro|ebeye|kwajalein|yaren)(?:,? [\d-]+)?)\s*[,(–-]+\s*micronesia\)?(?:,\s*(?:(?:north |western )?pacific(?: ocean| islands)?|oceania))?\s*$/iu;
 /** "Micronesia, Guam", "Micronesia (Guam)": the region first. */
 const MICRONESIA_BEFORE =
   /^\s*micronesia\s*[,(:–-]+\s*(?=(?:guam|saipan|cnmi|northern marianas?|mariana|kiribati|tarawa|nauru|naoero|palau|koror|marshall islands|majuro)(?!\p{L}))/iu;
+/**
+ * "Kwajalein, Marshall Islands, US": one place, in a posting that says the United States itself, as those of the army's
+ * contractors there. The bundled list of US states holds the three.
+ */
+const IN_THE_US =
+  /^(?!.*(?:[/|;&]| (?:or|and) )).*,\s*(?:U\.?S\.?(?:A\.?)?|United States(?: of America)?)\s*$/u;
 /** Maharashtra's code beside no place of the Marshall Islands, on a site or in a posting of India's. */
 const MAHARASHTRA = /(?<=,\s*)MH(?=\s*$)/u;
 
@@ -186,6 +192,8 @@ const MAHARASHTRA = /(?<=,\s*)MH(?=\s*$)/u;
  */
 export function inNorthPacificNames(location: string, indian: boolean, latin: boolean): string {
   if (location.length > 400) return location;
+  if (IN_THE_US.test(location) && Object.values(PLACES).some((one) => one.test(location)))
+    return 'United States';
   let text = location;
   for (const [zip, name] of ZIPS) text = text.replace(zip, name);
   for (const [code, letters, name] of LETTERS)
@@ -212,8 +220,7 @@ export function inNorthPacificNames(location: string, indian: boolean, latin: bo
 }
 
 /**
- * The government's own sites: `.fm` and `.pw` are sold worldwide (radio stations, "professional web"), and names
- * under `.nr` were given away.
+ * The governments' own sites: `.fm` and `.pw` are sold worldwide, and `.nr` is taken to be the same.
  */
 export const fromNorthPacificHost = (host: string): CountryCode | null => {
   if (/(?:^|\.)palaugov\.pw$/.test(host)) return 'PW';

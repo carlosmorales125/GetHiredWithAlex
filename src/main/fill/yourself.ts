@@ -405,10 +405,18 @@ const asksOne = (label: string, fields: Labelled): boolean => {
   );
 };
 
+/**
+ * "Do you have a disability? Do you have cancer or diabetes?" is the disability question, which US forms fill from
+ * the person's own equal-opportunity answer: an illness in it (`own-illness`) doesn't change that.
+ */
+const NAMES_A_DISABILITY = /(?<!\p{L})disabilit(?:y|ies)(?!\p{L})/iu;
+const isDisabilityQuestion = (label: string, field: Labelled[number]): boolean =>
+  field.id === 'own-illness' && NAMES_A_DISABILITY.test(label);
+
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
 const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
   use === 'fill' || use === 'place'
-    ? everywhere(fields)
+    ? everywhere(fields).filter((field) => !isDisabilityQuestion(label, field))
     : fields.filter(
         (field) =>
           !field.onlyOn ||
@@ -1087,7 +1095,9 @@ export function holdsOtherSensitive(label: string, packs: Packs = COUNTRY_PACKS)
   return Object.values(packs).some((pack) =>
     names(
       label,
-      everywhere(pack.sensitiveQuestions).filter(({ id }) => !EQUAL_OPPORTUNITY_IDS.has(id)),
+      everywhere(pack.sensitiveQuestions).filter(
+        (field) => !EQUAL_OPPORTUNITY_IDS.has(field.id) && !isDisabilityQuestion(label, field),
+      ),
       ANYWHERE,
     ),
   );

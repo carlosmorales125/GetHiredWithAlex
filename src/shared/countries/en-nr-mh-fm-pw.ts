@@ -35,11 +35,20 @@ const ILLNESSES = [
   ...['anxiety', 'cancer', 'asthma', 'epilepsy', 'heart disease', 'kidney disease', 'HIV', 'AIDS'],
   ...['malaria', 'dengue', 'a chronic disease', 'a chronic illness', 'a communicable disease'],
 ];
+const ASKS = [
+  ...['Do you', 'Are you', 'Have you', 'Have you ever', 'Have you been', 'Have you ever been'],
+];
+const CHURCHES = [
+  ...['Catholic', 'Roman Catholic', 'Protestant', 'Congregational', 'Congregationalist'],
+  ...['Seventh-day Adventist', 'Adventist', 'Mormon', 'Baptist', 'Christian', "Baha'i"],
+  ...["Jehovah's Witness", 'Latter-day Saint', 'born again Christian'],
+];
 /**
  * Words that are the person's own anywhere in a label of one of the four's forms, however it is put ("List any
  * tuberculosis cases in your household"), unless `asksOnlyAboutWork` says the label asks only about their work.
- * Asking the person once too often is fine here; a personal question in a request to a model is not. They change
- * nothing on another country's form (`ONLY_THERE` in `fill/yourself.ts`).
+ * Asking the person once too often is fine here; a personal question in a request to a model is not. Single words
+ * only: they change nothing on another country's form (`ONLY_THERE` in `fill/yourself.ts`). A whole personal
+ * question belongs in `north-pacific-life`, which no form sends to a model.
  */
 const PERSONAL_WORDS = [
   // Health.
@@ -204,24 +213,68 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
     },
   ),
   // No sentence about work holds these, so no form's question with one goes to a model.
-  there('north-pacific-life', [
-    ...ILLNESSES.flatMap((illness) =>
-      ['suffer from', 'suffered from', 'suffering from', 'diagnosed with', 'tested for'].flatMap(
-        (what) =>
-          [
-            'Do you',
-            'Are you',
-            'Have you',
-            'Have you ever',
-            'Have you been',
-            'Have you ever been',
-          ].map((ask) => `${ask} ${what} ${illness}`),
+  // Whole questions on the person's health, church and vote. No form's question with one goes to a model
+  // (`PERSONAL_THERE` in `fill/yourself.ts`), so what could also begin a question about work ("Are you a Christian
+  // counsellor?", "Do you have diabetes education experience?") counts only as the whole label.
+  there(
+    'north-pacific-life',
+    [
+      ...ILLNESSES.flatMap((illness) =>
+        ['suffer from', 'suffered from', 'suffering from', 'diagnosed with', 'tested for'].flatMap(
+          (what) => ASKS.map((ask) => `${ask} ${what} ${illness}`),
+        ),
       ),
-    ),
-    ...['Have you ever had a nervous breakdown', 'Do you attend church', 'Do you go to church'],
-    ...['Do you chew betel nut', 'Do you chew betelnut', 'Were you exposed to radiation'],
-    ...['Have you been exposed to radiation', 'Have you ever been exposed to radiation'],
-  ]),
+      ...['Your pastor', 'Do you attend church', 'Do you go to church', 'Are you a church member'],
+      ...['Are you a member of a church', 'Are you a member of any church'],
+      ...['Are you a member of the church', 'Have you been baptized', 'Have you been baptised'],
+      ...['do you', 'are you', 'did you'].flatMap((ask) => [
+        `Which church ${ask}`,
+        `What church ${ask}`,
+      ]),
+      ...['Do you observe the Sabbath', 'Do you keep the Sabbath', 'Are you Modekngei'],
+      ...['Do you chew betel nut', 'Do you chew betelnut', 'Do you chew tobacco'],
+      ...['Do you use tobacco', 'Do you use drugs', 'Do you use any drugs', 'Do you drink sakau'],
+      ...['Do you use illegal drugs', 'Do you use any illegal drugs', 'Your drug test'],
+      ...['Were you', 'Have you been', 'Have you ever been'].map(
+        (ask) => `${ask} exposed to radiation`,
+      ),
+      ...[
+        'Were you',
+        'Are you',
+        'Have you been',
+        'Was your family',
+        'Has your family been',
+      ].flatMap((ask) => [
+        `${ask} affected by the nuclear tests`,
+        `${ask} affected by nuclear testing`,
+      ]),
+      'Your award from the Nuclear Claims Tribunal',
+      'Did you receive an award from the Nuclear Claims Tribunal',
+      ...['Are you a nuclear victim', 'Are you a nuclear survivor', 'Are you handicapped'],
+      ...['Are you physically handicapped', 'Your medical clearance'],
+      ...['Are you a registered voter', 'Where are you registered to vote'],
+    ],
+    {
+      exact: [
+        ...ILLNESSES.flatMap((illness) =>
+          [
+            ...['Have you ever had', 'Have you had', 'Do you have', 'Did you have'],
+            ...['Did you ever have', 'Have you been treated for', 'Have you ever been treated for'],
+          ].flatMap((ask) => ['', ' a', ' any'].map((article) => `${ask}${article} ${illness}`)),
+        ),
+        ...CHURCHES.flatMap((church) =>
+          ['Are you', 'Are you a', 'Are you an', 'I am a', 'Do you identify as'].map(
+            (ask) => `${ask} ${church}`,
+          ),
+        ),
+        ...['Name of church', "Pastor's name", 'Name of pastor', 'Church affiliation'],
+        ...['Church membership', "Pastor's reference", 'Baptism', 'Physical handicap'],
+        ...['Nervous breakdown', 'Tuberculosis', 'TB test', 'TB clearance', 'Betel nut use'],
+        ...['Tobacco use', 'Smoker/betel nut', 'Medical clearance', 'Drug testing clearance'],
+        ...['Registered voter', 'Voting district', 'Voter registration'],
+      ],
+    },
+  ),
   there('north-pacific-words', PERSONAL_WORDS),
 ];
 

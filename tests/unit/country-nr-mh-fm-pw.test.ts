@@ -245,7 +245,6 @@ describe('other countries’ forms', () => {
       expect(isNeverDrafted(label), label).toBe(true);
     for (const label of [
       'Describe your experience treating tuberculosis patients',
-      'Describe your experience with radiation safety',
       'How would you support students who lost their land to rising seas?',
       'Tell us about your experience living on a remote atoll',
       'Describe your experience working with traditional leaders',
@@ -266,6 +265,7 @@ describe('other countries’ forms', () => {
     // Work, but not said in a clear frame: the four's own forms leave it to the person, others don't.
     for (const label of [
       'Describe your experience with nuclear waste clean-up',
+      'Describe your experience with radiation safety',
       'Describe your experience with patients who have been treated for cancer',
       'How would you help communities affected by nuclear testing?',
       "How do you adapt a lesson to children's ages?",
@@ -484,8 +484,8 @@ describe('what is left to the person', () => {
         ...['Have you ever been fired?', 'Have you ever quit a job?', 'Are you over 18?'],
         ...['Are you willing to work on an outer island?', 'Do you require a work permit?'],
         ...['Are you a team player?', 'Island', 'State', 'Village', 'Atoll', 'Municipality'],
-        ...['Do you have experience in tuberculosis nursing?', 'Are you a chief engineer?'],
-        ...['Do you have experience with radiation safety?', 'Which island would you work on?'],
+        ...['Have you worked in tuberculosis nursing?', 'Are you a chief engineer?'],
+        ...['Have you worked in radiation safety?', 'Which island would you work on?'],
       ])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
   });
@@ -1177,6 +1177,11 @@ describe('the mock forms', () => {
       'Have you worked in Palau or ever been deported?',
       'Have you worked in health care with tuberculosis?',
       'Have you worked with tuberculosis?',
+      // The person's own care, unless the label says work.
+      ...['Any experience with diabetes care?', 'Describe your experience with diabetes care'],
+      ...['Do you have experience in cancer care?', 'Do you have experience with TB testing?'],
+      ...['Describe your experience in tuberculosis screening', 'Experience in cancer research'],
+      'Have you worked in cancer care, or needed it?',
       ...['Have you managed depression in projects?', 'Describe your experience in cancer'],
       'Describe your experience in depression groups',
       'Describe your experience with probation and the law',
@@ -1184,15 +1189,16 @@ describe('the mock forms', () => {
     ];
     const WORK = [
       ...[
-        'Describe your experience in tuberculosis screening',
-        'Years of experience in cancer care',
+        'Describe your work experience in tuberculosis screening',
+        'Have you worked in TB control?',
       ],
+      ...['Years of experience in cancer care', 'Describe your experience working in cancer care'],
       ...['Describe your experience with land rights cases', 'Have you worked with TB patients?'],
       ...[
         'Have you managed a tuberculosis program?',
         'Have you ever worked with deported migrants?',
       ],
-      ...['Do you have experience in cancer care?', 'Have you worked in cancer research?'],
+      ...['Have you worked in cancer research?', 'Describe your experience with cancer patients'],
       'Describe your experience working with church organizations',
       'Describe a time you removed a hazard from the site',
     ];
@@ -1237,6 +1243,21 @@ describe('the mock forms', () => {
         expect(mayKeep(label, 'Yes'), label).toBe(true);
       }
     }, 60_000);
+
+    it('is never drafted on any form when put as a whole question', () => {
+      const questions = COUNTRY_PACKS.FM!.sensitiveQuestions.filter(({ id }) =>
+        ['north-pacific-life', 'north-pacific-origin', 'north-pacific-nationals'].includes(id),
+      );
+      expect(questions).toHaveLength(3);
+      for (const { labels, exact } of questions)
+        for (const one of [...(labels.en ?? []), ...(exact?.en ?? [])])
+          expect(isNeverDrafted(`${one}?`), one).toBe(true);
+      // `north-pacific-words` counts on the four's forms only, so no whole question may stand there.
+      const bare = COUNTRY_PACKS.FM!.sensitiveQuestions.find(
+        ({ id }) => id === 'north-pacific-words',
+      )!;
+      for (const one of bare.labels.en!) expect(one).not.toMatch(/^(?:are|do|did|have|were) /i);
+    }, 120_000);
 
     it('is kept from every model on any form where the shared list knows it', () => {
       for (const label of [

@@ -24,8 +24,8 @@ import { only } from './southern-africa';
  *
  * ID numbers (the shapes are for the guard; `ids-zm-zw-mw-mu` lists them):
  * - The national ID: two digits for the district, six or seven, a letter, and two for the district of origin,
- *   "63-123456 A 12" (an unofficial library's examples). So it tells where a family is from. The letter is said
- *   to be a check letter, but no source gives its rule.
+ *   "63-123456 A 12" (an unofficial library's examples). So
+ *   it tells where a family is from. What the letter says isn't given, and no check rule was found.
  * - NSSA (pension) and tax numbers, passport and driver's licence: no source for the shape.
  *
  * Phones, after Wikipedia's page on the numbering plan: +263 and nine digits for mobiles, from 71, 73, 77 and 78;
@@ -98,6 +98,16 @@ export const ZW_PACK: CountryPack = {
       url: 'https://pypi.org/pypi/zimbabwean-id-number-validator/json',
       read: '2026-12-27',
       covers: "The national ID's written forms, an unofficial library",
+    },
+    {
+      url: 'https://en.wikipedia.org/wiki/National_identification_number',
+      read: '2026-12-27',
+      covers: "The national ID's last two digits, the district of origin",
+    },
+    {
+      url: 'https://en.wikipedia.org/wiki/Zimbabwean_ZiG',
+      read: '2026-12-27',
+      covers: 'ZiG, code ZWG, since April 2024',
     },
     {
       url: 'https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/zweEn.pdf',

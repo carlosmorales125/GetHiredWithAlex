@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Grenada
-description: "Alex mengisi formulir kerja Grenada: paroki dan gaji dalam dolar Karibia Timur. Nomor NIS dan pajak, kebangsaan, dan paroki asal tetap pada Anda."
+description: 'Alex mengisi formulir kerja Grenada: paroki dan gaji dalam dolar Karibia Timur. Nomor NIS dan pajak, kebangsaan, dan paroki asal tetap pada Anda.'
 date: 2026-12-28
 author: Quanhex
 tags:

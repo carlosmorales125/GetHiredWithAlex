@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Antigua dan Barbuda
-description: "Alex mengisi formulir kerja Antigua dan Barbuda: paroki dan gaji dalam dolar Karibia Timur. Nomor Social Security dan kebangsaan tetap pada Anda."
+description: 'Alex mengisi formulir kerja Antigua dan Barbuda: paroki dan gaji dalam dolar Karibia Timur. Nomor Social Security dan kebangsaan tetap pada Anda.'
 date: 2026-12-28
 author: Quanhex
 tags:

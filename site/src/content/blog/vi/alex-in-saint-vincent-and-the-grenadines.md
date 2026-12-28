@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại St. Vincent
-description: "Alex điền biểu mẫu xin việc ở St. Vincent và Grenadines: địa chỉ, lương bằng EC$. Số căn cước, số NIS và sức khỏe ở lại với bạn."
+description: 'Alex điền biểu mẫu xin việc ở St. Vincent và Grenadines: địa chỉ, lương bằng EC$. Số căn cước, số NIS và sức khỏe ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

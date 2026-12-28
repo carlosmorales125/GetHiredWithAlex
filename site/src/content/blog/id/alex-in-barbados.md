@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Barbados
-description: "Alex mengisi formulir kerja Barbados: paroki, kode pos, dan gaji. Nomor National Registration dan NIS serta kebangsaan tetap pada Anda."
+description: 'Alex mengisi formulir kerja Barbados: paroki, kode pos, dan gaji. Nomor National Registration dan NIS serta kebangsaan tetap pada Anda.'
 date: 2026-12-28
 author: Quanhex
 tags:

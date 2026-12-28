@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Grenada
-description: "Alex điền biểu mẫu ở Grenada: giáo xứ (parish), lương bằng đô la Đông Caribe. Số NIS, mã số thuế, quốc tịch và giáo xứ quê gốc ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Grenada: giáo xứ (parish), lương bằng đô la Đông Caribe. Số NIS, mã số thuế, quốc tịch và giáo xứ quê gốc ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

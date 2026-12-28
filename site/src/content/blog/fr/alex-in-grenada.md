@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à la Grenade
-description: "Alex remplit les formulaires de la Grenade : paroisse, salaire en EC$. Numéros NIS et fiscal, nationalité et paroisse d’origine restent entre vos mains."
+description: 'Alex remplit les formulaires de la Grenade : paroisse, salaire en EC$. Numéros NIS et fiscal, nationalité et paroisse d’origine restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

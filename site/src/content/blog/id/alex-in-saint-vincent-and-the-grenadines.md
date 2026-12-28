@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Saint Vincent
-description: "Alex mengisi formulir kerja Saint Vincent dan Grenadine: alamat dan gaji dalam EC$. Nomor identitas dan NIS serta kesehatan tetap pada Anda."
+description: 'Alex mengisi formulir kerja Saint Vincent dan Grenadine: alamat dan gaji dalam EC$. Nomor identitas dan NIS serta kesehatan tetap pada Anda.'
 date: 2026-12-28
 author: Quanhex
 tags:

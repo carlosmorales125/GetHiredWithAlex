@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии на Барбадосе
-description: "Alex заполняет анкеты на Барбадосе: округ, индекс и зарплата. Номера National Registration и NIS и гражданство остаются у вас."
+description: 'Alex заполняет анкеты на Барбадосе: округ, индекс и зарплата. Номера National Registration и NIS и гражданство остаются у вас.'
 date: 2026-12-28
 author: Quanhex
 tags:

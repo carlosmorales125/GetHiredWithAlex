@@ -1,6 +1,6 @@
 ---
 title: Alex füllt jetzt Bewerbungen auf St. Lucia aus
-description: "Alex füllt Formulare auf St. Lucia aus: Distrikt, Postleitzahl, Gehalt in EC$. NIS-Nummer und Führungszeugnis bleiben bei Ihnen."
+description: 'Alex füllt Formulare auf St. Lucia aus: Distrikt, Postleitzahl, Gehalt in EC$. NIS-Nummer und Führungszeugnis bleiben bei Ihnen.'
 date: 2026-12-28
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Saint Kitts dan Nevis
-description: "Alex mengisi formulir kerja Saint Kitts dan Nevis: pulau, kode pos, dan gaji dalam dolar Karibia Timur. Nomor Social Security tetap pada Anda."
+description: 'Alex mengisi formulir kerja Saint Kitts dan Nevis: pulau, kode pos, dan gaji dalam dolar Karibia Timur. Nomor Social Security tetap pada Anda.'
 date: 2026-12-28
 author: Quanhex
 tags:

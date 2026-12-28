@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à Saint-Vincent
-description: "Alex remplit les formulaires à Saint-Vincent-et-les Grenadines : adresse, salaire en EC$. Numéros d’identité et NIS et santé restent entre vos mains."
+description: 'Alex remplit les formulaires à Saint-Vincent-et-les Grenadines : adresse, salaire en EC$. Numéros d’identité et NIS et santé restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

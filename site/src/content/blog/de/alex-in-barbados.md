@@ -1,6 +1,6 @@
 ---
 title: Alex füllt jetzt Bewerbungen auf Barbados aus
-description: "Alex füllt Formulare auf Barbados aus: Parish, Postleitzahl, Gehalt. National-Registration- und NIS-Nummer und Nationalität bleiben bei Ihnen."
+description: 'Alex füllt Formulare auf Barbados aus: Parish, Postleitzahl, Gehalt. National-Registration- und NIS-Nummer und Nationalität bleiben bei Ihnen.'
 date: 2026-12-28
 author: Quanhex
 tags:

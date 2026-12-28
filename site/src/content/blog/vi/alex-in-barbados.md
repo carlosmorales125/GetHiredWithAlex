@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Barbados
-description: "Alex điền biểu mẫu ở Barbados: giáo xứ (parish), mã bưu chính, lương. Số National Registration, số NIS và quốc tịch ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Barbados: giáo xứ (parish), mã bưu chính, lương. Số National Registration, số NIS và quốc tịch ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

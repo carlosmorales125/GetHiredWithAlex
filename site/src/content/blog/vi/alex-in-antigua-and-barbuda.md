@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã điền hồ sơ xin việc tại Antigua và Barbuda
-description: "Alex điền biểu mẫu ở Antigua và Barbuda: giáo xứ (parish), lương bằng đô la Đông Caribe. Số Social Security và quốc tịch ở lại với bạn."
+description: 'Alex điền biểu mẫu ở Antigua và Barbuda: giáo xứ (parish), lương bằng đô la Đông Caribe. Số Social Security và quốc tịch ở lại với bạn.'
 date: 2026-12-28
 author: Quanhex
 tags:

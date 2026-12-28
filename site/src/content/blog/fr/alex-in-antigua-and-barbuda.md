@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à Antigua-et-Barbuda
-description: "Alex remplit les formulaires à Antigua-et-Barbuda : paroisse, salaire en EC$. Numéro de Social Security et nationalité restent entre vos mains."
+description: 'Alex remplit les formulaires à Antigua-et-Barbuda : paroisse, salaire en EC$. Numéro de Social Security et nationalité restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

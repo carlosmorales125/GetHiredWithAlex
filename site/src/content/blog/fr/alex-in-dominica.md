@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à la Dominique
-description: "Alex remplit les formulaires de la Dominique : paroisse, salaire en EC$, sans confusion avec la République dominicaine. Numéros d’identité restent à vous."
+description: 'Alex remplit les formulaires de la Dominique : paroisse, salaire en EC$, sans confusion avec la République dominicaine. Numéros d’identité restent à vous.'
 date: 2026-12-28
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à Sainte-Lucie
-description: "Alex remplit les formulaires de Sainte-Lucie : district, code postal, salaire en EC$. Numéro NIS et casier judiciaire restent entre vos mains."
+description: 'Alex remplit les formulaires de Sainte-Lucie : district, code postal, salaire en EC$. Numéro NIS et casier judiciaire restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

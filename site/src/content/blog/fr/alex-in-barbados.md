@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures à la Barbade
-description: "Alex remplit les formulaires de la Barbade : paroisse, code postal, salaire. Numéros National Registration et NIS et nationalité restent entre vos mains."
+description: 'Alex remplit les formulaires de la Barbade : paroisse, code postal, salaire. Numéros National Registration et NIS et nationalité restent entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex remplit les candidatures à Saint-Christophe-et-Niévès
-description: "Alex remplit les formulaires à Saint-Christophe-et-Niévès : île, code postal, salaire en EC$. Votre numéro de Social Security reste entre vos mains."
+description: 'Alex remplit les formulaires à Saint-Christophe-et-Niévès : île, code postal, salaire en EC$. Votre numéro de Social Security reste entre vos mains.'
 date: 2026-12-28
 author: Quanhex
 tags:

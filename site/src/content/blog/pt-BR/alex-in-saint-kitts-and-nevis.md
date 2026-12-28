@@ -1,6 +1,6 @@
 ---
 title: Alex agora preenche candidaturas em São Cristóvão e Névis
-description: "Alex preenche formulários de São Cristóvão e Névis: ilha, código postal e salário em EC$. Seu número do Social Security fica com você."
+description: 'Alex preenche formulários de São Cristóvão e Névis: ilha, código postal e salário em EC$. Seu número do Social Security fica com você.'
 date: 2026-12-28
 author: Quanhex
 tags:

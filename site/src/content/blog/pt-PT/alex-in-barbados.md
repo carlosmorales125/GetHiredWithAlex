@@ -1,6 +1,6 @@
 ---
 title: Alex já preenche candidaturas de emprego em Barbados
-description: "Alex preenche formulários em Barbados: paróquia, código postal e salário. N.º de National Registration, NIS e nacionalidade ficam consigo."
+description: 'Alex preenche formulários em Barbados: paróquia, código postal e salário. N.º de National Registration, NIS e nacionalidade ficam consigo.'
 date: 2026-12-28
 author: Quanhex
 tags:

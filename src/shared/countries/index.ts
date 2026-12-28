@@ -2,6 +2,10 @@ import type { LanguageCode } from '../languages';
 import { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 import { LANGUAGE_COUNTRIES } from './targets';
 import { AO_PACK } from './ao';
+import { BB_PACK } from './bb';
+import { GD_PACK } from './gd';
+import { TT_PACK } from './tt';
+import { VC_PACK } from './vc';
 import { AR_PACK } from './ar';
 import { AT_PACK } from './at';
 import { AU_PACK } from './au';
@@ -154,6 +158,10 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   BS: countryPackSchema.parse(BS_PACK),
   BZ: countryPackSchema.parse(BZ_PACK),
   GY: countryPackSchema.parse(GY_PACK),
+  TT: countryPackSchema.parse(TT_PACK),
+  BB: countryPackSchema.parse(BB_PACK),
+  GD: countryPackSchema.parse(GD_PACK),
+  VC: countryPackSchema.parse(VC_PACK),
   GM: countryPackSchema.parse(GM_PACK),
   SL: countryPackSchema.parse(SL_PACK),
   LR: countryPackSchema.parse(LR_PACK),

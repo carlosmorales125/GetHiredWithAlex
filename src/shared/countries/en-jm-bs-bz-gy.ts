@@ -1,6 +1,7 @@
 import { askedInFull, bareStatuses, WAYS_TO_BE_A_CITIZEN } from './en-lr-sl-gm-mt';
 import { citizenship } from './en-ng-gh-ph';
 import { monitoring, there } from './en-questions';
+import { CARIBBEAN_PEOPLES, SEPARATED } from './en-tt-bb-gd-vc';
 import type { CountryPack } from './schema';
 
 type Questions = CountryPack['sensitiveQuestions'];
@@ -24,6 +25,8 @@ const PLACES_OF_A_FAMILY = [
  * - Cases: the same forms ask about civil proceedings, judgments and orders of a court, discharged or not.
  */
 export const CARIBBEAN_QUESTIONS: Questions = [
+  ...CARIBBEAN_PEOPLES,
+  ...SEPARATED,
   monitoring(
     'caribbean-origin',
     [
@@ -61,11 +64,11 @@ export const CARIBBEAN_QUESTIONS: Questions = [
     ],
     {
       traits: [
-        ...['Amerindian', 'Garifuna', 'Mestizo', 'Creole', 'Kriol', 'Mayan', 'Mennonite', 'Maroon'],
+        ...['Amerindian', 'Mestizo', 'Creole', 'Kriol', 'Mayan', 'Mennonite', 'Maroon'],
         ...['Indo-Guyanese', 'Afro-Guyanese', 'Indo-Jamaican', 'Afro-Jamaican', 'Rastafarian'],
         ...['Rasta', 'indigenous', 'an indigenous person', 'baptized', 'baptised', 'Haitian'],
         ...['of Haitian descent', 'of indigenous descent', 'of Maya descent', 'a Maya person'],
-        ...['of East Indian descent', 'of Indian descent', 'of African descent', 'East Indian'],
+        ...['of East Indian descent', 'of Indian descent', 'of African descent'],
         ...['of mixed descent', 'of mixed race'],
       ],
     },
@@ -90,7 +93,8 @@ export const CARIBBEAN_QUESTIONS: Questions = [
     ],
     {
       // Not "single" as a trait: "Are you a single point of contact for clients?" is about work.
-      traits: ['separated', 'divorced', 'widowed', 'legally separated'],
+      // "Separated" is read by `SEPARATED`.
+      traits: ['divorced', 'widowed', 'legally separated'],
       exact: [
         ...['Single', 'Are you single', 'I am single', 'Are you currently single'],
         ...['Common law union', 'Common-law union', 'Common law', 'Common-law'],

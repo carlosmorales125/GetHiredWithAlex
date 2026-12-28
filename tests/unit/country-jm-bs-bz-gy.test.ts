@@ -391,7 +391,7 @@ describe('other countries’ forms', () => {
   it('keep an answer to an ordinary word or a personal question, never one to a number', () => {
     for (const label of [
       ...['Are you Jamaican?', 'Are you a CARICOM national?', 'Belonger', 'Common law union'],
-      ...['Home island', 'Are you Garifuna?', 'CSME certificate', 'NHT'],
+      ...['Home island', 'CSME certificate', 'NHT'],
       ...['Legal status', 'Have you ever been dismissed?', 'Island'],
       ...['Identity card', 'Lynk', 'MMG'],
     ])
@@ -888,7 +888,7 @@ describe('the address', () => {
     expect(pick('Region', ['Region 1', 'Region 2'], living('GY', 'Region 10'))).toBe('ask');
     expect(pick('Region', ['Region 1', 'Region 10'], living('GY', 'Region 1'))).toBe('Region 1');
     expect(pick('Region', ['Mahaica-Berbice', 'Region 6'], profileOf('GY'))).toBe('ask');
-    expect(regionOption('BB', 'St. James', ['St. James'])).toBeUndefined();
+    expect(regionOption('US', 'St. James', ['St. James'])).toBeUndefined();
   });
 });
 

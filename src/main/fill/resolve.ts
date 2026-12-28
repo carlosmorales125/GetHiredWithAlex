@@ -99,6 +99,7 @@ import {
 const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
   ...['JM', 'BS', 'BZ', 'GY'],
+  ...['TT', 'BB', 'GD', 'VC'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);

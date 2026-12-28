@@ -55,6 +55,12 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   // Belize and Guyana: no bundled format; Belize has no postcode, and Guyana's stands below the town (UPU).
   BZ: '%A%n%D%n%C',
   GY: '%A%n%D%n%C%n%Z',
+  // Trinidad and Tobago, Barbados, Grenada and Saint Vincent and the Grenadines: the village or neighborhood before
+  // the town, and the postcode beside it (UPU: "CHAGUANAS 500234", "Holetown, St. James BB24000", "BEQUIA VC0400").
+  TT: '%A%n%D%n%C %Z',
+  BB: '%A%n%D%n%C, %S %Z',
+  GD: '%A%n%D%n%C, %S',
+  VC: '%A%n%D%n%C %Z',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -111,6 +117,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'GM',
   'MT',
   'LR',
+  // UPU: "135-137 Southern Main Road", "#35, 'The Grotto'"; Grenada's and Saint Vincent's give no number.
+  'TT',
+  'BB',
+  'GD',
+  'VC',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

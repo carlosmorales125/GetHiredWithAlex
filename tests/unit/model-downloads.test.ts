@@ -85,7 +85,8 @@ let gate: Promise<void> | null;
 let server: Server;
 let base: string;
 
-function send(response: ServerResponse, body: Buffer, start: number) {
+/** `last` runs right before the last bytes leave: after them the client may already ask for the next file. */
+function send(response: ServerResponse, body: Buffer, start: number, last: () => void) {
   const part = body.subarray(start);
   const headers = { 'content-length': String(part.length) };
   if (start > 0) {
@@ -106,13 +107,19 @@ function send(response: ServerResponse, body: Buffer, start: number) {
   } else if (mode === 'slow') {
     let at = 0;
     const next = () => {
-      if (response.destroyed || at >= part.length) return void response.end();
-      response.write(part.subarray(at, at + 16_384));
+      if (response.destroyed) return;
+      const piece = part.subarray(at, at + 16_384);
       at += 16_384;
+      if (at >= part.length) {
+        last();
+        return void response.end(piece);
+      }
+      response.write(piece);
       setTimeout(next, 15);
     };
     next();
   } else {
+    last();
     response.end(part);
   }
 }
@@ -120,19 +127,19 @@ function send(response: ServerResponse, body: Buffer, start: number) {
 beforeEach(async () => {
   mode = 'ok';
   requests = [];
-  open = { now: 0, most: 0 };
+  // This test's own: a connection of the last one may close only now, and must not count here.
+  const counter = { now: 0, most: 0 };
+  open = counter;
   gate = null;
   server = createServer((request, response) => {
-    open.now += 1;
-    open.most = Math.max(open.most, open.now);
-    // Counted done when the last byte is handed over ('finish'), before the client can ask for the
-    // next file; 'close' alone may come after that next request, and count two at once.
+    counter.now += 1;
+    counter.most = Math.max(counter.most, counter.now);
+    // Counted done right before the last bytes leave (`send`), or when the connection closes early.
     let counted = true;
     const done = () => {
-      if (counted) open.now -= 1;
+      if (counted) counter.now -= 1;
       counted = false;
     };
-    response.on('finish', done);
     response.on('close', done);
     const name = decodeURIComponent((request.url ?? '').split('/').pop() ?? '');
     const range = request.headers.range;
@@ -142,7 +149,7 @@ beforeEach(async () => {
       if (!body) return void response.writeHead(404).end();
       const start =
         range && mode !== 'ignoreRange' ? Number(/bytes=(\d+)-/.exec(range)?.[1] ?? 0) : 0;
-      send(response, body, start);
+      send(response, body, start, done);
     };
     if (gate) void gate.then(answer);
     else answer();

@@ -8,12 +8,14 @@ export const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG'
  * Countries found in a form's list by what each option names, never by a shared word: "Guinée" is not
  * "Guinée équatoriale". The Central African Republic is here for its many names ("Centrafrique", "RCA",
  * "Centrafricaine (République)"), the Comoros ("Union des Comores", "Comoros"), never Mayotte, and
- * Ireland, never "Northern Ireland". The Bahamas have the article before or after their name, and Guyana is
- * never French Guiana ("Guyane"). Sudan is never South Sudan, and Eswatini may be "Swaziland".
+ * Ireland, never "Northern Ireland". The Caribbean's are here for their many ways ("Bahamas, The", "St. Vincent &
+ * Grenadines") and their neighbors in name: Guyana is never French Guiana, nor Grenada "Granada". Sudan is never
+ * South Sudan, and Eswatini may be "Swaziland".
  */
 export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...GUINEAS,
-  ...['CF', 'KM', 'IE', 'SD', 'SS', 'SZ', 'BS', 'GY'],
+  ...['CF', 'KM', 'IE', 'SD', 'SS', 'SZ'],
+  ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
@@ -23,6 +25,7 @@ function countryOf(option: string): CountryCode | null {
   // "S. Sudan", "Sudan, South", "Sudan (South)", "Southern Sudan".
   if (/(?<!\p{L})(?:s\.?|south(?:ern)?) ?sudan|sudan ?[,(-]+ ?(?:s|south)(?!\p{L})/iu.test(option))
     return 'SS';
+  if (/^\s*(?:saint|st\.?)[ -]vincent(?!\p{L}|['’])/iu.test(option)) return 'VC';
   const { countries } = namedPlaces(option);
   return countries.size === 1 ? [...countries][0]! : null;
 }
@@ -44,7 +47,14 @@ export function namedOption(
     !read.some(([, code]) => code === jobCountry)
   )
     return null;
-  const own = read.filter(([, code]) => code === country);
+  // "Granada" is Grenada only in a list in Spanish: in any other it is the city.
+  const inSpanish = options.some((option) =>
+    /españa|estados unidos|alemania|francia/iu.test(option),
+  );
+  const own = read.filter(
+    ([option, code]) =>
+      code === country && (inSpanish || code !== 'GD' || !/granada/iu.test(option)),
+  );
   if (own.length === 1) return own[0]![0];
   // A list with both of Eswatini's names: the one it has now.
   const now = own.filter(([option]) => /eswatini/iu.test(option));

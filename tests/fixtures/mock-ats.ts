@@ -2175,6 +2175,107 @@ const GUYANESE_FIELDS = [
 ];
 
 /**
+ * Trinidad and Tobago: labels of a credit union's application form and the Service Commissions' form (city of
+ * birth, nationality at birth, National Insurance Number, driving permit, summonses, "eligible to work in T&T"),
+ * and the numbers the tax office asks.
+ */
+const TRINIDADIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('known', 'Any other names by which you are known'),
+  text('dob', 'Date of Birth', 'date'),
+  text('birthCity', 'City of Birth'),
+  text('nationality', 'Nationality at Birth'),
+  text('nis', 'National Insurance Number'),
+  text('bir', 'B.I.R. File Number'),
+  text('idCard', 'I.D/DP/PP Number'),
+  text('address', 'Current Address'),
+  text('town', 'Town/City'),
+  text('borough', 'Borough/Region'),
+  text('mailing', 'Mailing Address (if different)'),
+  text('email', 'E-mail Address', 'email', true),
+  text('mobile', 'Mobile', 'tel'),
+  text('home', 'Telephone (H)', 'tel'),
+  text('demerit', 'Do you have any demerit points on your driving permit?'),
+  select('summons', 'Do you have any summonses pending?', ['Yes', 'No']),
+  select('caricom', 'Are you a CARICOM national?', ['Yes', 'No']),
+  text('expected', 'Expected monthly salary ($)'),
+  text('fortnight', 'Expected fortnightly wage (TT$)'),
+];
+
+/**
+ * Barbados: labels of the public service's and a university's application forms (age last birthday, husband or
+ * wife, National Registration and NIS numbers, resident status), with the parish.
+ */
+const BARBADIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'Christian Name(s)', 'text', true),
+  text('age', 'Age last birthday'),
+  text('marital', 'Single/Married/Widow(er)/Divorced'),
+  text('registration', 'NATIONAL REGISTRATION#'),
+  text('nis', 'NIS#'),
+  text('status', 'Citizenship and/or resident status'),
+  text('address', 'Home Address'),
+  select('parish', 'Parish', ['Christ Church', 'St. James', 'St. John', 'St. Michael']),
+  text('postcode', 'Postal Code'),
+  text('permanent', 'Permanent Address'),
+  text('email', 'Email', 'email', true),
+  text('cell', 'Cell', 'tel'),
+  text('work', 'Telephone (Work)', 'tel'),
+  text('character', 'Police Certificate of Character'),
+  text('present', 'Present salary'),
+  text('expected', 'Expected annual salary (BDS$)'),
+  text('dollars', 'Expected annual salary ($)'),
+];
+
+/**
+ * Grenada: no employer's form was read. Labels of the government's training and work permit forms ("Name" beside
+ * "Surname", "Tel. No. (H)", local address, category of national), with the parish.
+ */
+const GRENADIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('name', 'Name', 'text', true),
+  text('sex', 'Sex'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  select('category', 'Are you a Grenadian national?', ['Yes', 'No']),
+  text('nis', 'NIS No.'),
+  text('address', 'Address'),
+  text('village', 'Village'),
+  select('parish', 'Parish', ['St. Andrew', 'St. George', 'St. Patrick', 'Carriacou']),
+  text('homeParish', 'Home Parish'),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Tel. No. (M)', 'tel'),
+  text('home', 'Tel. No. (H)', 'tel'),
+  text('emergency', 'Emergency Contact'),
+  text('expected', 'Expected monthly salary (EC$)'),
+];
+
+/**
+ * Saint Vincent and the Grenadines: labels of the Public Service Commission's and a work placement form (title,
+ * NIS number, residential and postal address, cell, health condition, police record).
+ */
+const VINCENTIAN_FIELDS = [
+  select('title', 'Title', ['Mr.', 'Mrs.', 'Ms.']),
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('marital', 'Marital Status'),
+  text('idNumber', 'ID NUMBER'),
+  text('nis', 'NIS NUMBER'),
+  text('address', 'Residential Address'),
+  text('town', 'Town'),
+  text('island', 'Island'),
+  text('postal', 'Postal Address'),
+  text('email', 'Email', 'email', true),
+  text('cell', 'Cell Number', 'tel'),
+  select('health', 'Do you have a serious health condition?', ['Yes', 'No']),
+  select('police', 'Do you have a police record?', ['Yes', 'No']),
+  text('kin', 'Next of kin'),
+  text('expected', 'Expected monthly salary (XCD)'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -3310,6 +3411,34 @@ const COUNTRY_FORMS = {
     fields: GUYANESE_FIELDS,
     submit: 'Submit application',
   },
+  tt: {
+    lang: 'en-TT',
+    title: 'Application – Acme Trinidad',
+    heading: 'Senior Engineer',
+    fields: TRINIDADIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  bb: {
+    lang: 'en-BB',
+    title: 'Application – Acme Barbados',
+    heading: 'Senior Engineer',
+    fields: BARBADIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  gd: {
+    lang: 'en-GD',
+    title: 'Application – Acme Grenada',
+    heading: 'Senior Engineer',
+    fields: GRENADIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  vc: {
+    lang: 'en-VC',
+    title: 'Application – Acme Kingstown',
+    heading: 'Senior Engineer',
+    fields: VINCENTIAN_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3679,6 +3808,10 @@ export async function startMockAts(
       bs: {},
       bz: {},
       gy: {},
+      tt: {},
+      bb: {},
+      gd: {},
+      vc: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3922,7 +4055,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -4000,6 +4133,10 @@ export async function startMockAts(
             bs: ['Bahamas', 'Nassau, Bahamas'],
             bz: ['Belize', 'Belize City'],
             gy: ['Guyana', 'Georgetown, Guyana'],
+            tt: ['Trinidad', 'San Fernando, Trinidad'],
+            bb: ['Barbados', 'Warrens, St. Michael'],
+            gd: ['Grenada', "St. George's, Grenada"],
+            vc: ['Kingstown', 'Kingstown, St. Vincent'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -4093,6 +4230,10 @@ export async function startMockAts(
             | 'bs'
             | 'bz'
             | 'gy'
+            | 'tt'
+            | 'bb'
+            | 'gd'
+            | 'vc'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -4157,7 +4298,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

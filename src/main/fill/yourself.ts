@@ -93,6 +93,10 @@ const LIBERIAN_TO_MALTESE_NAMES = [
 const JAMAICAN_TO_GUYANESE_NAMES = [
   ...['jamaican-names', 'bahamian-names', 'belizean-names', 'guyanese-names'],
 ];
+/** The same in the southern Caribbean: "NIS", "BIR", "DP", "PIN", "NRN", "TIN". */
+const SOUTHERN_CARIBBEAN_NAMES = [
+  ...['trinidadian-names', 'barbadian-names', 'grenadian-names', 'vincentian-names'],
+];
 /**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
  * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
@@ -176,6 +180,18 @@ const PERSONAL_THERE = [
   'bahamian-citizenship',
   'belizean-citizenship',
   'guyanese-citizenship',
+  // Trinidad and Tobago's, Barbados', Grenada's and Saint Vincent and the Grenadines' (`en-tt-bb-gd-vc.ts`).
+  'caribbean-origin',
+  'caribbean-ethnicity',
+  'caribbean-household',
+  'caribbean-health',
+  'caribbean-photo',
+  'caribbean-photo-of-you',
+  'caribbean-statuses',
+  'trinidadian-citizenship',
+  'barbadian-citizenship',
+  'grenadian-citizenship',
+  'vincentian-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -236,6 +252,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
   ...JAMAICAN_TO_GUYANESE_NAMES,
+  ...SOUTHERN_CARIBBEAN_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -256,6 +273,7 @@ const ONLY_THERE = new Set([
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
   ...JAMAICAN_TO_GUYANESE_NAMES,
+  ...SOUTHERN_CARIBBEAN_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

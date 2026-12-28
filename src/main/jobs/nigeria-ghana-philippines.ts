@@ -175,7 +175,8 @@ export const WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES: Readonly<Record<string, C
   legazpi: ['PH', 'ES'],
   valenzuela: ['PH'],
   'la union': ['PH'],
-  'san fernando': ['PH'],
+  // Trinidad's too, and towns of Chile, Spain, Argentina, Mexico and Venezuela.
+  'san fernando': ['PH', 'TT', 'CL', 'ES', 'AR', 'MX', 'VE'],
 };
 
 /** Words of a place in California, Mexico or Spain whose first word is a province of the Philippines. */

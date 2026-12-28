@@ -99,6 +99,16 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'malta and gozo': 'MT',
   'malta or gozo': 'MT',
   'malta / gozo': 'MT',
+  'port of spain': 'TT',
+  // "T&T", normalized.
+  't t': 'TT',
+  bridgetown: 'BB',
+  kingstown: 'VC',
+  svg: 'VC',
+  carriacou: 'GD',
+  // Part of Grenada, never Martinique.
+  'petite martinique': 'GD',
+  'petit martinique': 'GD',
   // Zanzibar isn't here: it gives work permits of its own, so a question about it is asked.
   bangui: 'CF',
   antananarivo: 'MG',
@@ -131,7 +141,7 @@ const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p
 const ELSEWHERE = word(
   // Lagos is a city in Portugal too.
   'lagos|eu|e u|ue|u e|eea|eee|europe|european|europ[ée]enne?|schengen|(?:north|south|latin|central) america|' +
-    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc|(?:zone |(?:in|within) (?:the |an? )?|dans (?:la |le |l.)?)(?:de la )?(?:eac|coi|ioc)|oc[ée]an indien|indian ocean|pacific islands?|pacific region|(?:in|across) the pacific(?! (?:north|time|coast))|(?:r[ée]gion|dans le) pacifique|melanesia\\p{L}*|m[ée]lan[ée]si\\p{L}*|zone franc|asean|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
+    'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc|caricom|csme|oecs|west indies|(?:zone |(?:in|within) (?:the |an? )?|dans (?:la |le |l.)?)(?:de la )?(?:eac|coi|ioc)|oc[ée]an indien|indian ocean|pacific islands?|pacific region|(?:in|across) the pacific(?! (?:north|time|coast))|(?:r[ée]gion|dans le) pacifique|melanesia\\p{L}*|m[ée]lan[ée]si\\p{L}*|zone franc|asean|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
     '(?:any|an)?other|autres?|any country|tout pays',
 );
 /** The one country whose name holds a continent's. */
@@ -162,7 +172,14 @@ export function namedPlaces(label: string): NamedPlaces {
     .replace(/(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])/gu, 'nigeria')
     .replace(/(?<![\p{L}\p{N}])([dl])'/gu, '$1 ')
     .replace(/\//g, ' / ')
+    // A town in the US, not the island.
+    .replace(
+      /(?<![\p{L}\p{N}])trinidad,? (?=(?:colorado|co|california|ca|texas|tx)(?![\p{L}\p{N}]))/gu,
+      '',
+    )
     .replace(LOWERCASE_US, '$1usa')
+    // Never "at St. Vincent" or "in the St. Vincent hospital": a chain of hospitals in the US.
+    .replace(/(?<![\p{L}\p{N}])in (?:saint|st)\.? vincent(?= ?\??$)/u, 'in grenadines')
     .replace(/\s+/g, ' ');
   const words = text.split(' ');
   const countries = new Set<CountryCode>();

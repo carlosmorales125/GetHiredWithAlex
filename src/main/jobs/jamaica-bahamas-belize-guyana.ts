@@ -164,18 +164,6 @@ export const withoutCaribbeanNamesakes = (location: string): string =>
     : SAME_NAME.reduce((text, [pattern, name]) => text.replace(pattern, name), location);
 
 /** Cities that make a list of places one of several countries beside the four's. */
-export const CARIBBEAN_CITIES_BESIDE: Readonly<Record<string, CountryCode>> = {
-  'port of spain': 'TT',
-  bridgetown: 'BB',
-  castries: 'LC',
-  paramaribo: 'SR',
-  'grand cayman': 'KY',
-  miami: 'US',
-  'fort lauderdale': 'US',
-  havana: 'CU',
-  cancun: 'MX',
-  chetumal: 'MX',
-};
 
 /** Belize's and Guyana's own names under domains that are sold worldwide (`WORLD_TLDS`). */
 export const BELIZE_OR_GUYANA_HOST = /\.(?:com|gov|edu|org|net|co|ac|mil)\.(bz|gy)$/;

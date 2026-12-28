@@ -992,6 +992,47 @@ const newZealandProfile = lusophoneProfile(
   'NZD',
   85000,
 );
+const southAfricanProfile = lusophoneProfile(
+  { firstName: 'Thandi', lastName: 'Nkosi' },
+  '+27 82 123 4567',
+  {
+    street: '14 Oak Avenue',
+    unit: 'Unit 5',
+    area: 'Morningside',
+    city: 'Durban',
+    region: 'KwaZulu-Natal',
+    postalCode: '4001',
+    country: 'ZA',
+  },
+  'ZAR',
+  540000,
+);
+const namibianProfile = lusophoneProfile(
+  { firstName: 'Ndapewa', lastName: 'Shikongo' },
+  '+264 81 123 4567',
+  {
+    street: '289 Frankie Fredericks Street',
+    area: 'Olympia',
+    city: 'Windhoek',
+    region: 'Khomas',
+    postalCode: '12056',
+    country: 'NA',
+  },
+  'NAD',
+  420000,
+);
+const botswananProfile = lusophoneProfile(
+  { firstName: 'Kagiso', lastName: 'Molefe' },
+  '+267 71 234 567',
+  {
+    street: 'Plot 1234, Nelson Mandela Drive',
+    area: 'Broadhurst',
+    city: 'Gaborone',
+    country: 'BW',
+  },
+  'BWP',
+  240000,
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -1648,6 +1689,13 @@ const newZealand = {
   job: jobIn('Acme Aotearoa', 'Christchurch, Canterbury'),
   code: 'nz',
 };
+const southAfrica = {
+  profile: southAfricanProfile,
+  job: jobIn('Acme South Africa', 'Newcastle, KwaZulu-Natal'),
+  code: 'za',
+};
+const namibia = { profile: namibianProfile, job: jobIn('Acme Namibia', 'Windhoek'), code: 'na' };
+const botswana = { profile: botswananProfile, job: jobIn('Acme Botswana', 'Gaborone'), code: 'bw' };
 const unitedKingdom = {
   profile: britishProfile,
   job: jobIn('Acme UK', 'Manchester, England'),
@@ -5075,6 +5123,152 @@ test.describe('New Zealand', () => {
       rtlProbe: 'IRD number',
     });
     expect(site.state.forms.nz.mobile?.replace(/\D/g, '')).toContain('211234567');
+  });
+});
+
+test.describe('South Africa', () => {
+  test('fills the names, the suburb and the province, asks the postal address and cost to company, and leaves the race, ID number and pending cases', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: southAfrica,
+      shows: ['Thandi', 'Nkosi', 'Unit 5, 14 Oak Avenue', 'Morningside', 'Durban', '540000'],
+      yourself: [
+        'Title',
+        'ID or passport number',
+        'Date of birth',
+        'Race (for employment equity purposes)',
+        'Gender',
+        'Do you have a disability?',
+        'Are you a South African citizen?',
+        'Have you ever been dismissed for misconduct?',
+        'Do you have a pending criminal case against you?',
+      ],
+      form: {
+        surname: 'Nkosi',
+        fullNames: 'Thandi',
+        email: 'thandi.nkosi@example.com',
+        residential: 'Unit 5, 14 Oak Avenue',
+        suburb: 'Morningside',
+        town: 'Durban',
+        province: 'Kwazulu Natal',
+        postalCode: '4001',
+        expected: '540000',
+        officeHours: '',
+        postalAddress: '',
+        licenceCode: '',
+        costToCompany: '',
+        current: '',
+        referee: '',
+        title: '',
+        idNumber: '',
+        dob: '',
+        race: '',
+        gender: '',
+        disability: '',
+        citizen: '',
+        misconduct: '',
+        pending: '',
+      },
+      note: GERMAN_NOTE('South Africa'),
+      rtlProbe: 'ID or passport number',
+    });
+    expect(site.state.forms.za.cellphone?.replace(/\D/g, '')).toContain('821234567');
+  });
+});
+
+test.describe('Namibia', () => {
+  test('fills the suburb, the town and the region, asks the postal address and the home phone, and leaves the ID number and the Affirmative Action group', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: namibia,
+      shows: ['Ndapewa', 'Shikongo', '289 Frankie Fredericks Street', 'Olympia', 'Windhoek'],
+      yourself: [
+        'Maiden name',
+        'Namibian ID Number',
+        'Date of birth',
+        'Citizenship',
+        'Marital status',
+        'Number of dependent children',
+        'Affirmative Action Act: please identify your classification',
+        'Work permit number',
+        'Have you ever been boarded on medical grounds?',
+      ],
+      form: {
+        surname: 'Shikongo',
+        firstNames: 'Ndapewa',
+        email: 'ndapewa.shikongo@example.com',
+        physical: '289 Frankie Fredericks Street',
+        suburb: 'Olympia',
+        town: 'Windhoek',
+        region: 'Khomas',
+        expected: '420000',
+        home: '',
+        postalAddress: '',
+        current: '',
+        maidenName: '',
+        idNumber: '',
+        dob: '',
+        citizenship: '',
+        maritalStatus: '',
+        children: '',
+        classification: '',
+        workPermit: '',
+        boarded: '',
+      },
+      note: null,
+      rtlProbe: 'Namibian ID Number',
+    });
+    expect(site.state.forms.na.cell?.replace(/\D/g, '')).toContain('811234567');
+  });
+});
+
+test.describe('Botswana', () => {
+  test('fills the given name beside the surname and the town, asks the postal address, and leaves the Omang, the home village and the ward', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: botswana,
+      shows: ['Kagiso', 'Molefe', 'Plot 1234, Nelson Mandela Drive', 'Gaborone', '240000'],
+      yourself: [
+        'Omang/Passport number',
+        'Date of birth',
+        'Nationality',
+        'Gender',
+        'Home village',
+        'Ward',
+        'Next of kin',
+        'Have you ever been convicted of a criminal offence?',
+      ],
+      form: {
+        name: 'Kagiso',
+        surname: 'Molefe',
+        email: 'kagiso.molefe@example.com',
+        physical: 'Plot 1234, Nelson Mandela Drive',
+        town: 'Gaborone',
+        expected: '240000',
+        expectedOpen: '',
+        postalAddress: '',
+        omang: '',
+        dob: '',
+        nationality: '',
+        gender: '',
+        homeVillage: '',
+        ward: '',
+        nextOfKin: '',
+        convicted: '',
+      },
+      note: null,
+      rtlProbe: 'Omang/Passport number',
+    });
+    expect(site.state.forms.bw.mobile?.replace(/\D/g, '')).toContain('71234567');
   });
 });
 

@@ -1638,6 +1638,107 @@ const NEW_ZEALAND_FIELDS = [
 ];
 
 /**
+ * South Africa: labels of the public service's Z83, a city's and an accounting firm's forms and an online one
+ * (Employment Equity, licence code, notice service period, cost to company).
+ */
+const SOUTH_AFRICAN_FIELDS = [
+  select('title', 'Title', ['Mr', 'Mrs', 'Ms', 'Dr']),
+  text('surname', 'Surname', 'text', true),
+  text('fullNames', 'Full names', 'text', true),
+  text('idNumber', 'ID or passport number'),
+  text('dob', 'Date of birth', 'date'),
+  select('race', 'Race (for employment equity purposes)', [
+    'African',
+    'Coloured',
+    'Indian',
+    'White',
+  ]),
+  select('gender', 'Gender', ['Female', 'Male']),
+  select('disability', 'Do you have a disability?', ['Yes', 'No']),
+  select('citizen', 'Are you a South African citizen?', ['Yes', 'No']),
+  text('email', 'E-mail address', 'email', true),
+  text('cellphone', 'Cellphone number', 'tel'),
+  text('officeHours', 'Telephone number during office hours', 'tel'),
+  text('residential', 'Residential address'),
+  text('suburb', 'Suburb'),
+  text('town', 'City/Town'),
+  select('province', 'Province', [
+    'Eastern Cape',
+    'Free State',
+    'Gauteng',
+    'Kwazulu Natal',
+    'Limpopo',
+    'Mpumalanga',
+    'North West',
+    'Northern Cape',
+    'Western Cape',
+  ]),
+  text('postalCode', 'Postal code'),
+  text('postalAddress', 'Postal address (if different)'),
+  text('licenceCode', "Driver's licence code (e.g. EB, C1)"),
+  text('notice', 'Notice service period'),
+  text('expected', 'Expected annual salary (ZAR)'),
+  text('costToCompany', 'Expected cost to company per annum'),
+  text('current', 'Current salary'),
+  select('misconduct', 'Have you ever been dismissed for misconduct?', ['Yes', 'No']),
+  select('pending', 'Do you have a pending criminal case against you?', ['Yes', 'No']),
+  text('referee', 'Name of referee'),
+];
+
+/** Namibia: labels of the public service's Form 156043 and of Swakopmund's and Ongwediva's forms. */
+const NAMIBIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('maidenName', 'Maiden name'),
+  text('firstNames', 'First name/s', 'text', true),
+  text('idNumber', 'Namibian ID Number'),
+  text('dob', 'Date of birth', 'date'),
+  text('citizenship', 'Citizenship'),
+  select('maritalStatus', 'Marital status', ['Single', 'Married']),
+  text('children', 'Number of dependent children'),
+  select('classification', 'Affirmative Action Act: please identify your classification', [
+    'Racially disadvantaged',
+    'Racially advantaged',
+  ]),
+  text('email', 'Email address', 'email', true),
+  text('cell', 'Cell phone', 'tel'),
+  text('home', 'Tel. (H)', 'tel'),
+  text('physical', 'Present physical address'),
+  text('suburb', 'Suburb'),
+  text('town', 'Town'),
+  select('region', 'Region', ['Erongo', '//Karas', 'Khomas', 'Kavango East', 'Kavango West']),
+  text('postalAddress', 'Present postal address'),
+  text('expected', 'Expected salary (N$ per annum)'),
+  text('current', 'Present annual salary N$'),
+  text('workPermit', 'Work permit number'),
+  select('boarded', 'Have you ever been boarded on medical grounds?', ['Yes', 'No']),
+  text('duty', 'When can you assume duty?'),
+];
+
+/**
+ * Botswana: labels of the National Sport Commission's form (Name beside Surname, Mobile No.) and of a vetting
+ * form (Omang, home village, ward).
+ */
+const BOTSWANAN_FIELDS = [
+  text('name', 'Name', 'text', true),
+  text('surname', 'Surname', 'text', true),
+  text('omang', 'Omang/Passport number'),
+  text('dob', 'Date of birth', 'date'),
+  text('nationality', 'Nationality'),
+  select('gender', 'Gender', ['Female', 'Male']),
+  text('homeVillage', 'Home village'),
+  text('ward', 'Ward'),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Mobile No.', 'tel'),
+  text('physical', 'Physical address'),
+  text('town', 'City/Town/Village'),
+  text('postalAddress', 'Postal Address'),
+  text('expected', 'Expected salary (Pula per year)'),
+  text('expectedOpen', 'Expected salary'),
+  text('nextOfKin', 'Next of kin'),
+  select('convicted', 'Have you ever been convicted of a criminal offence?', ['Yes', 'No']),
+];
+
+/**
  * United Kingdom: labels of two councils' forms (Forename(s), Post Code, NI Number, care leaver, referees),
  * with the county and Northern Ireland's community background.
  */
@@ -2484,6 +2585,27 @@ const COUNTRY_FORMS = {
     fields: NEW_ZEALAND_FIELDS,
     submit: 'Submit application',
   },
+  za: {
+    lang: 'en-ZA',
+    title: 'Application – Acme South Africa',
+    heading: 'Senior Engineer',
+    fields: SOUTH_AFRICAN_FIELDS,
+    submit: 'Submit application',
+  },
+  na: {
+    lang: 'en-NA',
+    title: 'Application – Acme Namibia',
+    heading: 'Senior Engineer',
+    fields: NAMIBIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  bw: {
+    lang: 'en-BW',
+    title: 'Application – Acme Botswana',
+    heading: 'Senior Engineer',
+    fields: BOTSWANAN_FIELDS,
+    submit: 'Submit application',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -2756,6 +2878,9 @@ export async function startMockAts(
       mg: {},
       au: {},
       nz: {},
+      za: {},
+      na: {},
+      bw: {},
       gb: {},
       ie: {},
       sc: {},
@@ -2999,7 +3124,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3051,6 +3176,9 @@ export async function startMockAts(
             mg: ['Madagascar', 'Antananarivo'],
             au: ['Australia', 'Parramatta NSW 2150'],
             nz: ['Aotearoa', 'Christchurch, Canterbury'],
+            za: ['South Africa', 'Newcastle, KwaZulu-Natal'],
+            na: ['Namibia', 'Windhoek'],
+            bw: ['Botswana', 'Gaborone'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3118,6 +3246,9 @@ export async function startMockAts(
             | 'mg'
             | 'au'
             | 'nz'
+            | 'za'
+            | 'na'
+            | 'bw'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -3182,7 +3313,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

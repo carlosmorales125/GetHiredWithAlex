@@ -5,4 +5,4 @@ English, the way the v1.1.0 notes read. At release: copy this into the release, 
 docs/release-notes/v<version>.md, and start a new next.md.
 -->
 
-- **Support Alex:** Settings and the tip banner now offer a "Choose your amount" button that opens Stripe's payment page.
+- **Support Alex:** Settings and the tip banner now offer tips of $3, $5, $10 or any amount, paid on Stripe's page.

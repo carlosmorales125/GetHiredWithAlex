@@ -41,6 +41,9 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   GN: '%A%n%D%n%Z %C',
   // Uganda: no bundled format; the postcode of 2026 goes before the town (UPU: "10000 KAMPALA").
   UG: '%A%n%Z %C',
+  // Sierra Leone and The Gambia: no bundled format and no postcode (UPU: "7A Ross Road Cline", then the town).
+  SL: '%A%n%D%n%C',
+  GM: '%A%n%D%n%C',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -78,6 +81,12 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   // UPU: "34 Alayande Cl" and "No. 7 Asafoatse Nettey Road".
   'NG',
   'GH',
+  // UPU: "7A Ross Road", "21 Liberation Avenue", "38 Triq it-Tempji Neolitici". The UPU's Liberian example is
+  // a post box; streets there are taken to be written the same way.
+  'SL',
+  'GM',
+  'MT',
+  'LR',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

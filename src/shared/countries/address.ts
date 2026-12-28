@@ -504,6 +504,56 @@ const TANZANIAN_REGIONS: readonly (readonly string[])[] = [
   ['Kaskazini Pemba', 'Pemba North', 'North Pemba'],
   ['Kusini Pemba', 'Pemba South', 'South Pemba'],
 ];
+/** Liberia's fifteen counties (UPU). */
+const LIBERIAN_COUNTIES: readonly (readonly string[])[] = [
+  ['Bomi'],
+  ['Bong'],
+  ['Gbarpolu'],
+  ['Grand Bassa'],
+  ['Grand Cape Mount', 'Cape Mount'],
+  ['Grand Gedeh'],
+  ['Grand Kru'],
+  ['Lofa'],
+  ['Margibi'],
+  ['Maryland'],
+  ['Montserrado'],
+  ['Nimba'],
+  ['River Cess', 'Rivercess'],
+  ['River Gee'],
+  ['Sinoe'],
+];
+/** Sierra Leone's sixteen districts since 2017. "Western Area" alone is two of them, so it is neither. */
+const SIERRA_LEONEAN_DISTRICTS: readonly (readonly string[])[] = [
+  ['Bo'],
+  ['Bombali'],
+  ['Bonthe'],
+  ['Falaba'],
+  ['Kailahun'],
+  ['Kambia'],
+  ['Karene'],
+  ['Kenema'],
+  ['Koinadugu'],
+  ['Kono'],
+  ['Moyamba'],
+  ['Port Loko'],
+  ['Pujehun'],
+  ['Tonkolili'],
+  ['Western Area Rural', 'Western Rural', 'Western Area (Rural)', 'Western Rural Area'],
+  ['Western Area Urban', 'Western Urban', 'Western Area (Urban)', 'Western Urban Area'],
+];
+/** The Gambia's city, municipality and five regions, with the letters lists shorten them to. */
+const GAMBIAN_REGIONS: readonly (readonly string[])[] = [
+  ['Banjul', 'City of Banjul', 'Banjul City', 'Banjul City Council', 'BCC'],
+  [
+    ...['Kanifing', 'Kanifing Municipality', 'Kanifing Municipal Council', 'Kanifing Municipal'],
+    ...['Kanifing Municipal Area', 'KMC', 'KM'],
+  ],
+  ['West Coast', 'Western', 'WCR'],
+  ['North Bank', 'NBR'],
+  ['Lower River', 'LRR'],
+  ['Central River', 'CRR'],
+  ['Upper River', 'URR'],
+];
 
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
@@ -521,6 +571,9 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   RW: RWANDAN_PROVINCES,
   KE: KENYAN_COUNTIES,
   TZ: TANZANIAN_REGIONS,
+  LR: LIBERIAN_COUNTIES,
+  SL: SIERRA_LEONEAN_DISTRICTS,
+  GM: GAMBIAN_REGIONS,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   CM: CAMEROONIAN_REGIONS,
@@ -560,17 +613,20 @@ const foldRegion = (text: string) =>
     .replace(/ة/g, 'ه')
     .replace(/^(?:ولايه|مدينه) /, '');
 
-/** "047 - Nairobi City County", "County of Kisumu" and "KAMPALA DISTRICT", as the name alone. */
-const EAST_AFRICAN_WORDS: Readonly<Record<string, RegExp>> = {
+/**
+ * "047 - Nairobi City County", "County of Kisumu", "KAMPALA DISTRICT", and Liberia's "Nimba County", as
+ * the name alone.
+ */
+const PART_WORDS: Readonly<Record<string, RegExp>> = {
   KE: /^county (?:government )?of |(?: city)? county$/,
   UG: /^district of | district$/,
+  LR: /^county of | county$/,
+  SL: /^district of | district$/,
 };
 const foldName = (country: string, text: string): string => {
-  if (country !== 'KE' && country !== 'UG' && country !== 'TZ') return foldRegion(text);
+  if (country !== 'TZ' && !Object.hasOwn(PART_WORDS, country)) return foldRegion(text);
   const name = foldRegion(text.replace(/^\s*\d{1,3}(?:\s*[-–.:]\s*|\s+)/u, ''));
-  return Object.hasOwn(EAST_AFRICAN_WORDS, country)
-    ? name.replace(EAST_AFRICAN_WORDS[country]!, '')
-    : name;
+  return Object.hasOwn(PART_WORDS, country) ? name.replace(PART_WORDS[country]!, '') : name;
 };
 
 /**
@@ -695,6 +751,31 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     f: '%N%n%O%n%A%n%Z %C%n%S',
     s: 'region',
     k: TANZANIAN_REGIONS.map((names) => [...names]),
+  },
+  // Liberia: the county, which the bundled layout leaves out, but forms and CV guides ask it. The
+  // community ("Sinkor") goes under the street. Neither is needed.
+  LR: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'county',
+    k: LIBERIAN_COUNTIES.map((names) => [...names]),
+  },
+  // Sierra Leone: no bundled layout, and no postcode (UPU). The part of town and the district.
+  SL: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'district',
+    r: 'AC',
+    k: SIERRA_LEONEAN_DISTRICTS.map((names) => [...names]),
+  },
+  // The Gambia: no bundled layout, and no postcode (UPU). Forms ask the region. Without the short
+  // letters, which mean other things elsewhere.
+  GM: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: GAMBIAN_REGIONS.map((names) => names.filter((name) => !/^[A-Z]{2,3}$/.test(name))),
   },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).

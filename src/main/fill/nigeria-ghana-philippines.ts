@@ -6,18 +6,19 @@ import { normalizeLabel, type FieldKey } from './field-labels';
  * (`english.ts`). Each function reads a normalized label: the field it asks for, null when it must be
  * asked and no model may place it, and undefined when it is read as in the other countries.
  */
-type Own = (text: string) => FieldKey | null | undefined;
+export type Own = (text: string) => FieldKey | null | undefined;
 
 const words = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');
 
 /** People who vouch for the applicant, and what is near a home: never the person's own details. */
-const OTHERS = words(
+export const OTHERS = words(
   "guarantors?|guarantor's|suret(?:y|ies)|next-of-kin|nok|nearest (?:bus ?stop|landmark|relative|police station)|bus ?stop|landmark|alternat(?:e|ive) (?:contact )?(?:numbers?|nos?)|(?:whats ?app|viber|telegram)(?: (?:numbers?|nos?|contact))?",
 );
 /** A post box or the address for letters, which few people's homes have there. */
-const LETTERS = words('(?:postal|mailing|postbox) address|p ?o ?box|private mail bag|pmb');
+export const LETTERS = words('(?:postal|mailing|postbox) address|p ?o ?box|private mail bag|pmb');
 /** The home town's address as often as the home's, where no address is registered. */
-const PERMANENT = /(?<!\p{L})(?:permanent|family|ancestral)(?!\p{L}).*(?<!\p{L})address(?!\p{L})/u;
+export const PERMANENT =
+  /(?<!\p{L})(?:permanent|family|ancestral)(?!\p{L}).*(?<!\p{L})address(?!\p{L})/u;
 
 /** National service: exempted, completed, serving. Only the person knows. */
 const SERVICE = words(

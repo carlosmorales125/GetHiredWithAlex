@@ -84,6 +84,9 @@ import {
   type YourselfReason,
 } from './yourself';
 
+/** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
+const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'LR', 'SL']);
+
 /** One field of an application form, as the page shows it. */
 export interface FormField {
   label: string;
@@ -170,7 +173,10 @@ export interface PageParts {
    * municipios, not the town. A page without the field reads it as false.
    */
   distrito?: boolean;
-  /** A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. */
+  /**
+   * A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. In Liberia
+   * and Sierra Leone, a chiefdom or clan beside "County" or "District".
+   */
   originParts?: boolean;
   /** The page asks the home town and no "State of origin": a bare "State" there may be that (Nigeria). */
   homeTown?: boolean;
@@ -644,7 +650,11 @@ function lookUp(
       if (!address) return null;
       const country = countryCodeOf(address.data.country) ?? '';
       // "Island" there: a region of another country is none of its islands.
-      if (profile.jobCountry === 'KE' && profile.page?.originParts && !asksWhereTheyLive(label))
+      if (
+        ORIGIN_BESIDE.has(profile.jobCountry ?? '') &&
+        profile.page?.originParts &&
+        !asksWhereTheyLive(label)
+      )
         return null;
       // "State" beside "LGA" and "Home Town" is the state of origin.
       if (profile.jobCountry === 'NG' && profile.page?.homeTown && !asksWhereTheyLive(label))

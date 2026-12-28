@@ -81,6 +81,10 @@ const EAST_AFRICAN_NAMES = [
 /**
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
+/** The same on Liberian, Sierra Leonean, Gambian and Maltese forms: "Mobile money", "Voter ID", "PE", "NI". */
+const LIBERIAN_TO_MALTESE_NAMES = [
+  ...['liberian-names', 'sierra-leonean-names', 'gambian-names', 'maltese-names'],
+];
 /**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
@@ -116,6 +120,16 @@ const PERSONAL_THERE = [
   'philippine-citizenship',
   'protected-groups',
   'administrative-record',
+  // Liberia's, Sierra Leone's, The Gambia's and Malta's (`en-lr-sl-gm-mt.ts` and their packs).
+  'west-african-origin',
+  'war-and-ebola',
+  'west-african-statuses',
+  'liberian-citizenship',
+  'sierra-leonean-citizenship',
+  'gambian-citizenship',
+  'maltese-citizenship',
+  'maltese-statuses',
+  'maltese-disability',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -172,6 +186,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...BRITISH_AND_IRISH_NAMES,
   ...EAST_AFRICAN_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
+  ...LIBERIAN_TO_MALTESE_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -188,6 +203,7 @@ const ONLY_THERE = new Set([
   ...SOUTHERN_AFRICAN_NAMES,
   ...EAST_AFRICAN_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
+  ...LIBERIAN_TO_MALTESE_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

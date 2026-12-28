@@ -1174,6 +1174,67 @@ const tanzanianProfile = lusophoneProfile(
   'TZS',
   24000000,
 );
+const basothoProfile = lusophoneProfile(
+  { firstName: 'Lineo', lastName: 'Mokoena' },
+  '+266 5812 3456',
+  {
+    street: '14 Kingsway',
+    city: 'Maseru',
+    region: 'Maseru',
+    postalCode: '100',
+    country: 'LS',
+  },
+  'LSL',
+  12000,
+  'month',
+);
+const swaziProfile = lusophoneProfile(
+  { firstName: 'Nomcebo', lastName: 'Dlamini' },
+  '+268 7612 3456',
+  {
+    street: '14 Gwamile Street',
+    city: 'Mbabane',
+    region: 'Hhohho',
+    postalCode: 'H100',
+    country: 'SZ',
+  },
+  'SZL',
+  12000,
+  'month',
+);
+const southSudaneseProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Achol', lastName: 'Deng' },
+    '+211 921 234 567',
+    {
+      street: 'Airport Road',
+      area: 'Hai Cinema',
+      city: 'Juba',
+      region: 'Central Equatoria',
+      postalCode: '',
+      country: 'SS',
+    },
+    'SSP',
+    900000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'SS', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const sudaneseProfile = lusophoneProfile(
+  { firstName: 'Amna', lastName: 'Osman' },
+  '+249 91 234 5678',
+  {
+    street: 'Al Mak Nimir Street',
+    area: 'Al Riyadh',
+    city: 'Khartoum',
+    region: 'Khartoum',
+    postalCode: '11111',
+    country: 'SD',
+  },
+  'SDG',
+  600000,
+  'month',
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -1882,6 +1943,23 @@ const mauritius = {
   profile: mauritianProfile,
   job: jobIn('Acme Mauritius', 'Curepipe'),
   code: 'mu',
+};
+const lesotho = { profile: basothoProfile, job: jobIn('Acme Maseru', 'Maseru'), code: 'ls' };
+const eswatini = {
+  profile: swaziProfile,
+  job: jobIn('Acme Mbabane', 'Mbabane, Eswatini'),
+  code: 'sz',
+};
+const southSudan = {
+  profile: southSudaneseProfile,
+  job: jobIn('Acme Juba', 'Juba, South Sudan'),
+  code: 'ss',
+};
+const sudan = { profile: sudaneseProfile, job: jobIn('Acme Khartoum', 'Port Sudan'), code: 'sd' };
+const arabicSudan = {
+  profile: sudaneseProfile,
+  job: jobIn('Acme Khartoum', 'Khartoum, Sudan'),
+  code: 'sdar',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -5915,6 +5993,220 @@ test.describe('Tanzania', () => {
       rtlProbe: 'NIDA Number',
     });
     expect(site.state.forms.tz.mobile?.replace(/\D/g, '')).toContain('712345678');
+  });
+});
+
+test.describe('Lesotho', () => {
+  test('fills the given names beside a surname, the district and the pay in maloti, asks the village, the postal address and another cell, and leaves the ID, the chief and the personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: lesotho,
+      shows: ['Lineo', 'Mokoena', '14 Kingsway', 'Maseru District', '12000'],
+      yourself: [
+        'Title',
+        'Date of Birth',
+        'Nationality',
+        'Passport No',
+        'National Identity Number',
+        'Name of Chief',
+        'Are you living with any disabilities?',
+        'Have you ever been convicted of any crime?',
+        'Emergency Contact Details',
+      ],
+      form: {
+        surname: 'Mokoena',
+        fullNames: 'Lineo',
+        email: 'lineo.mokoena@example.com',
+        address: '14 Kingsway',
+        town: 'Maseru',
+        district: 'Maseru District',
+        expected: '12000',
+        postal: '',
+        village: '',
+        altCell: '',
+        current: '',
+        title: '',
+        dob: '',
+        nationality: '',
+        passport: '',
+        idNo: '',
+        chief: '',
+        disabled: '',
+        convicted: '',
+        emergency: '',
+      },
+      note: null,
+      rtlProbe: 'Name of Chief',
+    });
+    expect(site.state.forms.ls.cell?.replace(/\D/g, '')).toContain('58123456');
+  });
+});
+
+test.describe('Eswatini', () => {
+  test('fills the region, the postal code and the pay in emalangeni, asks the box, and leaves the PIN, the graded tax number, the inkhundla and the chiefdom', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: eswatini,
+      shows: ['Nomcebo', 'Dlamini', '14 Gwamile Street', 'Hhohho', 'H100', '12000'],
+      yourself: [
+        'Personal Identity Number (PIN)',
+        'Graded Tax Number',
+        'Date of Birth',
+        'Sex',
+        'Marital Status',
+        'Inkhundla',
+        'Chiefdom',
+        'Next of Kin',
+      ],
+      form: {
+        surname: 'Dlamini',
+        firstName: 'Nomcebo',
+        email: 'nomcebo.dlamini@example.com',
+        address: '14 Gwamile Street',
+        town: 'Mbabane',
+        region: 'Hhohho',
+        postcode: 'H100',
+        expected: '12000',
+        box: '',
+        pin: '',
+        gradedTax: '',
+        dob: '',
+        sex: '',
+        marital: '',
+        inkhundla: '',
+        chiefdom: '',
+        kin: '',
+      },
+      note: null,
+      rtlProbe: 'Chiefdom',
+    });
+    expect(site.state.forms.sz.cell?.replace(/\D/g, '')).toContain('76123456');
+  });
+});
+
+test.describe('South Sudan', () => {
+  test('fills the residential area, the state of residence and the pay in South Sudanese pounds, asks the county, payam, boma and pay in dollars, and leaves the tribe and the state of origin', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: southSudan,
+      shows: ['Achol Deng', 'Airport Road', 'Hai Cinema', 'Central Equatoria State', '900000'],
+      yourself: ['Sex', 'Date of Birth', 'Nationality ID Number', 'Tribe', 'State of Origin'],
+      form: {
+        fullName: 'Achol Deng',
+        email: 'achol.deng@example.com',
+        address: 'Airport Road',
+        area: 'Hai Cinema',
+        town: 'Juba',
+        state: 'Central Equatoria State',
+        authorized: 'Yes',
+        expected: '900000',
+        county: '',
+        payam: '',
+        boma: '',
+        expectedUsd: '',
+        referee: '',
+        sex: '',
+        dob: '',
+        nationalId: '',
+        tribe: '',
+        stateOfOrigin: '',
+      },
+      note: null,
+      rtlProbe: 'State of Origin',
+    });
+    expect(site.state.forms.ss.phone?.replace(/\D/g, '')).toContain('921234567');
+  });
+});
+
+test.describe('Sudan', () => {
+  test('fills the English form with the neighborhood, the state and the pay in Sudanese pounds, asks the locality, the block and bare pounds, and leaves the national number, the national service and the tribe', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: sudan,
+      shows: ['Amna', 'Osman', 'Al Mak Nimir Street', 'Al Riyadh', 'Khartoum State', '600000'],
+      yourself: [
+        "Grandfather's Name",
+        'Date of birth',
+        'Nationality',
+        'National Number',
+        'National Service',
+        'Tribe',
+      ],
+      form: {
+        firstName: 'Amna',
+        lastName: 'Osman',
+        email: 'amna.osman@example.com',
+        address: 'Al Mak Nimir Street',
+        neighborhood: 'Al Riyadh',
+        city: 'Khartoum',
+        state: 'Khartoum State',
+        expected: '600000',
+        grandfather: '',
+        block: '',
+        locality: '',
+        pounds: '',
+        dob: '',
+        nationality: '',
+        nationalNumber: '',
+        service: '',
+        tribe: '',
+      },
+      note: null,
+      rtlProbe: 'National Service',
+    });
+    expect(site.state.forms.sd.mobile?.replace(/\D/g, '')).toContain('912345678');
+  });
+
+  test('fills an Arabic form, some of its labels in English too, with the state in Arabic, and leaves the national number, the national service and the tribe', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicSudan,
+      shows: ['Amna Osman', 'Al Mak Nimir Street', 'Al Riyadh', 'الخرطوم', '600000'],
+      yourself: [
+        'الرقم الوطني',
+        'تاريخ الميلاد',
+        'الجنسية / Nationality',
+        'الحالة الاجتماعية',
+        'الخدمة الوطنية',
+        'القبيلة',
+      ],
+      form: {
+        fullName: 'Amna Osman',
+        email: 'amna.osman@example.com',
+        address: 'Al Mak Nimir Street',
+        area: 'Al Riyadh',
+        city: 'Khartoum',
+        state: 'الخرطوم',
+        pay: '600000',
+        locality: '',
+        currentPay: '',
+        payNoPeriod: '',
+        nationalNumber: '',
+        dob: '',
+        nationality: '',
+        marital: '',
+        service: '',
+        tribe: '',
+      },
+      note: null,
+      rtlProbe: 'الرقم الوطني',
+    });
+    expect(site.state.forms.sdar.phone?.replace(/\D/g, '')).toContain('912345678');
   });
 });
 

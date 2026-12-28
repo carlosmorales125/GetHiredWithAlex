@@ -1,5 +1,5 @@
 import type { CountryCode } from '@shared/countries/schema';
-import { besideOthers } from './east-africa';
+import { besideNeighbors, CITIES_ELSEWHERE } from './east-africa';
 
 type SouthCentral = 'ZM' | 'ZW' | 'MW' | 'MU';
 const SOUTH_CENTRAL: ReadonlySet<CountryCode> = new Set<SouthCentral>(['ZM', 'ZW', 'MW', 'MU']);
@@ -105,5 +105,12 @@ export function fromSouthCentralAfrica(
     const country = beside === undefined ? null : countryOf(beside);
     if (country === 'FR' || country === 'GP') return country;
   }
-  return besideOthers(SOUTH_CENTRAL, NAMESAKES, location, countryOf, named, cityOf, isState);
+  return besideNeighbors(
+    { here: SOUTH_CENTRAL, cities: CITIES_ELSEWHERE, namesakes: NAMESAKES },
+    location,
+    countryOf,
+    named,
+    cityOf,
+    isState,
+  );
 }

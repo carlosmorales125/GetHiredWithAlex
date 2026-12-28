@@ -5,9 +5,9 @@ import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 
 /**
  * Forms in Arabic, or in French and Arabic in one label ("Nom / اللقب"), in Chad, Djibouti and the
- * Comoros. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
+ * Comoros, and in English and Arabic in Sudan. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
  * label is read only when every word of it is known, so "العنوان البريدي" (a PO box), "هاتف العمل" or
- * "اسم الكفيل" is asked. No form in Arabic of any of the three was found, so the words are ordinary
+ * "اسم الكفيل" is asked. No form in Arabic of any of the four was found, so the words are ordinary
  * Modern Standard ones.
  */
 
@@ -133,6 +133,8 @@ interface ArabicForms {
   /** Its money in Arabic, and the codes of that money. */
   money: ReadonlySet<string>;
   currencies: readonly string[];
+  /** The language of its forms in Latin letters. */
+  latin: 'fr' | 'en';
   /** Its money in Latin letters, a note beside a label ("Prétentions salariales (FCFA)"). */
   latinMoney: string;
 }
@@ -161,6 +163,7 @@ const masculineRegion = (word: string) => [
  * - Chad: the province is ولاية; المحافظة is the département, and المقاطعة either one.
  * - Djibouti: the région is إقليم (the names of its régions in Arabic, in Wikipedia); المنطقة is any area.
  * - The Comoros: the island, جزيرة.
+ * - Sudan: the state, ولاية; المحلية (the locality) under it is asked.
  */
 const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
   TD: {
@@ -169,6 +172,7 @@ const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
     leaveToWork: leaveToWork(['تشاد', 'جمهورية تشاد']),
     money: words('فرنك بالفرنك الأفريقي الإفريقي سيفا'),
     currencies: ['XAF', 'XOF'],
+    latin: 'fr',
     latinMoney: 'fcfa|cfa|xaf',
   },
   DJ: {
@@ -177,6 +181,7 @@ const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
     leaveToWork: leaveToWork(['جيبوتي', 'جمهورية جيبوتي']),
     money: words('فرنك بالفرنك جيبوتي الجيبوتي'),
     currencies: ['DJF'],
+    latin: 'fr',
     latinMoney: 'djf|fdj|fd',
   },
   KM: {
@@ -185,7 +190,17 @@ const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
     leaveToWork: leaveToWork(['جزر القمر', 'اتحاد جزر القمر', 'الاتحاد القمري']),
     money: words('فرنك بالفرنك قمري القمري'),
     currencies: ['KMF'],
+    latin: 'fr',
     latinMoney: 'kmf|fc',
+  },
+  SD: {
+    region: new Set(folded(feminineRegion('ولاية'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWork(['السودان', 'جمهورية السودان']),
+    money: words('جنيه بالجنيه سوداني السوداني'),
+    currencies: ['SDG'],
+    latin: 'en',
+    latinMoney: 'sdg',
   },
 };
 
@@ -194,6 +209,9 @@ export const readsArabicWhole = (
   label: string,
   jobCountry: CountryCode | null,
 ): jobCountry is CountryCode => hasArabicForms(jobCountry) && holdsArabic(label);
+/** The language of a country's forms in Latin letters, beside its Arabic ones. */
+export const latinFormLanguage = (jobCountry: CountryCode): FormLanguage =>
+  FORMS[jobCountry]!.latin;
 export const hasArabicForms = (jobCountry: CountryCode | null | undefined): boolean =>
   !!jobCountry && Object.hasOwn(FORMS, jobCountry);
 
@@ -227,6 +245,28 @@ export function arabicPayFits(
     !(names(PAY_YEAR) && period !== 'year') &&
     !(names(money) && !currencies.includes(salaryCurrency.toUpperCase()))
   );
+}
+
+/**
+ * A pay label with Arabic in it as `englishPay` reads one, where forms are in English and Arabic (Sudan): the
+ * period and the money it names in Arabic, beside its English half. Any other label as it is.
+ */
+export function arabicPayInEnglish(label: string, jobCountry: CountryCode | null): string {
+  if (!readsArabicWhole(label, jobCountry) || FORMS[jobCountry]!.latin !== 'en') return label;
+  const { latin, arabic } = halves(label, jobCountry);
+  const all = arabic.split(' ');
+  const names = (set: ReadonlySet<string>) => all.some((word) => set.has(word));
+  const { money, latinMoney } = FORMS[jobCountry]!;
+  // `halves` takes the money's code away as a note, and here it counts.
+  const code = new RegExp(`(?<!\\p{L})(?:${latinMoney})(?!\\p{L})`, 'iu').exec(label)?.[0] ?? '';
+  return [
+    latin || 'expected salary',
+    names(PAY_MONTH) ? 'monthly' : '',
+    names(PAY_YEAR) ? 'annual' : '',
+    names(money) || code ? latinMoney : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 /** Notes beside a label that change nothing in it. */
@@ -277,7 +317,7 @@ function wholeKey(arabic: string, country: CountryCode): FieldKey | null {
 /**
  * The field a label with Arabic in it asks for on a form for a job in this country, or null when it
  * must be asked. A label in both languages counts only when both halves ask for the same field;
- * `french` reads the French one with the country's own rules.
+ * `french` reads the French (in Sudan, English) one with the country's own rules.
  */
 export function arabicFormKey(
   label: string,
@@ -289,7 +329,7 @@ export function arabicFormKey(
   if (!latin) return inArabic;
   // A word that mixes the scripts, with no space between the two ("Nomالاسم"), is read as neither.
   if (holdsArabic(latin)) return null;
-  const inFrench = french(labelKey(latin, 'fr'), latin);
+  const inFrench = french(labelKey(latin, latinFormLanguage(country)), latin);
   if (!arabic || inFrench === null) return arabic ? null : inFrench;
   const settled =
     BESIDE_FRENCH[inFrench]?.includes(arabic) ||
@@ -322,6 +362,6 @@ export function arabicFormHalf(
   const { latin, arabic, latinFirst } = halves(label, country);
   if (!latin || !arabic) return null;
   return latinFirst || (key !== null && NAMES.has(key))
-    ? { label: latin, language: 'fr' }
+    ? { label: latin, language: latinFormLanguage(country) }
     : { label: arabic, language: 'ar' };
 }

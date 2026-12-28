@@ -8,6 +8,7 @@ import { asksArabicSurname } from './arabic';
 import { asksSuburbAlone } from './australasia';
 import { asksKenyanOriginPart } from './east-africa';
 import { asksVillagePart } from './south-central-africa';
+import { asksSouthSudaneseOriginPart } from './lesotho-eswatini-sudans';
 import { countryKey, namesDistrito } from './country-keys';
 import {
   asksOneSurname,
@@ -276,7 +277,11 @@ export function planPage(input: {
       lastName: keys.has('lastName'),
       secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
       distrito: labels.some(namesDistrito),
-      originParts: labels.some((label) => asksKenyanOriginPart(normalizeLabel(label))),
+      originParts: labels.some((label) =>
+        (jobCountry === 'SS' ? asksSouthSudaneseOriginPart : asksKenyanOriginPart)(
+          normalizeLabel(label),
+        ),
+      ),
       villageParts: labels.some((label) => asksVillagePart(normalizeLabel(label))),
       homeTown:
         labels.some((label) => /(?<!\p{L})home ?town(?!\p{L})/iu.test(label)) &&

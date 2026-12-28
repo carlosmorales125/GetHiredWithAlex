@@ -75,7 +75,7 @@ export const NAMED_AFTER_EAST_AFRICA =
  * Big cities of countries Alex has no list for, so that "Addis Ababa or Nairobi" and "Lagos, Nairobi" are
  * read as two countries. By what they are, not as a sign of a country.
  */
-const CITIES_ELSEWHERE: Readonly<Record<string, CountryCode>> = {
+export const CITIES_ELSEWHERE: Readonly<Record<string, CountryCode>> = {
   'addis ababa': 'ET',
   johannesburg: 'ZA',
   pretoria: 'ZA',
@@ -114,27 +114,39 @@ const key = (text: string) => text.toLowerCase().replace(/\s+/g, ' ').trim();
 /** Where a list goes on to the next place. A hyphen counts only between spaces. */
 const NEXT = /[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu;
 
-/** Null where a location names Kenya, Uganda or Tanzania and another country too (`besideOthers`). */
-export const besideEastAfrica = (
-  location: string,
-  countryOf: (place: string) => CountryCode | null,
-  named: (text: string) => CountryCode | null,
-  cityOf: (text: string) => CountryCode | null,
-  isState: (text: string) => boolean,
-): null | undefined =>
-  besideOthers(EAST_AFRICAN, NAMESAKES, location, countryOf, named, cityOf, isState);
-
 /**
- * Null where a location names a country of `group` and another country too ("Nairobi or Kampala",
+ * Null where a location names Kenya, Uganda or Tanzania and another country too ("Nairobi or Kampala",
  * "Kenya, Uganda, Tanzania", "Kigali, Nairobi"), whichever of them comes last. Undefined otherwise: read
  * as any other.
  *
  * `countryOf` reads one place of a list, `named` a country's name or code, `cityOf` the country that
  * lists a city, and `isState` a state of the US or a province of Canada ("Nairobi, TX").
  */
-export function besideOthers(
-  group: ReadonlySet<CountryCode>,
-  namesakes: Readonly<Record<string, readonly CountryCode[]>>,
+export const besideEastAfrica = (location: string, ...read: ReadPlaces): null | undefined =>
+  besideNeighbors(
+    { here: EAST_AFRICAN, cities: CITIES_ELSEWHERE, namesakes: NAMESAKES },
+    location,
+    ...read,
+  );
+
+type ReadPlaces = [
+  countryOf: (place: string) => CountryCode | null,
+  named: (text: string) => CountryCode | null,
+  cityOf: (text: string) => CountryCode | null,
+  isState: (text: string) => boolean,
+];
+
+/** The same for any group of countries (`here`), with the cities elsewhere it knows and its namesakes. */
+export function besideNeighbors(
+  {
+    here,
+    cities,
+    namesakes,
+  }: {
+    here: ReadonlySet<CountryCode>;
+    cities: Readonly<Record<string, CountryCode>>;
+    namesakes: Readonly<Record<string, readonly CountryCode[]>>;
+  },
   location: string,
   countryOf: (place: string) => CountryCode | null,
   named: (text: string) => CountryCode | null,
@@ -145,12 +157,12 @@ export function besideOthers(
   if (location.length > 400) return undefined;
   const severalWith = (found: (CountryCode | null)[]) => {
     const countries = new Set(found.filter((code) => code !== null));
-    return countries.size > 1 && [...countries].some((code) => group.has(code));
+    return countries.size > 1 && [...countries].some((code) => here.has(code));
   };
   const places = location.split(NEXT).filter((place) => place.trim() !== '');
   const placeCountry = (place: string) => {
     const name = key(place);
-    return (Object.hasOwn(CITIES_ELSEWHERE, name) && CITIES_ELSEWHERE[name]) || null;
+    return (Object.hasOwn(cities, name) && cities[name]) || null;
   };
   if (
     places.length > 1 &&

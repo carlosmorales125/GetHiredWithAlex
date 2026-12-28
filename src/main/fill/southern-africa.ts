@@ -13,6 +13,9 @@ const SOUTHERN: ReadonlySet<CountryCode> = new Set(['ZA', 'NA', 'BW']);
 export const inSouthernAfrica = (code: CountryCode | null | undefined): boolean =>
   code !== null && code !== undefined && SOUTHERN.has(code);
 
+/** And the countries whose forms ask names the same way: "Surname" and "Full Names" apart. */
+const NAMES_APART: ReadonlySet<CountryCode> = new Set([...SOUTHERN, 'LS', 'SZ']);
+
 /** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */
 const CELLPHONE =
   /^(?:(?:your|my|personal|contact|primary) )?(?:cell(?:ular)?[ -]?(?:tele)?phone|cell(?:ular)?|cellphone)(?: ?(?:number|numbers|no|nr|no s))?$/u;
@@ -66,7 +69,7 @@ export function givenNameBesideSurname(
   jobCountry: CountryCode | null,
   page: { firstName?: boolean; lastName?: boolean } | undefined,
 ): 'first' | 'every' | null | undefined {
-  if (!page?.lastName || !inSouthernAfrica(jobCountry)) return undefined;
+  if (!page?.lastName || !jobCountry || !NAMES_APART.has(jobCountry)) return undefined;
   const text = normalizeLabel(label);
   if (!FULL_NAMES.test(text)) return undefined;
   if (page.firstName) return null;

@@ -414,6 +414,7 @@ describe('what is left to the person', () => {
           'Do you hold any positions (including matai titles)?',
           'Community Status',
           'Who is your noble?',
+          'Do you hold a title in your community?',
           'Village chief',
           'Titles',
           'Are you a Christian?',

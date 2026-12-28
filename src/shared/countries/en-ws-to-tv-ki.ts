@@ -91,6 +91,7 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
         `Including ${title}`,
       ])
       .concat([
+        ...['Do you hold a title', 'Do you hold any title', 'Do you hold a rank', 'Your rank in'],
         ...['Name of your noble', 'Who is your noble', 'Which noble do you', 'What noble do you'],
         ...[
           'Which noble estate do you',

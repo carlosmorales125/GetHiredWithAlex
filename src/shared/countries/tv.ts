@@ -22,7 +22,7 @@ import type { CountryPack } from './schema';
  * village, then the island.
  *
  * No Tuvaluan employer's application form was found: only a foreign mission's declaration and a ministry's job
- * description, which asks people to live on their home island. This pack is modest for that reason.
+ * description, which asks for someone on their home island or with housing there. This pack is modest for that reason.
  */
 export const TV_PACK: CountryPack = {
   code: 'TV',
@@ -54,7 +54,7 @@ export const TV_PACK: CountryPack = {
     {
       url: 'https://tuvalufisheries.tv/wp-content/uploads/2025/01/JD.pdf',
       read: '2026-12-28',
-      covers: 'A government job description: living on the home island',
+      covers: 'A government job description: a resident of the home island',
     },
     {
       url: 'https://en.wikipedia.org/wiki/LGBTQ_rights_in_Tuvalu',

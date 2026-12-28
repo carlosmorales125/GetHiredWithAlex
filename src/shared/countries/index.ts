@@ -44,6 +44,10 @@ import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
 import { KE_PACK } from './ke';
 import { MT_PACK } from './mt';
+import { BS_PACK } from './bs';
+import { BZ_PACK } from './bz';
+import { GY_PACK } from './gy';
+import { JM_PACK } from './jm';
 import { GM_PACK } from './gm';
 import { SL_PACK } from './sl';
 import { LR_PACK } from './lr';
@@ -146,6 +150,10 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   JP: countryPackSchema.parse(JP_PACK),
   KE: countryPackSchema.parse(KE_PACK),
   MT: countryPackSchema.parse(MT_PACK),
+  JM: countryPackSchema.parse(JM_PACK),
+  BS: countryPackSchema.parse(BS_PACK),
+  BZ: countryPackSchema.parse(BZ_PACK),
+  GY: countryPackSchema.parse(GY_PACK),
   GM: countryPackSchema.parse(GM_PACK),
   SL: countryPackSchema.parse(SL_PACK),
   LR: countryPackSchema.parse(LR_PACK),

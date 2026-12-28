@@ -165,6 +165,8 @@ const OF_OTHERS_TOO = new Set([
   'employment-equity',
   'employment-equity-group',
   'race-group',
+  'equity-group',
+  'equity-group-of-yours',
   'affirmative-action-group',
   'hiv',
   'equity-ethnicity',

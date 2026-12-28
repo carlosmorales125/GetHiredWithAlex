@@ -32,6 +32,73 @@ export const orAnotherStatus = (statuses: readonly string[]): string[] =>
     [' or', '/', ' /', ' permanent', ' with'].map((next) => `${status}${next}`),
   );
 
+/** What forms call the law or the plan for which they ask a person's group. */
+const EQUITY_TOPICS = ['affirmative action', 'employment equity', 'citizen economic empowerment'];
+/** The same words in a question about work: "your experience with affirmative action plans". */
+const WORK_ON_EQUITY = joined(
+  [
+    ...['experience', 'expertise', 'knowledge', 'training', 'background'].flatMap((noun) =>
+      ['with', 'in', 'of', 'on'].map((next) => `${noun} ${next}`),
+    ),
+    ...['work on', 'work in', 'work with', 'worked on', 'worked in', 'worked with', 'working on'],
+    ...['working in', 'working with', 'responsible for', 'know about', 'understanding of'],
+  ],
+  EQUITY_TOPICS,
+);
+/** "Affirmative action: your group", "Please state your employment equity status": the person's own group. */
+const EQUITY_GROUP: Questions = [
+  only(
+    'equity-group',
+    [
+      ...joined(EQUITY_TOPICS, ['purposes', 'purpose', 'information', 'details', 'declaration']),
+      ...joined(EQUITY_TOPICS, ['data', 'monitoring', 'questionnaire', 'profile', 'designation']),
+      ...joined(
+        ['State', 'Indicate', 'Select', 'Specify', 'Choose', 'Tick', 'Confirm', 'Declare'],
+        EQUITY_TOPICS,
+      ),
+    ],
+    {
+      words: EQUITY_TOPICS.flatMap((topic) => [
+        ...['group', 'grouping', 'status', 'category', 'classification', 'classify'].map((word) => [
+          topic,
+          word,
+        ]),
+        ...['identify your', 'identify yourself', 'identify as', 'do you identify'].map((word) => [
+          topic,
+          word,
+        ]),
+        ...['self-identify', 'self identify', 'self-identification', 'self identification'].map(
+          (word) => [topic, word],
+        ),
+        ...['your race', 'your gender', 'your sex', 'your disability', 'beneficiary'].map(
+          (word) => [topic, word],
+        ),
+        ...['qualify', 'belong', 'fall', 'benefit', 'covered', 'classified'].map((word) => [
+          topic,
+          'you',
+          word,
+        ]),
+        [topic, 'are you', 'candidate'],
+        [topic, 'are you', 'applicant'],
+        [topic, 'are you', 'appointee'],
+      ]),
+      except: WORK_ON_EQUITY,
+    },
+  ),
+  // "Your affirmative action": the group again, unless what follows is work.
+  only('equity-group-of-yours', joined(['Your', 'My'], EQUITY_TOPICS), {
+    except: [
+      ...WORK_ON_EQUITY,
+      ...joined(EQUITY_TOPICS, [
+        ...['experience', 'expertise', 'knowledge', 'training', 'work', 'role', 'duties'],
+        ...['plan', 'plans', 'report', 'reports', 'reporting', 'policy', 'policies', 'strategy'],
+        ...['committee', 'programme', 'programmes', 'program', 'programs', 'compliance', 'targets'],
+        ...['officer', 'manager', 'projects', 'project', 'achievements'],
+      ]),
+    ],
+  }),
+];
+
 /** Race as forms there have it, in the words of the forms and of the laws. */
 const RACE_TRAITS = ['African', 'Black African', 'Black', 'Coloured', 'Indian', 'White', 'Asian'];
 
@@ -42,6 +109,7 @@ const RACE_TRAITS = ['African', 'Black African', 'Black', 'Coloured', 'Indian', 
  * person: "Describe your experience chairing disciplinary hearings" is a question about work.
  */
 export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
+  ...EQUITY_GROUP,
   // The labour laws of all three name race; the words are the forms' own.
   only(
     'race-group',

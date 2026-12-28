@@ -456,10 +456,7 @@ describe('names, contact details, pay and leave to work', () => {
     for (const code of CODES) {
       const starting = {
         ...on[code],
-        items: [
-          ...others,
-          item('availability', { startDate: '2027-02', noticePeriod: '1 month' }),
-        ],
+        items: [...others, item('availability', { startDate: '2027-02', noticePeriod: '1 month' })],
       };
       for (const label of ['When can you assume duty?', 'Date available to assume duty'])
         expect(fill(label, starting), label).toBe(fill('When can you start?', starting));
@@ -881,6 +878,88 @@ describe('what is left to the person', () => {
     for (const code of CODES)
       for (const label of ordinary[code])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
+  });
+
+  describe('the group under an equity law', () => {
+    const topics = ['affirmative action', 'employment equity', 'citizen economic empowerment'];
+    const personal = (topic: string) => [
+      `${topic}: your group`,
+      `${topic}: your status`,
+      `${topic} - your category`,
+      `${topic} (please state your group)`,
+      `Please indicate your ${topic} group`,
+      `Please state your ${topic} group`,
+      `Please select your ${topic} group`,
+      `Please state your ${topic} status`,
+      `Please indicate ${topic}`,
+      `${topic} purposes`,
+      `Race (for ${topic} purposes)`,
+      `For ${topic} purposes, please identify yourself`,
+      `For our ${topic} report, please state your group`,
+      `In terms of the ${topic} Act, please identify your classification`,
+      `How do you identify for ${topic}?`,
+      `${topic} self-identification`,
+      `${topic} declaration`,
+      `${topic} information`,
+      `Your ${topic}`,
+      `Do you qualify under ${topic}?`,
+      `Do you fall under ${topic}?`,
+      `Which ${topic} group do you belong to?`,
+      `Are you an ${topic} candidate?`,
+      `Are you a beneficiary of ${topic}?`,
+    ];
+    const work = (topic: string) => [
+      `Describe your experience with ${topic} plans`,
+      `Describe your work on ${topic} reporting`,
+      `your work on ${topic} reporting`,
+      `Describe your ${topic} experience`,
+      `Describe your experience in ${topic} data analysis`,
+      `What do you know about ${topic} information requirements?`,
+      `Have you written ${topic} reports?`,
+      `How would you improve our ${topic} plan?`,
+      `Tell us about your ${topic} training`,
+    ];
+    it.each(topics)('%s: the person’s own is theirs, work is ordinary', (topic) => {
+      for (const label of personal(topic)) {
+        for (const code of CODES)
+          expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBe('sensitive');
+        expect(mayKeep(label, 'none'), label).toBe(false);
+        expect(isNeverDrafted(label), label).toBe(true);
+      }
+      for (const label of work(topic)) {
+        for (const code of CODES)
+          expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
+        expect(mayKeep(label, 'none'), label).toBe(true);
+        // The shared rule on citizenship drafts nothing that says "citizen": asked instead.
+        expect(isNeverDrafted(label), label).toBe(topic.startsWith('citizen'));
+      }
+    });
+
+    it('South Africa’s short forms', () => {
+      for (const label of [
+        'Please state your EE status',
+        'EE: your group',
+        'Please indicate EE category',
+        'Race (for EE purposes)',
+        'Your B-BBEE group',
+        'B-BBEE: your status',
+        'Your equity status',
+      ]) {
+        expect(yourselfReason(label, 'en', 'ZA'), label).toBe('sensitive');
+        expect(mayKeep(label, 'none'), label).toBe(false);
+        expect(isNeverDrafted(label), label).toBe(true);
+      }
+      for (const label of [
+        'Describe your experience with EE reporting',
+        'Describe your work on B-BBEE verification',
+        'Describe your BEE experience',
+        'Describe your experience in equity research',
+      ]) {
+        expect(yourselfReason(label, 'en', 'ZA'), label).toBeNull();
+        expect(mayKeep(label, 'none'), label).toBe(true);
+        expect(isNeverDrafted(label), label).toBe(false);
+      }
+    });
   });
 
   it('is never kept when it can only be an ID, an account or an origin, on any form', () => {

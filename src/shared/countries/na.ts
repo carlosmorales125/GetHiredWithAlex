@@ -34,11 +34,6 @@ const NAMIBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   only(
     'affirmative-action-group',
     [
-      'Your affirmative action',
-      'Affirmative action classification',
-      'Affirmative action category',
-      'Affirmative action status',
-      'Affirmative action group',
       'Previously disadvantaged male',
       'Previously disadvantaged female',
       'Previously advantaged male',
@@ -55,13 +50,12 @@ const NAMIBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         ...AFFIRMATIVE_TRAITS,
         'Affirmative Action',
         'Affirmative Action Act',
+        'AA status',
+        'AA group',
+        'AA category',
         'Designated group',
         'Disabled male',
         'Disabled female',
-      ],
-      words: [
-        ['affirmative action', 'identify'],
-        ['affirmative action', 'classification'],
       ],
     },
   ),

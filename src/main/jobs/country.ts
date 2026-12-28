@@ -43,6 +43,18 @@ import {
   LESOTHO_ESWATINI_SUDANS_TOWNS,
   NAMED_AFTER_LESOTHO_ESWATINI_SUDANS,
 } from './lesotho-eswatini-sudans';
+import {
+  CITIES_BESIDE_THE_THREE,
+  FIJI_TO_SOLOMONS,
+  FIJI_TO_SOLOMONS_SHARED_NAMES,
+  FIJIAN_TO_SOLOMON_CITIES,
+  FIJIAN_TO_SOLOMON_TOWN_AND_REGION,
+  FIJIAN_TO_SOLOMON_TOWNS,
+  IN_A_MELANESIAN_LIST,
+  inMelanesianNames,
+  NAMED_AFTER_FIJI_TO_SOLOMONS,
+  NAMESAKES_OF_THE_THREE,
+} from './fiji-png-solomons';
 import { CARIBBEAN_CITIES_BESIDE, CARIBBEAN_NAMESAKES, joinSharedNames } from './caribbean';
 import {
   BELIZE_OR_GUYANA_HOST,
@@ -126,6 +138,8 @@ const CITIES: Record<CountryCode, string[]> = {
   ...SOUTHERN_CARIBBEAN_CITIES,
   // Antigua and Barbuda's, Dominica's, Saint Kitts and Nevis's and Saint Lucia's.
   ...ANTIGUAN_TO_LUCIAN_CITIES,
+  // Fiji's, Papua New Guinea's and the Solomon Islands'.
+  ...FIJIAN_TO_SOLOMON_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2563,6 +2577,8 @@ const WORLD_TLDS = new Set([
   'ag',
   'dm',
   'lc',
+  // The Solomon Islands', open to anyone; `.com.sb`, `.gov.sb` and the like are their own.
+  'sb',
   // The Central African Republic's, given away the same way; `.gouv.cf` is its government's.
   'cf',
   // Djibouti's, sold to disc jockeys; `.gouv.dj` is its government's.
@@ -2677,6 +2693,7 @@ const PLACES: Record<CountryCode, string[]> = {
   ...JAMAICAN_TO_GUYANESE_TOWNS,
   ...SOUTHERN_CARIBBEAN_TOWNS,
   ...ANTIGUAN_TO_LUCIAN_TOWNS,
+  ...FIJIAN_TO_SOLOMON_TOWNS,
   DE: [
     'Berlin',
     'Hamburg',
@@ -2934,7 +2951,10 @@ const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<st
   ...JAMAICAN_TO_GUYANESE_TOWN_AND_REGION,
   // "Warrens, St. Michael", "Georgetown, St. Vincent".
   ...Object.fromEntries(
-    Object.entries(SOUTHERN_CARIBBEAN_TOWN_AND_REGION).map(([code, { towns, regions }]) => [
+    Object.entries({
+      ...SOUTHERN_CARIBBEAN_TOWN_AND_REGION,
+      ...FIJIAN_TO_SOLOMON_TOWN_AND_REGION,
+    }).map(([code, { towns, regions }]) => [
       code,
       { towns: new Set(towns.map(normalize)), regions: new Set(regions.map(normalize)) },
     ]),
@@ -3049,6 +3069,7 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // "MT" is Montana, Mato Grosso and Matera, "LR" La Rochelle, "SL" Saarland and "GM" a general manager.
 // "AG" is Aargau and a German company's form, "DM" a direct message, "KN" Konstanz's plates and "LC" Lecco
 // and a letter of credit.
+// "FJ" is Fujian, "PG" Perugia and Penang, and "SB" Santa Barbara.
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   // A Bachelor of Science, Bolzano's code and Guernsey's postcodes.
   'BS',
@@ -3059,6 +3080,7 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   'DM',
   'KN',
   'LC',
+  ...FIJI_TO_SOLOMONS,
   'GM',
   'LR',
   'MT',
@@ -3115,6 +3137,8 @@ const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
   'AG',
   'DM',
   'LC',
+  // "Central", "Western", "Gulf"; Lae, Madang; Choiseul, Isabel.
+  ...FIJI_TO_SOLOMONS,
   'GM',
   'LR',
   'SL',
@@ -3259,6 +3283,8 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...LIBERIA_TO_MALTA_SHARED_NAMES,
   // The English-speaking Caribbean's.
   ...CARIBBEAN_SHARED_NAMES,
+  // Fiji's, Papua New Guinea's and the Solomon Islands'.
+  ...FIJI_TO_SOLOMONS_SHARED_NAMES,
   // Nigeria's, Ghana's and the Philippines'.
   ...WEST_AFRICAN_AND_PHILIPPINE_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
@@ -3916,6 +3942,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_JAMAICA_TO_GUYANA, ' ')
     .replace(NAMED_AFTER_SOUTHERN_CARIBBEAN, ' ')
     .replace(NAMED_AFTER_ANTIGUA_TO_LUCIA, ' ')
+    .replace(NAMED_AFTER_FIJI_TO_SOLOMONS, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4029,6 +4056,7 @@ function fromHost(url: string): CountryCode | null {
   if (host && /(?:^|\.)gov\.gd$/.test(host)) return 'GD';
   const caribbean = /(?:^|\.)(?:gov|edu)\.(ag|dm|lc)$/.exec(host ?? '')?.[1];
   if (caribbean) return caribbean.toUpperCase();
+  if (host && /(?:^|\.)(?:com|gov|edu|org|net)\.sb$/.test(host)) return 'SB';
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;
@@ -4374,9 +4402,11 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     /^en(?![a-z])/i.test(asked.formLanguage) && !/^(?:GT|ES)$/.test(fromHost(asked.url) ?? '');
   const input = {
     ...asked,
-    location: inCaribbeanNames(
-      withoutCaribbeanNamesakes(withoutNamesakes(tidySouthernCaribbean(asked.location))),
-      english,
+    location: inMelanesianNames(
+      inCaribbeanNames(
+        withoutCaribbeanNamesakes(withoutNamesakes(tidySouthernCaribbean(asked.location))),
+        english,
+      ),
     ),
   };
   const language = singleCountryTag(input.formLanguage);
@@ -4403,7 +4433,9 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const vanity = /\.(bz|gy|vc|gd)$/i.exec(URL.parse(input.url)?.hostname ?? '')?.[1]?.toUpperCase();
   if (vanity && shared?.includes(vanity)) return vanity;
   // "Kingston" in a posting tagged `en-JM`, "Georgetown" in one tagged `en-GY`.
-  const tag = /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC)$/i.exec(input.formLanguage)?.[1];
+  const tag = /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB)$/i.exec(
+    input.formLanguage,
+  )?.[1];
   if (tag && shared?.includes(tag.toUpperCase())) return tag.toUpperCase();
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   const caribbean = fromSouthernCaribbean(
@@ -4479,6 +4511,23 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
       (text) =>
         namedInSouthernCaribbean(text) ??
         (/^santa l[uú]c[ií]a$/iu.test(text) ? null : codeOf(text)),
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
+  if (
+    besideNeighbors(
+      {
+        here: FIJI_TO_SOLOMONS,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE_THE_THREE },
+        inList: IN_A_MELANESIAN_LIST,
+        namesakes: NAMESAKES_OF_THE_THREE,
+      },
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      // "Ba" is a town in Fiji, not Bosnia's code; which Guinea "Guinea" is, `besideGuinea` reads.
+      (text) => (text === 'Ba' || /^guinea$/iu.test(text) ? null : codeOf(text)),
       listedCityOf,
       isStateOrProvince,
     ) === null
@@ -4580,7 +4629,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

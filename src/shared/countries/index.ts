@@ -51,6 +51,9 @@ import { AG_PACK } from './ag';
 import { DM_PACK } from './dm';
 import { KN_PACK } from './kn';
 import { LC_PACK } from './lc';
+import { FJ_PACK } from './fj';
+import { PG_PACK } from './pg';
+import { SB_PACK } from './sb';
 import { MT_PACK } from './mt';
 import { BS_PACK } from './bs';
 import { BZ_PACK } from './bz';
@@ -161,6 +164,9 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   DM: countryPackSchema.parse(DM_PACK),
   KN: countryPackSchema.parse(KN_PACK),
   LC: countryPackSchema.parse(LC_PACK),
+  FJ: countryPackSchema.parse(FJ_PACK),
+  PG: countryPackSchema.parse(PG_PACK),
+  SB: countryPackSchema.parse(SB_PACK),
   MT: countryPackSchema.parse(MT_PACK),
   JM: countryPackSchema.parse(JM_PACK),
   BS: countryPackSchema.parse(BS_PACK),

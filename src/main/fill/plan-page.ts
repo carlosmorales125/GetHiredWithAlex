@@ -4,6 +4,7 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
+import { asksMelanesianOriginPart } from './fiji-png-solomons';
 import { asksArabicSurname } from './arabic';
 import { asksSuburbAlone } from './australasia';
 import { asksKenyanOriginPart } from './east-africa';
@@ -283,7 +284,9 @@ export function planPage(input: {
           ? asksSouthSudaneseOriginPart
           : jobCountry === 'LR' || jobCountry === 'SL'
             ? asksChiefdom
-            : asksKenyanOriginPart)(normalizeLabel(label)),
+            : jobCountry === 'PG' || jobCountry === 'SB'
+              ? asksMelanesianOriginPart
+              : asksKenyanOriginPart)(normalizeLabel(label)),
       ),
       villageParts: labels.some((label) => asksVillagePart(normalizeLabel(label))),
       homeTown:

@@ -16,6 +16,7 @@ import {
   PORTUGUESE_FALSE_FRIENDS,
   YES_NO,
 } from './field-labels';
+import { asksAboutWorkWithOthers } from './fiji-png-solomons';
 import type { FormField } from './resolve';
 import { scriptOf } from '../harness/guards/script';
 
@@ -103,6 +104,13 @@ const SOUTHERN_CARIBBEAN_NAMES = [
  */
 const EASTERN_CARIBBEAN_NAMES = [
   ...['antiguan-names', 'dominica-names', 'kittitian-names', 'saint-lucian-names'],
+];
+/**
+ * The same on Fijian, Papua New Guinean and Solomon Islands forms: "FNPF", "NPF" and "IRC" are employers too.
+ * Entries that name the number (`fijian-number-names`) are never here.
+ */
+const FIJIAN_TO_SOLOMON_NAMES = [
+  ...['fijian-names', 'papua-new-guinean-names', 'solomon-islands-names'],
 ];
 /**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
@@ -211,6 +219,17 @@ const PERSONAL_THERE = [
   'dominica-citizenship',
   'kittitian-citizenship',
   'saint-lucian-citizenship',
+  // Fiji's, Papua New Guinea's and the Solomon Islands' (`en-fj-pg-sb.ts`).
+  'melanesian-asked-outright',
+  'melanesian-origin',
+  'melanesian-peoples',
+  'melanesian-belief',
+  'melanesian-health',
+  'melanesian-record',
+  'melanesian-statuses',
+  'fijian-citizenship',
+  'papua-new-guinean-citizenship',
+  'solomon-islands-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -273,7 +292,9 @@ const ORDINARY_ELSEWHERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...FIJIAN_TO_SOLOMON_NAMES,
   ...PERSONAL_THERE,
+  'melanesian-own-life',
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
   ...SOUTHERN_AFRICAN_NAMES,
@@ -295,6 +316,9 @@ const ONLY_THERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...FIJIAN_TO_SOLOMON_NAMES,
+  // Bare words, ordinary elsewhere. The questions are in `PERSONAL_THERE` (`melanesian-asked-outright`).
+  'melanesian-own-life',
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
@@ -381,11 +405,16 @@ function isWorkWithOthers(label: string, field: Labelled[number]): boolean {
   return rest !== text && !names(rest, [field]);
 }
 
+/** Every mention of the person's own life on forms in Fiji, Papua New Guinea and the Solomon Islands. */
+const MELANESIAN_OWN_LIFE = 'melanesian-own-life';
+
 /** The sensitive questions of a pack that a label asks, on a form where they count. */
 const asksOne = (label: string, fields: Labelled): boolean => {
   const asked = fields.filter((field) => names(label, [field]));
   return asked.some(
-    (field) => !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)),
+    (field) =>
+      !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
+      !(field.id === MELANESIAN_OWN_LIFE && asksAboutWorkWithOthers(label)),
   );
 };
 

@@ -1404,6 +1404,37 @@ const saintLucianProfile = lusophoneProfile(
   4500,
   'month',
 );
+const fijianProfile = lusophoneProfile(
+  { firstName: 'Mere', lastName: 'Vakatawa' },
+  '+679 912 3456',
+  { street: '14 Viria Street', area: 'Vatuwaqa', city: 'Suva', country: 'FJ' },
+  'FJD',
+  2800,
+  'month',
+);
+const papuaNewGuineanProfile = lusophoneProfile(
+  { firstName: 'Michael', lastName: 'Kaupa' },
+  '+675 7123 4567',
+  {
+    street: '22 Angau Drive',
+    area: 'Boroko',
+    city: 'Port Moresby',
+    region: 'National Capital District',
+    postalCode: '111',
+    country: 'PG',
+  },
+  'PGK',
+  5200,
+  'month',
+);
+const solomonIslandsProfile = lusophoneProfile(
+  { firstName: 'Grace', lastName: 'Tuhanuku' },
+  '+677 741 2345',
+  { street: '5 Mendana Avenue', area: 'Kukum', city: 'Honiara', region: 'Honiara', country: 'SB' },
+  'SBD',
+  6400,
+  'month',
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -2197,6 +2228,17 @@ const saintLucia = {
   profile: saintLucianProfile,
   job: jobIn('Acme St. Lucia', 'Castries'),
   code: 'lc',
+};
+const fiji = { profile: fijianProfile, job: jobIn('Acme Fiji', 'Suva'), code: 'fj' };
+const papuaNewGuinea = {
+  profile: papuaNewGuineanProfile,
+  job: jobIn('Acme PNG', 'Port Moresby, Papua New Guinea'),
+  code: 'pg',
+};
+const solomonIslands = {
+  profile: solomonIslandsProfile,
+  job: jobIn('Acme Solomon Islands', 'Honiara'),
+  code: 'sb',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -7109,6 +7151,136 @@ test.describe('Saint Lucia', () => {
       rtlProbe: 'Police Record',
     });
     expect(site.state.forms.lc.mobile?.replace(/\D/g, '')).toContain('7584841234');
+  });
+});
+
+test.describe('Fiji', () => {
+  test('fills the suburb and the pay in Fiji dollars, asks the province, the home phone and pay with no period, and leaves the FNPF number, the citizenship and the illnesses', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: fiji,
+      shows: ['Mere', 'Vakatawa', '14 Viria Street', 'Vatuwaqa', 'Suva', '2800'],
+      yourself: [
+        'Date of Birth',
+        'Are you a Fiji Citizen/Permanent Resident?',
+        'FNPF #',
+        'TIN #',
+        'Have you had any serious illness?',
+      ],
+      form: {
+        surname: 'Vakatawa',
+        firstName: 'Mere',
+        email: 'mere.vakatawa@example.com',
+        homeAddress: '14 Viria Street',
+        suburb: 'Vatuwaqa',
+        town: 'Suva',
+        expected: '2800',
+        province: '',
+        home: '',
+        salary: '',
+        dob: '',
+        citizen: '',
+        fnpf: '',
+        tin: '',
+        illness: '',
+      },
+      note: null,
+      rtlProbe: 'TIN #',
+    });
+    expect(site.state.forms.fj.mobile?.replace(/\D/g, '')).toContain('9123456');
+  });
+});
+
+test.describe('Papua New Guinea', () => {
+  test('fills the postcode, the province in a list and the monthly pay, asks the fortnightly pay, the postal address and the second phone, and leaves the NID number, the village of origin and the religion', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: papuaNewGuinea,
+      shows: ['Michael', 'Kaupa', '22 Angau Drive', 'Boroko', 'Port Moresby', '111', '5200'],
+      yourself: [
+        'Gender',
+        'Date of Birth',
+        'Village of Origin',
+        'Home Province',
+        'NID Number',
+        'Nasfund / Nambawan Super Number',
+        'Religion/Denomination',
+      ],
+      form: {
+        surname: 'Kaupa',
+        givenName: 'Michael',
+        email: 'michael.kaupa@example.com',
+        address: '22 Angau Drive',
+        suburb: 'Boroko',
+        town: 'Port Moresby',
+        postcode: '111',
+        province: 'NCD',
+        monthly: '5200',
+        expected: '',
+        postal: '',
+        alternative: '',
+        gender: '',
+        dob: '',
+        origin: '',
+        homeProvince: '',
+        nid: '',
+        super: '',
+        denomination: '',
+      },
+      note: null,
+      rtlProbe: 'Home Province',
+    });
+    expect(site.state.forms.pg.mobile?.replace(/\D/g, '')).toContain('71234567');
+  });
+});
+
+test.describe('Solomon Islands', () => {
+  test('fills the province in a list and the pay in Solomon Islands dollars, asks the back-up phone and a bare dollar, and leaves the place of origin, the NPF number and the police charges', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: solomonIslands,
+      shows: ['Grace Tuhanuku', '5 Mendana Avenue', 'Honiara', '6400'],
+      yourself: [
+        'Male/Female',
+        'Date of Birth',
+        'Village / Place of Origin',
+        'Province, Constituency, & Ward of Origin',
+        'Religion (Denomination)',
+        'NPF Number',
+        'Voter Registration ID Number',
+        'Do you have any pending police charges?',
+      ],
+      form: {
+        fullName: 'Grace Tuhanuku',
+        email: 'grace.tuhanuku@example.com',
+        address: '5 Mendana Avenue',
+        town: 'Honiara',
+        province: 'Honiara City',
+        expected: '6400',
+        dollar: '',
+        backup: '',
+        gender: '',
+        dob: '',
+        origin: '',
+        ward: '',
+        religion: '',
+        npf: '',
+        voter: '',
+        charges: '',
+      },
+      note: null,
+      rtlProbe: 'NPF Number',
+    });
+    expect(site.state.forms.sb.mobile?.replace(/\D/g, '')).toContain('7412345');
   });
 });
 

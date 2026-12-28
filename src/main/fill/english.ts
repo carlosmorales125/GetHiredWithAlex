@@ -28,6 +28,7 @@ import {
   EASTERN_CARIBBEAN_PAY,
   kittitianKey,
 } from './antigua-dominica-kitts-lucia';
+import { MELANESIAN_MONEY, MELANESIAN_PAY, melanesianKey } from './fiji-png-solomons';
 import { namedPlaces } from './named-countries';
 import {
   gambianKey,
@@ -156,6 +157,15 @@ const easternCaribbean = (
   },
   own,
   payOtherwise: EASTERN_CARIBBEAN_PAY,
+});
+
+/** A row of Fiji, Papua New Guinea or the Solomon Islands. */
+const melanesian = (money: string, places: Readonly<Record<string, Place>>): EnglishForms => ({
+  money,
+  currencies: MELANESIAN_MONEY,
+  places: { region: 'asked', county: 'asked', state: 'asked', territory: 'asked', ...places },
+  own: melanesianKey,
+  payOtherwise: MELANESIAN_PAY,
 });
 
 /**
@@ -362,6 +372,11 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   DM: easternCaribbean(asksIslandKey, { parish: 'region' }),
   KN: easternCaribbean(kittitianKey, {}),
   LC: easternCaribbean(asksIslandKey, { district: 'region' }),
+  // Your details keep the province of an address in Papua New Guinea or the Solomon Islands. A Fijian one keeps
+  // none: "Province" is most often where a family is registered (`fiji-png-solomons.ts`).
+  FJ: melanesian('FJD', { province: 'asked' }),
+  PG: melanesian('PGK', { state: 'region' }),
+  SB: melanesian('SBD', {}),
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -695,7 +710,7 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   ],
   // Money no row of `ENGLISH_FORMS` with its own words has: never the country's own.
   [
-    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|jmd|bzd|gyd|(?:jamaican?|bahamian|belize(?:an)?|guyan(?:a|ese)) dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?|xcd|(?:east(?:ern)?[- ])?caribbean dollars?)(?!\p{L})/u,
+    /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|jmd|bzd|gyd|(?:jamaican?|bahamian|belize(?:an)?|guyan(?:a|ese)) dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?|xcd|(?:east(?:ern)?[- ])?caribbean dollars?|fjd|pgk|kinas?|sbd|(?:fiji(?:an)?|solomon(?: islands?)?) dollars?)(?!\p{L})/u,
     'other',
   ],
   [CARIBBEAN_DOLLARS, 'other'],

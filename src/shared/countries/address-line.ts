@@ -67,6 +67,11 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   DM: '%A%n%C',
   KN: '%A%n%C%n%S%n%Z',
   LC: '%A%n%C, %Z',
+  // Fiji and the Solomon Islands: no postcode; Papua New Guinea: it and the province after the town (UPU:
+  // "BOROKO 111 NCD").
+  FJ: '%A%n%D%n%C',
+  PG: '%A%n%D%n%C %Z, %S',
+  SB: '%A%n%D%n%C, %S',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -133,6 +138,10 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'DM',
   'KN',
   'LC',
+  // UPU: "14 VIRIA STREET"; the other two's sheets show boxes only: taken to be the same.
+  'FJ',
+  'PG',
+  'SB',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
@@ -241,7 +250,10 @@ export function addressLine(address: AddressParts, language?: string): string {
         ? clean(address[part]).replace(/^L-?(?=\d)/i, '')
         : part === 'postalCode' && country === 'HT'
           ? clean(address[part]).replace(/^HT[- ]?(?=\d)/i, '')
-          : clean(address[part]);
+          : // Honiara is a town and beside the provinces: written once.
+            part === 'region' && country === 'SB' && clean(address[part]) === clean(address.city)
+            ? ''
+            : clean(address[part]);
 
   const lines = format.split('%n').map(tokens);
   const placed = new Set(lines.flat().map(({ part }) => part));

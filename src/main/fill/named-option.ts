@@ -18,6 +18,8 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
   // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
   ...['AG', 'DM', 'KN', 'LC'],
+  // "Fiji Islands", "Solomon Is."; Papua New Guinea is one of the `GUINEAS`.
+  ...['FJ', 'SB'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */

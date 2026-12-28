@@ -1015,6 +1015,10 @@ function saysMore(name: string): boolean {
 const LODGES = /(?<![\p{L}\p{N}])lodge(?:ment|d|s)?(?![\p{L}\p{N}])/u;
 const ONLY_LODGES = /^lodge(?:ment)?(?: (?:now|form|it|this|online))?$/u;
 
+/** "Proceed to submission", "Next: submission": may open one more page, or send. Alex can't tell. */
+const LEADS_TO_SUBMISSION =
+  /^(?:proceed|continue|next|go|move|advance)(?: (?:on|to|step|with|the|final|my|your|application|form))* submission$/u;
+
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
 
 /** Whether a name is an apply word in some language, such as "Apply for this job". */
@@ -1065,7 +1069,8 @@ export function clickKind(element: {
     if (navigates && !element.filledOnPage) return 'go_on';
     return element.filledOnPage ? 'submit' : 'unknown';
   }
-  if (cover.length > 0) return saysMore(element.name) ? 'unknown' : 'go_on';
+  if (cover.length > 0)
+    return saysMore(element.name) || LEADS_TO_SUBMISSION.test(text) ? 'unknown' : 'go_on';
   // A link whose words Alex can't read may be the send button dressed as one: it leads on only
   // to another page, and only before anything is filled.
   const leaves = navigates && !(element.href ?? '').includes('#');

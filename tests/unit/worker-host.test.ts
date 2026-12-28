@@ -89,12 +89,14 @@ class FakeProcess implements WorkerProcess {
 let processes: FakeProcess[];
 let statuses: WorkerStatus[];
 let host: WorkerHost;
+let openRouterKey: string;
 const latest = () => processes.at(-1)!;
 
 beforeEach(async () => {
   vi.useFakeTimers();
   processes = [];
   statuses = [];
+  openRouterKey = 'k';
   host = new WorkerHost({
     spawn: () => {
       const child = new FakeProcess();
@@ -112,7 +114,7 @@ beforeEach(async () => {
       'documents:forEdit': () => ({ ok: false, reason: 'busy' }),
       'documents:applyEdits': () => ({ ok: false, reason: 'busy' }),
     },
-    secrets: () => ({ openRouterKey: 'k', localServerKey: null, databaseKey: null }),
+    secrets: () => ({ openRouterKey, localServerKey: null, databaseKey: null }),
     backoffMs: [100, 1000],
     healthIntervalMs: 5_000,
     healthTimeoutMs: 30_000,
@@ -269,6 +271,20 @@ describe('WorkerHost', () => {
     void host.refreshSecrets();
     await vi.advanceTimersByTimeAsync(0);
     expect(latest().secrets).toHaveLength(2);
+  });
+
+  it('hands over a secret that changes while the first ones are on their way', async () => {
+    latest().exit();
+    await vi.advanceTimersByTimeAsync(100);
+    latest().ready();
+    // The worker said it is ready, and has the old key or is about to get it.
+    while (latest().secrets.length === 0) await Promise.resolve();
+    expect(host.status.state).not.toBe('running');
+    openRouterKey = 'new';
+    await host.refreshSecrets();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(host.status.state).toBe('running');
+    expect(latest().secrets.at(-1)?.openRouterKey).toBe('new');
   });
 
   it('waits for the next start to hand over secrets that change while it is down', async () => {

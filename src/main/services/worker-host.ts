@@ -57,6 +57,8 @@ export class WorkerHost {
   private crashesInARow = 0;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   private readonly harnessListeners = new Set<(event: HarnessEvent) => void>();
+  /** The worker that was sent its first secrets, whether or not it has them yet. */
+  private welcomed: Peer | null = null;
   private readonly voiceListeners = new Set<(event: VoiceWorkerEvent) => void>();
   private readonly listeners = new Set<(status: WorkerStatus) => void>();
   private readonly options: Required<Options>;
@@ -132,10 +134,14 @@ export class WorkerHost {
     this.peer.emit(event, payload);
   }
 
-  /** Call after a secret changes. A worker that isn't running gets them when it starts. */
-  /** Resolves once the running worker has the new secrets (or was restarted for lack of them). */
+  /**
+   * Call after a secret changes. Resolves once the worker has the new ones (or was restarted for
+   * lack of them). One that isn't ready yet gets them when it is. One that is ready but not
+   * running yet was already sent the old ones, so it needs the new ones too.
+   */
   async refreshSecrets(): Promise<void> {
-    if (!this.peer || !this.child || this.status.state !== 'running') return;
+    if (!this.peer || !this.child || this.peer !== this.welcomed) return;
+    if (this.status.state === 'stopped') return;
     await this.sendSecrets(this.child, this.peer);
   }
 
@@ -204,6 +210,7 @@ export class WorkerHost {
   }
 
   private async welcome(child: WorkerProcess, peer: Peer): Promise<void> {
+    this.welcomed = peer;
     if (!(await this.sendSecrets(child, peer))) return;
     if (this.peer !== peer || this.status.state === 'stopped') return;
     this.setState('running');

@@ -105,6 +105,13 @@ const EASTERN_CARIBBEAN_NAMES = [
   ...['antiguan-names', 'dominica-names', 'kittitian-names', 'saint-lucian-names'],
 ];
 /**
+ * The same on Samoan, Tongan, Tuvaluan and Kiribati forms: "NPF" and "KPF" are employers too. Entries that name the
+ * number (`samoan-number-names`) are never here.
+ */
+const SAMOAN_TO_KIRIBATI_NAMES = [
+  ...['samoan-names', 'tongan-names', 'tuvaluan-names', 'kiribati-names'],
+];
+/**
  * The same on Zambian, Zimbabwean, Malawian and Mauritian forms: "NRC" is also a refugee council, "NIC" a
  * network card, "TAN" a color and "Chief" a job. Labels that name the number (`nrc`, `mauritian-numbers`)
  * are never here.
@@ -211,6 +218,16 @@ const PERSONAL_THERE = [
   'dominica-citizenship',
   'kittitian-citizenship',
   'saint-lucian-citizenship',
+  // Samoa's, Tonga's, Tuvalu's and Kiribati's (`en-ws-to-tv-ki.ts`): the home island or village, a title, the
+  // church and the citizenship.
+  'pacific-origin',
+  'pacific-rank',
+  'pacific-church',
+  'pacific-nationals',
+  'samoan-citizenship',
+  'tongan-citizenship',
+  'tuvaluan-citizenship',
+  'kiribati-citizenship',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -273,6 +290,7 @@ const ORDINARY_ELSEWHERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...SAMOAN_TO_KIRIBATI_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -295,6 +313,7 @@ const ONLY_THERE = new Set([
   ...JAMAICAN_TO_GUYANESE_NAMES,
   ...SOUTHERN_CARIBBEAN_NAMES,
   ...EASTERN_CARIBBEAN_NAMES,
+  ...SAMOAN_TO_KIRIBATI_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

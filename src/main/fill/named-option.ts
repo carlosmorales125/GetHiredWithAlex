@@ -18,6 +18,8 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
   // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
   ...['AG', 'DM', 'KN', 'LC'],
+  // Samoa is never American Samoa, and may be "Western Samoa"; the other three stand beside it in lists.
+  ...['WS', 'AS', 'TO', 'TV', 'KI'],
 ]);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
@@ -27,6 +29,8 @@ function countryOf(option: string): CountryCode | null {
   // "S. Sudan", "Sudan, South", "Sudan (South)", "Southern Sudan".
   if (/(?<!\p{L})(?:s\.?|south(?:ern)?) ?sudan|sudan ?[,(-]+ ?(?:s|south)(?!\p{L})/iu.test(option))
     return 'SS';
+  // "Samoa, American", "American Samoa (US)".
+  if (/american samoa|samoa[ ,(]+(?:american|us)(?!\p{L})/iu.test(option)) return 'AS';
   if (/^\s*(?:saint|st\.?)[ -]vincent(?!\p{L}|['’])/iu.test(option)) return 'VC';
   const { countries } = namedPlaces(option);
   return countries.size === 1 ? [...countries][0]! : null;

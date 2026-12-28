@@ -433,7 +433,7 @@ describe('the address', () => {
     expect(addressLayout('LC').labels.region).toBe('district');
     // No word for a parish yet in Your details.
     for (const code of ['AG', 'DM']) {
-      expect(addressLayout(code).labels.region).toBe('region');
+      expect(addressLayout(code).labels.region).toBe('parish');
       expect(addressLayout(code).rows.flat()).not.toContain('postalCode');
     }
     for (const code of ['KN', 'LC'])

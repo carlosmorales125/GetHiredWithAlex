@@ -56,7 +56,7 @@ That is why Your details shows a note when Guyana is your home country, with a *
 
 ## What's next
 
-This release also adds [Jamaica](/blog/alex-in-jamaica), [the Bahamas](/blog/alex-in-the-bahamas) and [Belize](/blog/alex-in-belize). Alex already works in the United States, [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [Mauritius](/blog/alex-in-mauritius), and more English-speaking countries are planned.
+This release also adds [Jamaica](/blog/alex-in-jamaica), [the Bahamas](/blog/alex-in-the-bahamas) and [Belize](/blog/alex-in-belize), and eight more English-speaking countries in the Caribbean. Alex already works in the United States, [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [Mauritius](/blog/alex-in-mauritius), and more English-speaking countries are planned.
 
 ## In short
 

@@ -63,7 +63,8 @@ const CARIBBEAN_NAMED = new RegExp(
       `P\\.?P\\.?${NAMED_SAID}(?=[A-Z]{1,2} ?\\d)${CODE}`,
       `${PERMIT}${GAP}${CODE}`,
       `${any('(?:(?:electronic )?birth certificate|ebc)(?: pin)?')}${GAP}${CODE}`,
-      `${any('(?:work|spousal|residence) permit')}${NAMED_SAID}${SHORT}`,
+      // A "hot work permit" is a safety paper on a site.
+      `(?<!${any('(?:hot|cold|space|height|heights|electrical|safe|excavation|confined|critical)')} )${any('(?:work|spousal|residence) permit')}${NAMED_SAID}${SHORT}`,
       `${any('(?:(?:caricom|csme)(?: skills?)?(?: certificate)?|certificate of recognition(?: of caricom skills)?)')}${NAMED_SAID}${SHORT}`,
       `${FIRST}${any('skills certificate')}${NAMED_SAID}${SHORT}`,
       `${any('(?:cxc|csec|cape)(?: (?:candidate|registration))')}${NAMED_SAID}${CODE}`,

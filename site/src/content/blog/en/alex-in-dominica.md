@@ -15,7 +15,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 ## What works for applications in Dominica
 
-**Your details, with Dominica as home.** In Settings, or during the first setup, you can pick Dominica as your home country. Alex then asks for your street, your town and one of the ten parishes. For now the parish field is labeled "Region".
+**Your details, with Dominica as home.** In Settings, or during the first setup, you can pick Dominica as your home country. Alex then asks for your street, your town and one of the ten parishes.
 
 **Dominica is not the Dominican Republic.** Alex keeps the two apart everywhere: in a job's location, in a list of countries and in a question about your right to work. "Roseau, Dominica" and "Portsmouth, Dominica" are in Dominica, while "Santo Domingo, Dominica" is read as the Dominican Republic, its name cut short. "Roseau, MN" stays in Minnesota. If a form's list offers only the Dominican Republic, Alex asks you.
 
@@ -59,7 +59,7 @@ That is why Your details shows a note when Dominica is your home country, with a
 
 ## What's next
 
-This release also adds [Antigua and Barbuda](/blog/alex-in-antigua-and-barbuda), [Saint Kitts and Nevis](/blog/alex-in-saint-kitts-and-nevis) and [Saint Lucia](/blog/alex-in-saint-lucia). Alex already works in [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [the Dominican Republic](/blog/alex-in-dominican-republic), and more English-speaking countries are planned.
+This release also adds [Antigua and Barbuda](/blog/alex-in-antigua-and-barbuda), [Saint Kitts and Nevis](/blog/alex-in-saint-kitts-and-nevis) and [Saint Lucia](/blog/alex-in-saint-lucia), and eight more English-speaking countries in the Caribbean. Alex already works in [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [the Dominican Republic](/blog/alex-in-dominican-republic), and more English-speaking countries are planned.
 
 ## In short
 

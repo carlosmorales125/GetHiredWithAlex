@@ -30,7 +30,15 @@ export interface AddressLayout {
   required: AddressField[];
   labels: {
     region:
-      'state' | 'province' | 'prefecture' | 'county' | 'emirate' | 'district' | 'island' | 'region';
+      | 'state'
+      | 'province'
+      | 'prefecture'
+      | 'county'
+      | 'emirate'
+      | 'district'
+      | 'island'
+      | 'parish'
+      | 'region';
     area: 'neighborhood' | 'district' | 'suburb' | 'village_township' | 'commune' | 'locality';
     postalCode: 'zip' | 'postal' | 'pin' | 'eircode';
   };
@@ -969,7 +977,7 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     k: GAMBIAN_REGIONS.map((names) => names.filter((name) => !/^[A-Z]{2,3}$/.test(name))),
   },
   // Jamaica: the bundled layout, with the parishes in the ways lists write them.
-  JM: { k: JAMAICAN_PARISHES.map((names) => [...names]) },
+  JM: { s: 'parish', k: JAMAICAN_PARISHES.map((names) => [...names]) },
   // The Bahamas: the same with the islands. No postcode, and mail goes to a P.O. Box (UPU).
   BS: { k: BAHAMIAN_ISLANDS.map((names) => names.filter((name) => !/^[A-Z.]{2,4}$/.test(name))) },
   // Belize: no bundled layout and no postcode (UPU). The part of town ("Kings Park") and the district.
@@ -998,6 +1006,7 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   BB: {
     f: '%N%n%O%n%A%n%D%n%C, %S %Z',
     a: 'neighborhood',
+    s: 'parish',
     k: BARBADIAN_PARISHES.map((names) => [...names]),
   },
   // Grenada: no bundled layout, and no postcode (UPU). The neighborhood or village and the parish.
@@ -1008,8 +1017,7 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     r: 'AC',
     k: GRENADIAN_PARISHES.map((names) => names.filter((name) => !name.endsWith("'s"))),
   },
-  // Antigua and Barbuda, and Dominica: no postcode (UPU). The parish is kept, under the label "Region",
-  // since Your details have no word for a parish; nobody must give one.
+  // Antigua and Barbuda, and Dominica: no postcode (UPU). The parish is kept; nobody must give one.
   AG: {
     f: '%N%n%O%n%A%n%C%n%S',
     s: 'parish',
@@ -1630,6 +1638,7 @@ const REGION_LABELS: Record<string, AddressLayout['labels']['region']> = {
   district: 'district',
   // Cape Verde's islands, and those of the Bahamas, Kiribati and other island countries.
   island: 'island',
+  parish: 'parish',
 };
 
 const AREA_LABELS: Record<string, AddressLayout['labels']['area']> = {

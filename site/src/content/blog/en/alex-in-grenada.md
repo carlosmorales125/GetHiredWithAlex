@@ -58,7 +58,7 @@ That is why Your details shows a note when Grenada is your home country, with a 
 
 ## What's next
 
-This release also adds [Trinidad and Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) and [Saint Vincent and the Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines). Alex already works in [the United Kingdom](/blog/alex-in-the-uk) and [Canada](/blog/alex-in-canada), and more countries in the Caribbean are planned.
+This release also adds [Trinidad and Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) and [Saint Vincent and the Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines), and eight more English-speaking countries in the Caribbean. Alex already works in [the United Kingdom](/blog/alex-in-the-uk) and [Canada](/blog/alex-in-canada), and more English-speaking countries are planned.
 
 ## In short
 

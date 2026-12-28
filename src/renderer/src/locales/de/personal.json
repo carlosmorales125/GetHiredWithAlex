@@ -196,6 +196,7 @@
         "emirate": "Emirat",
         "district": "Bezirk",
         "island": "Insel",
+        "parish": "Parish",
         "region": "Region"
       },
       "postalCode": {

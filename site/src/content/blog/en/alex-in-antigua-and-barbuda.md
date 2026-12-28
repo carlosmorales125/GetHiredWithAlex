@@ -15,7 +15,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 ## What works for applications in Antigua and Barbuda
 
-**Your details, with Antigua and Barbuda as home.** In Settings, or during the first setup, you can pick Antigua and Barbuda as your home country. Alex then asks for your street, your town and your parish. Barbuda and Redonda are in the list too. For now that field is labeled "Region".
+**Your details, with Antigua and Barbuda as home.** In Settings, or during the first setup, you can pick Antigua and Barbuda as your home country. Alex then asks for your street, your town and your parish. Barbuda and Redonda are in the list too.
 
 **Alex knows when a job is in Antigua and Barbuda.** Alex works out a job's country from the posting's location, such as "Antigua", "Barbuda", "St. John's, Antigua" or "English Harbour, Antigua". "St. John's" alone isn't enough, because Newfoundland in Canada has one, and "Antigua, Guatemala" stays in Guatemala. A posting for "Antigua and Dominica" isn't placed in either, because the two countries' forms ask different things.
 
@@ -57,7 +57,7 @@ That is why Your details shows a note when Antigua and Barbuda is your home coun
 
 ## What's next
 
-This release also adds [Dominica](/blog/alex-in-dominica), [Saint Kitts and Nevis](/blog/alex-in-saint-kitts-and-nevis) and [Saint Lucia](/blog/alex-in-saint-lucia). Alex already works in [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [the Dominican Republic](/blog/alex-in-dominican-republic), and more English-speaking countries are planned.
+This release also adds [Dominica](/blog/alex-in-dominica), [Saint Kitts and Nevis](/blog/alex-in-saint-kitts-and-nevis) and [Saint Lucia](/blog/alex-in-saint-lucia), and eight more English-speaking countries in the Caribbean. Alex already works in [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [the Dominican Republic](/blog/alex-in-dominican-republic), and more English-speaking countries are planned.
 
 ## In short
 

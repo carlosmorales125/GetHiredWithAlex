@@ -208,7 +208,7 @@ describe('other countries’ forms', () => {
 
   it('keep an answer to an ordinary word or a personal question, never one to a number', () => {
     for (const label of [
-      ...['Are you a CARICOM national?', 'Belonger', 'MBS', 'DSS', 'Are you Kalinago?'],
+      ...['Are you a CARICOM national?', 'Belonger', 'MBS', 'DSS'],
       ...['Medical Benefits', 'Are you a Commonwealth citizen?', 'Identity card'],
     ])
       expect(mayKeep(label, 'Some words'), label).toBe(true);
@@ -217,6 +217,8 @@ describe('other countries’ forms', () => {
       ...['Social Security No', 'Taxpayer number', 'Voter ID number', 'Voter registration number'],
       ...['CARICOM passport', 'CARICOM skills certificate number', 'CSME certificate number'],
       ...['Work permit number', 'Birth certificate number', 'Elector registration number', 'IBAN'],
+      // Of a people: never kept, as in the other Caribbean countries.
+      'Are you Kalinago?',
     ])
       expect(mayKeep(label, 'A1'), label).toBe(false);
   });

@@ -51,9 +51,12 @@ const CARIBBEAN_NAMED = new RegExp(
       `${SOCIAL_SECURITY}(?:${NAMED_SAID}| ?: ?| )${NO_PHONE}${CODE}${NO_MONEY}`,
       `${any('(?:s\\.?s\\.?|(?:ab)?ssb|dss|n\\.?i\\.?c\\.?(?: card)?|nht|nids|m\\.?b\\.?s\\.?|medical benefits(?: scheme)?(?: card)?)')}${NAMED_SAID}${LETTER}${CODE}`,
       // National and electoral cards.
-      `${any('(?:guin|ridn|guyana unique identification|card access|resident identification)')}${GAP}${CODE}`,
+      `${any('(?:guin|ridn|guyana unique identification|resident identification)')}${GAP}${CODE}`,
+      `${any('card access')}${NAMED_SAID}${CODE}`,
       // Not "National Registration No. E1234567", an American paramedic's.
-      `${any('(?:n\\.?r\\.?n\\.?|nat(?:ional)?\\.? reg(?:istration|\\.)?|registration)')}${GAP}${groups(6, 4)}${END}`,
+      `${any('(?:n\\.?r\\.?n\\.?|nat(?:ional)?\\.? reg(?:istration|\\.)?)')}${GAP}${groups(6, 4)}${END}`,
+      // By a bare "registration" only as the card writes it, the birth date first.
+      `${any('registration')}${GAP}\\d\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])-\\d{4}${END}`,
       `${any('(?:national identification|trident|barbados|electoral|elector|svg)(?: (?:id|identification|identity|registration))?(?: card)?')}(?:${NAMED_SAID}|(?<=[DdNnYy]) ?:? ?)${CODE}`,
       `${FIRST}${any('i\\.?d\\.? card')}${GAP}${NO_PHONE}${CODE}`,
       `${FIRST}${any('i\\.d\\.')}${NAMED_SAID}${CODE}`,
@@ -65,7 +68,7 @@ const CARIBBEAN_NAMED = new RegExp(
       `${any('(?:(?:electronic )?birth certificate|ebc)(?: pin)?')}${GAP}${CODE}`,
       // A "hot work permit" is a safety paper on a site.
       `(?<!${any('(?:hot|cold|space|height|heights|electrical|safe|excavation|confined|critical)')} )${any('(?:work|spousal|residence) permit')}${NAMED_SAID}${SHORT}`,
-      `${any('(?:(?:caricom|csme)(?: skills?)?(?: certificate)?|certificate of recognition(?: of caricom skills)?)')}${NAMED_SAID}${SHORT}`,
+      `${any('(?:(?:caricom|csme)(?: skills?)?(?: certificate)?|certificate of recognition of caricom skills)')}${NAMED_SAID}${SHORT}`,
       `${FIRST}${any('skills certificate')}${NAMED_SAID}${SHORT}`,
       `${any('(?:cxc|csec|cape)(?: (?:candidate|registration))')}${NAMED_SAID}${CODE}`,
       // Accounts.

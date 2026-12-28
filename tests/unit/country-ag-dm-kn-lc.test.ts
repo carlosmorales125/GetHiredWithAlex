@@ -863,18 +863,19 @@ describe('the country of a job', () => {
 describe('long labels', () => {
   it('are read fast', () => {
     for (const text of [
-      'Are you a citizen of St. Kitts or ',
-      'expected salary ec$ ',
-      '$ ',
-      'parish ',
+      ...['Are you a citizen of St. Kitts or ', 'expected salary ec$ ', '$ ', 'parish '],
     ])
       for (const code of CODES) {
         const label = text.repeat(Math.ceil(30_000 / text.length));
-        const start = performance.now();
-        fill(label, profileOf(code));
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(3000);
+        // The best of three: other work on the computer slows a single one.
+        const times = [1, 2, 3].map(() => {
+          const start = performance.now();
+          fill(label, profileOf(code));
+          return performance.now() - start;
+        });
+        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(2000);
       }
-  });
+  }, 60_000);
 });
 
 describe('the send buttons', () => {

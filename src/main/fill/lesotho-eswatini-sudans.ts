@@ -34,7 +34,7 @@ export function lesothoEswatiniKey(text: string): FieldKey | null | undefined {
  * area of a town that isn't named one ("Residential area" is).
  */
 const NORTHERN_PARTS = word(
-  'payams?|bomas?|count(?:y|ies)|localit(?:y|ies)|mahall?iya|administrative (?:unit|area)s?|blocks?|squares?|quarter council|camp|site',
+  'payams?|bomas?|count(?:y|ies)|localit(?:y|ies)|mahall?iya|administrative (?:unit|area)s?|blocks?|squares?|quarter council|camp|(?<!web |personal |portfolio )site',
 );
 /** A Sudanese name is the person's, the father's, the grandfather's and the great-grandfather's. */
 const NAME_OF_ANCESTORS = word(

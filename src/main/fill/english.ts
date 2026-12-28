@@ -172,11 +172,12 @@ const PLACES: Readonly<Record<string, Place>> = {
   townland: 'asked',
   municipality: 'asked',
   estate: 'asked',
-  // The Philippines'.
   barangay: 'asked',
   brgy: 'asked',
   bgy: 'asked',
 };
+/** Place words only the Philippines have. */
+const BARANGAY = ['barangay', 'brgy', 'bgy'];
 const PLACE_WORD = words(
   Object.keys(PLACES)
     .sort((a, b) => b.length - a.length)
@@ -203,6 +204,9 @@ function placeOf(text: string, forms: EnglishForms): FieldKey | 'asked' | null {
   if (named.length === 0) return null;
   if (LATER_LINE.test(text) || FROM.test(text)) return 'asked';
   if (!holdsOnly(text.replace(PLACE_WORD, ' '), HOME_WORDS)) return 'asked';
+  // "Barangay, City" outside the Philippines: no part of an address there.
+  if (named.some((word) => BARANGAY.includes(word) && !Object.hasOwn(forms.places ?? {}, word)))
+    return 'asked';
   // "Country/Region" is a list of countries.
   if (/^(?:country ?(?:\/|or) ?region|region ?(?:\/|or) ?country)$/u.test(text)) return 'country';
   const kinds = new Set(

@@ -1187,7 +1187,7 @@ describe('the job country', () => {
       ['Lima, PE', 'PE'],
       ['Recife, PE', 'BR'],
       ['Bratislava, SK', 'SK'],
-      ['Makati, QC', null],
+      ['Makati, QC', 'PH'],
       ['Quezon City, QC, Philippines', 'PH'],
       ['Novi Sad, NS', null],
       ['Novi Sad, NS, Serbia', 'RS'],

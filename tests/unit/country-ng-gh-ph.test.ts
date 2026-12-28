@@ -892,6 +892,12 @@ describe('the forms of other countries', () => {
         }
   });
 
+  it('ask a barangay beside a city, as before', () => {
+    for (const country of ['GB', 'IE', 'AU', 'NZ', 'NG'])
+      for (const label of ['Barangay, City', 'Barangay', 'Brgy./City'])
+        expect(fill(label, profileOf('NG', country)), `${country} ${label}`).toBe('ask');
+  });
+
   it('leave only the full names of the IDs to the person', () => {
     for (const country of ['US', 'CA', 'SG', 'IN', 'GB', null]) {
       for (const label of [

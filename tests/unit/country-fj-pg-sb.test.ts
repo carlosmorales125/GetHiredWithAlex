@@ -8,6 +8,7 @@ import { countryCodeOf } from '@shared/countries/names';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_LABELS } from '../../src/main/fill/field-labels';
+import { asksAboutWorkWithOthers } from '../../src/main/fill/fiji-png-solomons';
 import { planPage } from '../../src/main/fill/plan-page';
 import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import {
@@ -220,22 +221,17 @@ describe('other countries’ forms', () => {
     for (const label of [
       'Describe your experience working with landowners',
       'Describe your work with village communities',
-      'Tell us about your experience with clan mediation',
+      'Tell us about your work with clan groups',
       'Describe a project with churches',
       'Describe your work with ethnic groups in the highlands',
       'How would you serve different ethnic groups?',
       'Describe your experience of vaccination campaigns',
       'Describe your experience with superannuation administration',
-      'Describe your experience with kava exports',
       'Why do you want to work for the National Provident Fund?',
       'What does community mean to you?',
       'How would you grow our business across the Pacific?',
       'Describe your experience in tribal land disputes',
       'Tell us about your experience with cyclone recovery',
-      // Words of the personal questions in a question about work, never lost on any country's form.
-      'Describe your chief achievement',
-      'Describe a serious illness outbreak you managed',
-      'How would you increase the COVID vaccination rate?',
     ])
       for (const country of ['US', 'GB', ...CODES])
         expect(
@@ -244,24 +240,7 @@ describe('other countries’ forms', () => {
         ).toBe('draft');
   });
 
-  it('may have a text drafted for a question about work that holds such a word', () => {
-    for (const label of [
-      ...[
-        'Are you a Christian counsellor?',
-        'Are you a chief engineer?',
-        'Are you PNG registered?',
-      ],
-      ...['Are you a landowner liaison officer?', 'Are you a Fijian cuisine chef?'],
-      ...['Are you a national accounts manager?', 'Are you an expatriate tax specialist?'],
-      ...['Are you a Solomon Islands based contractor?', 'Are you from the Highlands office?'],
-      ...['Are you a Papua New Guinean law graduate?', 'What is your chief strength?'],
-    ]) {
-      expect(isNeverDrafted(label), label).toBe(false);
-      for (const code of CODES) expect(yourselfReason(label, 'en', code), label).toBeNull();
-    }
-  });
-
-  it('leave a personal question to the person however it goes on, never drafted or kept', () => {
+  it('leave a personal question to the person however it goes on, never drafted', () => {
     for (const label of [
       'Have you ever been diagnosed with a serious illness?',
       'Please list any serious illnesses',
@@ -303,10 +282,16 @@ describe('other countries’ forms', () => {
       'Who is the chief of your village?',
       'Do you identify as Melanesian or Polynesian?',
       'Are you a Papua New Guinean by birth or naturalisation?',
+      // A word of work after the personal one changes nothing.
+      'Are you iTaukei? Community work experience',
+      'Are you a Christian? Counsellor experience',
+      'Have you ever made a worker compensation claim?',
+      'Have you ever made a workers comp claim?',
+      'Have you ever received worker comp?',
     ]) {
       for (const code of CODES)
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBe('sensitive');
-      // Asked there as before, but never drafted or kept.
+      // Asked and kept there as before, but never drafted.
       for (const country of ['US', 'GB', 'AU', 'IN', null]) {
         expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
           yourselfReason(label, 'en', country, { packs: without }),
@@ -318,38 +303,103 @@ describe('other countries’ forms', () => {
       }
       expect(isNeverDrafted(label), label).toBe(true);
       expect(draftRefusal(label), label).not.toBeNull();
-      expect(mayKeep(label, 'Some words'), label).toBe(false);
+      expect(isSensitiveLabel(label, undefined, 'keep'), label).toBe(
+        isSensitiveLabel(label, without, 'keep'),
+      );
     }
+  });
+
+  it('are left to the person here in any wording, and stay ordinary on other countries’ forms', () => {
     for (const label of [
+      // Personal, in words nobody listed.
+      'Have you ever filed a claim with workers compensation?',
+      'Are you a person with a serious illness or injury?',
+      'Workers compensation insurance claims made by you',
+      'Vaccination program attended, with dates',
+      'Fijian or iTaukei community you belong to',
+      'Describe your experience with a serious illness',
+      'Describe your experience with malaria',
+      'Have you worked with a serious illness?',
+      'Have you worked in your own church community?',
+      'Have you worked with other Catholic people?',
+      'Have you worked with Christian groups? Which church is yours',
+      'Have you worked with iTaukei communities, and are you iTaukei?',
+      'Years of experience in nursing and vaccination programs',
+      'Describe your work with clients while having malaria',
+      'Describe your experience as a Catholic with community groups',
+      // About work, asked too often on purpose.
+      'Describe your experience with kava exports',
       'Describe a serious illness outbreak you managed',
       'How do you care for patients with serious illness?',
       'How would you increase the COVID vaccination rate?',
       'Describe a COVID-19 vaccination campaign you ran',
-      'Describe your work on the COVID-19 vaccine',
       'Are you a Christian counsellor?',
-      'Describe your work vaccinating children',
-      'Tell us how you organised church fundraising',
-      'Do you have experience with malaria programs?',
       'Are you a chief engineer?',
       'Are you a landowner liaison officer?',
       'Are you an expatriate tax specialist?',
       'Are you from the Highlands office?',
       'Describe your chief achievement',
       'What is your chief strength?',
-      'Are you a Fijian cuisine chef?',
-      'Are you PNG registered?',
+      'Tell us how you organised church fundraising',
+      'Do you have experience with malaria programs?',
+    ])
+      for (const code of CODES)
+        expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBe('sensitive');
+    for (const label of [
+      'Describe a serious illness outbreak you managed',
+      'How do you care for patients with serious illness?',
+      'How did you treat patients who had malaria?',
+      'How many people have you vaccinated?',
+      'How would you increase the COVID vaccination rate?',
+      'Describe a COVID-19 vaccination campaign you ran',
+      'Describe your work on the COVID-19 vaccine',
+      'Describe your experience handling workers compensation claims',
+      'Are you a Christian counsellor?',
+      'Are you a chief engineer?',
+      'Are you a landowner liaison officer?',
+      'Are you an expatriate tax specialist?',
       'Are you a national accounts manager?',
-      'Are you a Solomon Islands based contractor?',
-      'Are you a Papua New Guinean law graduate?',
-      'Tell us about your work with iTaukei communities',
+      'Are you a Fijian cuisine chef?',
+      'Are you from the Highlands office?',
+      'Who is your chief competitor?',
+      'Describe your chief achievement',
+      'What is your chief strength?',
+      'Tell us how you organised church fundraising',
       'How do you work with iTaukei, Rotuman and Indo-Fijian communities?',
     ]) {
-      for (const country of [...CODES, 'US', null])
+      for (const country of ['US', 'GB', null])
         expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBeNull();
-      expect(isNeverDrafted(label), label).toBe(false);
-      expect(draftRefusal(label), label).toBeNull();
-      expect(mayKeep(label, 'Some words'), label).toBe(true);
+      // As it was without these three countries (released ones already refuse two of these).
+      for (const use of ['draft', 'keep'] as const)
+        expect(isSensitiveLabel(label, undefined, use), `${use} ${label}`).toBe(
+          isSensitiveLabel(label, without, use),
+        );
     }
+  });
+
+  it('are ordinary here only in one plain clause about work with others', () => {
+    for (const label of [
+      'Tell us about your work with iTaukei communities',
+      'Describe your experience of vaccination campaigns',
+      'Describe your experience working with landowner groups',
+      'Years of experience in malaria programs',
+      'Have you worked with Christian schools?',
+      'Have you ever worked in COVID-19 vaccination clinics?',
+    ]) {
+      expect(asksAboutWorkWithOthers(label), label).toBe(true);
+      for (const code of CODES)
+        expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
+      expect(isNeverDrafted(label), label).toBe(false);
+    }
+    for (const label of [
+      'Tell us about your work with iTaukei communities. Are you one of these people',
+      'Tell us about your work with iTaukei communities\nVaccination programs',
+      'Are you iTaukei? Describe your work with communities',
+      'Describe your experience with your illness and patients',
+      'Have you worked with patients against you',
+      `Describe your work with ${'iTaukei '.repeat(5000)}`,
+    ])
+      expect(asksAboutWorkWithOthers(label), label.slice(0, 80)).toBe(false);
   });
 
   it('read places and pay by their own rules', () => {
@@ -552,10 +602,10 @@ describe('what is left to the person', () => {
         ...['Do you have a valid driving licence?', 'Job title', 'Department / Division'],
         ...['Languages spoken', 'Do you speak Tok Pisin?', 'English / Tok Pisin (spoken)'],
         ...['Which division are you applying for?', 'Are you willing to relocate to Lae?'],
-        ...['Are you willing to travel to other provinces?', 'Local/Expatriate contract'],
+        ...['Are you willing to travel to other provinces?', 'Local or overseas contract'],
         ...['Are you available for fly-in fly-out work?', 'Have you worked for us before?'],
-        ...['Church event management experience', 'Years of experience with HIV programs'],
-        ...['How many landowners did you consult?', 'Chief Executive experience', 'Village'],
+        ...['Do you speak Fijian?', 'Years of experience with HIV programs'],
+        ...['How many landowners did you consult?', 'National certificate', 'Village'],
         ...['Do you require a work permit?', 'Province', 'Status of your notice period'],
       ])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();

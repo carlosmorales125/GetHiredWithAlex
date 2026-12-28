@@ -82,3 +82,26 @@ const ZONES = words(
 /** Whether a question about leave to work on one of their forms names such a group. */
 export const namesPacificZone = (written: string, jobCountry: CountryCode | null): boolean =>
   jobCountry !== null && THREE.has(jobCountry) && ZONES.test(written.toLowerCase());
+
+/** How a question about work begins: "Describe your experience with…", "Have you worked in…". */
+const WORK_FRAME =
+  /^(?:please )?(?:(?:describe|tell us about) your (?:work|experience)|(?:how many )?years of (?:work )?experience|have you (?:ever )?worked)(?: working)? (?:in|with|on|of) /iu;
+/** What the work is with, and nothing after it: up to four words ("Fijian village communities") and one of these. */
+const OTHERS_AT_WORK =
+  /^(?:(?!(?:i|me|my|you|your|our|own|other|fellow|same|as|at|by|for|from|in|of|on|with|and|or|if|while|when|since|after|before|despite|having|being)(?![\p{L}\p{N}]))[\p{L}\p{N}][\p{L}\p{N}'-]* ){0,4}(?:communities|groups|people|patients|clients|customers|students|schools|organi[sz]ations|programs|programmes|projects|campaigns|clinics)$/iu;
+
+/**
+ * Whether a label that holds a word of the person's own life ("iTaukei", "vaccination") asks only about work
+ * with others. It must be one plain clause from a work frame to those others, with no comma, second question
+ * or word for the person after it. Anything else is left to the person: asking too often is fine here.
+ */
+export function asksAboutWorkWithOthers(label: string): boolean {
+  const text = label
+    .normalize('NFKC')
+    .replace(/[’`´]/g, "'")
+    .trim()
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/[\s?.:*]+$/u, '');
+  const frame = WORK_FRAME.exec(text);
+  return frame !== null && OTHERS_AT_WORK.test(text.slice(frame[0].length));
+}

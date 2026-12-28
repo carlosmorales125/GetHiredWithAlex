@@ -27,7 +27,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **The pay you want, by the month.** "Expected monthly salary (₦)" gets the pay you want from Your details, when you saved it in naira and by the month. "Expected salary" alone doesn't say whether it means a month or a year, so Alex asks. Net pay, gross pay, amounts in thousands and your current salary are always asked.
 
-**Permission to work.** A plain question such as "Are you legally authorized to work in Nigeria?" is answered only from a permission you saved for Nigeria. One saved for another country doesn't count, and neither does a question about the whole of ECOWAS.
+**Permission to work.** A plain question such as "Are you legally authorized to work in Nigeria?" is answered only from a permission you saved for Nigeria. One saved for another country doesn't count, and a question about the whole of ECOWAS is asked.
 
 **What else Alex fills in.** When you choose "Fill it for me", Alex fills your name, email, phone or "GSM number", and notice period. An alternative number and a WhatsApp number are asked. A guarantor's or referee's name, address or phone is never filled with yours. Next to every answer, the review shows where it came from.
 

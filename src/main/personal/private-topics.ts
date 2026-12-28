@@ -83,14 +83,16 @@ const DISABILITY =
 const OWN_LIFE = new RegExp(
   '(?<!\\p{L})(?:' +
     [
-      '(?:what|which) (?:ethnic (?:community|group|background)|tribe|clan|community) (?:are you|do you (?:come|belong|identify)|were you)',
-      '(?:have you|are you|were you)(?: \\p{L}+){0,3} (?:disciplined|dismissed for|terminated for|(?:subject(?:ed)? to|under|facing)(?: \\p{L}+){0,2} disciplinary)',
-      'are you (?:currently )?(?:on|taking) (?:arvs?|antiretrovirals?|hiv)|your last menstrual period',
-      '(?:are you|is your name|have you been|been) (?:black)?listed (?:on|by|with|in) (?:the |any )?(?:crb|credit)|any debts? you (?:have|owe)|(?:do you|did you) owe',
-      'are you (?:an? )?(?:muslim|christian|hindu|catholic|protestant|pagan|traditionalist|saved(?= ?\\?| ?$))|which church do you',
-      '(?:who|which party) (?:did|do|will) you (?:vote|support)|what does your (?:father|mother|husband|wife|spouse) do',
-      '(?:were|are) you (?:previously|historically) disadvantaged|are you related (?:within|by|to)(?!.{0,40}(?:field|industry))',
-      'your nysc|(?:did|have) you complete(?:d)? (?:your )?(?:nysc|national service)',
+      '(?:what|which) (?:ethnic (?:community|group|background)|tribe|clan) (?:are you|do you|were you)|(?:what|which) community (?:are you from|do you (?:come from|belong to|identify with))',
+      'are you (?:an? )?(?:igbo|hausa|yoruba|fulani|ijaw|kikuyu|luo|luhya|kalenjin|kamba|maasai|baganda|zulu|xhosa|sotho|tswana|ovambo|herero|ashanti|akan|ewe|tagalog|ilocano|cebuano)',
+      '(?:been|ever|were you) (?:\\p{L}+ )?disciplined|(?:have you|are you|were you|did you)(?: \\p{L}+){0,3} (?:dismissed for|terminated for|(?:subject(?:ed)? to|under|facing|faced?|received?|had)(?: \\p{L}+){0,2} disciplinary)',
+      '(?:are you|do you)(?: \\p{L}+)? (?:on|take|taking|using?) (?:arvs?|antiretrovirals?|hiv (?:treatment|medication|medicines?|drugs?))|your last menstrual period',
+      '(?:are you|is your name|have you been|been) (?:black)?listed (?:on|by|with|in) (?:the |any )?(?:crb|credit)|any debts? you (?:have|owe)|(?:do you|did you) owe|(?:do|have) you (?:\\p{L}+ ){0,3}(?:helb|student loan) (?:arrears|debts?|loans?|balance)',
+      'are you (?:an? )?(?:muslim|christian|hindu|buddhist|sikh|jewish|catholic|protestant|anglican|adventist|pentecostal|pagan|traditionalist|atheist|saved)(?= ?(?:\\?|$|or(?!\\p{L})|by(?!\\p{L})|,))|which church do you',
+      '(?:who|which party) (?:did|do|will) you vote|which (?:political )?party (?:did|do|will) you support',
+      "(?:what does your (?:father|mother|husband|wife|spouse|parents?) do)|your (?:father|mother|husband|wife|spouse|parent)(?:s|'s|s')? (?:job|occupation|profession|employer|income)",
+      '(?:were|are) you (?:previously|historically) disadvantaged|are you related (?:within|by|to)(?!.{0,40}(?:field|industry))|do you have (?:any )?(?:relatives?|family(?: members?)?)(?: \\p{L}+){0,2} (?:working|employed|who works?)',
+      'your nysc|(?:did|have) you completed? (?:your )?(?:nysc|national service)',
     ].join('|') +
     ')(?!\\p{L})',
   'iu',

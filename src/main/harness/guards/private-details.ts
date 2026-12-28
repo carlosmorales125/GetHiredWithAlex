@@ -1134,6 +1134,7 @@ const isFrenchPhoneAfter00 = (text: string) =>
   [...Object.values(FRENCH_SHAPES), ...Object.values(ENGLISH_SHAPES)].some(([shape]) =>
     shape.test(digitsOf(text).slice(2)),
   );
+const KENYAN_ID = /(?<!\p{L})ID(?: ?(?:[Cc]ard|[Nn]umber|[Nn]o\.?))?(?: is)? ?:? ?\d{7,8}(?!\d)/u;
 /**
  * The mobiles of South Africa, Namibia, Botswana, Nigeria, Ghana, the Philippines, Kenya, Uganda and Tanzania
  * with their code and no "+" ("2348031234567"), as people there write them: phones in a phone field for a job there.
@@ -2968,6 +2969,9 @@ export function isNeverKept(
   // CUIL's eleven digits may be a phone: any country's of that length in a phone field, a South African
   // one (27, sharing a CUIL's first digits) too.
   const cuilPhones = [...ANY_PHONE, /^27[1-8]\d{8}$/];
+  // Kenya's ID number has no form of its own, and "ID: 12345678" is a certification's elsewhere.
+  if (!options.certification && (options.countries ?? []).includes('KE') && KENYAN_ID.test(value))
+    return true;
   // A Nigerian mobile written with its code ("2348191496249") passes other countries' check digits now and then.
   const alone = value.trim().replace(/[ .()-]/g, '');
   const mobileThere =

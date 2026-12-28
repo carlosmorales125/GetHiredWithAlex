@@ -822,6 +822,13 @@ describe('what the joining of the groups changed', () => {
       ...['Have you been subjected to disciplinary action?', 'Are you listed on CRB?'],
       ...['Are you a Muslim or Christian?', 'What is your NYSC status?', 'Who did you vote for?'],
       'Are you related within the third degree to the appointing authority?',
+      ...['Have you ever faced disciplinary action?', 'Do you take ARVs?', 'Are you a Buddhist?'],
+      ...[
+        'Are you Igbo, Hausa or Yoruba?',
+        "What is your father's job?",
+        'Do you have any HELB arrears?',
+      ],
+      'Do you have relatives working here?',
     ]) {
       expect(isNeverDrafted(label), label).toBe(true);
       expect(mayKeep(label, 'Yes'), label).toBe(false);
@@ -830,6 +837,11 @@ describe('what the joining of the groups changed', () => {
       'Which community projects are you most proud of?',
       'Describe a time you handled a disciplinary case in your team',
       'What does your ideal team do?',
+      'Who did you support in your last role?',
+      'Are you disciplined and self-motivated?',
+      'Which community are you most active in?',
+      'Are you a Christian counsellor?',
+      'Are you on HIV research projects now?',
       'Is your degree related to this field?',
       'Which technologies are you on top of?',
     ])

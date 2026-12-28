@@ -27,7 +27,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **The pay you want, by the month.** "Expected monthly salary (GH₵)" gets the pay you want from Your details, when you saved it in cedis and by the month. "Expected salary" alone doesn't say whether it means a month or a year, so Alex asks. Net pay, gross pay, amounts in thousands and your present salary are always asked.
 
-**Permission to work.** A plain question such as "Do you have the legal right to work in Ghana?" is answered only from a permission you saved for Ghana. One saved for another country doesn't count, and neither does a question about the whole of ECOWAS.
+**Permission to work.** A plain question such as "Do you have the legal right to work in Ghana?" is answered only from a permission you saved for Ghana. One saved for another country doesn't count, and a question about the whole of ECOWAS is asked.
 
 **What else Alex fills in.** When you choose "Fill it for me", Alex fills your name, email, phone and notice period. "First Names" gets all your first names. "Other names" is left to you, since some forms mean your middle names and others mean names you used before. A guarantor's or referee's name, address or phone is never filled with yours. Your national service is asked. Next to every answer, the review shows where it came from.
 

@@ -24,6 +24,9 @@ const FIRST = '(?<=(?:^|[|•·]) ?)';
 /** "12345678 records", "2016-2020" and "2016 2018 2020" are counts and years. */
 const NOT_COUNTED = '(?! ?(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3})';
 const NOT_YEARS = '(?!(?:19|20)\\d\\d ?[/ –-] ?(?:19|20)\\d\\d(?!\\d))';
+/** Before a bare "ID": nothing, or a word that makes it the person's. "Scopus Author ID" and "Order ID" are others'. */
+const OWN_ID =
+  '(?<=(?:^|[|,;:(.•·-]) ?|(?:[Mm]y|[Tt]he|[Yy]our|[Ss]outh [Aa]frican|SA|RSA|[Nn]ational|[Nn]amibian|[Vv]alid) )';
 /** Letters, digits and dashes together, at least four of them digits. */
 const DASHED = `${NOT_YEARS}(?=(?:[A-Z-]*\\d){4})[A-Z\\d](?:[A-Z\\d-]{3,28})[A-Z\\d]${END}${NOT_COUNTED}`;
 /** A phone as an account's name goes by it. */
@@ -42,20 +45,18 @@ const NIGERIAN_BANK =
   '(?:GT ?Bank|GTB|GTCO|Guaranty Trust(?: Bank)?|UBA|FCMB|(?:Zenith|Wema|Polaris|Stanbic IBTC|Keystone|Jaiz|Providus) ?[Bb]ank|Kuda(?: Bank)?|O[Pp]ay|Palm[Pp]ay|Moniepoint)';
 const SHARED_BANK = '(?:First|Union|Fidelity|Sterling|Access|Unity|Heritage) ?[Bb]ank';
 const PLC = '(?: (?:[Pp]lc|PLC|(?:of )?Nigeria|Ltd))';
-const NUBAN = `(?!\\d{3}0{7})\\d{10}(?= *(?:$|[|,;)]))`;
+const NUBAN = `(?!\\d{3}0{7})\\d{10}(?= *(?:$|[|,;()]))`;
 
 export const AFRICAN_PHILIPPINE_NAMED = new RegExp(
   '(?<![\\p{L}\\p{N}])(?:' +
     [
       // South Africa's thirteen digits, and Namibia's older cards.
-      `${any('(?:id|identity)(?: (?:document|book|card))?')}${GAP}(?=${DATE})(?:${groups(6, 4, 2, 1)}|${groups(6, 4, 3)})${END}`,
+      `${OWN_ID}${any('(?:id|identity)(?: (?:document|book|card))?')}${GAP}(?=${DATE})(?:${groups(6, 4, 2, 1)}|${groups(6, 4, 3)})${END}`,
       // Namibia's eleven.
-      `${any('(?:id|identity)(?: (?:document|card))?')}${GAP}(?=${DATE})(?:${groups(6, 5)}|${groups(6, 4, 1)})${END}`,
+      `${OWN_ID}${any('(?:id|identity)(?: (?:document|card))?')}${GAP}(?=${DATE})(?:${groups(6, 5)}|${groups(6, 4, 1)})${END}`,
       // Botswana's Omang, Kenya's ID and any other, only as the field itself.
       `${FIRST}${any('(?:(?:national|kenyan|ugandan|tanzanian) )?(?:id|identity)(?: card)?(?: ?\\/ ?passport)?')}${NAMED_SAID}${groups(2)}\\d?(?:[ .-]?\\d){4,12}${END}`,
-      // Kenya's, as people write it: "ID: 12345678" alone, "Jane Wanjiru, ID No. 12345678".
-      `(?<=(?:^|[|]) ?)${any('id')} ?: ?\\d{8}(?= *(?:$|[|]))`,
-      `(?<=, ?)ID [Nn][Oo]\\.?:? ?\\d{7,8}${END}`,
+      // Kenya's.
       `${FIRST}${any('(?:national|kenyan) id(?: card)?')} ?:? ?\\d{7,9}${END}`,
       `${any('omang(?: ?\\/ ?passport)?')}${CARD_WORD}${GAP}(?:${groups(3, 3, 3)}|${groups(4, 1, 4)})${END}`,
       // "NREMT, National Registration No. E1234567" is a paramedic's.
@@ -72,8 +73,8 @@ export const AFRICAN_PHILIPPINE_NAMED = new RegExp(
       // Funds and health schemes, which are employers too.
       `${any('(?:uif|persal|medical aid|gipf|psemas|bpomas|bpopf|social security commission|nhf|nhis|nhia|nssf|nhif|shif|sha|psssf|zssf|ssnit|gsis|helb|heslb)(?: (?:member(?:ship)?|ref(?:erence)?|bp|id|card))?')}${NAMED_SAID}(?:\\d{7}\\/\\d|${CODE}|${DASHED})`,
       // Six digits after "SSC No." are a school certificate's in South Asia.
-      `${any('ssc')}${NAMED_SAID}\\d{7,9}${END}${NOT_COUNTED}`,
-      `${any('(?:nssf|nhis|nhif|shif|sha|psssf|zssf)')} ?: ?\\d{7,13}${END}${NOT_COUNTED}`,
+      `(?<!\\/)${any('ssc')}${NAMED_SAID}\\d{7,9}${END}${NOT_COUNTED}`,
+      `${any('(?:nssf|nhis|nhif|shif|psssf|zssf)')} ?: ?\\d{7,13}${END}${NOT_COUNTED}`,
       `${any('(?:nin|national identification)(?: slip)?')}${GAP}${groups(4, 3, 4)}${END}`,
       `PVC${SAID}(?=[A-Z]*\\d)[A-Z\\d]{19}${END}`,
       `NBI(?: [Cc]learance)?${SAID}${DASHED}`,
@@ -153,7 +154,7 @@ export const AFRICAN_PHILIPPINE_ID_NAMES: readonly IdNaming[] = [
     `(?:south african|sa|rsa|namibian) (?:id|identity) ${NUMBER_WORD}|(?<!\\p{L} )(?:id|identity) ${NUMBER_WORD}`,
     /^(?:\d{11}|\d{13})$/,
   ),
-  label(`(?<!\\p{L} )(?:id|identity) ${NUMBER_WORD}|national id(?: ${NUMBER_WORD})?`, /^\d{8}$/),
+  label(`national id(?: ${NUMBER_WORD})?`, /^\d{8}$/),
   label(`omang(?: ${NUMBER_WORD})?`, /^\d{9}$/),
   label(
     `(?:nin|bvn)(?: ${NUMBER_WORD})?|bank verification ${NUMBER_WORD}`,

@@ -627,6 +627,17 @@ function foldedLabel(label: string): string[] {
   return folded;
 }
 
+const listCache = new WeakMap<readonly string[], ReadonlySet<string>>();
+/** A pack's whole list of labels in each of their readings, made once: some hold thousands. */
+function foldedList(list: readonly string[]): ReadonlySet<string> {
+  let folded = listCache.get(list);
+  if (!folded) {
+    folded = new Set(list.flatMap(foldedLabel).filter(Boolean));
+    listCache.set(list, folded);
+  }
+  return folded;
+}
+
 /** Which exact labels count: all of them, or those an entry's id and language pass. */
 type ExactRule = boolean | ((id: string, language: string) => boolean);
 
@@ -736,12 +747,13 @@ function namesOne(
   const texts = cut.length
     ? readings.map((text) => cut.reduce((left, one) => withoutPhrase(left, one), text))
     : readings;
-  const holdsAny = (one: string) =>
-    foldedLabel(one).some(
-      (synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)),
-    );
+  const holdsAny = (list: readonly string[]) => {
+    for (const synonym of foldedList(list))
+      if (texts.some((text) => holds(text, synonym))) return true;
+    return false;
+  };
   return (
-    Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
+    Object.values(labels).some((list) => list && holdsAny(list)) ||
     Object.values(stems ?? {}).some((list) =>
       (list ?? []).some((stem) =>
         stemPatterns(stem).some((pattern) => texts.some((text) => pattern.test(text))),
@@ -750,7 +762,8 @@ function namesOne(
     Object.entries(whole ?? {}).some(
       ([language, list]) =>
         (typeof exact === 'function' ? exact(id, language) : exact) &&
-        (list ?? []).some((one) => foldedLabel(one).some((synonym) => texts.includes(synonym))),
+        list !== undefined &&
+        texts.some((text) => foldedList(list).has(text)),
     ) ||
     Object.values(words ?? {}).some((sets) =>
       (sets ?? []).some((set) =>

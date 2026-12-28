@@ -1,6 +1,14 @@
 import type { CountryCode } from './schema';
 import snapshot from './address-data.json';
 import {
+  BAHAMIAN_ISLANDS,
+  BAHAMIAN_ISLANDS_IN_LISTS,
+  BELIZEAN_DISTRICTS,
+  GUYANESE_REGIONS,
+  GUYANESE_REGIONS_IN_LISTS,
+  JAMAICAN_PARISHES,
+} from './jamaica-bahamas-belize-guyana-places';
+import {
   ESWATINI_REGIONS,
   LESOTHO_DISTRICTS,
   SOUTH_SUDANESE_STATES,
@@ -609,6 +617,10 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   LR: LIBERIAN_COUNTIES,
   SL: SIERRA_LEONEAN_DISTRICTS,
   GM: GAMBIAN_REGIONS,
+  JM: JAMAICAN_PARISHES,
+  BS: BAHAMIAN_ISLANDS_IN_LISTS,
+  BZ: BELIZEAN_DISTRICTS,
+  GY: GUYANESE_REGIONS_IN_LISTS,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   LS: LESOTHO_DISTRICTS,
@@ -665,6 +677,8 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   SD: /^state of | state$/,
   LR: /^county of | county$/,
   SL: /^district of | district$/,
+  JM: /^parish of | parish$/,
+  BZ: /^district of | district$/,
 };
 /** Countries whose lists may number the names, or write such a word beside them. */
 const NUMBERED_NAMES: ReadonlySet<string> = new Set([
@@ -677,6 +691,8 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'SD',
   'LR',
   'SL',
+  'JM',
+  'BZ',
 ]);
 const foldName = (country: string, text: string): string => {
   if (!NUMBERED_NAMES.has(country)) return foldRegion(text);
@@ -889,6 +905,28 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'region',
     r: 'AC',
     k: GAMBIAN_REGIONS.map((names) => names.filter((name) => !/^[A-Z]{2,3}$/.test(name))),
+  },
+  // Jamaica: the bundled layout, with the parishes in the ways lists write them.
+  JM: { k: JAMAICAN_PARISHES.map((names) => [...names]) },
+  // The Bahamas: the same with the islands. No postcode, and mail goes to a P.O. Box (UPU).
+  BS: { k: BAHAMIAN_ISLANDS.map((names) => names.filter((name) => !/^[A-Z.]{2,4}$/.test(name))) },
+  // Belize: no bundled layout and no postcode (UPU). The part of town ("Kings Park") and the district.
+  BZ: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'district',
+    r: 'AC',
+    k: BELIZEAN_DISTRICTS.map((names) => [...names]),
+  },
+  // Guyana: no bundled layout. The village or quarter ("Lacytown"), the town, the seven-digit postcode
+  // below it (UPU), which nobody must give, and the region, which mail leaves out.
+  GY: {
+    f: '%N%n%O%n%A%n%D%n%C%n%Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    z: '\\d{7}',
+    k: GUYANESE_REGIONS.map((names) => [...names]),
   },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).

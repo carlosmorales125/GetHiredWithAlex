@@ -52,6 +52,9 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   // Sierra Leone and The Gambia: no bundled format and no postcode (UPU: "7A Ross Road Cline", then the town).
   SL: '%A%n%D%n%C',
   GM: '%A%n%D%n%C',
+  // Belize and Guyana: no bundled format; Belize has no postcode, and Guyana's stands below the town (UPU).
+  BZ: '%A%n%D%n%C',
+  GY: '%A%n%D%n%C%n%Z',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -87,6 +90,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'ZW',
   'MW',
   'MU',
+  // UPU: "15 Molynes Road"; the streets of the other three are named the same way.
+  'JM',
+  'BS',
+  'BZ',
+  'GY',
   // Their streets are named in English as South Africa's; UPU gives boxes only.
   'LS',
   'SZ',

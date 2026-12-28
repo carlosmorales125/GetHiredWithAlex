@@ -751,7 +751,7 @@ describe('names, phones and pay', () => {
 
   const paid = (code: Code, salaryCurrency: string, salaryPeriod = 'month'): Profile => ({
     ...profileOf(code),
-    items: [item('availability', { salaryAmount: 5000, salaryPeriod, salaryCurrency } as never)],
+    items: [item('availability', { salaryAmount: 5000, salaryPeriod, salaryCurrency })],
   });
 
   it('fills the pay wanted in the country’s money and saved period only', () => {

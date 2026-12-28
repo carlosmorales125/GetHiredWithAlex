@@ -170,5 +170,5 @@ export const AFRICAN_PHILIPPINE_ID_NAMES: readonly IdNaming[] = [
   label(`tax ${NUMBER_WORD}`, /^\d{10}$/),
   label(`kra pin(?: ${NUMBER_WORD})?`, /(?!)/, /^[AP]\d{9}[A-Z]$/),
   label(`nida(?: ${NUMBER_WORD})?`, /^\d{20}$/),
-  label(`(?:nssf|nhif|shif|sha|psssf|uif|ssc|gsis) ${NUMBER_WORD}`, /^\d{7,13}$/),
+  label(`(?:nssf|nhif|shif|sha|psssf|uif|(?<!\\/)ssc|gsis) ${NUMBER_WORD}`, /^\d{7,13}$/),
 ];

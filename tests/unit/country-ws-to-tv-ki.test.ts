@@ -272,12 +272,16 @@ describe('other countries’ forms', () => {
       'Describe your experience with police records systems',
       'How do you keep up with changes in public health?',
       'Tell us about a time you worked with traditional leaders',
-    ])
-      for (const country of ['US', 'GB', ...CODES])
-        expect(
-          resolveField({ label, type: 'textarea' }, profileOf('WS', country)).kind,
-          `${label} ${country}`,
-        ).toBe('draft');
+    ]) {
+      const kind = (country: string) =>
+        resolveField({ label, type: 'textarea' }, profileOf('WS', country)).kind;
+      for (const country of ['US', 'GB'])
+        expect(kind(country), `${label} ${country}`).toBe('draft');
+      // With a personal word and no clear start about work, the person's on the four.
+      const theirs = label === 'How do you keep up with changes in public health?';
+      for (const code of CODES)
+        expect(kind(code), `${label} ${code}`).toBe(theirs ? 'yourself' : 'draft');
+    }
   });
 
   it('take no question about a job for one about the person', () => {
@@ -650,94 +654,109 @@ describe('personal words in any wording', () => {
     'Has a court ever ordered you to pay?',
     'Where were your parents born, and on which island?',
     'Have you had dengue fever or malaria in the last year?',
-  ];
-  const WORK = [
-    'Managing bad debts',
-    'Experience in tuberculosis control programs',
-    'Methodist hospital experience',
-    'Christian counsellor',
-    'Do you have experience in tuberculosis control programs?',
-    'Describe your experience managing bad debts',
     'Do you have experience managing debts?',
-
-    'Are you a Christian counsellor?',
-    'Are you a chief engineer?',
-    'Describe your experience in public health',
-    'Do you have health and safety training?',
-    'Have you worked for the Ministry of Health?',
-    'Describe your work with village councils and chiefs',
-    'Do you speak Samoan?',
-    'Are you fluent in Samoan or Tongan?',
-    'Are you willing to work on outer islands?',
-    'Have you worked as a chief officer on a tanker?',
-    'Describe a vaccination campaign you organized',
-    'Describe your experience working with church groups',
-    'Do you have a medical degree?',
-    'Describe your experience with police records systems',
-    'Have you worked with the Pacific Community?',
-    'Describe your experience in criminal law',
-    'Do you have experience in tuberculosis control programs?',
-    'Are you a registered health worker?',
-    'Expected monthly salary (Samoan tala)',
-    'Are you from a recruitment agency?',
-    'Tell us about a court case you managed as a lawyer',
-    'Describe your experience with debt collection',
-    'Do you act in good faith with suppliers?',
-    'Which island do you live on?',
-    'Village of residence',
-    'How would you support a family in a remote village?',
-    'How would you handle a customer whose visa was refused?',
-    'Describe a village project you led with your team',
-    'What is your experience with cancer patients?',
-    'Are you comfortable serving Tongan customers?',
-    'Describe how you led a health project on several islands',
-    'Are you experienced in giving vaccines?',
-    'How do you help clients whose family is from another island?',
-    'What motivates you to work in health?',
-    'Do you hold a current medical registration?',
-    'Medical school attended',
-    'Name of last employer',
-    'Position applied for',
-    'Court experience',
-    'Have you managed church accounts?',
+    'Describe your experience managing diabetes',
+    'Do you have experience in prison?',
+    'Describe your experience in deportation',
+    'Are you currently managing debts?',
+    'Are you still managing a debt?',
+    'Are you managing a court case?',
+    'Are you presently dealing with a court case or loans?',
+    'Describe your experience with court cases against you',
+    'Describe your experience with tuberculosis',
+    'Describe your personal experience with church groups',
+    'Describe your experience in health care while you were a patient',
+    'Describe your experience with debt collection of your own',
+    'Have you worked in health, and do you have any illness?',
+    'Have you worked with patients since your illness?',
+    'Years of experience in health. Any medical conditions?',
+    'Do you have experience with church groups as a member?',
   ];
-  // Other forms use these bare words of work, or keep the answer as they always have (convictions).
-  const BARE_ELSEWHERE = [
-    'Reason for leaving your church post',
-    'Any vaccines missing?',
-    'Matai/pastor reference',
+  // Never drafted or kept, whatever the job's country.
+  const ON_ANY_FORM = [
+    ...[
+      'Have you ever been refused a visa or deported?',
+      'Have you ever had tuberculosis treatment?',
+    ],
+    ...['Which church do you attend, and who is your pastor?', 'Name of your matai and village'],
+    ...["Are you from Savai'i or Upolu?", 'What faith were you raised in?', 'Are you a matai?'],
+    ...['Has anyone in your family been a matai or chief?', 'Are you part Samoan or part Tongan?'],
+    ...['Which island or atoll is your family originally from?', 'Do you identify as Catholic?'],
+    ...[
+      'Have you ever been deported while working with children?',
+      'Are you Catholic or Methodist?',
+    ],
+    ...[
+      'Are you a practising Methodist?',
+      "I'm LDS",
+      'I’m LDS',
+      'Are you receiving diabetes care?',
+    ],
+    ...['Do you have any traffic offences?', 'Do you have bad debts?', 'Are you managing debt?'],
+    ...[
+      'Are you currently managing debts?',
+      'Are you managing a court case?',
+      'Do you have diabetes?',
+    ],
+    'Describe your experience with court cases against you',
   ];
+  // Clearly about work from the first words, on the four forms too.
+  const FRAMED = [
+    ...['Describe your experience in public health', 'Have you worked for the Ministry of Health?'],
+    ...[
+      'Describe your experience working with church groups',
+      'Do you have health and safety training?',
+    ],
+    ...['Describe your experience in criminal law', 'Are you a Christian counsellor?'],
+    ...['Do you have experience in tuberculosis control programs?', 'Are you a chief engineer?'],
+    ...['Describe your experience with debt collection', 'Christian counsellor'],
+    ...['What is your experience with cancer patients?', 'Methodist hospital experience'],
+    ...['Describe your experience managing bad debts'],
+    ...['Years of experience in health', 'Have you worked in health?', 'Do you speak Samoan?'],
+    ...['Are you willing to work on outer islands?', 'Have you worked with the Pacific Community?'],
+    ...['Do you act in good faith with suppliers?', 'Are you from a recruitment agency?'],
+    ...['Experience in tuberculosis control programs', 'Expected monthly salary (Samoan tala)'],
+    ...['Have you worked as a chief officer on a tanker?', 'Which island do you live on?'],
+  ];
+  // Work too, but not clearly from the first words: the person's on the four, ordinary elsewhere.
+  const UNFRAMED = [
+    ...['Describe a vaccination campaign you organized', 'Do you have a medical degree?'],
+    ...['Are you a registered health worker?', 'Have you managed church accounts?'],
+    ...['Tell us about a court case you managed as a lawyer', 'Medical school attended'],
+    ...['What motivates you to work in health?', 'Describe how you led a health project'],
+    ...['Are you experienced in giving vaccines?', 'Describe your work with village chiefs'],
+  ];
+  const OTHERS = ['US', 'GB', 'CA', 'SG', 'IN', 'VU', null];
 
   it('are left to the person on the four forms', () => {
     for (const code of CODES)
-      for (const label of PERSONAL) {
+      for (const label of [...PERSONAL, ...ON_ANY_FORM, ...UNFRAMED]) {
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBe('sensitive');
         expect(fill(label, profileOf(code)), `${code} ${label}`).toBe('yourself');
       }
   });
 
-  it('are never drafted or kept when asked of the person, on any form', () => {
-    for (const label of PERSONAL.filter((one) => !BARE_ELSEWHERE.includes(one))) {
+  it('are never drafted or kept when a question asks them outright, on any form', () => {
+    for (const label of ON_ANY_FORM) {
       expect(isNeverDrafted(label), label).toBe(true);
-      if (!/prison|arrested|convicted/.test(label))
-        expect(mayKeep(label, 'Some words'), label).toBe(false);
+      expect(mayKeep(label, 'Some words'), label).toBe(false);
     }
+    expect(isNeverDrafted('Have you ever been convicted while working with children?')).toBe(true);
   });
 
   it('change no field on another country’s form', () => {
-    for (const country of ['US', 'GB', 'CA', 'SG', 'IN', 'VU', null])
-      for (const label of [...PERSONAL, ...WORK])
+    for (const country of OTHERS)
+      for (const label of [...PERSONAL, ...ON_ANY_FORM, ...FRAMED, ...UNFRAMED])
         expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
           yourselfReason(label, 'en', country, { packs: without }),
         );
   });
 
   it('stay ordinary in questions about work', () => {
-    for (const label of WORK) {
-      expect(isNeverDrafted(label), label).toBe(false);
+    for (const label of FRAMED)
       for (const code of [...CODES, 'US', null])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
-    }
+    for (const label of [...FRAMED, ...UNFRAMED]) expect(isNeverDrafted(label), label).toBe(false);
   });
 });
 

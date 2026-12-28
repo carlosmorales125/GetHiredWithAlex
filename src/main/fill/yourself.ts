@@ -17,6 +17,7 @@ import {
   YES_NO,
 } from './field-labels';
 import type { FormField } from './resolve';
+import { isFramedWork } from './ws-to-tv-ki';
 import { scriptOf } from '../harness/guards/script';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
@@ -109,8 +110,8 @@ const EASTERN_CARIBBEAN_NAMES = [
  * number (`samoan-number-names`) are never here.
  */
 const SAMOAN_TO_KIRIBATI_NAMES = [
-  // Bare words such as "health" and "court", which other forms use of work. A question that asks them of the
-  // person is another entry (`pacific-asked-of-you`), which is never kept or drafted on any form.
+  // Bare words such as "health" and "court", ordinary on other forms. Questions that ask them of the person
+  // are another entry (`pacific-asked-of-you`), in none of these lists: never kept, drafted or let off.
   'pacific-personal-words',
   ...['samoan-names', 'tongan-names', 'tuvaluan-names', 'kiribati-names'],
 ];
@@ -318,12 +319,6 @@ const ONLY_THERE = new Set([
   ...EASTERN_CARIBBEAN_NAMES,
   ...SAMOAN_TO_KIRIBATI_NAMES,
 ]);
-/** Questions that ask of the person (`en-ws-to-tv-ki-words.ts`): unlike `PERSONAL_THERE`, never kept on any form. */
-const ASKED_OF_THE_PERSON = new Set([
-  'pacific-asked-of-you',
-  'pacific-peoples',
-  'pacific-plainly-own',
-]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
  * youth", work at Ancestry or ONA, direct deposit payroll). They count unless the label clearly
@@ -332,7 +327,6 @@ const ASKED_OF_THE_PERSON = new Set([
 const OF_OTHERS_TOO = new Set([
   // "Barred from working with children" holds such words itself, so it always counts.
   ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
-  ...ASKED_OF_THE_PERSON,
   'employment-equity',
   'employment-equity-group',
   'race-group',
@@ -384,11 +378,7 @@ const ASKS_WHAT_HAPPENED =
 /** Whether an entry's words in a label clearly speak only of others, or of work. */
 function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
   const text = label.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
-  if (
-    (PERSONAL_THERE.includes(field.id) || ASKED_OF_THE_PERSON.has(field.id)) &&
-    ASKS_WHAT_HAPPENED.test(text)
-  )
-    return false;
+  if (PERSONAL_THERE.includes(field.id) && ASKS_WHAT_HAPPENED.test(text)) return false;
   const rest = text.replace(TARGET_GROUP, ' ').replace(OF_OTHERS, ' ');
   return rest !== text && !OF_SELF.test(text) && !names(rest, [field]);
 }
@@ -418,7 +408,9 @@ function isWorkWithOthers(label: string, field: Labelled[number]): boolean {
 const asksOne = (label: string, fields: Labelled): boolean => {
   const asked = fields.filter((field) => names(label, [field]));
   return asked.some(
-    (field) => !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)),
+    (field) =>
+      !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
+      !(field.id === 'pacific-personal-words' && isFramedWork(label)),
   );
 };
 

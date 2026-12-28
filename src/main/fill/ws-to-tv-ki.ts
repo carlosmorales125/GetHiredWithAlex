@@ -102,3 +102,53 @@ const ZONES = words(
 /** Whether a question about leave to work on one of their forms names such a place or community. */
 export const namesPacificZone = (written: string, jobCountry: CountryCode | null): boolean =>
   jobCountry !== null && FOUR.has(jobCountry) && ZONES.test(written.toLowerCase());
+
+/** How a question about work starts: "Describe your experience in…", "Have you worked with…". */
+const WORK_FRAME = new RegExp(
+  '^(?:please )?(?:' +
+    [
+      '(?:describe|outline|summari[sz]e|tell us about|what is) your (?:work |professional |relevant |previous )?experience (?:in|with|(?:working|managing|supporting)(?: in| with| for)?)',
+      'describe your work (?:in|with|for)',
+      '(?:total |number of )?years of (?:work |professional |relevant )?experience (?:in|with)',
+      'how many years of (?:work )?experience do you have (?:in|with)',
+      'do you have (?:any |work |professional )?experience (?:in|with|managing|working (?:in|with|for))',
+      '(?:work |professional )?experience (?:in|with|managing|working (?:in|with|for))',
+      'have you (?:ever )?worked (?:in|with|for)',
+    ].join('|') +
+    ')(?!\\p{L})',
+  'u',
+);
+/** What turns the rest on the person: a word for them or theirs, what befell them, or a second question. */
+const TURNS_ON_THE_PERSON = new RegExp(
+  "(?<!\\p{L})(?:you|your|yours|yourself|you're|you've|i|i'm|i've|my|me|mine|myself|own|personal\\p{L}*|family|relatives?|household|parents?|against|deport\\p{L}*|bankrupt\\p{L}*|arrest\\p{L}*|convict\\p{L}*|imprison\\p{L}*|prison|jail|banish\\p{L}*|suffer\\p{L}*|diagnos\\p{L}*|treat(?:ed|ment)|liv(?:e|ed|ing)|while|when|because|being|been|having|as|since|after|are|were|was|is|have|has|had|do|does|did|if|which|who|what|why)(?!\\p{L})|[?!.;:]\\s*\\S",
+  'u',
+);
+/**
+ * "Experience with tuberculosis" and "experience managing diabetes" may be the person's own; with one of these
+ * in it, it is work.
+ */
+const WORKED_WITH =
+  /(?<!\p{L})(?:patients|clients|customers|children|programs?|programmes?|projects?|campaigns?|control|systems?|collection|councils?|communities|groups|organi[sz]ations?|research|software|equipment|nursing|bad debts)(?!\p{L})/u;
+
+const AN_ILLNESS =
+  /(?<!\p{L})(?:tuberculosis|tb|hepatitis|hiv|aids|diabetes|hypertension|epilepsy|asthma|cancer|malaria|dengue|leprosy|filariasis|covid|illness(?:es)?|diseases?|sickness|medications?|surgery|pregnancy)(?!\p{L})/u;
+
+/**
+ * Whether a label that holds a personal word (`pacific-personal-words`) is about work all the same: it
+ * starts as such a question, and nothing after that speaks of the person. Anything else is left to them.
+ */
+export function isFramedWork(label: string): boolean {
+  const text = label
+    .normalize('NFKC')
+    .replace(/[’`´]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+  const frame = WORK_FRAME.exec(text)?.[0];
+  if (!frame) return false;
+  const rest = text.slice(frame.length);
+  return (
+    !TURNS_ON_THE_PERSON.test(rest) &&
+    (WORKED_WITH.test(rest) || (/ (?:in|for)$/.test(frame) && !AN_ILLNESS.test(rest)))
+  );
+}

@@ -2074,6 +2074,107 @@ const MALTESE_FIELDS = [
 ];
 
 /**
+ * Jamaica: labels of the University of the West Indies' application form (gender, nationality, passport number,
+ * mailing address, basic pay) and the National Housing Trust's ("Parish of Birth", "TRN", "NIS #").
+ */
+const JAMAICAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('gender', 'Gender'),
+  text('dob', 'Date of Birth', 'date'),
+  text('birthParish', 'Parish of Birth'),
+  text('nationality', 'Nationality'),
+  text('trn', 'TRN'),
+  text('nis', 'NIS #'),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Mobile No', 'tel'),
+  text('home', 'Home No', 'tel'),
+  text('address', 'Home Address'),
+  text('mailing', 'Mailing Address (If different from Home Address)'),
+  text('city', 'City/Town'),
+  select('parish', 'Parish', ['Kingston', 'Saint Andrew', 'Saint Ann', 'Saint Catherine']),
+  text('justice', 'Name of Justice of the Peace'),
+  text('expected', 'Expected monthly salary (J$)'),
+  text('either', 'Expected monthly salary ($)'),
+];
+
+/**
+ * The Bahamas: no employer's form was read. Labels of the work permit form (surname, given names, maiden name,
+ * settlement, island, P.O. Box) and of the job portal's papers (NIB card, police record).
+ */
+const BAHAMIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('given', 'Given Name(s)', 'text', true),
+  text('maiden', 'Maiden Name'),
+  text('sex', 'Sex'),
+  text('marital', 'Marital Status'),
+  select('status', 'Bahamian/Non-Bahamian', ['Bahamian', 'Non-Bahamian']),
+  text('nib', 'NIB Number'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Phone', 'tel'),
+  text('work', 'Work Phone', 'tel'),
+  text('address', 'Street Address including House/Apt #'),
+  text('street', 'Street Address'),
+  text('city', 'City/Town/Settlement'),
+  select('island', 'Island', ['Abaco', 'Andros', 'Grand Bahama', 'New Providence (Nassau)']),
+  text('box', 'P.O. Box'),
+  text('record', 'Police Record'),
+  text('expected', 'Expected annual salary (B$)'),
+  text('either', 'Expected annual salary'),
+];
+
+/** Belize: labels of the Central Bank's online application form, with the district and the money it leaves out. */
+const BELIZEAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('middleName', 'Middle Name'),
+  text('lastName', 'Last Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('gender', 'Gender'),
+  text('street', 'Street'),
+  text('city', 'City / Town / Village'),
+  select('district', 'District', ['Belize District', 'Cayo District', 'Toledo District']),
+  text('email', 'Email', 'email', true),
+  text('primary', 'Primary contact number', 'tel'),
+  text('secondary', 'Secondary contact number', 'tel'),
+  select('legal', 'Legal status to work in Belize', [
+    'Belizean citizen',
+    'Permanent Resident',
+    'Work Permit',
+    'Other',
+  ]),
+  text('ssb', 'Social Security Number'),
+  text('expected', 'Kindly indicate your expected annual salary (BZ$)'),
+  text('either', 'Kindly indicate your annual salary expectation.'),
+];
+
+/**
+ * Guyana: labels of the Judicial Service Commission's application forms (title, full name, phones, nationality,
+ * marital status, cases), with the region, the NIS number and the TIN the country's offices use.
+ */
+const GUYANESE_FIELDS = [
+  text('title', 'Title'),
+  text('fullName', 'Full Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  text('marital', 'Marital Status'),
+  text('nis', 'NIS Number'),
+  text('tin', 'TIN'),
+  text('email', 'Email (Personal)', 'email', true),
+  text('cell', 'Telephone (Cell)', 'tel'),
+  text('home', 'Telephone (Home)', 'tel'),
+  text('address', 'Home Address'),
+  text('village', 'Village'),
+  text('town', 'Town'),
+  select('region', 'Region', ['Region 3', 'Region 4', 'Region 5', 'Region 6', 'Region 10']),
+  select('proceedings', 'Do you have any other legal proceedings pending against you?', [
+    'Yes',
+    'No',
+  ]),
+  text('expected', 'Expected monthly salary (G$)'),
+  text('current', 'Current monthly salary'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -3181,6 +3282,34 @@ const COUNTRY_FORMS = {
     fields: MALTESE_FIELDS,
     submit: 'Submit application',
   },
+  jm: {
+    lang: 'en-JM',
+    title: 'Application – Acme Jamaica',
+    heading: 'Senior Engineer',
+    fields: JAMAICAN_FIELDS,
+    submit: 'Submit application',
+  },
+  bs: {
+    lang: 'en-BS',
+    title: 'Application – Acme Bahamas',
+    heading: 'Senior Engineer',
+    fields: BAHAMIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  bz: {
+    lang: 'en-BZ',
+    title: 'Application – Acme Belize',
+    heading: 'Senior Engineer',
+    fields: BELIZEAN_FIELDS,
+    submit: 'Submit application',
+  },
+  gy: {
+    lang: 'en-GY',
+    title: 'Application – Acme Guyana',
+    heading: 'Senior Engineer',
+    fields: GUYANESE_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3546,6 +3675,10 @@ export async function startMockAts(
       sl: {},
       gm: {},
       mt: {},
+      jm: {},
+      bs: {},
+      bz: {},
+      gy: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3789,7 +3922,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3863,6 +3996,10 @@ export async function startMockAts(
             sl: ['Sierra Leone', 'Freetown'],
             gm: ['Gambia', 'Banjul'],
             mt: ['Malta', 'Sliema, Malta'],
+            jm: ['Jamaica', 'Kingston, Jamaica'],
+            bs: ['Bahamas', 'Nassau, Bahamas'],
+            bz: ['Belize', 'Belize City'],
+            gy: ['Guyana', 'Georgetown, Guyana'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3952,6 +4089,10 @@ export async function startMockAts(
             | 'sl'
             | 'gm'
             | 'mt'
+            | 'jm'
+            | 'bs'
+            | 'bz'
+            | 'gy'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -4016,7 +4157,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

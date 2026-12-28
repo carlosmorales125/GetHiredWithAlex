@@ -57,10 +57,6 @@ export const CARIBBEAN_QUESTIONS: Questions = [
       'Indigenous community do you',
       'Amerindian village do you',
       'Amerindian community do you',
-      'Are you of Indian',
-      'Are you of African',
-      'Are you of Haitian',
-      'Are you of mixed',
       'Your Haitian',
     ],
     {
@@ -69,6 +65,8 @@ export const CARIBBEAN_QUESTIONS: Questions = [
         ...['Indo-Guyanese', 'Afro-Guyanese', 'Indo-Jamaican', 'Afro-Jamaican', 'Rastafarian'],
         ...['Rasta', 'indigenous', 'an indigenous person', 'baptized', 'baptised', 'Haitian'],
         ...['of Haitian descent', 'of indigenous descent', 'of Maya descent', 'a Maya person'],
+        ...['of East Indian descent', 'of Indian descent', 'of African descent', 'East Indian'],
+        ...['of mixed descent', 'of mixed race'],
       ],
     },
   ),
@@ -91,14 +89,24 @@ export const CARIBBEAN_QUESTIONS: Questions = [
       'Living with a partner',
     ],
     {
-      traits: ['single', 'separated', 'divorced', 'widowed', 'legally separated'],
+      // Not "single" as a trait: "Are you a single point of contact for clients?" is about work.
+      traits: ['separated', 'divorced', 'widowed', 'legally separated'],
       exact: [
+        ...['Single', 'Are you single', 'I am single', 'Are you currently single'],
         ...['Common law union', 'Common-law union', 'Common law', 'Common-law'],
         ...['Common law spouse', 'Common-law spouse', 'Common law partner', 'Common-law partner'],
         ...['Single/Married', 'Married/Single', 'Married or single', 'Single or married'],
       ],
     },
   ),
+  // Guyana's Judicial Service Commission asks for ailments, and forms for "Medical Conditions/Disabilities".
+  there('caribbean-health', ['Suffer from any ailment', 'Suffering from any ailment'], {
+    exact: [
+      ...['Medical conditions/disabilities', 'Medical conditions / disabilities', 'Ailments'],
+      ...['Medical conditions/ disabilities', 'Medical conditions', 'Medical condition'],
+      ...['Disabilities/medical conditions', 'Medical conditions or disabilities', 'Any ailments'],
+    ],
+  }),
   there(
     'family-details',
     [
@@ -192,6 +200,7 @@ export const caribbeanCitizenship = (
       ...[`${people} by registration`, `${people} by marriage`, `non-${people}`],
       ...['CARICOM citizen', 'CARICOM national', 'CSME national', 'OECS citizen', 'OECS national'],
       ...['citizen of a CARICOM', 'national of a CARICOM', 'citizen of CARICOM'],
+      ...['national of CARICOM', 'national of another CARICOM', 'citizen of another CARICOM'],
       ...['citizen of the Caribbean Community', 'Commonwealth citizen', 'economic citizen'],
       ...['Commonwealth national', 'citizen of a Commonwealth', 'citizen of the Commonwealth'],
       'Belonger',
@@ -265,10 +274,11 @@ export const CARIBBEAN_SKILLS: Questions = [
       exact: ['CSME certificate', 'CSME', 'CSME status', 'CSME skills certificate'],
     },
   ),
-  there('caribbean-permit-status', [], {
+  // The Central Bank of Belize's form lists "Belizean citizen", "Permanent Resident", "Work Permit".
+  there('caribbean-permit-status', ['Legal status to work', 'Your legal status in'], {
     exact: [
       ...['Permanent resident', 'Work permit holder', 'Permanent residence'],
-      ...['Legal status', 'Immigration status', 'Residence status', 'Legal status to work'],
+      ...['Legal status', 'Immigration status', 'Residence status'],
     ],
   }),
   // "Decorations, Honours or Other Titles", on the forms of Guyana's Judicial Service Commission.

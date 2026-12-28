@@ -1273,6 +1273,49 @@ const malteseProfile = lusophoneProfile(
   'EUR',
   28000,
 );
+const jamaicanProfile = lusophoneProfile(
+  { firstName: 'Shanice', lastName: 'Bailey' },
+  '+1 876 555 0134',
+  { street: '15 Molynes Road', city: 'Kingston 10', region: 'St. Andrew', country: 'JM' },
+  'JMD',
+  250000,
+  'month',
+);
+const bahamianProfile = lusophoneProfile(
+  { firstName: 'Deandra', lastName: 'Rolle' },
+  '+1 242 555 0134',
+  { street: '12 Shirley Street', city: 'Nassau', region: 'New Providence', country: 'BS' },
+  'BSD',
+  48000,
+);
+const belizeanProfile = lusophoneProfile(
+  { firstName: 'Kareem', lastName: 'Castillo' },
+  '+501 610 1234',
+  {
+    street: '2 C Street',
+    area: 'Kings Park',
+    city: 'Belize City',
+    region: 'Belize',
+    country: 'BZ',
+  },
+  'BZD',
+  36000,
+);
+const guyaneseProfile = lusophoneProfile(
+  { firstName: 'Anjali', lastName: 'Persaud' },
+  '+592 609 1234',
+  {
+    street: '45 Robb Street',
+    area: 'Lacytown',
+    city: 'Georgetown',
+    region: 'Region 4 (Demerara-Mahaica)',
+    postalCode: '4130106',
+    country: 'GY',
+  },
+  'GYD',
+  300000,
+  'month',
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -2011,6 +2054,22 @@ const sierraLeone = {
 };
 const theGambia = { profile: gambianProfile, job: jobIn('Acme Gambia', 'Banjul'), code: 'gm' };
 const malta = { profile: malteseProfile, job: jobIn('Acme Malta', 'Sliema, Malta'), code: 'mt' };
+const jamaica = {
+  profile: jamaicanProfile,
+  job: jobIn('Acme Jamaica', 'Kingston, Jamaica'),
+  code: 'jm',
+};
+const theBahamas = {
+  profile: bahamianProfile,
+  job: jobIn('Acme Bahamas', 'Nassau, Bahamas'),
+  code: 'bs',
+};
+const belize = { profile: belizeanProfile, job: jobIn('Acme Belize', 'Belize City'), code: 'bz' };
+const guyana = {
+  profile: guyaneseProfile,
+  job: jobIn('Acme Guyana', 'Georgetown, Guyana'),
+  code: 'gy',
+};
 const unitedKingdom = {
   profile: britishProfile,
   job: jobIn('Acme UK', 'Manchester, England'),
@@ -6431,6 +6490,171 @@ test.describe('Malta', () => {
       rtlProbe: 'Identity Card Number',
     });
     expect(site.state.forms.mt.mobile?.replace(/\D/g, '')).toContain('79123456');
+  });
+});
+
+test.describe('Jamaica', () => {
+  test('fills the parish from a list that spells out "Saint" and pay in Jamaican dollars, asks the mailing address and a bare dollar, and leaves the TRN and the parish of birth', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: jamaica,
+      shows: ['Shanice', 'Bailey', '15 Molynes Road', 'Kingston 10', 'Saint Andrew', '250000'],
+      yourself: ['Gender', 'Date of Birth', 'Parish of Birth', 'Nationality', 'TRN', 'NIS #'],
+      form: {
+        firstName: 'Shanice',
+        lastName: 'Bailey',
+        email: 'shanice.bailey@example.com',
+        address: '15 Molynes Road',
+        city: 'Kingston 10',
+        parish: 'Saint Andrew',
+        expected: '250000',
+        home: '',
+        mailing: '',
+        justice: '',
+        either: '',
+        gender: '',
+        dob: '',
+        birthParish: '',
+        nationality: '',
+        trn: '',
+        nis: '',
+      },
+      note: null,
+      rtlProbe: 'Parish of Birth',
+    });
+    expect(site.state.forms.jm.mobile?.replace(/\D/g, '')).toContain('8765550134');
+  });
+});
+
+test.describe('The Bahamas', () => {
+  test('fills the settlement and the island from a list, asks the P.O. box and a pay without its money, and leaves the NIB number and the police record', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: theBahamas,
+      shows: [
+        'Deandra',
+        'Rolle',
+        '12 Shirley Street',
+        'Nassau',
+        'New Providence (Nassau)',
+        '48000',
+      ],
+      yourself: [
+        'Maiden Name',
+        'Sex',
+        'Marital Status',
+        'Bahamian/Non-Bahamian',
+        'NIB Number',
+        'Police Record',
+      ],
+      form: {
+        surname: 'Rolle',
+        given: 'Deandra',
+        email: 'deandra.rolle@example.com',
+        street: '12 Shirley Street',
+        city: 'Nassau',
+        island: 'New Providence (Nassau)',
+        expected: '48000',
+        work: '',
+        box: '',
+        either: '',
+        maiden: '',
+        sex: '',
+        marital: '',
+        status: '',
+        nib: '',
+        record: '',
+      },
+      note: null,
+      rtlProbe: 'NIB Number',
+    });
+    expect(site.state.forms.bs.mobile?.replace(/\D/g, '')).toContain('2425550134');
+  });
+});
+
+test.describe('Belize', () => {
+  test('fills the town and the district from a list, asks the second phone and a pay without its money, and leaves the legal status and the Social Security number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: belize,
+      shows: ['Kareem', 'Castillo', '2 C Street', 'Belize City', 'Belize District', '36000'],
+      yourself: [
+        'Date of Birth',
+        'Gender',
+        'Legal status to work in Belize',
+        'Social Security Number',
+      ],
+      form: {
+        firstName: 'Kareem',
+        lastName: 'Castillo',
+        email: 'kareem.castillo@example.com',
+        street: '2 C Street',
+        city: 'Belize City',
+        district: 'Belize District',
+        expected: '36000',
+        secondary: '',
+        either: '',
+        dob: '',
+        gender: '',
+        legal: '',
+        ssb: '',
+      },
+      note: null,
+      rtlProbe: 'Social Security Number',
+    });
+    expect(site.state.forms.bz.primary?.replace(/\D/g, '')).toContain('6101234');
+  });
+});
+
+test.describe('Guyana', () => {
+  test('fills the region from a list of numbers, asks the village and the home phone, and leaves the NIS number, the TIN and the court cases', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: guyana,
+      shows: ['Anjali Persaud', '45 Robb Street', 'Georgetown', 'Region 4', '300000'],
+      yourself: [
+        'Title',
+        'Date of Birth',
+        'Nationality',
+        'Marital Status',
+        'NIS Number',
+        'TIN',
+        'Do you have any other legal proceedings pending against you?',
+      ],
+      form: {
+        fullName: 'Anjali Persaud',
+        email: 'anjali.persaud@example.com',
+        address: '45 Robb Street',
+        town: 'Georgetown',
+        region: 'Region 4',
+        expected: '300000',
+        home: '',
+        village: '',
+        current: '',
+        title: '',
+        dob: '',
+        nationality: '',
+        marital: '',
+        nis: '',
+        tin: '',
+        proceedings: '',
+      },
+      note: null,
+      rtlProbe: 'Marital Status',
+    });
+    expect(site.state.forms.gy.cell?.replace(/\D/g, '')).toContain('6091234');
   });
 });
 

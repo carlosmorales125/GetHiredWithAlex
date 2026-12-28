@@ -168,6 +168,7 @@ const PERSONAL_THERE = [
   'caribbean-origin',
   'caribbean-communities',
   'caribbean-union',
+  'caribbean-health',
   'caribbean-skills-certificate',
   'caribbean-permit-status',
   'caribbean-statuses',

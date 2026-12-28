@@ -26,6 +26,8 @@ const OTHER_LINE = words(
 );
 /** "Tel#: (H) (Cel) (W)": which of them, nobody can tell. */
 const SEVERAL_LINES = /\( ?h ?\).*\( ?(?:w|c|cell?|m) ?\)|\( ?w ?\).*\( ?(?:h|c|cell?|m) ?\)/u;
+/** "Home No", "Other No", "Work #", as the University of the West Indies writes them: other phones. */
+const OTHER_NUMBER = /^(?:home|house|other|work|office|business) ?(?:nos?|numbers?|#)$/u;
 /** Any part of a place a person comes from: the person's own (`caribbean-origin`). */
 const ORIGIN = words(
   '(?:home|native|ancestral|birth) (?:parish|island|district|region|village|town|settlement)|(?:of|or) (?:origin|birth)|born|where are you from',
@@ -42,6 +44,7 @@ const caribbean: Own = (text) => {
   if (/(?<!\p{L})(?:city|town)(?!\p{L})/u.test(text) && TOWN.test(text)) return 'city';
   if (/^(?:(?:your|applicant's) )?(?:full names|names in full)$/u.test(text)) return 'fullName';
   return SEVERAL_LINES.test(text) ||
+    OTHER_NUMBER.test(text) ||
     [...[OTHERS, VOUCH, LETTERS, PERMANENT, SMALLER_PLACE, TWO_PLACES, OTHER_LINE, ORIGIN]].some(
       (one) => one.test(text),
     )

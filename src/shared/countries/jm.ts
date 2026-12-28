@@ -81,6 +81,7 @@ export const JM_PACK: CountryPack = {
           'Residence permit',
           'Permanent residence card',
         ),
+        'TRN',
         'Tax Registration Number',
         'Taxpayer Registration Number',
         'National Insurance Scheme number',

@@ -1,6 +1,6 @@
 ---
 title: Alex remplit désormais les candidatures au Royaume-Uni
-description: Alex remplit les formulaires britanniques, avec comté et code postal. Votre National Insurance number et vos réponses sur l’égalité restent entre vos mains.
+description: Alex remplit les formulaires britanniques, avec comté et code postal. National Insurance number et réponses sur l’égalité restent entre vos mains.
 date: 2026-12-27
 author: Quanhex
 tags:

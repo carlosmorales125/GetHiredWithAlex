@@ -400,6 +400,40 @@ describe('what is left to the person', () => {
     }
   });
 
+  it('a conduct certificate, a sentence and a society, wherever the label asks the person', () => {
+    const conduct = [
+      ...['Have you ever received a suspended sentence?', 'Suspended sentence', 'Good conduct'],
+      ...['Your police conduct', 'Clean police conduct', 'Copy of police conduct', 'Conduct'],
+      ...['Copy of recent police conduct', 'Copy of a recent police conduct', 'Police conduct'],
+      ...['Recent police conduct certificate', 'Protection of Minors Act', 'Protection of minors'],
+      ...['Are you listed under the Protection of Minors (Registration) Act?'],
+      ...['Please attach your police conduct', 'Do you have a clean police conduct?'],
+    ];
+    const society = [
+      ...['Have you ever been initiated?', 'Were you initiated into Poro?', 'Are you initiated?'],
+      ...['Have you ever been initiated into a society?', 'Initiated into a society'],
+      ...['Been initiated into the Bondo society', 'Were you circumcised?'],
+      ...['Have you ever been a combatant?', 'Did you have Ebola?', 'Pending court cases'],
+      ...['Have you any pending court case?'],
+    ];
+    everyone(conduct, 'sensitive', ['MT']);
+    everyone(society, 'sensitive', WEST);
+    for (const label of [...conduct, ...society]) expect(isNeverDrafted(label), label).toBe(true);
+    for (const label of [
+      'Describe a program you initiated into a new market',
+      'How do you promote good conduct in the classroom?',
+      'How would you investigate police conduct?',
+      'Describe your experience in the protection of minors',
+      'How many pending court cases do you handle?',
+      'Describe a project you initiated and what it changed',
+    ])
+      for (const country of ['US', 'GB', ...CODES])
+        expect(
+          resolveField({ label, type: 'textarea' }, profileOf('LR', country)).kind,
+          `${label} ${country}`,
+        ).toBe('draft');
+  });
+
   it('where the family is from, however the form puts it', () => {
     everyone(
       [

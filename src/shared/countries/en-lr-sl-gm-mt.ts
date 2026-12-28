@@ -59,9 +59,21 @@ export const WEST_AFRICAN_QUESTIONS: Questions = [
       'Initiated into a secret',
       'Initiated into a traditional',
       'Initiated into any',
+      'Initiated into a society',
+      'Initiated into the society',
+      'Initiated into Poro',
+      'Initiated into Sande',
+      'Initiated into Bondo',
+      'Been initiated into',
+      'Have you ever been initiated',
+      'Were you initiated',
+      'Were you ever initiated',
+      'Your initiation',
       'Are you initiated',
       'Have you been initiated',
       'Have you been circumcised',
+      'Have you ever been circumcised',
+      'Were you circumcised',
       'Are you circumcised',
       ...['Poro', 'Sande', 'Bondo'].flatMap((society) => [
         `Member of the ${society}`,
@@ -80,9 +92,15 @@ export const WEST_AFRICAN_QUESTIONS: Questions = [
       'Were you a member of an armed',
       'Were you associated with a fighting force',
       'Did you take part in the war',
+      'Have you ever been a combatant',
+      'Have you ever been a member of a fighting force',
+      'Have you ever been a member of an armed',
       'Did you fight in the',
       'Have you ever had Ebola',
       'Have you had Ebola',
+      'Did you have Ebola',
+      'Did you ever have Ebola',
+      'Have you had Lassa',
       'Have you ever had Lassa',
     ],
     {
@@ -110,14 +128,23 @@ export const PARENTS_AND_CASES: Questions = [
     'Names of parents',
     'Names of children',
   ]),
-  there('court-outcomes', [
-    ...['court', 'criminal', 'police'].flatMap((kind) => [
-      `Do you have any pending ${kind}`,
-      `Do you have a pending ${kind}`,
-      `Any pending ${kind} case`,
-      `Have any ${kind} case`,
-    ]),
-  ]),
+  there(
+    'court-outcomes',
+    [
+      ...['court', 'criminal', 'police'].flatMap((kind) => [
+        `Do you have any pending ${kind}`,
+        `Do you have a pending ${kind}`,
+        `Any pending ${kind} case`,
+        `Have any ${kind} case`,
+        `Have you any pending ${kind}`,
+        `Your pending ${kind}`,
+        `Are you facing any ${kind}`,
+      ]),
+    ],
+    {
+      exact: ['Pending court cases', 'Pending court case', 'Pending criminal cases', 'Court cases'],
+    },
+  ),
 ];
 
 /** How a citizenship of one of the four is asked, beside `citizenship` (`en-ng-gh-ph.ts`). */

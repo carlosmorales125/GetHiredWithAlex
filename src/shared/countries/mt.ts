@@ -62,13 +62,36 @@ const MALTESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     ],
     { traits: ['registered person with disability', 'RPWD'] },
   ),
-  // Merged with the shared ones by the id. "How do you promote good conduct?" is a teacher's question.
+  // Merged with the shared ones by the id. "How do you promote good conduct?" is a teacher's question and "How
+  // would you investigate police conduct?" an inspector's, so the bare words count as whole labels, and
+  // anywhere only in the wordings that ask them of the person.
   there(
     'record-of-offences',
     [
       ...['Police conduct certificate', 'Police conduct record', 'Conduct certificate'],
-      ...['Certificate of conduct', 'Clean police conduct', 'Clean conduct', 'Been interdicted'],
-      ...['Given a suspended sentence', 'Been placed under probation'],
+      ...['Certificate of conduct', 'Certificate of good conduct', 'Clean conduct'],
+      ...[
+        'Your',
+        'Clean',
+        'Recent',
+        'Valid',
+        'Original',
+        'Copy of',
+        'Copy of a',
+        'Copy of your',
+      ].map((before) => `${before} police conduct`),
+      ...[
+        'Copy of recent',
+        'Copy of a recent',
+        'Copy of the',
+        'Have a',
+        'Provide a',
+        'Submit a',
+      ].map((before) => `${before} police conduct`),
+      ...['Your good conduct', 'Proof of good conduct', 'Suspended sentence', 'Been interdicted'],
+      ...['Are you interdicted', 'Been placed under probation', 'Been placed on probation'],
+      ...['Protection of Minors Act', 'Protection of Minors (Registration) Act'],
+      'Protection of Minors Registration Act',
     ],
     { exact: ['Police conduct', 'Good conduct', 'Conduct', 'Protection of minors'] },
   ),

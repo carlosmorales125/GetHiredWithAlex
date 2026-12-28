@@ -18,6 +18,7 @@ describe('Sudan and South Sudan in a list of countries', () => {
     ['SD', ['Sudan', 'South Sudan'], 'Sudan'],
     ['SD', ['السودان', 'جنوب السودان'], 'السودان'],
     ['SZ', ['Swaziland', 'South Africa'], 'Swaziland'],
+    ['SZ', ['Swaziland', 'Eswatini'], 'Eswatini'],
   ] as [CountryCode, string[], string | null][])('%s in %j', (country, options, found) =>
     expect(namedOption(country, options, 'US')).toBe(found),
   );
@@ -33,6 +34,7 @@ describe('locations', () => {
     ['Sinop - MT', '', '', null],
     ['Sinop (MT)', '', '', null],
     ['Sinop/MT', '', '', null],
+    ['Sliema - MT', 'https://vagas.example.com.br/1', '', 'MT'],
     ['Sinop - MT', 'https://vagas.com.br/1', 'pt-BR', 'BR'],
     ['Sorriso/MT', 'https://vagas.example.com.br/1', '', 'BR'],
     ['Sinop, Turkey', '', '', 'TR'],

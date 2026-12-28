@@ -28,6 +28,18 @@ describe('years of experience', () => {
     'How many years of experience do you have in total?',
     'Years of experience (numbers only) *',
     'Total years of experience',
+    'Years of experience (approx.)',
+    'Years of experience (min. 2)',
+    'Years of experience (round to the nearest whole number)',
+    'Years of experience? (Enter 0 if none)',
+    'Total years of experience as on date',
+    'Years of experience till date',
+    'Years of experience as of today',
+    'Total experience in years and months',
+    'How many years of experience do you have in your career?',
+    'How many years of experience do you bring?',
+    'Years of experience in all roles',
+    'Years of experience (all employers)',
   ])('all of them: %s', (label) => expect(value(label)).toBe('12'));
 
   it('those with a saved skill', () =>
@@ -52,5 +64,11 @@ describe('years of experience', () => {
     ['Anos de experiência', 'pt-BR'],
     ["Années d'expérience", 'fr'],
     ['Jahre Berufserfahrung', 'de'],
+    ['Berufserfahrung in Jahren', 'de'],
+    ['Berufserfahrung (in Jahren)', 'de'],
+    ['Berufserfahrung in Jahren (gesamt)', 'de'],
+    ['Años de experiencia en el mercado laboral', 'es'],
+    ['Anos de experiência no mercado', 'pt-BR'],
+    ["Années d'expérience sur le marché du travail", 'fr'],
   ])('all of them in %s', (label, language) => expect(value(label, language)).toBe('12'));
 });

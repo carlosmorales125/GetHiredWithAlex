@@ -4,6 +4,8 @@ import { isPrivateTopic } from '../../src/main/personal/private-topics';
 /** Personal questions of Zambia's to Malta's forms put as sentences, and questions about work beside them. */
 describe('what a question asks of the person’s own life', () => {
   it.each([
+    'من أي قبيلة أنت؟',
+    'هل لديك أطفال؟',
     'Tribe and village',
     'Are you Shona or Ndebele?',
     'Are you Dinka or Nuer?',
@@ -60,6 +62,15 @@ describe('what a question asks of the person’s own life', () => {
   ])('%s', (text) => expect(isPrivateTopic(text)).toBe(true));
 
   it.each([
+    'What is your view on art?',
+    'Are you a rebel at heart?',
+    'Are you a widow support worker?',
+    'Are you a member of RSF (Reporters Without Borders)?',
+    'Are you Wolof fluent?',
+    'Are you a fur buyer?',
+    'كيف تدير دائنك ومدينك؟',
+    'كم عدد أطفالك في الفصل الذي تدرسه؟',
+    'هل أنت مسلم للمهام في الوقت المحدد؟',
     'Were you displaced by a layoff?',
     'Have you been displaced during a merger?',
     'Have you been initiated into an honor society?',

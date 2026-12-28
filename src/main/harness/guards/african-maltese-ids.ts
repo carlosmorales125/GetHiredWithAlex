@@ -94,13 +94,13 @@ const AFRICAN_MALTESE_NAMED = new RegExp(
       // Accounts.
       `${WALLET}${ACCOUNT}${SAID}${BY_PHONE}`,
       `${FIRST}${WALLET}${ACCOUNT}${GAP}${BY_PHONE}`,
-      `(?:حساب )?بنكك ?[:.-]? ?\\d{6,16}${END}`,
+      `(?:حساب )?بنكك ?[:.-]? ?${NO_FIGURE}\\d{6,16}${END}`,
       // Sudan's national number and cards, as `ARABIC_ID` doesn't name them.
       `رقم وطني ?[:.-]? ?1\\d{10}${END}`,
       `الرقم الوطني هو ?:? ?1\\d{10}${END}`,
       `(?:ال)?بطاق[ةه] (?:ال)?قومي[ةه](?: رقم)? ?[:.-]? ?\\d{6,11}${END}`,
       `بطاق[ةه] الخدم[ةه] الوطني[ةه](?: رقم)? ?[:.-]? ?\\d{5,11}${END}`,
-      `${any('juice')}${SAID}5\\d{3} ?\\d{4}${END}`,
+      `(?:MCB ${any('juice')}|${FIRST}${any('juice')})${SAID}5\\d{3} ?\\d{4}${END}${NOT_COUNTED}`,
       `(?:${any('bank')}(?: of \\p{Lu}\\p{L}+)?|MCB|BOV|SBM|HSBC)${any(' account')}${GAP}${NO_FIGURE}\\d(?:[ -]?\\d){6,15}${END}${NOT_COUNTED}${NO_MONEY}`,
       `(?:Commercial|Trust|Savings) Bank ?[:–-]? ?\\d{13,18}${END}`,
     ].join('|') +
@@ -114,6 +114,8 @@ const BARE_ID = new RegExp(
     [
       `(?:${FIRST}|(?<=(?:[Mm]y|[Tt]he|[Yy]our|[Nn]ational|[Mm]altese) ))${any('(?:e-?id|i\\.?d\\.?|identity)')}${GAP}${MALTESE}`,
       `(?<=[,;:(.•·-] ?)${any('(?:e-?id|i\\.?d\\.?|identity)')}${SAID}${MALTESE}`,
+      // "Boise, ID 83702 A" has five digits.
+      `(?<=[,;(] ?)ID \\d{6,7}[MGAPLHBZ](?![\\p{L}\\d])`,
       `${FIRST}${any('id')}${NAMED_SAID}(?=\\d*[A-Z])(?=[A-Z]*\\d[A-Z]*\\d)[A-Z\\d]{8}${END}`,
       `${FIRST}${any('id')}${SAID}0\\d{11}${END}`,
     ].join('|') +
@@ -121,22 +123,31 @@ const BARE_ID = new RegExp(
   'u',
 );
 const CREDENTIAL =
-  /certif|licen[cs]|accredit|credential|badge|diploma|course|train(?:ing|er)|(?<!\p{L})(?:aws|azure|google|microsoft|cisco|ccn[ap]|comptia|oracle|sap|scrum|pmp|prince2|itil|udemy|coursera|edx|linkedin|ul|osha|first aid|cpr|cdl|nebosh|iosh)(?!\p{L})/iu;
+  /certif|(?<!driv(?:ing|er|er's|er’s) )licen[cs]e|accredit|credential|badge|diploma|(?<!\p{L})(?:aws|azure|google|microsoft|cisco|ccn[ap]|comptia|scrum|pmp|prince2|itil|udemy|coursera|edx|linkedin|ul|osha|first aid|cpr|cdl|nebosh|iosh|salesforce|hubspot|kaggle|six sigma|finra|registered)(?!\p{L})/iu;
+/** What stands in the cell the number is in, before it, or in the cell before when it comes first. */
+const rightBefore = (line: string, at: number) =>
+  line
+    .slice(0, at)
+    .split(/[|;]/u)
+    .filter((cell) => cell.trim())
+    .at(-1) ?? '';
+const BARE_IDS = new RegExp(BARE_ID.source, 'gu');
 
 /** Whether a line names an ID number or account of the twelve countries with its number. */
 export const namesAfricanMalteseId = (line: string) =>
-  AFRICAN_MALTESE_NAMED.test(line) || (BARE_ID.test(line) && !CREDENTIAL.test(line));
+  AFRICAN_MALTESE_NAMED.test(line) ||
+  [...line.matchAll(BARE_IDS)].some(({ index }) => !CREDENTIAL.test(rightBefore(line, index)));
 
-/** What else is numbered with strokes and dashes. */
+/** What else is numbered with strokes and dashes, right before the number. */
 const OTHER_NUMBER =
-  /(?<!\p{L})(?:docket|tenders?|parts?|invoice|case|orders?|ref(?:erence)?|project|model|serial|contract|drawing|ean|gtin|upc|isbn|sku)(?!\p{L})/iu;
+  /(?<!\p{L})(?:docket|tenders?|parts?|invoice|case|orders?|ref(?:erence)?|project|model|serial|contract|drawing|ean|gtin|upc|isbn|sku)(?: ?(?:number|no\.?|#))?[ |,;:(]*$/iu;
 /** A number that is all its line or cell holds, by its form. */
 const ALONE = new RegExp(
   `(?:^|[|,;(])\\s*(?:${ZAMBIAN}|\\d{2}-\\d{6,7}[ -]?[A-Za-z][ -]?\\d{2}|${MAURITIAN}|` +
     // Bangladeshi (8801), older Mexican (521), American (001 2…) and Indonesian (0811, 0812) phones start like
     // a date too.
     `(?!8801|521|0012|081[12])${DATE}\\d{7})\\s*(?=$|[|,;)])`,
-  'u',
+  'gu',
 );
 
 /** A Mauritian card number with its right check character, wherever it stands (python-stdnum's rule). */
@@ -153,7 +164,9 @@ const holdsNic = (line: string) =>
 
 /** Whether a line holds an ID number or account of the twelve countries. */
 export const holdsAfricanMalteseId = (line: string) =>
-  namesAfricanMalteseId(line) || (ALONE.test(line) && !OTHER_NUMBER.test(line)) || holdsNic(line);
+  namesAfricanMalteseId(line) ||
+  [...line.matchAll(ALONE)].some(({ index }) => !OTHER_NUMBER.test(line.slice(0, index + 1))) ||
+  holdsNic(line);
 
 /**
  * Names that count only in an answer on a form for a job there: a "PE number" is an American engineer's

@@ -4265,7 +4265,12 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
   // "Sorriso - MT", "Sinop/MT": Mato Grosso, not Malta.
-  if (brazilHint && /^\p{L}[\p{L} '’.-]* ?[(/–-] ?MT\)?$/u.test(asked.location.trim())) return 'BR';
+  const mt = /^(\p{L}[\p{L} '’.-]*?) ?[(/–-] ?MT\)?$/u.exec(asked.location.trim());
+  if (brazilHint && mt) {
+    // "Sliema - MT" stays Malta, on a Brazilian site too.
+    const town = placeOf({ location: mt[1]!, url: '', formLanguage: '', home: null });
+    if (town === null || town === 'BR' || town === 'TR') return 'BR';
+  }
   const indonesiaHint =
     fromHost(input.url) === 'ID' || (countries.length === 1 && countries[0] === 'ID');
   const own = normalize(input.location).replace(WORK_MODE, ' ').trim();

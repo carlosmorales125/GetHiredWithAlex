@@ -44,7 +44,10 @@ export function namedOption(
   )
     return null;
   const own = read.filter(([, code]) => code === country);
-  return own.length === 1 ? own[0]![0] : null;
+  if (own.length === 1) return own[0]![0];
+  // A list with both of Eswatini's names: the one it has now.
+  const now = own.filter(([option]) => /eswatini/iu.test(option));
+  return country === 'SZ' && now.length === 1 ? now[0]![0] : null;
 }
 
 /** Whether "Guinea" alone may be short for the job's own country. */

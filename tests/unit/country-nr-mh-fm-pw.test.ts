@@ -1177,6 +1177,9 @@ describe('the mock forms', () => {
       'Have you worked in Palau or ever been deported?',
       'Have you worked in health care with tuberculosis?',
       'Have you worked with tuberculosis?',
+      ...['Have you managed depression in projects?', 'Describe your experience in cancer'],
+      'Describe your experience in depression groups',
+      'Describe your experience with probation and the law',
       'Have you worked in a hospital while being treated for cancer?',
     ];
     const WORK = [

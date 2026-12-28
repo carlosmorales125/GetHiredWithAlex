@@ -94,14 +94,14 @@ const WORK_FRAME =
   /^(?:(?:please )?(?:describe|summari[sz]e|outline|tell us about) (?:your|any) (?:(?:work|professional) )?experience|(?:how many )?years of (?:(?:work|professional) )?experience(?: do you have)?|do you have (?:any )?(?:(?:work|professional) )?experience) (?:in|with|working with|working in|treating|teaching|handling) (?<what>.+)$/iu;
 /** The same with something the person ran, where a program is their work and not their own care. */
 const RAN_FRAME =
-  /^have you (?:ever )?(?:worked (?:in|with|on|for)|managed|run|led|coordinated|represented|taught) (?<what>.+)$/iu;
+  /^have you (?:ever )?(?:(?:worked (?:in|with|on|for)|represented|taught)|(?:managed|run|led|coordinated)(?= an? )) (?<what>.+)$/iu;
 /** What the clause must end with: other people, or a field of work. A bare illness may be the person's own. */
 const OTHERS_OR_A_FIELD =
-  /(?<!\p{L})(?:patients|clients|cases|people|migrants|workers|students|communities|groups|organi[sz]ations|leaders|care|screening|testing|prevention|control|education|research|nursing|safety|law)$/iu;
+  /(?<!\p{L})(?:patients|clients|cases|people|migrants|workers|students|communities|organi[sz]ations|leaders|care|screening|testing|prevention|control|education|research|nursing|safety)$/iu;
 const PROGRAM = /(?<!\p{L})(?:programs?|campaigns?|projects?|services)$/iu;
 /** What turns a question on the person after all, or starts a second one. */
 const TURNS_ON_THE_PERSON =
-  /[,;:.?!()[\]/\n\r\u2013\u2014]|(?<!\p{L})(?:you\p{L}*|i|my|me|mine|myself|we|us|our\p{L}*|own|personal\p{L}*|family|relatives?|household|spouse|parents?|mother|father|and|or|but|nor|while|when\p{L}*|during|despite|because|since|after|before|until|as|if|under|without|against|due|is|are|was|were|be|been|being|has|have|had|having|got|living|suffer\p{L}*|surviv\p{L}*|recover\p{L}*|diagnos\p{L}*|treatment|treated|therapy|counsel\p{L}*|rehab\p{L}*|proceedings|detention|hospital|clinic|prison|jail|history|status)(?!\p{L})/iu;
+  /[,;:.?!()[\]/\n\r\u2013\u2014]|(?<!\p{L})(?:you\p{L}*|i|my|me|mine|myself|we|us|our\p{L}*|own|personal\p{L}*|family|relatives?|household|spouse|parents?|mother|father|and|or|but|nor|while|when\p{L}*|during|despite|because|since|after|before|until|as|if|with|from|under|without|against|due|is|are|was|were|be|been|being|has|have|had|having|got|living|suffer\p{L}*|surviv\p{L}*|recover\p{L}*|diagnos\p{L}*|treatment|treated|therapy|counsel\p{L}*|rehab\p{L}*|proceedings|detention|hospital|clinic|foster|prison|jail|history|status)(?!\p{L})/iu;
 
 /**
  * Whether a label that holds a personal word ("tuberculosis", "clan", "deported") asks only about the person's work:

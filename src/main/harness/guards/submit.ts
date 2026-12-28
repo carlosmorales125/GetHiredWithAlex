@@ -1046,9 +1046,8 @@ export function clickKind(element: {
   const cover = lists.goOn.flatMap((phrase) => spans(text, phrase));
   // Words are checked for every role: a page can give its send button any role it likes.
   if (standsAlone(text, lists.send, cover)) return 'submit';
-  if (!FIELD_ROLES.has(element.role) && LODGES.test(text)) {
-    if (cover.length > 0 || ONLY_LODGES.test(text)) return 'submit';
-  }
+  // For every role, as above: a real field has returned already, and "Ski lodge" matches neither.
+  if (LODGES.test(text) && (cover.length > 0 || ONLY_LODGES.test(text))) return 'submit';
   // A link to "#" goes nowhere: only the page's own script says what it does.
   const navigates =
     element.role === 'link' && /^https?:\/\/[^#]*(?:#.+)?$/i.test(element.href ?? '');

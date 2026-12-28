@@ -208,6 +208,12 @@ describe('the submit blocker', () => {
     }
     for (const name of ['Proceed to lodge', 'Next: lodge', 'Yes, lodge', 'Lodge'])
       expect(button(name), name).toBe('submit');
+    const roles = ['tab', 'switch', 'option', 'radio', 'checkbox', 'menuitem', 'generic'];
+    for (const role of roles)
+      for (const name of ['Lodge', 'Proceed to lodge', 'Next: lodge'])
+        expect(clickKind({ role, name, href: null, filledOnPage: true }), `${role} ${name}`).toBe(
+          'submit',
+        );
     expect(link('Great Wolf Lodge careers', false)).toBe('go_on');
     expect(clickKind({ role: 'option', name: 'Ski lodge', href: null, filledOnPage: true })).toBe(
       'go_on',

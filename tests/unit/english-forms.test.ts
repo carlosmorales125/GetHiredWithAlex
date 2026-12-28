@@ -748,6 +748,10 @@ describe('on forms of any country', () => {
     'Any charges pending?',
     'Have you ever been the subject of a Garda investigation?',
     'Have you had a workers compensation claim?',
+    'Have you ever been barred from working with children?',
+    'Have you been disqualified from working with vulnerable adults?',
+    'While working for a previous employer, did you make a workers compensation claim?',
+    'While working with a previous employer did you lodge a workers compensation claim',
   ])('no model drafts "%s"', (label) => expect(isNeverDrafted(label)).toBe(true));
 
   it.each([

@@ -134,7 +134,8 @@ const ONLY_THERE = new Set([
  * speaks only of that.
  */
 const OF_OTHERS_TOO = new Set([
-  ...PERSONAL_THERE,
+  // "Barred from working with children" holds such words itself, so it always counts.
+  ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
   'employment-equity',
   'equity-ethnicity',
   'equity-disability',
@@ -173,9 +174,14 @@ const OF_SELF = new RegExp(
   'iu',
 );
 
+/** "While working for an employer, did you make a compensation claim?": what happened to the person. */
+const ASKS_WHAT_HAPPENED =
+  /(?<!\p{L})(?:(?:have|had|did|were|was) (?:you|i)|(?:you|i)(?:'ve| have| had|'d) (?:ever |previously )?(?:been|made|had|received|lodged)|(?:you|i) (?:was|were|made|received|lodged))(?!\p{L})/iu;
+
 /** Whether an entry's words in a label clearly speak only of others, or of work. */
 function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
   const text = label.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
+  if (PERSONAL_THERE.includes(field.id) && ASKS_WHAT_HAPPENED.test(text)) return false;
   const rest = text.replace(TARGET_GROUP, ' ').replace(OF_OTHERS, ' ');
   return rest !== text && !OF_SELF.test(text) && !names(rest, [field]);
 }

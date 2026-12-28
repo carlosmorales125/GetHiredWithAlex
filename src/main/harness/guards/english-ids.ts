@@ -9,6 +9,7 @@ import {
   holdsAfricanPhilippineId,
 } from './african-philippine-ids';
 import { CARIBBEAN_ID_NAMES, namesCaribbeanId } from './caribbean-ids';
+import { namesPacificId, PACIFIC_ID_NAMES } from './pacific-ids';
 import {
   any,
   CODE,
@@ -130,7 +131,8 @@ export const holdsEnglishId = (line: string) =>
     holdsAbn(line) ||
     holdsAfricanPhilippineId(line) ||
     holdsAfricanMalteseId(line) ||
-    namesCaribbeanId(line));
+    namesCaribbeanId(line) ||
+    namesPacificId(line));
 
 /** The name at the end of one line, its number at the start of the next. */
 export const holdsEnglishIdBelow = (above: string, line: string) =>
@@ -143,7 +145,8 @@ export const holdsEnglishIdBelow = (above: string, line: string) =>
       holdsAbn(both) ||
       AFRICAN_PHILIPPINE_NAMED.test(both) ||
       namesAfricanMalteseId(both) ||
-      namesCaribbeanId(both),
+      namesCaribbeanId(both) ||
+      namesPacificId(both),
   ) &&
   !NAMED.test(line);
 
@@ -162,4 +165,5 @@ export const ENGLISH_ID_NAMES: readonly IdNaming[] = [
   ...AFRICAN_PHILIPPINE_ID_NAMES,
   ...AFRICAN_MALTESE_ID_NAMES,
   ...CARIBBEAN_ID_NAMES,
+  ...PACIFIC_ID_NAMES,
 ];

@@ -1,0 +1,547 @@
+## fj-catch
+FNPF No: 1234567
+FNPF Number\n1234567
+FNPF # 12345678
+FNPF: 1234567
+FNPF member no. 123456
+Fiji National Provident Fund number 1234567
+TIN: 123456789
+TIN 2912345678
+TIN # 29-12345-6-7
+TIN: 123-456-789
+FNPF # & TIN #: 1234567 / 2912345678
+FRCS ID: 1234567
+FRCS ID card 1234567
+VKB number 123456
+VKB No. 12/345
+Voter card number 1234567
+Voter ID: 1234567
+Birth registration number 1234567
+Passport No: 1234567
+Driver's licence number: 123456
+ANZ Fiji account number 1234567
+Westpac Fiji acc. no. 9801234567
+BSP account 12345678
+M-PAiSA number 9123456
+MyCash account 7123456
+Date of birth: 12 March 1994
+
+## fj-keep
++679 912 3456
+912 3456
+9123456
+Mobile: 7123456
+Tel: 330 1234 / 912 3456
+Vodafone Fiji, retail assistant, 2015-2019
+Fiji National Provident Fund, claims officer, 2012-2016
+FNPF, analyst, 2014
+FRCS, tax officer, 2016-2020
+Processed 1,250 FNPF claims a month
+Filed 340 TIN applications
+ANZ Fiji, teller, 330 1234
+Westpac Banking Corporation, Suva, 2010-2013
+Front desk, 250-room resort, Denarau
+P.O. Box 12345, Suva
+PMP, ID No. 1234567
+PADI instructor No. 123456
+Managed FJ$1,234,567 in sales
+STCW 2010, Master 500 tons
+ORCID 0000-0002-1825-0097
+Section 26 of the 2013 Constitution
+GPA 3.45/4.50
+Led 45 volunteers after Cyclone Winston, 2016
+M-PAiSA rollout to 12,000 agents
+
+## pg-catch
+NID No: 1234567890
+NID Number\n1234567890
+NID: 1234567890
+National ID number 1234567890
+TIN: 500 123 456
+TIN 500123456
+TIN No. 500-123-456
+IRC TIN 500123456
+Nasfund number 1234567
+Nasfund member no: 1234567
+NASFUND: 1234567
+Nambawan Super No. 1234567
+Nambawan Super membership number 123456
+Superannuation number: 1234567
+CTSL number 123456
+POSF No. 123456
+BSP account number 1000583572
+BSP Account: 1000583572
+Kina Bank account no. 12345678
+Westpac PNG acc 6001234567
+Passport No: B123456
+Passport number: 1234567
+Driver's licence number: 123456
+Work permit No. 12345678901
+MiCash number 71234567
+CellMoni 7123 4567
+Date of birth: 12 March 1994
+
+## pg-keep
++675 7123 4567
+7123 4567
+71234567
+Mobile: 7912 3456
+Tel: 321 1234 / 7123 4567
+Digicel PNG, sales agent, 2015-2019
+Nasfund, member services officer, 2012-2016
+Nambawan Super Limited, accountant, 2014
+IRC, tax auditor, 2016-2020
+NID enrolment officer, 2018: 12,500 registrations
+Processed 1,250 NID forms a month
+BSP, teller, 7123 4567
+Kina Bank, Waigani, 2010-2013
+Ok Tedi mine, 22 Mtpa
+Porgera, 500,000 oz a year
+P.O. Box 3264, Boroko 111, NCD
+Section 25, Lot 12, Gerehu
+PMP, ID No. 1234567
+Managed K1,234,567 in sales
+PGK 2,500,000 budget
+First Class Machinist, HV 11 kV
+ORCID 0000-0002-1825-0097
+GPA 3.45/4.00
+RFC 1035 and BGP AS 17828
+CPA PNG member since 2015
+
+## sb-catch
+NPF No: 123456
+NPF Number\n123456
+NPF number 1234567
+NPF: 123456
+SINPF number 123456
+SINPF No. 123456
+National Provident Fund number 123456
+Employee Registration Number 123456
+TIN: 1234567890
+TIN 1234567
+Tax Identification Number: 1234567
+Voter ID: 123456789
+Voter Registration ID Number 123456789
+BioReg number 123456
+Passport No: 1234567
+Passport number: P1234567
+Driver's licence number: 12345
+Work permit No. 12345
+BSP Solomon Islands account number 4000123456
+ANZ account no. 1234567
+Pan Oceanic Bank account 1234567890
+M-SELEN number 7412345
+M-SELEN 741 2345
+Date of birth: 12 March 1994
+
+## sb-keep
++677 741 2345
+741 2345
+7412345
+Mobile: 8412345
+Tel: 21234 / 741 2345
+Office: 21234
+Our Telekom, technician, 2015-2019
+National Provident Fund, inspector, 2012-2016
+SINPF, benefits officer, 2014
+NPF, accountant, 2016-2020
+Processed 1,250 NPF claims a month
+NPF grant of 250000 for clinics
+BSP, teller, 741 2345
+P.O. Box 1925, Honiara
+Registered 45,000 voters in 2024
+RAMSI, police adviser, 2005-2010
+Tina River Hydro, 15 MW
+PMP, ID No. 1234567
+PADI instructor No. 123456
+Managed SBD 1,234,567 in grants
+SI$2,500,000 budget
+ORCID 0000-0002-1825-0097
+GPA 3.45/4.00
+33 kV line, 22 km
+
+## ws-catch
+NPF No: 123456
+NPF No. 1234567
+NPF Number\n123456
+NPF # 123456
+NPF membership number 123456
+Samoa National Provident Fund No. 123456
+SNPF number: 123456
+SDIN: 1234567890
+SDIN 123 456 7890
+Samoa Digital Identification Number 1234567890
+National Digital ID No. 1234567890
+TIN: 70123
+TIN No. 71234
+Tax number 72345
+Passport No: M123456
+Passport number: S0123456
+Work permit No. 2024/1234
+Driver's licence number: 123456
+Birth certificate No. 123456
+BSP Samoa account number 2001234567
+ANZ Samoa a/c no. 1234567
+Samoa Commercial Bank account 1001234567
+M-Tala account: 7212345
+Date of birth: 12 March 1994
+
+## ws-keep
++685 72 12345
+72 12345
+Tel: 22123 / 72 12345
+Phone (685) 22 123
+P.O. Box 1234, Apia
+Apia WS1339
+National Provident Fund, accountant, 2015-2019
+NPF, loans officer, 2012
+Paid NPF contributions for 120 staff
+NPF, 2016-2020
+SAT$1,250,000 budget
+WST 45,000 raised for the village school
+Managed 70123 customer records
+Form 2 submitted, EC 915
+Samoa Bureau of Statistics census 2016, 45 enumerators
+PMP, ID No. 1234567
+PADI instructor No. 123456
+SSLC 2010, 4 passes
+STCW Basic Safety 2019
+Invoice TIN checks for 1,200 vendors
+GPA 3.45/4.00
+Vodafone Samoa, M-Tala agent network of 150
+Manono WS1190
+Salary 67,845
+
+## to-catch
+National ID Card No: 1234567
+National ID number 12345678
+National ID Card\n1234567
+National ID # 1234567
+NID No. 1234567
+Tonga National ID: 1234567
+TIN: 123456
+TIN No. 1234567
+Tax Identification Number\n123456
+Retirement Fund number 123456
+Retirement Fund membership No. 12345
+NRBF No. 123456
+NRBF member number: 123456
+RFB No. 12345
+TongaPass ID 12345678
+Passport No: G123456
+Passport number: T0123456
+Driver's license number: 123456
+Birth certificate No. 1234/1994
+Work permit No. 1234
+BSP Tonga account number 2001234567
+Tonga Development Bank account 123456789
+ANZ Tonga a/c no. 1234567
+MyCash account: 7715123
+Date of birth: 12 March 1994
+
+## to-keep
++676 771 5123
+771 5123
+Tel: 20-123
+Phone (676) 20 123 / 771 5123
+PO Box 1104, Nuku'alofa
+Retirement Fund Board, finance officer, 2014-2018
+National Retirement Benefits Fund, 2012-2016
+NRBF, compliance officer, 2015
+Tonga Development Bank, teller, 2010-2013
+T$1,250,000 budget
+TOP 45,000 grant for 12 schools
+Tonga National ID project, 2013-2015
+Registered 85,000 people for the National ID card
+Tonga Form 7 Certificate, 2009
+PSSC 2008, 5 passes
+PMP, ID No. 1234567
+PADI Divemaster No. 123456
+STCW 95 Basic Training
+Led 45 volunteers after Cyclone Gita, 2018
+MyCash agent network, 150 agents
+TIN registration drive, 2,300 businesses
+GPA 3.45/4.00
+Room 1104, Taufaʻahau Road
+
+## tv-catch
+TNPF No: 12345
+TNPF Number 123456
+TNPF Number\n123456
+TNPF # 12345
+TNPF membership number 12345
+Tuvalu National Provident Fund No. 12345
+NPF No. 12345
+NPF number: 123456
+TIN: 123456
+TIN No. 123456
+Tax number 123456
+Passport No: E123456
+Passport number: T0123456
+Driver's licence number: 12345
+Birth certificate No. 1234
+Work permit No. 1234
+Voter ID: 12345
+National Bank of Tuvalu account number 123456789
+NBT a/c no. 1234567
+Seaman’s book No. 12345
+Date of birth: 12 March 1994
+
+## tv-keep
++688 90 1234
+90 1234
+Tel: 20 123
+Phone (688) 20 123
+TUV150 Vaiaku, Funafuti
+Te Vao Road, TUV120 Fakaifou
+Tuvalu National Provident Fund, clerk, 2015-2019
+TNPF, member services, 2016
+National Bank of Tuvalu, teller, 2010-2013
+A$1,250,000 budget
+AUD 45,000 grant
+Tuvalu Maritime Training Institute, 2009
+STCW Basic Safety Training 2018
+PMP, ID No. 1234567
+Bosun, 12,000 DWT tanker, 2014
+IMO 9123456, MV Nivaga III
+Led 45 volunteers after Cyclone Pam, 2015
+Prepared TNPF returns for 120 staff
+GPA 3.45/4.00
+Census 2017, 1,626 households
+.tv domain revenue, 2,300 contracts
+
+## ki-catch
+KPF No: 123456
+KPF No. 12345
+KPF Number\n123456
+KPF # 123456
+KPF membership number 12345
+Kiribati Provident Fund No. 123456
+National ID Card No. 12345678
+National ID number: 1234567890
+National ID Card\n123456789
+National ID No. 010194M12345
+TIN: 123456
+TIN No. 1234567
+Tax number 123456
+Passport No: N123456
+Passport number: KI123456
+Driver's licence number: 12345
+Birth certificate No. 1234/94
+Work permit No. 1234
+ANZ Kiribati account number 1234567
+ANZ Bank (Kiribati) a/c no. 12345678
+M-PAiSA account: 72012345
+Seaman’s book No. 12345
+Date of birth: 12 March 1994
+
+## ki-keep
++686 7201 2345
+7201 2345
+72012345
+Tel: 21 123 / 7201 2345
+PO Box 487, Betio
+Sth Tarawa KI0108
+Teaoraereke, Sth Tarawa KI0107
+Kiribati Provident Fund, accountant, 2015-2019
+KPF, member services, 2016
+KPF, 2012-2016
+A$1,250,000 budget
+$45,000 grant for 12 maneaba
+Marine Training Centre, Betio, 2009
+STCW Basic Safety Training 2018
+PMP, ID No. 1234567
+Registered 45,000 people for the National ID card
+National ID project, 2018-2020
+Census 2020, 119,940 people
+IMO 9123456, able seaman
+South Seas Dental, 2011
+KNC 2008, 5 passes
+GPA 3.45/4.00
+M-PAiSA agent network, 150 agents
+
+## nr-catch
+TIN: 123-456-789
+TIN 123456789
+TIN\n123-456-789
+NRO TIN 123-456-789
+Tax Identification Number: 123 456 789
+Tax Identification Number issued by Nauru Revenue Office: 123-456-789
+Nauru TIN 123456789
+Naoero TIN: 123-456-789
+NRO TIN: 123456789
+TIN #123-456-789
+TIN (NRO): 123-456-789
+My TIN is 123-456-789
+Passport No: N012345
+Passport number: C123456
+Driver's licence number: 12345
+Birth certificate No. 12345
+Work permit No. 12345
+Bendigo Bank account number 123456789
+Date of birth: 12 March 1994
+Born 12/03/1994, Denigomodu
+
+## nr-keep
++674 555 1234
+555 1234
+Tel: 555 1234 / 557 8901
+Mobile: +674 558 1234 | jane@example.com
+Nauru Revenue Office, tax officer, 2015-2019
+NRO, 2016-2020
+Processed 1,250 TIN registrations
+Republic of Nauru Phosphate Corporation, 2010-2014
+Loaded 100,000 tonnes of phosphate
+NRU68
+Boe District, Nauru NRU68
+P.O. Box 123, Aiwo District
+PMP, ID No. 1234567
+Managed AUD 1,234,567 in grants
+A$19,000 budget
+GPA 3.45/4.00
+University of the South Pacific, 2012-2015
+Valid driver’s licence
+Bendigo Bank agency, teller, 2016-2019
+ORCID 0000-0002-1825-0097
+
+## mh-catch
+Social Security No. 04-086123
+Social Security Number: 04086123
+SSN 04-086123
+SSN: 04 086123
+RMI SSN 04-086123
+RMI SSN: 04086123
+RMI SSN\n04-086123
+MISSA number 04-086123
+MISSA No: 04086123
+US/PSEUDO SSN: 586-12-3456
+US SSN 586-12-3456
+Pseudo SSN 999123456
+Pseudo SSN: 999-12-3456
+TIN: 04-086123
+EIN 08612-04
+Passport No: M012345
+Passport number: 1234567
+Driver's license number: 12345
+Birth certificate No. 12345
+Bank of Marshall Islands account number 123456
+BOMI acct. no. 1234567
+Bank of Guam savings account 0123-456789
+I-94 number 12345678901
+Date of birth: March 12, 1994
+
+## mh-keep
++692 455 1234
+455-1234
+Tel: 625-3234 / 455-1234
+Cell: (692) 455-1234 | jane@example.com
+Phone: 247-1234
+Marshall Islands Social Security Administration, clerk, 2015-2019
+MISSA, claims officer, 2012-2016
+Processed 1,250 MISSA claims
+Majuro, MH 96960
+P.O. Box 1234, Majuro, MH 96960
+Majuro, MH 96960-1234
+College of the Marshall Islands, 2010-2012
+PMP, ID No. 1234567
+Managed $1,234,567 in grants
+Kwajalein Range Services, 2008-2012
+Bank of Marshall Islands, teller, 2016-2019
+GPA 3.45/4.00
+STCW 2010, Able Seaman, 200 tons
+Taught 45 students in 2017
+CPR certificate No. 1234567
+RMI, analyst, Boulder, 2014-2018
+
+## fm-catch
+Social Security No. 123456
+Social Security Number: 12-3456
+Social Security Number\n123456
+SSN 123-45-6789
+FSM SSN 123456
+FSM SSN: 1234567
+FSM Social Security number 123456
+FSM Social Security No\n123456
+FSMSSA number 123456
+FSMSSA No: 1234567
+US SSN 586-12-3456
+MiCare number 123456
+MiCare ID 123456
+MiCare card No. 1234567
+Passport No: F012345
+Passport number: 1234567
+Driver's license number: 12345
+Birth certificate No. 12345
+Bank of the FSM account number 123456
+Bank of Guam savings account 0123-456789
+Work permit No. 12345
+Date of birth: March 12, 1994
+
+## fm-keep
++691 920 1234
+920-1234
+Tel: 320-2345 / 920-1234
+Cell: (691) 920-1234 | jane@example.com
+FSM Social Security Administration, clerk, 2015-2019
+FSMSSA, claims officer, 2012-2016
+MiCare Health Insurance, 2014-2018
+Processed 1,250 MiCare claims
+Kolonia, Pohnpei FM 96941
+P.O. Box 123, Kolonia, Pohnpei FM 96941
+Colonia, Yap FM 96943
+College of Micronesia-FSM, 2010-2012
+PMP, ID No. 1234567
+Managed $1,234,567 in Compact grants
+Bank of the FSM, teller, 2016-2019
+FSM design in Verilog, 128 states
+FSM module 123456 lines of code
+GPA 3.45/4.00
+Form No. 3002
+Station manager, 104.1 FM
+CPR certificate No. 1234567
+
+## pw-catch
+Social Security # (ROP) 123456
+Social Security # (ROP): 1234567
+Social Security # (ROP)\n123456
+Social Security No. 123456
+Social Security #123456
+SSN 123-45-6789
+ROP SSN 123456
+ROP SSN: 1234567
+ROP Social Security No. 123456
+Palau SSN 123456
+Palau SSN: 12-3456
+Palau Social Security number: 123456
+US SSN 586-12-3456
+Government Issued ID No. 123456
+Passport No: P012345
+Passport number: 1234567
+Driver's license number: 12345
+Birth certificate No. 12345
+Bank of Hawaii account number 0012345678
+BankPacific acct no. 1234567
+Work permit No. 12345
+Date of birth: March 12, 1994
+
+## pw-keep
++680 775 1234
+775-1234
+Tel: 488-1313 / 775-1234
+Cell: (680) 775-1234 | jane@example.com
+(680) 488-1313
+Palau Social Security Administration, clerk, 2015-2019
+ROP Ministry of Finance, 2012-2016
+P.O. Box 6094, Koror, Palau 96940
+Koror, PW 96940
+Palau Community College, 2010-2012
+PMP, ID No. 1234567
+PADI instructor No. 123456
+Guided 1,250 divers a year
+Managed $1,234,567 in grants
+Bank of Hawaii, Koror, teller, 2016-2019
+RPPL 11-40
+BPSS Form 2016-02
+GPA 3.45/4.00
+Palau National Marine Sanctuary, 500,000 sq km
+CPR certificate No. 1234567

@@ -106,6 +106,17 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   kingstown: 'VC',
   svg: 'VC',
   carriacou: 'GD',
+  // "&" is lost in a normalized label, and "/" stands apart.
+  'trinidad tobago': 'TT',
+  'trinidad / tobago': 'TT',
+  'antigua barbuda': 'AG',
+  'antigua / barbuda': 'AG',
+  'st kitts nevis': 'KN',
+  'st kitts / nevis': 'KN',
+  'saint kitts / nevis': 'KN',
+  'st vincent the grenadines': 'VC',
+  'saint vincent the grenadines': 'VC',
+  'st vincent / grenadines': 'VC',
   // Part of Grenada, never Martinique.
   'petite martinique': 'GD',
   'petit martinique': 'GD',
@@ -158,6 +169,10 @@ const SOUTH_AFRICA = /(?<![\p{L}\p{N}])south africa(?![\p{L}\p{N}])/gu;
 const LOWERCASE_US = /(?<![\p{L}\p{N}])((?:in|the|aux) )us(?![\p{L}\p{N}])/gu;
 const CAPITAL_US = /(?<![\p{L}\p{N}])US(?![\p{L}\p{N}])/gu;
 
+/** "Nevis, MN", "Bridgetown, NJ", "Jamaica, New York": a town in the US, never the island. */
+const TOWN_IN_US =
+  /(?<![\p{L}\p{N}])(?:[Jj]amaica|[Gg]renada|[Bb]arbados|[Nn]evis|[Bb]ridgetown|[Kk]ingstown|[Bb]elize|[Dd]ominica|[Aa]ntigua), ?(?=(?:A[KLRZ]|C[AOT]|D[CE]|FL|GA|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AVY]|[Nn]ew [YyJj]\p{L}+|[Mm]innesota|[Mm]ississippi|[Vv]ermont|[Ii]owa)(?![\p{L}\p{N}]))/gu;
+
 /** "In Canada", "au Québec", "in the province of Ontario", once names are written as §. */
 const IN_NAMED =
   /(?:^| )(?:in|within|for|au|aux|en|dans|à|pour)(?: (?:the|la|le|les|l))?(?: (?:province|state|territory|territoire)s? (?:of|de|du|d)(?: (?:the|la|le|l))?)? §/gu;
@@ -174,7 +189,9 @@ const WORK_IN =
  */
 export function namedPlaces(label: string): NamedPlaces {
   // An all-capitals label says nothing by its capitals ("TELL US IF…").
-  const raw = guineasApart(/\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label);
+  const raw = guineasApart(
+    /\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label,
+  ).replace(TOWN_IN_US, '');
   const text = normalizeLabel(raw)
     // A state and a region of Nigeria.
     .replace(/(?<![\p{L}\p{N}])niger (?:state|delta)(?![\p{L}\p{N}])/gu, 'nigeria')

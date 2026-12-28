@@ -145,6 +145,17 @@ const AFTER = '[\\s,(/–-]{1,3}';
 const SAME_NAME: readonly (readonly [RegExp, string])[] = [
   [/(?<![\p{L}\p{N}])jamaica(?=[,\s]+w\.? ?i\.?(?![\p{L}\p{N}]))[,\s]+w\.? ?i\.?/giu, 'Jamaica'],
   [/(?<![\p{L}\p{N}])jamaica plain(?![\p{L}\p{N}])/giu, 'Boston'],
+  // The two parishes of the capital are one corporate area; Mona is the university's part of it.
+  [
+    /^kingston ?(?:&|and|\/) ?(?:st\.?|saint) andrew$|^mona, ?kingston$|^kingston, ?ja$/giu,
+    'Kingston, Jamaica',
+  ],
+  // A suburb of Cape Town.
+  [/^bridgetown(?=, ?(?:athlone, ?)?cape town)/giu, 'Athlone'],
+  // Islands of the Bahamas, never "Island", Iceland's name in German.
+  [/^(?:harbour|cat) island$/giu, 'Bahamas'],
+  // The Spanish city, misspelled.
+  [/(?<![\p{L}\p{N}])grenada(?=[\s,(/–-]{1,3}(?:spain|espa[ñn]a)(?![\p{L}\p{N}]))/giu, 'Granada'],
   [
     new RegExp(
       `(?<![\\p{L}\\p{N}])jamaica(?: (?:bay|estates|hills|center|hospital|station)|(?=${AFTER}(?:queens|new york|nyc?|vermont|vt|iowa|ia)(?![\\p{L}\\p{N}])))(?![\\p{L}\\p{N}])`,

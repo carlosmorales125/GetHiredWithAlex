@@ -413,7 +413,7 @@ describe('what is left to the person', () => {
         ...['Years known', 'Present Occupation', 'Were you affected by Hurricane Maria?'],
         ...['Hurricane relief experience', 'Constituency', 'CXC/CSEC passes', 'Languages spoken'],
         ...['CARICOM trade experience'],
-        ...['Do you have a CARICOM skills certificate?', 'Civil Service Staff No.', 'Parish'],
+        ...['Civil Service Staff No.', 'Parish'],
         ...['Are you willing to work in Nevis?', 'Are you a team player?', 'Which quarter?'],
         ...['Have you ever been dismissed from employment?', 'Do you require a work permit?'],
         ...['Are you a permanent resident or permit holder?'],

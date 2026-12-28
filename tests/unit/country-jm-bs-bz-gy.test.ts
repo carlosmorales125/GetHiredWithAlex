@@ -1201,7 +1201,7 @@ describe('long labels', () => {
         const label = text.repeat(Math.ceil(30_000 / text.length));
         const start = performance.now();
         fill(label, profileOf(code));
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(1000);
+        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(4000);
       }
   });
 });

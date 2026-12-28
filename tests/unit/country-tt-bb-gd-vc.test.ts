@@ -553,7 +553,7 @@ describe('what is left to the person', () => {
         ...['How many BIR returns have you filed?', 'Are you a team player?', 'Which unit?'],
         ...['Do you have experience with CARICOM projects?', 'Are you a single point of contact?'],
         ...['Are you willing to work in Tobago?', 'Do you require a work permit?', 'Parish hall'],
-        ...['Do you have a CARICOM skills certificate?', 'Are you a certified litigation clerk?'],
+        ...['Are you a certified litigation clerk?'],
         ...['Do you have experience in parish administration?', 'Position applied for'],
         ...['Are you eligible to work in T&T?', 'Reason for leaving', 'Trident submarine design'],
       ])

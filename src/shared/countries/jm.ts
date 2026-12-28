@@ -90,7 +90,11 @@ export const JM_PACK: CountryPack = {
         'Copy of your ID',
       ],
       [...caribbeanDocuments('Jamaican', ...CARDS, 'TRN', 'NIS', 'NIDS', 'Voter ID', 'TIN', 'NHT')],
-    ),
+    ).map((numbers) => ({
+      ...numbers,
+      // A British teacher's number, which is no ID.
+      except: { en: ['Teacher Reference Number (TRN)', 'Teacher Reference Number', 'DfE TRN'] },
+    })),
     // Names that mean nothing else in any country: on every form, and on a resume's lines.
     {
       id: 'caribbean-full-names',

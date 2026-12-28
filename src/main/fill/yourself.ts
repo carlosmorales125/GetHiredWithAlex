@@ -175,6 +175,8 @@ const PERSONAL_THERE = [
   'maltese-citizenship',
   'maltese-statuses',
   'maltese-disability',
+  // Shared by the twelve Caribbean countries (`CARIBBEAN_PEOPLES`).
+  'caribbean-own-life',
   // Jamaica's, the Bahamas', Belize's and Guyana's (`en-jm-bs-bz-gy.ts`).
   'caribbean-origin',
   'caribbean-communities',

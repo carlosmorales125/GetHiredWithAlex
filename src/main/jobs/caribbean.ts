@@ -35,6 +35,8 @@ export const CARIBBEAN_NAMESAKES: Readonly<Record<string, readonly CountryCode[]
   "st. john's": ['CA'],
   bridgetown: ['AU', 'CA', 'US', 'ZA'],
   kingstown: ['GB', 'IE', 'AU', 'US'],
+  nassau: ['DE', 'US'],
+  antigua: ['GT'],
 };
 
 type SharedNames = Readonly<Record<string, readonly CountryCode[]>>;

@@ -28,7 +28,7 @@ export const NOT_COUNTED = '(?! ?(?!(?:issued|dated|valid|exp|renew|from|on)\\p{
 export const NO_FIGURE =
   '(?! ?(?:(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|(?:\\d\\d?[ ./-])?(?:19|20)\\d\\d(?!\\d)|\\d[\\d .,]*00(?!\\d)))';
 export const NO_MONEY =
-  '(?! ?(?:[%+$€£]|(?:FCFA|F ?CFA|CFA|XOF|XAF|USD|EUR|GBP|ZMW|MWK|MUR|SDG|SSP|LRD|SLE|SLL|GMD)(?!\\p{L})))';
+  '(?! ?(?:[%+$€£]|(?:FCFA|F ?CFA|CFA|XOF|XAF|USD|EUR|GBP|ZMW|MWK|MUR|SDG|SSP|LRD|SLE|SLL|GMD|JMD|TTD|BBD|XCD|BSD|BZD|GYD|CAD)(?!\\p{L})))';
 /** A phone as a mobile money account's name goes by it: seven digits or more. */
 export const BY_PHONE = `${NO_FIGURE}\\+?\\d(?:[ .-]?\\d){6,13}${END}${NOT_COUNTED}${NO_MONEY}`;
 /** "Orange Money" right before a phone is an employer beside a person's name: the account needs a colon, a number word, or the line's start. */

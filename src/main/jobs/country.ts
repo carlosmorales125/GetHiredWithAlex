@@ -4402,6 +4402,9 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   // "Georgetown" on a .gy or a .vc site, "San Ignacio" on a .bz one and "Grand Anse" on a .gd one, the same way.
   const vanity = /\.(bz|gy|vc|gd)$/i.exec(URL.parse(input.url)?.hostname ?? '')?.[1]?.toUpperCase();
   if (vanity && shared?.includes(vanity)) return vanity;
+  // "Kingston" in a posting tagged `en-JM`, "Georgetown" in one tagged `en-GY`.
+  const tag = /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC)$/i.exec(input.formLanguage)?.[1];
+  if (tag && shared?.includes(tag.toUpperCase())) return tag.toUpperCase();
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   const caribbean = fromSouthernCaribbean(
     { location: input.location, formLanguage: input.formLanguage, host },

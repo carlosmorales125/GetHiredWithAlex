@@ -39,6 +39,45 @@ const WORK_WITH_PEOPLES = [
 
 /** Jamaica's, the Bahamas', Belize's and Guyana's questions hold these too. */
 export const CARIBBEAN_PEOPLES: Questions = [
+  monitoring(
+    'caribbean-own-life',
+    [
+      'CARICOM free movement',
+      'CSME free movement',
+      'Free movement status',
+      'CARICOM skills certificate',
+      'CSME skills certificate',
+      'Possess a CSME certificate',
+      'Have a CSME certificate',
+      'Hold a CSME certificate',
+      'Any chronic illness',
+      'Any chronic illnesses',
+      'Have diabetes',
+      'Have hypertension',
+      'Observe the Sabbath',
+      'Keep the Sabbath',
+      'Any criminal matters',
+      'Criminal matters pending',
+      'Known to the police',
+      'Who do you live with',
+      'Whom do you live with',
+      'Do you use ganja',
+      'Do you use marijuana',
+      'Do you smoke ganja',
+      'Do you smoke marijuana',
+    ],
+    {
+      traits: [
+        ...['CARICOM skilled national', 'skilled CARICOM national', 'CARICOM national'],
+        ...['Seventh-day Adventist', 'Adventist', "Jehovah's Witness"],
+      ],
+      exact: [
+        ...['CARICOM status', 'CSME status', 'CSME certificate', 'Chronic illness'],
+        ...['Chronic illnesses', 'Place of worship', 'Name of church', 'Church affiliation'],
+        ...["Children's ages", 'Ages of children'],
+      ],
+    },
+  ),
   {
     ...there('caribbean-peoples', [
       ...askedOfTraits([

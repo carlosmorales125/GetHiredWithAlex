@@ -118,7 +118,7 @@ const word = (list: string, flags = 'giu') =>
 const SAINT_VINCENT = '(?:saint|st\\.?)[ -]vincent';
 /** "Barbados, W.I.", "Trinidad, WI", "Grenada (West Indies)": never Wisconsin. */
 const WEST_INDIES =
-  /(?<=(?<![\p{L}\p{N}])(?:trinidad|tobago|barbados|grenada|grenadines|(?:saint|st\.?) vincent)[\s,(–-]{1,4})(?:b\.? ?)?(?:w\.? ?i\.?|west indies)\)?(?![\p{L}\p{N}])/giu;
+  /(?<=(?<![\p{L}\p{N}])(?:trinidad|tobago|barbados|grenada|grenadines|(?:saint|st\.?) (?:vincent|lucia|kitts)|nevis|antigua|barbuda|dominica|bahamas|belize|guyana)[\s,(–-]{1,4})(?:b\.? ?)?(?:w\.? ?i\.?|west indies)\)?(?![\p{L}\p{N}])/giu;
 /** Other towns with a capital's name, by what stands beside them. */
 const NAMESAKES = [
   /(?<![\p{L}\p{N}])(?:north|south|new|port) kingstown(?![\p{L}\p{N}])/giu,

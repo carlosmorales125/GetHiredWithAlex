@@ -180,15 +180,20 @@ export function besideNeighbors(
     return null;
   if (all.length < 2 || hasState) return undefined;
   const countries = all.map(named);
-  const isNamesake = (part: string) => {
+  const isNamesake = (part: string, at: number) => {
     const name = key(part);
     return (
       Object.hasOwn(namesakes, name) &&
-      countries.some((code) => code && namesakes[name]!.includes(code))
+      // Beside the other country's name, or right before a city of it: "Bridgetown, Cape Town".
+      all.some((other, index) => {
+        const code =
+          countries[index] ?? (index > at ? (placeCountry(other) ?? cityOf(other)) : null);
+        return index !== at && code !== null && namesakes[name]!.includes(code);
+      })
     );
   };
   const found = all.map((part, at) =>
-    isNamesake(part) ? null : (countries[at] ?? placeCountry(part) ?? cityOf(part)),
+    isNamesake(part, at) ? null : (countries[at] ?? placeCountry(part) ?? cityOf(part)),
   );
   return severalWith(found) ? null : undefined;
 }

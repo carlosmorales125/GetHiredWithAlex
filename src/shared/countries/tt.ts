@@ -1,7 +1,7 @@
 import { caribbeanIds, caribbeanQuestions } from './en-tt-bb-gd-vc';
 import type { CountryPack } from './schema';
 
-const PEOPLE = ['Trinidadian', 'Tobagonian', 'Trinbagonian'];
+const PEOPLE = ['Trinidadian', 'Tobagonian', 'Trinbagonian', 'Trinidad and Tobago'];
 
 /**
  * Trinidad and Tobago. Forms are in English. Trinidadian and Tobagonian Creole are no form languages of Alex.

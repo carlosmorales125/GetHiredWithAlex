@@ -17,7 +17,15 @@ import {
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
-import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
+import {
+  arabicFormHalf,
+  arabicPayFits,
+  arabicPayInEnglish,
+  hasArabicForms,
+  isBareArabicName,
+  latinFormLanguage,
+} from './arabic';
+import { namesZoneThere } from './lesotho-eswatini-sudans';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { asksWhereTheyLive, EAST_AFRICAN_ZONE } from './east-africa';
@@ -289,6 +297,7 @@ function authorizationFor(
   written: string,
 ) {
   const all = ofKind(items, 'authorization');
+  if (namesZoneThere(written, jobCountry)) return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
     return undefined;
   if (
@@ -644,13 +653,22 @@ function lookUp(
       if (!address) return null;
       const country = countryCodeOf(address.data.country) ?? '';
       // "Island" there: a region of another country is none of its islands.
-      if (profile.jobCountry === 'KE' && profile.page?.originParts && !asksWhereTheyLive(label))
+      if (
+        (profile.jobCountry === 'KE' || profile.jobCountry === 'SS') &&
+        profile.page?.originParts &&
+        !asksWhereTheyLive(label)
+      )
         return null;
       // "State" beside "LGA" and "Home Town" is the state of origin.
       if (profile.jobCountry === 'NG' && profile.page?.homeTown && !asksWhereTheyLive(label))
         return null;
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
-      const found = text(regionIn(country, address.data.region, language), address);
+      // A Sudanese state by its name in the form's language on Sudanese forms only, elsewhere as saved.
+      const region =
+        country === 'SD' && profile.jobCountry !== 'SD'
+          ? address.data.region
+          : regionIn(country, address.data.region, language);
+      const found = text(region, address);
       if (found?.kind === 'text' && (profile.jobCountry === 'ZA' || profile.jobCountry === 'NA')) {
         const { jobCountry } = profile;
         return {
@@ -754,7 +772,11 @@ function lookUp(
       if (BY_WEEK.test(written)) return null;
       if (namesOtherCurrency(written, availability?.data.salaryCurrency ?? '')) return null;
       if (availability) {
-        const pay = englishPay(written, availability.data, profile.jobCountry);
+        const pay = englishPay(
+          arabicPayInEnglish(written, profile.jobCountry ?? null),
+          availability.data,
+          profile.jobCountry,
+        );
         if (pay !== undefined) return pay === null ? null : text(String(pay), availability);
       }
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
@@ -1454,15 +1476,15 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.page,
     profile.jobCountry,
   );
-  // Chad, Djibouti and the Comoros.
+  // Chad, Djibouti, the Comoros and Sudan.
   const both = hasArabicForms(profile.jobCountry) ? profile.jobCountry! : null;
   if (key && !(both && profile.page?.arabicSurname && isBareArabicName(field.label, both))) {
-    // A label in French and Arabic is answered as its first half asks.
+    // A label in French or English and Arabic is answered as its first half asks.
     const half = both ? arabicFormHalf(field.label, both, key) : null;
     const read = half?.language ?? language;
     // Its lists may be in either language, whichever the label is in.
     const languages = new Set<FormLanguage>(
-      both && CHOICES.has(field.type) ? [read, 'fr', 'ar'] : [read],
+      both && CHOICES.has(field.type) ? [read, latinFormLanguage(both), 'ar'] : [read],
     );
     let result: Resolution | null = null;
     for (const one of languages) {

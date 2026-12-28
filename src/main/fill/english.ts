@@ -3,6 +3,15 @@ import type { PersonalData } from '@shared/personal';
 import { withoutMaori } from './australasia';
 import { asksUnkeptInEastAfrica, PAY_IN_PARTS } from './east-africa';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
+import {
+  ESWATINI_CURRENCIES,
+  LESOTHO_CURRENCIES,
+  LESOTHO_ESWATINI_PAY,
+  lesothoEswatiniKey,
+  SUDANS_CURRENCIES,
+  SUDANS_PAY,
+  sudansKey,
+} from './lesotho-eswatini-sudans';
 import { namedPlaces } from './named-countries';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
 import { ghanaianKey, nigerianKey, PAY_THERE, philippineKey } from './nigeria-ghana-philippines';
@@ -84,6 +93,42 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   KE: eastAfrican('KES', { county: 'region', region: 'asked' }),
   UG: eastAfrican('UGX', { district: 'region', county: 'asked', region: 'asked' }),
   TZ: eastAfrican('TZS', { region: 'region', county: 'asked' }),
+  // Lesotho's address keeps the district, Eswatini's the region and South Sudan's and Sudan's the state
+  // (`lesotho-eswatini-sudans.ts`). "Region" in Sudan is Darfur or the east, and a county a part of a state.
+  LS: {
+    money: 'LSL',
+    places: {
+      district: 'region',
+      region: 'asked',
+      province: 'asked',
+      state: 'asked',
+      county: 'asked',
+    },
+    own: lesothoEswatiniKey,
+    currencies: LESOTHO_CURRENCIES,
+    payOtherwise: LESOTHO_ESWATINI_PAY,
+  },
+  SZ: {
+    money: 'SZL',
+    places: { province: 'asked', state: 'asked', county: 'asked' },
+    own: lesothoEswatiniKey,
+    currencies: ESWATINI_CURRENCIES,
+    payOtherwise: LESOTHO_ESWATINI_PAY,
+  },
+  SS: {
+    money: 'SSP',
+    places: { county: 'asked', region: 'asked', province: 'asked' },
+    own: sudansKey,
+    currencies: SUDANS_CURRENCIES,
+    payOtherwise: SUDANS_PAY,
+  },
+  SD: {
+    money: 'SDG',
+    places: { county: 'asked', region: 'asked', province: 'asked' },
+    own: sudansKey,
+    currencies: SUDANS_CURRENCIES,
+    payOtherwise: SUDANS_PAY,
+  },
   // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
   // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
   NG: {
@@ -492,12 +537,17 @@ export function englishPay(
   const own = (forms.currencies ?? [])
     .filter(([pattern]) => pattern.test(written))
     .map(([, code]) => code);
+  // "Sudanese pounds" are no sterling: the shared list reads the label without the row's own money.
+  const rest = (forms.currencies ?? []).reduce(
+    (left, [pattern]) => left.replace(new RegExp(pattern.source, 'gu'), ' '),
+    written,
+  );
   // "N$" is no unknown dollar where the row knows it.
   const named = new Set(
     own.length > 0
       ? [
           ...own,
-          ...CURRENCIES.filter(([pattern, code]) => code !== 'other' && pattern.test(written)).map(
+          ...CURRENCIES.filter(([pattern, code]) => code !== 'other' && pattern.test(rest)).map(
             ([, code]) => code,
           ),
         ]

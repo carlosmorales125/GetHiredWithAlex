@@ -79,6 +79,10 @@ const EAST_AFRICAN_NAMES = [
   'east-african-bare-words',
 ];
 /**
+/** The same on Lesotho's, Eswatini's, South Sudan's and Sudan's forms: "SRA" is also a regulator of lawyers. */
+const LESOTHO_ESWATINI_SUDANS_NAMES = [
+  ...['lesotho-names', 'eswatini-names', 'south-sudan-names', 'sudan-names'],
+];
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
 /**
@@ -105,6 +109,16 @@ const PERSONAL_THERE = [
   'living-with-disability',
   'clearances-and-loans',
   'swahili-questions',
+  // Lesotho's, Eswatini's, South Sudan's and Sudan's: the origin, the citizenship and the service.
+  'lesotho-origin',
+  'lesotho-citizenship',
+  'eswatini-origin',
+  'eswatini-citizenship',
+  'sudans-origin',
+  'armed-forces-service',
+  'south-sudanese-citizenship',
+  'sudan-national-service',
+  'sudanese-citizenship',
   // Nigeria's, Ghana's and the Philippines' (`en-ng-gh-ph.ts` and their packs).
   'body-and-blood',
   'family-details',
@@ -171,6 +185,7 @@ const ORDINARY_ELSEWHERE = new Set([
   'irish-citizenship',
   ...BRITISH_AND_IRISH_NAMES,
   ...EAST_AFRICAN_NAMES,
+  ...LESOTHO_ESWATINI_SUDANS_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
@@ -187,6 +202,7 @@ const ONLY_THERE = new Set([
   ...BRITISH_AND_IRISH_NAMES,
   ...SOUTHERN_AFRICAN_NAMES,
   ...EAST_AFRICAN_NAMES,
+  ...LESOTHO_ESWATINI_SUDANS_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
 ]);
 /**

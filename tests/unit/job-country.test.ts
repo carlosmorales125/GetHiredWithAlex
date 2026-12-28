@@ -67,7 +67,7 @@ describe('jobCountryOf, fix round 1', () => {
     expect(of('Remote (AU)')).toBe('AU');
   });
   it('gives null for a place Alex cannot place, without falling back', () => {
-    expect(of('Hybrid - London', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+    expect(of('Hybrid - Aberdeen', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Smalltown', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Remote (EMEA)', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Remote - North America', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
@@ -711,8 +711,7 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
   });
   it('reads a city word followed or preceded by a street word as a street', () => {
     for (const place of [
-      'Essen Road, Dublin',
-      'Bern Street, Sydney',
+      'Essen Road, Waterford',
       'Basel Street London',
       'Linz Ave',
       'Graz Lane',
@@ -728,6 +727,7 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
       expect(['DE', 'CH', 'AT', 'BE']).not.toContain(of(place));
       expect(of(place), place).toBeNull();
     }
+    expect(of('Bern Street, Sydney')).toBe('AU');
     expect(of('Bern')).toBe('CH');
     expect(of('Bern, Switzerland')).toBe('CH');
   });
@@ -1478,7 +1478,7 @@ describe('jobCountryOf, Canada and Haiti', () => {
       ['Ontario, California', 'US'],
       ['Vancouver, WA', 'US'],
       ['Toronto, ON or New York, NY', null],
-      ['London', null],
+      ['London', 'GB'],
       ['Port-au-Prince', 'HT'],
       ['Delmas, HT', 'HT'],
       ['Delmas', null],
@@ -1534,5 +1534,26 @@ describe('jobCountryOf, French names in North America', () => {
       ['Cannes, FR', 'FR'],
     ];
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});
+
+describe('names the four English-speaking countries share', () => {
+  it.each([
+    ['Liverpool, NSW', 'AU'],
+    ['Swansea, TAS', 'AU'],
+    ['Mandeville, Manchester', 'JM'],
+    ['Edinburgh IN', null],
+    ['Wellington - Ohio', 'US'],
+    ['Sydney - Ohio', 'US'],
+    ['Perth - WA', 'AU'],
+    ['London, Manchester, Birmingham', 'GB'],
+    ['Sydney - London', null],
+  ])('%s: %s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: '', home: null })).toBe(country);
+  });
+
+  it('reads Manchester on a Jamaican site as the parish', () => {
+    const url = 'https://jobs.example.com.jm/1';
+    expect(jobCountryOf({ location: 'Manchester', url, formLanguage: '', home: null })).toBe('JM');
   });
 });

@@ -182,7 +182,7 @@
       "area": {
         "neighborhood": "街区",
         "district": "区",
-        "suburb": "郊区",
+        "suburb": "街区",
         "village_township": "乡镇",
         "commune": "市镇 (comuna)",
         "locality": "社区"

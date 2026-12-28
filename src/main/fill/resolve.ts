@@ -18,7 +18,9 @@ import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/add
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
+import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
+import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
@@ -159,6 +161,8 @@ export interface PageParts {
    * municipios, not the town. A page without the field reads it as false.
    */
   distrito?: boolean;
+  /** The suburb in a field of its own: "City" beside it in Australia is the big city. */
+  suburb?: boolean;
   /**
    * The family name in a field of its own in Arabic ("اللقب"): on a form in Chad, Djibouti or the Comoros a bare "الاسم" beside it
    * may be the given name alone, so it is asked. A page without the field reads it as false.
@@ -245,7 +249,7 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
 
 /**
  * The work permission for the country a question names, or the only one there is. For a job in
- * Canada or Haiti only one saved for the country the question names (`namedPlaces`), or for the
+ * Canada, Haiti or an English-speaking country (`ENGLISH_FORMS`) only one saved for the country the question names (`namedPlaces`), or for the
  * job's where it names none: leave to work in Canada says nothing about the UK. One saved with no
  * country counts only for a question that names none. Elsewhere the only one saved is taken too,
  * but never for another country than its own.
@@ -267,7 +271,12 @@ function authorizationFor(
   const all = ofKind(items, 'authorization');
   if ((jobCountry === 'BI' || jobCountry === 'RW') && EAST_AFRICAN_ZONE.test(written))
     return undefined;
-  if (jobCountry === 'CA' || jobCountry === 'HT' || FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '')) {
+  if (
+    jobCountry === 'CA' ||
+    jobCountry === 'HT' ||
+    FRENCH_SPEAKING_AFRICA.has(jobCountry ?? '') ||
+    readsEnglishForms(jobCountry)
+  ) {
     if ((jobCountry === 'DJ' || jobCountry === 'KM') && EASTERN_ZONE.test(written))
       return undefined;
     const read = namedPlaces(written);
@@ -380,11 +389,13 @@ function streetLine(
   label: string,
   language: FormLanguage,
   page: PageParts | undefined,
+  jobCountry: CountryCode | null,
 ): string {
   if (namesHouseNumber(label, language) || asksAvenueAndNumber(label))
     return streetAndNumber(address, language);
   const whole = asksWholeAddress(label) || asksNumberToo(label, language);
-  if (!whole || !address.number.trim()) return address.street;
+  if (!whole) return address.street;
+  if (!address.number.trim()) return withUnitFirst(address, jobCountry, page?.unit !== false);
   const line = page?.streetNumber
     ? address.street.trim()
     : streetAndNumber(page?.building ? { ...address, building: '' } : address, language);
@@ -469,7 +480,8 @@ function lookUp(
         nameIn(
           (language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)) ||
             (language === 'fr' && FRENCH_GIVEN_NAMES.test(label)) ||
-            asksGivenNames(label, profile.jobCountry ?? null)
+            asksGivenNames(label, profile.jobCountry ?? null) ||
+            asksEveryGivenName(written, profile.jobCountry)
             ? givenNames(person?.data)
             : person?.data.firstName,
         ),
@@ -553,7 +565,7 @@ function lookUp(
     }
     case 'street':
       return address
-        ? text(streetLine(address.data, label, language, profile.page), address)
+        ? text(streetLine(address.data, label, language, profile.page, profile.jobCountry), address)
         : null;
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
@@ -593,6 +605,12 @@ function lookUp(
         : null;
     }
     case 'city':
+      // "Suburb" in Australia never takes "Sydney" from someone who lives in Newtown.
+      if (
+        address &&
+        !australianTownFits(label, address.data, profile.jobCountry, profile.page?.suburb === true)
+      )
+        return null;
       return text(address?.data.city, address);
     case 'region': {
       // On a Russian form in Belarus or Kazakhstan, the region's Russian name; on a French one, a
@@ -602,6 +620,8 @@ function lookUp(
       // "Island" there: a region of another country is none of its islands.
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
       const found = text(regionIn(country, address.data.region, language), address);
+      if (found?.kind === 'text' && profile.jobCountry === 'AU')
+        return { ...found, option: (options) => australianStateOption(address.data, options) };
       // "Extrême-Nord" is never the option "Nord".
       const saved = address.data.region;
       if (found?.kind === 'text' && regionOption(country, saved, []) !== undefined)
@@ -612,6 +632,12 @@ function lookUp(
       return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
     }
     case 'postalCode':
+      if (
+        address &&
+        countryCodeOf(address.data.country) !== 'IE' &&
+        asksEircode(label, profile.jobCountry ?? null)
+      )
+        return null;
       return text(address?.data.postalCode, address);
     case 'country': {
       const found =
@@ -682,6 +708,10 @@ function lookUp(
       if (IN_THOUSANDS.test(written)) return null;
       if (BY_WEEK.test(written)) return null;
       if (namesOtherCurrency(written, availability?.data.salaryCurrency ?? '')) return null;
+      if (availability) {
+        const pay = englishPay(written, availability.data, profile.jobCountry);
+        if (pay !== undefined) return pay === null ? null : text(String(pay), availability);
+      }
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
       if (
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
@@ -716,7 +746,20 @@ function lookUp(
  * drawn salary"), which Your details don't hold: they hold the pay the person wants.
  */
 const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
-  en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
+  en: [
+    'current',
+    'present',
+    'existing',
+    'last drawn',
+    'drawn',
+    'previous',
+    'last',
+    // The pay when a job ended, and pay given up for a benefit.
+    'final salary',
+    'leaving salary',
+    'ending salary',
+    'salary sacrifice',
+  ],
   es: [
     'actual',
     'actuales',

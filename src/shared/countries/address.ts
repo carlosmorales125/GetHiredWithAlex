@@ -352,10 +352,14 @@ export function regionOption(
 }
 
 /**
- * Every name of a saved Canadian province or territory, code included, for a form's list that has
+ * Every name of a saved Irish county, or of a Canadian province or territory, code included, for a form's list that has
  * another of them ("QC", "Quebec", "Québec"); none when it isn't one.
  */
 export function provinceNames(country: string, region: string): readonly string[] {
+  // "County Dublin" and "Dublin" in a list, for "Co. Dublin".
+  const county =
+    country === 'IE' ? /^(?:co\.?|county) (.+)$/iu.exec(region.trim())?.[1] : undefined;
+  if (county) return [`Co. ${county}`, `Co ${county}`, `County ${county}`, county];
   if (country !== 'CA') return [];
   const saved = region.trim().toLowerCase();
   return (
@@ -372,6 +376,9 @@ export function provinceNames(country: string, region: string): readonly string[
 const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // Canada: the bundled provinces with their French names, as forms in Quebec list them.
   CA: { k: CANADIAN_PROVINCES.map((names) => [...names]) },
+  // United Kingdom: the county, which the bundled layout leaves out since the post doesn't need it, but
+  // forms still ask ("County"). Optional: nobody must have one.
+  GB: { f: '%N%n%O%n%A%n%C%n%S%n%Z', s: 'county' },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
   NE: {

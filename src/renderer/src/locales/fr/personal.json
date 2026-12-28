@@ -182,7 +182,7 @@
       "area": {
         "neighborhood": "Quartier",
         "district": "District",
-        "suburb": "Banlieue",
+        "suburb": "Quartier",
         "village_township": "Village ou commune",
         "commune": "Commune (comuna)",
         "locality": "Localité"

@@ -965,6 +965,60 @@ const seychelloisProfile = lusophoneProfile(
   'SCR',
   216000,
 );
+const australianProfile = lusophoneProfile(
+  { firstName: 'Olivia', lastName: 'Nguyen' },
+  '+61 412 345 678',
+  {
+    street: '18 King Street',
+    unit: 'Unit 4',
+    city: 'Newtown',
+    region: 'NSW',
+    postalCode: '2042',
+    country: 'AU',
+  },
+  'AUD',
+  95000,
+);
+const newZealandProfile = lusophoneProfile(
+  { firstName: 'Aroha', lastName: 'Walker' },
+  '+64 21 123 4567',
+  {
+    street: '236 Majoribanks Street',
+    area: 'Mount Victoria',
+    city: 'Wellington',
+    postalCode: '6011',
+    country: 'NZ',
+  },
+  'NZD',
+  85000,
+);
+const britishProfile = lusophoneProfile(
+  { firstName: 'Amelia', lastName: 'Clarke' },
+  '+44 7911 123456',
+  {
+    street: '14 Park Row',
+    unit: 'Flat 2',
+    city: 'Leeds',
+    region: 'West Yorkshire',
+    postalCode: 'LS1 5HD',
+    country: 'GB',
+  },
+  'GBP',
+  52000,
+);
+const irishProfile = lusophoneProfile(
+  { firstName: 'Aoife', lastName: 'Byrne' },
+  '+353 87 123 4567',
+  {
+    street: '21 Stonewall Drive',
+    city: 'Dublin 24',
+    region: 'Co. Dublin',
+    postalCode: 'D24 TF12',
+    country: 'IE',
+  },
+  'EUR',
+  58000,
+);
 const vanuatuProfile = lusophoneProfile(
   { firstName: 'Leiwia', lastName: 'Kalsakau' },
   '+678 771 2345',
@@ -1584,6 +1638,22 @@ const madagascar = {
   job: jobIn('Acme Madagascar', 'Antananarivo'),
   code: 'mg',
 };
+const australia = {
+  profile: australianProfile,
+  job: jobIn('Acme Australia', 'Parramatta NSW 2150'),
+  code: 'au',
+};
+const newZealand = {
+  profile: newZealandProfile,
+  job: jobIn('Acme Aotearoa', 'Christchurch, Canterbury'),
+  code: 'nz',
+};
+const unitedKingdom = {
+  profile: britishProfile,
+  job: jobIn('Acme UK', 'Manchester, England'),
+  code: 'gb',
+};
+const ireland = { profile: irishProfile, job: jobIn('Acme Ireland', 'Dublin 4'), code: 'ie' };
 const seychelles = {
   profile: seychelloisProfile,
   job: jobIn('Acme Seychelles', 'Victoria, Mahé'),
@@ -4904,6 +4974,198 @@ test.describe('Madagascar', () => {
       rtlProbe: 'N° CNaPS',
     });
     expect(site.state.forms.mg.telephone?.replace(/\D/g, '')).toContain('341234567');
+  });
+});
+
+test.describe('Australia', () => {
+  test('fills the unit with the street, the suburb and the state, asks pay with super and the referee, and leaves the TFN, super fund and origin', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: australia,
+      shows: ['Olivia', 'Nguyen', 'Unit 4, 18 King Street', 'Newtown', 'New South Wales', '95000'],
+      yourself: [
+        'Title',
+        'Previous names',
+        'Date of birth',
+        'Are you of Aboriginal and/or Torres Strait Islander origin?',
+        'Are you an Australian citizen?',
+        'Tax File Number (TFN)',
+        'Superannuation fund name',
+        'Working with Children Check number',
+      ],
+      form: {
+        givenNames: 'Olivia',
+        surname: 'Nguyen',
+        email: 'olivia.nguyen@example.com',
+        address: 'Unit 4, 18 King Street',
+        suburb: 'Newtown',
+        state: 'New South Wales',
+        postcode: '2042',
+        expected: '95000',
+        homePhone: '',
+        withSuper: '',
+        current: '',
+        referee: '',
+        refereePhone: '',
+        title: '',
+        previousNames: '',
+        dob: '',
+        firstNations: '',
+        citizen: '',
+        tfn: '',
+        superFund: '',
+        wwcc: '',
+      },
+      note: null,
+      rtlProbe: 'Superannuation fund name',
+    });
+    expect(site.state.forms.au.mobile?.replace(/\D/g, '')).toContain('412345678');
+  });
+});
+
+test.describe('New Zealand', () => {
+  test('fills labels in Māori and English, the suburb and the town, asks the region, and leaves the iwi, IRD number and convictions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: newZealand,
+      shows: ['Aroha', 'Walker', '236 Majoribanks Street', 'Mount Victoria', 'Wellington', '85000'],
+      yourself: [
+        'Title',
+        'Previous names',
+        'Date of Birth',
+        'Iwi',
+        'Ethnicity',
+        'Are you a New Zealand citizen?',
+        'IRD number',
+        "Driver's licence number",
+        'Have you ever had a criminal conviction?',
+        'Have you had an injury or medical condition caused by gradual process?',
+      ],
+      form: {
+        surname: 'Walker',
+        firstNames: 'Aroha',
+        email: 'aroha.walker@example.com',
+        address: '236 Majoribanks Street',
+        suburb: 'Mount Victoria',
+        town: 'Wellington',
+        postcode: '6011',
+        expected: '85000',
+        homePhone: '',
+        region: '',
+        current: '',
+        referee: '',
+        title: '',
+        previousNames: '',
+        dob: '',
+        iwi: '',
+        ethnicity: '',
+        citizen: '',
+        ird: '',
+        licence: '',
+        convictions: '',
+        medical: '',
+      },
+      note: null,
+      rtlProbe: 'IRD number',
+    });
+    expect(site.state.forms.nz.mobile?.replace(/\D/g, '')).toContain('211234567');
+  });
+});
+
+test.describe('United Kingdom', () => {
+  test('fills the address lines, the county and the post code, asks a third line, the home phone and the referee, and leaves the NI number and the community background', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: unitedKingdom,
+      shows: ['Amelia', 'Clarke', '14 Park Row', 'Leeds', 'West Yorkshire', '52000'],
+      yourself: [
+        'Title',
+        'Previous names (if any)',
+        'Date of birth',
+        'NI Number',
+        'Are you a care leaver?',
+        'Please indicate your community background',
+        'Do you have any unspent convictions?',
+      ],
+      form: {
+        surname: 'Clarke',
+        forenames: 'Amelia',
+        email: 'amelia.clarke@example.com',
+        address1: '14 Park Row',
+        address2: 'Flat 2',
+        address3: '',
+        town: 'Leeds',
+        county: 'West Yorkshire',
+        postcode: 'LS1 5HD',
+        expected: '52000',
+        homePhone: '',
+        current: '',
+        referee: '',
+        refereeEmail: '',
+        title: '',
+        previousName: '',
+        dob: '',
+        ni: '',
+        careLeaver: '',
+        community: '',
+        unspent: '',
+      },
+      note: null,
+      rtlProbe: 'NI Number',
+    });
+    expect(site.state.forms.gb.mobile?.replace(/\D/g, '')).toContain('7911123456');
+  });
+});
+
+test.describe('Ireland', () => {
+  test('fills the county in a list and the Eircode, picks Ireland and not Northern Ireland, asks the stamp and the second phone, and leaves the PPS number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: ireland,
+      shows: ['Aoife', 'Byrne', '21 Stonewall Drive', 'Dublin 24', 'D24 TF12', '58000'],
+      yourself: [
+        'PPS Number (mandatory)',
+        'Are you an EEA National?',
+        'Date of Birth',
+        'Are you a member of the Traveller community?',
+        'Civil status',
+      ],
+      form: {
+        firstName: 'Aoife',
+        lastName: 'Byrne',
+        email: 'aoife.byrne@example.com',
+        address: '21 Stonewall Drive',
+        town: 'Dublin 24',
+        county: 'Dublin',
+        eircode: 'D24 TF12',
+        country: 'Ireland',
+        expected: '58000',
+        phone2: '',
+        stamp: '',
+        current: '',
+        referee: '',
+        pps: '',
+        eea: '',
+        dob: '',
+        traveller: '',
+        civil: '',
+      },
+      note: null,
+      rtlProbe: 'PPS Number (mandatory)',
+    });
+    expect(site.state.forms.ie.mobile?.replace(/\D/g, '')).toContain('871234567');
   });
 });
 

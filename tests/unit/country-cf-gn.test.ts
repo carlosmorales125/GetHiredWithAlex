@@ -785,7 +785,7 @@ describe('the country of a job', () => {
       ['Rue de Guinée, Dakar', 'SN'],
       ['Rue de la République de Guinée, Dakar', 'SN'],
       ['Avenue Centrafrique, Dakar', 'SN'],
-      ['Guinea Street, London', null],
+      ['Guinea Street, London', 'GB'],
       ['Guinea, VA', 'US'],
       ['Mamou, LA', 'US'],
       ['Mamou, Louisiana', 'US'],

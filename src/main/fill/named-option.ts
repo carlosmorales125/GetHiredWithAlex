@@ -7,9 +7,10 @@ export const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG'
 /**
  * Countries found in a form's list by what each option names, never by a shared word: "Guinée" is not
  * "Guinée équatoriale". The Central African Republic is here for its many names ("Centrafrique", "RCA",
- * "Centrafricaine (République)"), and the Comoros ("Union des Comores", "Comoros"), never Mayotte.
+ * "Centrafricaine (République)"), the Comoros ("Union des Comores", "Comoros"), never Mayotte, and
+ * Ireland, never "Northern Ireland".
  */
-export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([...GUINEAS, 'CF', 'KM']);
+export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([...GUINEAS, 'CF', 'KM', 'IE']);
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
 function countryOf(option: string): CountryCode | null {

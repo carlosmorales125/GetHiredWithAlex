@@ -52,8 +52,8 @@ describe('addressLayout', () => {
     );
   });
 
-  it('has no region in the UK', () => {
-    expect(addressLayout('GB').rows.flat()).not.toContain('region');
+  it('has no region in France', () => {
+    expect(addressLayout('FR').rows.flat()).not.toContain('region');
   });
 
   it('keeps region names in more than one script', () => {

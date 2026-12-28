@@ -279,6 +279,8 @@ describe('ordinary lines', () => {
     });
     // These went before the six countries' IDs were read too.
     expect(lost).toEqual([
+      // A British criminal record certificate's number, an ID since the United Kingdom's pack.
+      'DBS certificate 001234567890',
       'NIT, Warangal - 506004',
       'NIT - 620015',
       'Contador, RFC y facturación, 02/2015 - 08/2019',

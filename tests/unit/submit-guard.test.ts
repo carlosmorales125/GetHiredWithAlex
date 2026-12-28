@@ -184,7 +184,14 @@ describe('the submit blocker', () => {
   }
 
   it('never clicks a one-click apply, whatever the page', () => {
-    for (const name of ['Easy Apply', 'Quick apply', '1-click apply', 'One-click apply']) {
+    for (const name of [
+      'Easy Apply',
+      'Quick apply',
+      '1-click apply',
+      'One-click apply',
+      'Lodge application',
+      'Lodge your application',
+    ]) {
       expect(link(name, false), name).toBe('submit');
       expect(button(name, false), name).toBe('submit');
     }

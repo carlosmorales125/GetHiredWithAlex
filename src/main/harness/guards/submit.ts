@@ -39,6 +39,10 @@ export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
       '1-click apply',
       'one-click apply',
       'one click apply',
+      // Australia and New Zealand.
+      'lodge application',
+      'lodge my application',
+      'lodge your application',
     ],
     apply: ['apply', 'apply now', 'apply for this job', 'apply for this position', 'apply here'],
     goOn: [

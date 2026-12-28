@@ -182,7 +182,7 @@
       "area": {
         "neighborhood": "町名・地区",
         "district": "区",
-        "suburb": "郊外",
+        "suburb": "地区",
         "village_township": "町・村",
         "commune": "コムーナ(comuna)",
         "locality": "地域"

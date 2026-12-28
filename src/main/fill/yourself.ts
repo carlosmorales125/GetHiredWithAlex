@@ -1,5 +1,6 @@
 import { isPrivateTopic, namesConvictions } from '../personal/private-topics';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
+import { ENGLISH_QUESTION_IDS } from '@shared/countries/en-questions';
 import type { FormLanguage } from '@shared/languages';
 import {
   asksCardAddress,
@@ -35,6 +36,37 @@ const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) =>
 type Use = 'fill' | 'place' | 'keep' | 'draft';
 
 /**
+ * Words of Australian and New Zealand forms that are ordinary on others: an injury, "charges
+ * pending", a debt, a member number, a passport.
+ */
+const AUSTRALASIAN_WORDS = [
+  'injuries',
+  'court-outcomes',
+  'debts',
+  'australian-names',
+  'new-zealand-names',
+];
+/**
+ * Words of British and Irish forms that are ordinary on others: a passport, "PPS", a tax code, a first
+ * language, bankruptcy, a veteran's own question on a US form.
+ */
+const BRITISH_AND_IRISH_WORDS = [
+  'community-background',
+  'british-names',
+  'irish-names',
+  'health-number',
+  'dbs-certificate',
+  'immigration-documents',
+  'irish-immigration-documents',
+  'care-experience',
+  'interview-scheme',
+  'first-language',
+  'irish-first-language',
+  'nine-grounds',
+  'barred-lists',
+  'vetting-disclosures',
+];
+/**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
  * there (`onlyOn`), these are ordinary on other forms, and refusing to keep an answer to them would
  * lose harmless ones. They are never drafted.
@@ -51,7 +83,9 @@ type Use = 'fill' | 'place' | 'keep' | 'draft';
  * - the bare names of Madagascar's, Seychelles' and Vanuatu's funds and papers (STAT, CNaPS, SPF),
  *   elsewhere statistics, employers or sun protection, and the bare "Title", "Children", "Citizen" and
  *   "Home island" there. Labels that name the number or the account stand in other entries, and are never
- *   kept.
+ *   kept;
+ * - the equality monitoring questions of the English-speaking countries (`en-questions.ts`), whose
+ *   answers US forms keep and use as before.
  */
 const ORDINARY_ELSEWHERE = new Set([
   'cameroon-origin',
@@ -72,6 +106,28 @@ const ORDINARY_ELSEWHERE = new Set([
   'children-and-health',
   'citizen',
   'home-island',
+  ...ENGLISH_QUESTION_IDS,
+  // Australia's and New Zealand's (`au.ts`, `nz.ts`): an origin, a citizenship and a first language, and
+  // the words below.
+  'first-nations',
+  'iwi',
+  'cultural-diversity',
+  'australian-citizenship',
+  'new-zealand-citizenship',
+  ...AUSTRALASIAN_WORDS,
+  // The United Kingdom's and Ireland's (`gb.ts`, `ie.ts`), and the words below.
+  'british-citizenship',
+  'irish-citizenship',
+  ...BRITISH_AND_IRISH_WORDS,
+]);
+/**
+ * Words that change nothing at all on other countries' forms, drafts included: US forms ask for
+ * reasonable accommodation all the time, and a teacher writes about giving it.
+ */
+const ONLY_THERE = new Set([
+  'english-adjustments',
+  ...AUSTRALASIAN_WORDS,
+  ...BRITISH_AND_IRISH_WORDS,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
@@ -124,6 +180,35 @@ function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
   return rest !== text && !OF_SELF.test(text) && !names(rest, [field]);
 }
 
+/**
+ * Entries that hold every mention of a community, read this way on forms for a job in their own country
+ * and where the country is unknown too: "Describe your experience supporting members of the Traveller
+ * community" is a question about work.
+ */
+const COMMUNITIES_OF_OTHERS = new Set(['english-communities']);
+/** "Supporting…", "you supported…", "your work with…", up to the end of the clause. */
+const WORK_WITH_OTHERS =
+  /(?<!\p{L})(?:(?:support|help|assist|teach|mentor|coach|serv|advis|represent|visit)(?:e|ed|ing)?|taught|meet(?:ing)? the needs of|know about|(?:work|working|worked|engage|engaged|engaging|engagement|partner|partnered|partnering|liais(?:e|ed|ing)|volunteer|volunteered|volunteering|consult|consulted|consulting) (?:with|for|in|alongside)|(?:experience|expertise|knowledge|training|understanding|awareness) (?:with|in|of|about))(?! (?:from|you|your|for|needs?|required)(?!\p{L}))(?!\p{L})[^.,;:?!()\n]*(?:, [^.,;:?!()\n]*(?:roma|gypsy|gypsies|travellers?)[^.;:?!()\n]*)?/giu;
+/** What makes a clause ask about the person after all: "your work with us as a Traveller". */
+const AS_ONESELF =
+  /(?<!\p{L})(?:as|being|yourself|myself|self|(?:are|were) you|you(?:'re| are)|i(?:'m| am)|identif\p{L}*|belong\p{L}*|your own|liv(?:e|ed|ing)|grew up|grow\p{L}* up|raised|born|family)(?!\p{L})/iu;
+
+/** Whether a label that names a community clearly asks only about work with its people. */
+function isWorkWithOthers(label: string, field: Labelled[number]): boolean {
+  const text = label.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
+  if (AS_ONESELF.test(text)) return false;
+  const rest = text.replace(WORK_WITH_OTHERS, ' ');
+  return rest !== text && !names(rest, [field]);
+}
+
+/** The sensitive questions of a pack that a label asks, on a form where they count. */
+const asksOne = (label: string, fields: Labelled): boolean => {
+  const asked = fields.filter((field) => names(label, [field]));
+  return asked.some(
+    (field) => !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)),
+  );
+};
+
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
 const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
   use === 'fill' || use === 'place'
@@ -131,8 +216,9 @@ const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
     : fields.filter(
         (field) =>
           !field.onlyOn ||
-          ((use === 'draft' || !ORDINARY_ELSEWHERE.has(field.id)) &&
-            !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field))),
+          ((use === 'draft' ? !ONLY_THERE.has(field.id) : !ORDINARY_ELSEWHERE.has(field.id)) &&
+            !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field)) &&
+            !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field))),
       );
 
 /** The entries on convictions of the countries whose forms leave them to the person. */
@@ -1346,7 +1432,7 @@ export function yourselfReason(
   // every form, never answered from the US answers either.
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
-  if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
+  if (pack && asksOne(label, pack.sensitiveQuestions)) return 'sensitive';
   // Convictions and arrests, in any words, where an answer to them is never used again.
   if (
     (jobCountry === null || pack?.sensitiveQuestions.some(({ id }) => RECORD_IDS.has(id))) &&
@@ -1357,7 +1443,7 @@ export function yourselfReason(
   if (
     jobCountry === null &&
     Object.values(packs).some((one) =>
-      names(
+      asksOne(
         label,
         one.sensitiveQuestions.filter(({ onlyOn }) => onlyOn === 'country-or-unknown'),
       ),

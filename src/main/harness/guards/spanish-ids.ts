@@ -25,6 +25,7 @@ import {
   NAMED_NUMBER,
   withoutUsProvider,
 } from './french-ids';
+import { ENGLISH_ID_NAMES, holdsEnglishId, holdsEnglishIdBelow } from './english-ids';
 
 /**
  * The check digit of Colombia's NIT: the digits weighed 3, 7, 13, 17, 19, 23, 29, 37, 41, 43 from the
@@ -386,7 +387,7 @@ const CI_DOTTED_FORM = new RegExp(
 /** Panama's cédula, and the RUC of its companies ("155986022-2-2019"). */
 const PA_CEDULA =
   /^(?:(?!2-\d{4}-\d{4}$)(?:1[0-3]|[1-9])-\d{1,4}-\d{2,6}|\d{4,9}-\d{1,3}-\d{2,6})$/;
-/** The rows of the Spanish-speaking countries, then those of `french-ids.ts`. */
+/** The rows of the Spanish-speaking countries, then those of `french-ids.ts` and `english-ids.ts`. */
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -972,6 +973,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       account: true,
     },
     ...FRENCH_ID_NAMES,
+    ...ENGLISH_ID_NAMES,
   ];
 })();
 type IdName = Omit<IdNaming, 'name' | 'flags' | 'beside'> & { named: RegExp; beside: Shape };
@@ -1474,12 +1476,15 @@ type Label = {
  */
 export function idLines(text: string): boolean[] {
   let queue: Label[] = [];
+  let before = '';
   return text.split('\n').map((whole) => {
     const written = withoutUsProvider(whole);
     const cells = written.trim().split(SEPARATOR).map(plainValue);
     const line = cells.join(' | ');
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
     const holds = /\d/.test(line) ? idReader(line) : () => false;
+    const above = before;
+    before = line;
     const hasNumber = FIVE_DIGITS.test(line.replace(EVERY_DATE, ' '));
 
     const answered = queue.filter((label) => answers(label, line, cells, holds));
@@ -1567,7 +1572,9 @@ export function idLines(text: string): boolean[] {
       holdsCui(line) ||
       holdsDoCedula(line) ||
       holdsSpanishAccount(line) ||
-      holdsFrenchId(line)
+      holdsFrenchId(line) ||
+      holdsEnglishId(line) ||
+      holdsEnglishIdBelow(above, line)
     );
   });
 }

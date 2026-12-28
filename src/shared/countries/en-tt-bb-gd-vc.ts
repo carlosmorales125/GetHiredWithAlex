@@ -151,7 +151,7 @@ const CARIBBEAN_QUESTIONS: Questions = [
       ...['Been party to any litigation', 'Party to any litigation', 'Party to litigation'],
       ...['Charged or convicted', 'Warrants outstanding against you', 'Bound over to keep'],
     ],
-    { exact: ['Litigation', 'Outstanding warrants'] },
+    { exact: ['Outstanding warrants'] },
   ),
   // The shared entry for the photo knows "Passport photo".
   there('caribbean-photo', ['Affix photograph', 'Attach a photograph', 'Attach photograph'], {
@@ -193,7 +193,7 @@ const caribbeanCitizenship = (
     ...people,
     ...people.map((one) => `Non-${one}`),
     ...['CARICOM national', 'CARICOM', 'CARICOM/OECS', 'Non-CARICOM', 'OECS national', 'OECS'],
-    ...['Commonwealth', 'Commonwealth citizen', 'Foreign national', 'Belonger', 'Resident status'],
+    ...['Commonwealth citizen', 'Foreign national', 'Belonger', 'Resident status'],
     ...['Citizenship and/or resident status', 'Citizenship/resident status'],
   ]),
 ];
@@ -248,7 +248,6 @@ export const caribbeanIds = (
       [
         ...people.flatMap((one) => askedInFull(one, ...names, 'ID', 'I.D.')),
         ...['ID or passport', 'ID/passport', 'Passport/ID'],
-        ...['Two forms of ID', 'Two forms of identification', 'Valid identification'],
         ...exact,
       ],
     ),
@@ -265,6 +264,7 @@ export const caribbeanIds = (
       [
         ...all,
         ...['ID', 'I.D.', 'NIS', 'N.I.S.', 'NIB', 'National Insurance', 'Social security'],
+        ...['Two forms of ID', 'Two forms of identification', 'Valid identification'],
         ...['CARICOM passport', 'Work permit no', 'Birth certificate', ...bare],
       ],
     ),

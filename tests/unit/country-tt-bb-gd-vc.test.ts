@@ -214,11 +214,17 @@ describe('other countries’ forms', () => {
       }
   });
 
+  it('may have a text drafted for a word that is only work there', () => {
+    for (const label of ['Litigation', 'Commonwealth', 'National registration', 'BIR'])
+      expect(draftRefusal(label), label).toBeNull();
+  });
+
   it('keep an answer to an ordinary word or a personal question, never one to a number', () => {
     for (const label of [
       ...['Are you Trinidadian?', 'Are you a CARICOM national?', 'Home parish', 'Belonger', 'DP'],
       ...['BIR', 'PP', 'NRN', 'Trident', 'Common-law', 'Identity card'],
-      ...['Rastafarian', 'Are you a party to any litigation?'],
+      ...['Rastafarian', 'Are you a party to any litigation?', 'National registration'],
+      ...['Valid identification', 'Two forms of ID'],
     ])
       expect(mayKeep(label, 'Some words'), label).toBe(true);
     for (const label of [
@@ -447,7 +453,7 @@ describe('what is left to the person', () => {
         ...['Police Certificate of Character', 'Certificate of Character', 'Police record'],
         ...['Do you have a police record?', 'Certificate of good character', 'Criminal record'],
         ...['Do you have any summonses pending?', 'Are you a party to any litigation?'],
-        ...['Are there any judgement(s) against you?', 'Judgments against you', 'Litigation'],
+        ...['Are there any judgement(s) against you?', 'Judgments against you'],
         ...['Do you have any demerit points on your driving permit?', 'Driving convictions'],
         ...['Do you have any debts?', 'Have you ever been declared bankrupt?', 'Demerit points'],
         ...['Have you ever been arrested?', 'Do you have any pending court cases?'],

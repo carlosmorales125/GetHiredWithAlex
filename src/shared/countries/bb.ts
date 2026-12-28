@@ -27,11 +27,8 @@ export const BB_PACK: CountryPack = {
   idFields: caribbeanIds('barbadian', PEOPLE, {
     cards: ['Trident ID', 'Trident ID card', 'Trident card'],
     numbered: ['National Registration', 'NRN', 'Registration/NIS', 'Trident', 'Land tax'],
-    exact: [
-      ...['National Registration', 'National Registration No.'],
-      'National ID/Registration number',
-    ],
-    bare: ['NRN', 'Trident', 'BRA TIN'],
+    exact: ['National Registration No.', 'National ID/Registration number'],
+    bare: ['National Registration', 'NRN', 'Trident', 'BRA TIN'],
   }),
   sensitiveQuestions: caribbeanQuestions('barbadian-citizenship', 'Barbados', PEOPLE),
   familyFirstLanguages: [],

@@ -587,6 +587,25 @@ const MALAWIAN_DISTRICTS: readonly (readonly string[])[] = [
   ...[['Salima'], ['Thyolo'], ['Zomba']],
 ];
 
+/** Barbados' eleven parishes (the bundled names first) and Grenada's six (Wikipedia), each as forms write it. */
+const saints = (...names: string[]) =>
+  names.map((name) => [`Saint ${name}`, `St. ${name}`, `St ${name}`]);
+const BARBADIAN_PARISHES: readonly (readonly string[])[] = [
+  ['Christ Church'],
+  ...saints('Andrew', 'George', 'James', 'John', 'Joseph', 'Lucy', 'Michael', 'Peter', 'Philip'),
+  ...saints('Thomas'),
+];
+const GRENADIAN_PARISHES: readonly (readonly string[])[] = [
+  ...saints('Andrew', 'David', 'George', 'John', 'Mark', 'Patrick').map((names) => [
+    ...names,
+    ...names.map((name) => `${name}'s`),
+  ]),
+  [
+    'Carriacou and Petite Martinique',
+    ...['Carriacou & Petite Martinique', 'Carriacou', 'Carriacou and Petit Martinique'],
+  ],
+];
+
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
@@ -609,6 +628,8 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   LR: LIBERIAN_COUNTIES,
   SL: SIERRA_LEONEAN_DISTRICTS,
   GM: GAMBIAN_REGIONS,
+  BB: BARBADIAN_PARISHES,
+  GD: GRENADIAN_PARISHES,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
   LS: LESOTHO_DISTRICTS,
@@ -665,6 +686,8 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   SD: /^state of | state$/,
   LR: /^county of | county$/,
   SL: /^district of | district$/,
+  BB: /^parish of | parish$/,
+  GD: /^parish of | parish$/,
 };
 /** Countries whose lists may number the names, or write such a word beside them. */
 const NUMBERED_NAMES: ReadonlySet<string> = new Set([
@@ -677,6 +700,8 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'SD',
   'LR',
   'SL',
+  'BB',
+  'GD',
 ]);
 const foldName = (country: string, text: string): string => {
   if (!NUMBERED_NAMES.has(country)) return foldRegion(text);
@@ -889,6 +914,24 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'region',
     r: 'AC',
     k: GAMBIAN_REGIONS.map((names) => names.filter((name) => !/^[A-Z]{2,3}$/.test(name))),
+  },
+  // Trinidad and Tobago, and Saint Vincent and the Grenadines: the neighborhood or village ("Longdenville") under the
+  // street, as the UPU writes it, and no region, which the forms read there don't ask. The bundled postcodes.
+  TT: { f: '%N%n%O%n%A%n%D%n%C%n%Z', a: 'neighborhood' },
+  VC: { f: '%N%n%O%n%A%n%D%n%C %Z', a: 'neighborhood' },
+  // Barbados: the neighborhood too; the parish is the region.
+  BB: {
+    f: '%N%n%O%n%A%n%D%n%C, %S %Z',
+    a: 'neighborhood',
+    k: BARBADIAN_PARISHES.map((names) => [...names]),
+  },
+  // Grenada: no bundled layout, and no postcode (UPU). The neighborhood or village and the parish.
+  GD: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'parish',
+    r: 'AC',
+    k: GRENADIAN_PARISHES.map((names) => names.filter((name) => !name.endsWith("'s"))),
   },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).

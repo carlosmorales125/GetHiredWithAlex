@@ -162,6 +162,23 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'gambia (the)': 'GM',
   'republic of malta': 'MT',
   'malta (gozo)': 'MT',
+  // Trinidad and Tobago, and Saint Vincent and the Grenadines, as English forms write them. Not "St. Vincent" alone,
+  // which is a hospital everywhere (`fill/named-option.ts` reads it in a list of countries).
+  'trinidad and tobago': 'TT',
+  'trinidad & tobago': 'TT',
+  'trinidad/tobago': 'TT',
+  'republic of trinidad and tobago': 'TT',
+  trinidad: 'TT',
+  tobago: 'TT',
+  'saint vincent and the grenadines': 'VC',
+  'saint vincent & the grenadines': 'VC',
+  'saint vincent and grenadines': 'VC',
+  'saint vincent & grenadines': 'VC',
+  'st vincent and the grenadines': 'VC',
+  'st vincent & the grenadines': 'VC',
+  'st vincent and grenadines': 'VC',
+  grenadines: 'VC',
+  'the grenadines': 'VC',
   // Haitian Creole.
   ayiti: 'HT',
   // "Congo" alone is either of two countries, though Spanish display names give it to one of them.

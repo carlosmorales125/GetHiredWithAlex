@@ -97,6 +97,7 @@ import {
 /** Countries whose forms take a region only from an address there: Zambia to Malta, and Kenya's counties. */
 const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
+  ...['TT', 'BB', 'GD', 'VC'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);

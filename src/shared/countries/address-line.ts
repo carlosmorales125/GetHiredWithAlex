@@ -103,6 +103,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'GM',
   'MT',
   'LR',
+  // UPU: "135-137 Southern Main Road", "#35, 'The Grotto'"; Grenada's and Saint Vincent's give no number.
+  'TT',
+  'BB',
+  'GD',
+  'VC',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

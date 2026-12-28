@@ -18,6 +18,7 @@ const NAMES_APART: ReadonlySet<CountryCode> = new Set([
   ...[...SOUTHERN, 'LS', 'SZ'],
   // Malta's employment agency asks "Name" and "Surname" too; the other three are read alike.
   ...['GM', 'LR', 'MT', 'SL', 'ZM', 'ZW', 'MW', 'MU', 'SS', 'SD'],
+  ...['TT', 'BB', 'GD', 'VC'],
 ]);
 
 /** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */

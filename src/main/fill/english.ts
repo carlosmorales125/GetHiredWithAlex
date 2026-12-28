@@ -21,6 +21,12 @@ import {
   malteseKey,
   sierraLeoneanKey,
 } from './liberia-sierra-leone-gambia-malta';
+import {
+  CARIBBEAN_DOLLARS,
+  CARIBBEAN_MONEY,
+  CARIBBEAN_PAY_OTHERWISE,
+  southernCaribbeanKey,
+} from './southern-caribbean';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
 import {
   MALAWIAN_MONEY,
@@ -69,6 +75,8 @@ interface EnglishForms {
   payOtherwise?: RegExp;
   /** Jobs are paid in several currencies: a label that names none, or only "$", is asked. */
   paidInTwo?: true;
+  /** Jobs are also paid in US dollars: a label with only "$" is asked. */
+  asksDollars?: true;
 }
 
 const SOUTHERN_PAY = { currencies: SOUTHERN_CURRENCIES, payOtherwise: SOUTHERN_PAY_OTHERWISE };
@@ -97,6 +105,26 @@ const southCentral = (
   places: { state: 'asked', county: 'asked', territory: 'asked', region: 'asked', ...places },
   own: southCentralKey,
   payOtherwise: PAY_IN_THE_FOUR,
+});
+
+/** A row of Trinidad and Tobago, Barbados, Grenada or Saint Vincent and the Grenadines. */
+const southernCaribbean = (
+  money: string,
+  places: Readonly<Record<string, Place>> = {},
+): EnglishForms => ({
+  money,
+  places: {
+    region: 'asked',
+    county: 'asked',
+    state: 'asked',
+    province: 'asked',
+    territory: 'asked',
+    ...places,
+  },
+  own: southernCaribbeanKey,
+  currencies: CARIBBEAN_MONEY,
+  payOtherwise: CARIBBEAN_PAY_OTHERWISE,
+  ...(money === 'TTD' ? {} : { asksDollars: true }),
 });
 
 /**
@@ -222,6 +250,12 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
     currencies: LEONES_AND_DALASIS,
     payOtherwise: PAY_THERE,
   },
+  // Your details keep the parish of a Barbadian or Grenadian address. "$" on a form in Trinidad is TT$, as on
+  // its tax form; in the others some jobs are paid in US dollars.
+  TT: southernCaribbean('TTD'),
+  BB: southernCaribbean('BBD', { parish: 'region' }),
+  GD: southernCaribbean('XCD', { parish: 'region' }),
+  VC: southernCaribbean('XCD'),
   // A Maltese address has no region; its town is the locality.
   MT: {
     money: 'EUR',
@@ -572,11 +606,12 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
     /[₹¥₩₽₺₫฿₪₴﷼]|(?<!\p{L})(?:zar|(?:sa |south african )?rands?|bwp|pulas?|nad|zmw|mwk|kwachas?|zwg|zwl|mur|inr|(?:indian |pakistani )?rupees?|rs\.?|xof|xaf|f? ?cfa|francs?|chf|rmb|cny|yuan|renminbi|jpy|yen|etb|birrs?|egp|aed|dirhams?|sar|riyals?|maloti|loti|lsl|emalangeni|lilangeni|szl|meticais|metical|mzn|baht|thb|liras?|lire|dinars?|dram|dong|vnd|taka|bdt|rwf|cad|sgd|hkd|myr|ringgit|idr|rupiahs?|krw|won|lrd|liberian dollars?|sl[el]|nle|leones|(?<!sierra[- ])leone|gmd|dalasis?)(?!\p{L})/u,
     'other',
   ],
+  [CARIBBEAN_DOLLARS, 'other'],
   // "C$", "S$", "HK$".
   [/(?<!\p{L})(?!(?:us|au?|nz) ?\$)\p{L}{1,3}\$/u, 'other'],
 ];
 /** The countries' own dollars, which a bare "$" means there. */
-const OWN_DOLLARS: ReadonlySet<string> = new Set(['AUD', 'NZD', 'NAD']);
+const OWN_DOLLARS: ReadonlySet<string> = new Set(['AUD', 'NZD', 'NAD', 'TTD']);
 const DOLLARS = /(?<!\p{L})\$|(?<!(?:australian|zealand|us|american) )(?<!\p{L})dollars?(?!\p{L})/u;
 /** "Shs", "shillings": the country's own where it has them. */
 const SHILLINGS = /(?<!\p{L})(?:shs?|shillings?)(?!\p{L})/u;
@@ -648,6 +683,7 @@ export function englishPay(
       : CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),
   );
   const names = named.size > 0;
+  if (named.size === 0 && DOLLARS.test(written) && forms.asksDollars) return null;
   if (named.size === 0 && DOLLARS.test(written))
     named.add(OWN_DOLLARS.has(forms.money) ? forms.money : 'USD');
   // "(R)", "(P)": rand and pula, in a country with neither.

@@ -59,7 +59,7 @@ That is why Your details shows a note when New Zealand is your home country, wit
 
 ## What's next
 
-This release also adds [Australia](/blog/alex-in-australia), [the United Kingdom](/blog/alex-in-the-uk) and [Ireland](/blog/alex-in-ireland). Alex already works in [Canada](/blog/alex-in-canada) and [Singapore](/blog/alex-in-singapore), and more English-speaking countries are planned.
+This release also adds [Australia](/blog/alex-in-australia), [the United Kingdom](/blog/alex-in-the-uk) and [Ireland](/blog/alex-in-ireland). Alex already works in [Canada](/blog/alex-in-canada) and [Singapore](/blog/alex-in-singapore), and more countries are planned.
 
 ## In short
 

@@ -58,7 +58,7 @@ That is why Your details shows a note when the United Kingdom is your home count
 
 ## What's next
 
-This release also adds [Ireland](/blog/alex-in-ireland), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand). Alex already works in [Canada](/blog/alex-in-canada) and [Singapore](/blog/alex-in-singapore), and more English-speaking countries are planned.
+This release also adds [Ireland](/blog/alex-in-ireland), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand). Alex already works in [Canada](/blog/alex-in-canada) and [Singapore](/blog/alex-in-singapore), and more countries are planned.
 
 ## In short
 

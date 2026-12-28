@@ -61,7 +61,7 @@ That is why Your details shows a note when Zimbabwe is your home country, with a
 
 ## What's next
 
-This release also adds [Zambia](/blog/alex-in-zambia), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [The Gambia](/blog/alex-in-the-gambia) and [Malta](/blog/alex-in-malta). Alex already works in [Botswana](/blog/alex-in-botswana), [South Africa](/blog/alex-in-south-africa) and [Tanzania](/blog/alex-in-tanzania), and more English-speaking countries are planned.
+This release also adds [Zambia](/blog/alex-in-zambia), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [The Gambia](/blog/alex-in-the-gambia) and [Malta](/blog/alex-in-malta). Alex already works in [Botswana](/blog/alex-in-botswana), [South Africa](/blog/alex-in-south-africa) and [Tanzania](/blog/alex-in-tanzania), and more countries are planned.
 
 ## In short
 

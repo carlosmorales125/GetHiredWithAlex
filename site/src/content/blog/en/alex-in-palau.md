@@ -62,7 +62,7 @@ That is why Your details shows a note when Palau is your home country, with a **
 
 ## What's next
 
-This release also adds [Micronesia](/blog/alex-in-micronesia), [the Marshall Islands](/blog/alex-in-the-marshall-islands) and [Nauru](/blog/alex-in-nauru). Alex already works in [Australia](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) and [the Philippines](/blog/alex-in-the-philippines), and more English-speaking countries are planned.
+This release also adds [Micronesia](/blog/alex-in-micronesia), [the Marshall Islands](/blog/alex-in-the-marshall-islands) and [Nauru](/blog/alex-in-nauru). Alex already works in [Australia](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) and [the Philippines](/blog/alex-in-the-philippines), and more countries are planned.
 
 ## In short
 

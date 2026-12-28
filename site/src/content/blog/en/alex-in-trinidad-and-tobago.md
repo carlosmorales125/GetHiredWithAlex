@@ -56,7 +56,7 @@ That is why Your details shows a note when Trinidad and Tobago is your home coun
 
 ## What's next
 
-This release also adds [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada) and [Saint Vincent and the Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines), and eight more English-speaking countries in the Caribbean. Alex already works in [the United Kingdom](/blog/alex-in-the-uk) and [Canada](/blog/alex-in-canada), and more English-speaking countries are planned.
+This release also adds [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada) and [Saint Vincent and the Grenadines](/blog/alex-in-saint-vincent-and-the-grenadines), and eight more English-speaking countries in the Caribbean. Alex already works in [the United Kingdom](/blog/alex-in-the-uk) and [Canada](/blog/alex-in-canada), and more countries are planned.
 
 ## In short
 

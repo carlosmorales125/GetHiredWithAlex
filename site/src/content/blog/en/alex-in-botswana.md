@@ -59,7 +59,7 @@ That is why Your details shows a note when Botswana is your home country, with a
 
 ## What's next
 
-This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [the United Kingdom](/blog/alex-in-the-uk), [Rwanda](/blog/alex-in-rwanda) and [Australia](/blog/alex-in-australia), and more English-speaking countries are planned.
+This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [the United Kingdom](/blog/alex-in-the-uk), [Rwanda](/blog/alex-in-rwanda) and [Australia](/blog/alex-in-australia), and more countries are planned.
 
 ## In short
 

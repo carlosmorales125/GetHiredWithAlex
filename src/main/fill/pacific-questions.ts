@@ -19,7 +19,7 @@ export const PACIFIC_WORDS: ReadonlySet<string> = new Set([
 
 /** Words for a person's own health and injuries, which no draft is asked for while the job's country is unknown. */
 const OWN_HEALTH =
-  /(?<!\p{L})(?:illness(?:es)?|(?:un)?vaccinated|vaccination status|tuberculosis|tb|hepatitis|hiv|malaria|betel ?nuts?|buai|pregnan(?:t|cy)|work(?:er|men|man)s?(?:'s|')? comp(?:ensation)?|injury compensation)(?!\p{L})/iu;
+  /(?<!\p{L})(?:illness(?:es)?|(?:un)?vaccinated|vaccination status|tuberculosis|tb|hepatitis|malaria|betel ?nuts?|buai|pregnan(?:t|cy)|work(?:er|men|man)s?(?:'s|')? comp(?:ensation)?|injury compensation)(?!\p{L})/iu;
 /** The person's clan, on the forms of the eleven only: elsewhere it is also a word of games. */
 const OWN_CLAN = /(?<!\p{L})clans?(?!\p{L})/iu;
 /** What each of the eleven leaves to the person, whichever of the three word lists its pack has. */
@@ -37,13 +37,13 @@ const PATIENTS_BY_ILLNESS =
   /(?<!\p{L})(?<who>patients|clients) (?:with|who (?:have|had|are|were)(?: been)? (?:treated for|diagnosed with|living with)|living with)(?: (?!(?:you|your|yours|yourself|my|mine|our|own|the|a|same|personal|family|and|or|while|when)(?!\p{L}))[\p{L}\p{N}-]+){1,3}$/iu;
 /** The same with words that can't be about the person's own care: a job, years of it, or a program they ran. */
 const PLAINLY_WORK =
-  /^(?:(?:please )?(?:describe|tell us about) your work (?:in|with|on)|(?:work |professional )?experience working (?:in|with|on)|(?:(?:please )?(?:describe|summari[sz]e|outline|tell us about) (?:your|any)|do you have (?:any )?) ?(?:(?:work|professional) experience (?:in|with)|experience working (?:in|with|on))|(?:how many )?years of (?:(?:work|professional) )?experience(?: do you have)? (?:in|with)|have you (?:ever )?(?:worked (?:in|with|on|for)|represented|taught|(?:managed|run|led|coordinated)(?= an? ))) (?<what>.+)$/iu;
+  /^(?:(?:please )?(?:describe|tell us about) your work (?:in|with|on)|(?:work |professional )?experience working (?:in|with|on)|(?:(?:please )?(?:describe|summari[sz]e|outline|tell us about) (?:your|any)|do you have (?:any )?) ?(?:experience (?:processing|handling|administering|managing)(?= (?:\p{L}+ ){1,3}claims$)|(?:work|professional) experience (?:in|with)|experience working (?:in|with|on))|(?:how many )?years of (?:(?:work|professional) )?experience(?: do you have)? (?:in|with)|have you (?:ever )?(?:worked (?:in|with|on|for)|represented|taught|(?:managed|run|led|coordinated)(?= an? ))) (?<what>.+)$/iu;
 /** What the clause must end with: other people. A bare illness may be the person's own. */
 const OTHERS_AT_THE_END =
   /(?<!\p{L})(?:patients|clients|customers|cases|people|migrants|workers|students|communities|organi[sz]ations|leaders|debt collection|bad debts|criminal law|campaigns|control program(?:me)?s|public health|records systems|software)$/iu;
 /** Or a field of work, which may also be the person's own care ("diabetes care"), so only after `PLAINLY_WORK`. */
 const FIELD_AT_THE_END =
-  /(?<!\p{L})(?:care|screening|testing|prevention|control|education|research|nursing|safety|program(?:me)?s?|campaigns?|projects?|services|clinics?|schools?|groups|health)$/iu;
+  /(?<!\p{L})(?:care|screening|testing|prevention|control|education|research|nursing|safety|program(?:me)?s?|campaigns?|projects?|services|clinics?|schools?|groups|health|claims)$/iu;
 /** What turns a question on the person after all, or starts a second one. */
 const TURNS_ON_THE_PERSON =
   /[,;:.?!()[\]/\n\r\u2013\u2014]|(?<!\p{L})(?:you\p{L}*|i|my|me|mine|myself|we|us|our\p{L}*|own|others?|fellow|same|personal\p{L}*|family|relatives?|household|spouse|parents?|mother|father|and|or|but|nor|while|when\p{L}*|during|despite|because|since|after|before|until|as|if|with|from|under|without|against|due|is|are|was|were|be|been|being|has|have|had|having|got|living|suffer\p{L}*|surviv\p{L}*|recover\p{L}*|diagnos\p{L}*|treatment|treated|therapy|counsel\p{L}*|rehab\p{L}*|proceedings|detention|hospital|clinic|foster|prison|jail|history|status)(?!\p{L})/iu;

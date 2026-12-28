@@ -2357,6 +2357,74 @@ const SAINT_LUCIAN_FIELDS = [
 ];
 
 /**
+ * Fiji: labels of a restaurant chain's, the Reserve Bank's and the revenue service's forms (FNPF # and TIN #, home
+ * address, citizen or permanent resident, a province).
+ */
+const FIJIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('citizen', 'Are you a Fiji Citizen/Permanent Resident?'),
+  text('fnpf', 'FNPF #'),
+  text('tin', 'TIN #'),
+  text('homeAddress', 'Home Address'),
+  text('suburb', 'Village/Suburb'),
+  text('town', 'City/Town'),
+  text('province', 'Province'),
+  text('email', 'Email Address', 'email', true),
+  text('home', 'Telephone (H)', 'tel'),
+  text('mobile', 'Mobile No(s)', 'tel'),
+  text('illness', 'Have you had any serious illness?'),
+  text('expected', 'Expected monthly salary (FJ$)'),
+  text('salary', 'Expected salary'),
+];
+
+/** Papua New Guinea: labels of the police's, a mission's and two universities' forms (NID, village of origin). */
+const PAPUA_NEW_GUINEAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('givenName', 'Given Name', 'text', true),
+  text('gender', 'Gender'),
+  text('dob', 'Date of Birth', 'date'),
+  text('origin', 'Village of Origin'),
+  text('homeProvince', 'Home Province'),
+  text('nid', 'NID Number'),
+  text('super', 'Nasfund / Nambawan Super Number'),
+  text('denomination', 'Religion/Denomination'),
+  text('address', 'Residential Address'),
+  text('suburb', 'Suburb'),
+  text('town', 'City/Town'),
+  text('postcode', 'Postcode'),
+  select('province', 'Province of residence', ['Central', 'Morobe Province', 'NCD']),
+  text('postal', 'Postal Address'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('alternative', 'Alternative Mobile/Telephone', 'tel'),
+  text('expected', 'Expected fortnightly salary (PGK)'),
+  text('monthly', 'Expected monthly salary (PGK)'),
+];
+
+/** The Solomon Islands: labels of the WWF's and the Electoral Office's forms (place of origin, back-up number). */
+const SOLOMON_ISLANDS_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('gender', 'Male/Female'),
+  text('dob', 'Date of Birth', 'date'),
+  text('origin', 'Village / Place of Origin'),
+  text('ward', 'Province, Constituency, & Ward of Origin'),
+  text('religion', 'Religion (Denomination)'),
+  text('npf', 'NPF Number'),
+  text('voter', 'Voter Registration ID Number'),
+  text('address', 'Residential Address'),
+  text('town', 'Town'),
+  select('province', 'Province of residence', ['Guadalcanal', 'Honiara City', 'Western Province']),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Phone / Mobile Number', 'tel'),
+  text('backup', 'Back-up Mobile Number', 'tel'),
+  text('charges', 'Do you have any pending police charges?'),
+  text('expected', 'Expected monthly salary (SBD)'),
+  text('dollar', 'Expected monthly salary ($)'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -3548,6 +3616,27 @@ const COUNTRY_FORMS = {
     fields: SAINT_LUCIAN_FIELDS,
     submit: 'Submit application',
   },
+  fj: {
+    lang: 'en-FJ',
+    title: 'Application – Acme Fiji',
+    heading: 'Senior Engineer',
+    fields: FIJIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  pg: {
+    lang: 'en-PG',
+    title: 'Application – Acme PNG',
+    heading: 'Senior Engineer',
+    fields: PAPUA_NEW_GUINEAN_FIELDS,
+    submit: 'Submit application',
+  },
+  sb: {
+    lang: 'en-SB',
+    title: 'Application – Acme Solomon Islands',
+    heading: 'Senior Engineer',
+    fields: SOLOMON_ISLANDS_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3925,6 +4014,9 @@ export async function startMockAts(
       dm: {},
       kn: {},
       lc: {},
+      fj: {},
+      pg: {},
+      sb: {},
       gb: {},
       ie: {},
       sc: {},
@@ -4168,7 +4260,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -4254,6 +4346,9 @@ export async function startMockAts(
             dm: ['Dominica', 'Roseau, Dominica'],
             kn: ['St. Kitts', 'Basseterre'],
             lc: ['St. Lucia', 'Castries'],
+            fj: ['Fiji', 'Suva'],
+            pg: ['PNG', 'Port Moresby, Papua New Guinea'],
+            sb: ['Solomon Islands', 'Honiara'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -4355,6 +4450,9 @@ export async function startMockAts(
             | 'dm'
             | 'kn'
             | 'lc'
+            | 'fj'
+            | 'pg'
+            | 'sb'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -4419,7 +4517,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

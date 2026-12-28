@@ -1,15 +1,13 @@
 /**
  * "Support Alex": Stripe Payment Links, one per suggested amount and one where the person
  * types any amount. `null` until Quanhex creates them; Alex hides what has no link.
- *
- * TODO(Carlos): create the links in Stripe (Payment Links → "Customers choose what to pay" for
- * `custom`, with no maximum) and paste them here.
+ * Only `custom` ("Customers choose what to pay", no maximum) exists so far.
  */
 export const SUPPORT_LINKS: Record<SupportChoice, string | null> = {
   three: null,
   five: null,
   ten: null,
-  custom: null,
+  custom: 'https://buy.stripe.com/aFa14meRQfShaOqfKy7wA00',
 };
 
 export const SUPPORT_CHOICES = ['three', 'five', 'ten', 'custom'] as const;

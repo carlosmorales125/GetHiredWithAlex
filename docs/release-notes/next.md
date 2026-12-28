@@ -4,3 +4,5 @@ Every change a person using Alex would notice gets a line here in the same chang
 English, the way the v1.1.0 notes read. At release: copy this into the release, move it to
 docs/release-notes/v<version>.md, and start a new next.md.
 -->
+
+- **Support Alex:** Settings and the tip banner now offer a "Choose your amount" button that opens Stripe's payment page.

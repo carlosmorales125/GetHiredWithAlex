@@ -7,7 +7,9 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
  * Lines people write in the United Kingdom, Ireland, Australia and New Zealand ("## gb-catch",
  * "## gb-keep"; "\n" is a new line). Every number is made up or a source's own example.
  */
-const SETS = readFileSync('tests/fixtures/english-id-lines.txt', 'utf8')
+const SETS = ['english', 'african-philippine']
+  .map((name) => readFileSync(`tests/fixtures/${name}-id-lines.txt`, 'utf8'))
+  .join('\n')
   .split(/^## /m)
   .slice(1)
   .map((part) => {
@@ -99,6 +101,129 @@ const PHONES: [CountryCode, string[]][] = [
       '+64 9 ### ####',
     ],
   ],
+  [
+    'ZA',
+    [
+      '082#######',
+      '07# ### ####',
+      '+2782#######',
+      '+27 82 ### ####',
+      '002782#######',
+      '0027 82 ### ####',
+      '2782#######',
+      '+27 (0)82 ### ####',
+      '(021) ### ####',
+      '+27 11 ### ####',
+    ],
+  ],
+  [
+    'NA',
+    [
+      '081#######',
+      '081 ### ####',
+      '+26481#######',
+      '+264 81 ### ####',
+      '0026481#######',
+      '26481#######',
+      '061 ### ###',
+      '+264 61 ### ###',
+    ],
+  ],
+  [
+    'BW',
+    [
+      '7#######',
+      '7# ### ###',
+      '+2677#######',
+      '+267 7# ### ###',
+      '002677#######',
+      '2677#######',
+      '391 ####',
+      '+267 391 ####',
+    ],
+  ],
+  [
+    'NG',
+    [
+      '080########',
+      '0803 ### ####',
+      '070########',
+      '09#########',
+      '+23480########',
+      '+234 803 ### ####',
+      '0023480########',
+      '23480########',
+      '0201 ### ####',
+    ],
+  ],
+  [
+    'GH',
+    [
+      '024#######',
+      '024 ### ####',
+      '055#######',
+      '+23324#######',
+      '+233 24 ### ####',
+      '0023324#######',
+      '23324#######',
+      '030 2## ####',
+    ],
+  ],
+  [
+    'PH',
+    [
+      '0917#######',
+      '0917 ### ####',
+      '0917-###-####',
+      '+63917#######',
+      '+63 917 ### ####',
+      '0063917#######',
+      '63917#######',
+      '(02) 8### ####',
+      '032 ### ####',
+    ],
+  ],
+  [
+    'KE',
+    [
+      '07########',
+      '0712 ######',
+      '011# ######',
+      '+2547########',
+      '+254 7## ### ###',
+      '+254 (0)7## ######',
+      '2547########',
+      '002547########',
+      '020 #######',
+      '+254 20 ### ####',
+    ],
+  ],
+  [
+    'UG',
+    [
+      '07########',
+      '07## ######',
+      '+2567########',
+      '+256 7## ### ###',
+      '2567########',
+      '002567########',
+      '0414 ######',
+      '+256 41# ### ###',
+    ],
+  ],
+  [
+    'TZ',
+    [
+      '07########',
+      '06## ### ###',
+      '+2557########',
+      '+255 6## ### ###',
+      '2557########',
+      '002557########',
+      '022 ### ####',
+      '+255 22 ### ####',
+    ],
+  ],
 ];
 describe.each(PHONES)('phones in %s', (country, forms) => {
   it.each(forms)('%s is never refused in a phone field', (form) => {
@@ -119,6 +244,46 @@ describe('the scan', () => {
     expect(left).toContain('0412 345 678');
   });
 
+  it('refuses an ID in a phone field that asks for one too, and an ID under an ordinary question', () => {
+    expect(isNeverKept('Phone or NIN', '23480312345678', { countries: ['NG'] })).toBe(true);
+    for (const [country, text] of [
+      ['ZA', 'My ID is 900515 5042 08 8, call me'],
+      ['BW', 'I have an Omang (123412345)'],
+      ['KE', 'My PIN is A012345678Z'],
+      ['UG', 'Registered as CM90012345ABCD'],
+      ['TZ', 'Card 19900314-11101-00001-23'],
+      ['GH', 'I hold GHA-123456789-0'],
+      ['PH', 'My SSS number is 34-1234567-8'],
+      ['NG', 'My BVN is 22212345678'],
+    ] as const)
+      expect(
+        isNeverKept('Why do you want to work here?', text, { countries: [country] }),
+        text,
+      ).toBe(true);
+  });
+
+  it('keeps ordinary lines that hold such names or forms', () => {
+    for (const line of [
+      'Part number A012345678Z',
+      'PMP (ID #1234567890)',
+      'ServSafe, ID # 123456789',
+      'Model CM90123456ABCD',
+      'Project ID number 27123456, delivered on time',
+      'SHA-256, TLS 1.3 and RSA 4096',
+      'VIN decoding for 1HGCM82633A004352',
+      'SSS 2020 audit, 34 branches',
+      'PRC License No. 0123456, civil engineer',
+      'Employee ID system for 12,000 staff',
+      'EAN 9780306406157',
+      'Timestamps such as 1766880000000',
+      'Student ID card printing, 2015-2019',
+      'NSSF, 2016-2019, claims officer',
+      'Index number theory, 2012',
+      'Bank account reconciliation, 1,200 a month',
+    ])
+      expect(removeForbidden(`Jo Murphy\n${line}\nSales`), line).toContain(line);
+  });
+
   it('stays fast on long lines', () => {
     const started = performance.now();
     for (const piece of [
@@ -129,6 +294,13 @@ describe('the scan', () => {
       'MORGA',
       '1234567, ',
       'DBS ',
+      'ID number ',
+      'voter ',
+      'A0123',
+      '900515 5042 ',
+      'GHA-',
+      'UBA ',
+      'national ',
       '- ',
       '1 ',
     ])

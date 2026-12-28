@@ -54,6 +54,14 @@ export const UG_PACK: CountryPack = {
         ],
       },
     },
+    // These name a number or an account wherever they stand, so an answer to one is never kept.
+    {
+      id: 'ugandan-number-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: { en: ['Ndaga Muntu', 'Endagamuntu'] },
+    },
     {
       // Words that are ordinary elsewhere (`ORDINARY_ELSEWHERE` in `fill/yourself.ts`).
       id: 'ugandan-names',
@@ -64,7 +72,6 @@ export const UG_PACK: CountryPack = {
         en: [
           ...['Bank', 'Bank name', 'Name of bank', 'Account name'],
           ...['ID', 'NIN', 'TIN', 'NSSF', 'URA', 'NIRA', 'Passport', 'Mobile money'],
-          ...['Ndaga Muntu', 'Endagamuntu'],
         ],
       },
     },

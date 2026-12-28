@@ -239,12 +239,39 @@ export const PH_PACK: CountryPack = {
       ],
       ['PWD ID', 'Solo Parent ID', 'Senior Citizen ID', 'UMID', "Voter's ID", 'Voters ID'],
     ),
+    // These name a number or an account wherever they stand, so an answer to one is never kept.
+    {
+      id: 'philippine-number-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {
+        en: [
+          'Government-mandated numbers',
+          'Government numbers',
+          'Government IDs',
+          'Statutory numbers',
+        ],
+      },
+      exact: { en: ['PhilHealth', 'Phil Health', 'Pag-IBIG', 'Pagibig', 'Pag ibig', 'GCash'] },
+    },
     ...bareNames(
       'philippine-names',
-      ['Government-mandated numbers', 'Government numbers', 'Government IDs', 'Statutory numbers'],
+      [],
       [
-        ...['SSS', 'SS', 'GSIS', 'PhilHealth', 'Phil Health', 'Pag-IBIG', 'Pagibig', 'Pag ibig'],
-        ...['HDMF', 'PCN', 'CRN', 'CTC', 'Cedula', 'GCash', 'Tax status', 'Tax code', 'MID', 'RTN'],
+        ...[
+          'SSS',
+          'SS',
+          'GSIS',
+          'HDMF',
+          'PCN',
+          'CRN',
+          'CTC',
+          'Cedula',
+          'Tax status',
+          'Tax code',
+          'MID',
+          'RTN',
+        ],
       ],
     ),
   ],

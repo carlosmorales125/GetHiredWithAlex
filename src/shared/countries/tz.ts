@@ -79,6 +79,14 @@ export const TZ_PACK: CountryPack = {
         ],
       },
     },
+    // These name a number or an account wherever they stand, so an answer to one is never kept.
+    {
+      id: 'tanzanian-number-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: { en: ['ZanID', 'Zan ID', 'Kitambulisho', 'Pasipoti', 'M-Pesa'] },
+    },
     {
       // Words that are ordinary elsewhere (`ORDINARY_ELSEWHERE` in `fill/yourself.ts`).
       id: 'tanzanian-names',
@@ -88,8 +96,8 @@ export const TZ_PACK: CountryPack = {
       exact: {
         en: [
           ...['Bank', 'Bank name', 'Name of bank', 'Account name'],
-          ...['ID', 'NIDA', 'NIN', 'TIN', 'NSSF', 'PSSSF', 'ZSSF', 'NHIF', 'ZanID', 'Zan ID'],
-          ...['Passport', 'Pasipoti', 'Kitambulisho', 'M-Pesa', 'Mobile money'],
+          ...['ID', 'NIDA', 'NIN', 'TIN', 'NSSF', 'PSSSF', 'ZSSF', 'NHIF'],
+          ...['Passport', 'Mobile money'],
         ],
       },
     },

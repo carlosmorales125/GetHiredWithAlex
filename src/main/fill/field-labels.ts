@@ -1489,9 +1489,10 @@ export const wholeWordsCached = () => wholeWords.size;
 /** Whether a normalized label holds a normalized synonym. One-letter synonyms must be all of it. */
 export function holds(label: string, synonym: string): boolean {
   if (label === synonym) return true;
-  if ([...synonym].length < 2) return false;
-  if (UNSPACED.test(synonym)) return label.includes(synonym);
+  // First, as it is the cheapest: a label is compared with thousands of synonyms.
   if (!label.includes(synonym)) return false;
+  if ([...synonym].length < 2) return false;
+  if (UNSPACED.test(synonym)) return true;
   let pattern = wholeWords.get(synonym);
   if (!pattern) {
     const escaped = synonym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

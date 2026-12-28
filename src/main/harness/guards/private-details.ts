@@ -1116,15 +1116,30 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [ENGLISH_SHAPES.ie, '353'],
   [ENGLISH_SHAPES.au, '61'],
   [ENGLISH_SHAPES.nz, '64'],
+  [ENGLISH_SHAPES.za, '27'],
+  [ENGLISH_SHAPES.na, '264'],
+  [ENGLISH_SHAPES.bw, '267'],
+  [ENGLISH_SHAPES.ng, '234'],
+  [ENGLISH_SHAPES.gh, '233'],
+  [ENGLISH_SHAPES.ph, '63'],
+  [ENGLISH_SHAPES.ke, '254'],
+  [ENGLISH_SHAPES.ug, '256'],
+  [ENGLISH_SHAPES.tz, '255'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
-  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269|44|353|61|64)[ .-]/.test(
+  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269|44|353|61|64|27|264|267|234|233|63|254|256|255)[ .-]/.test(
     text,
   ) &&
   [...Object.values(FRENCH_SHAPES), ...Object.values(ENGLISH_SHAPES)].some(([shape]) =>
     shape.test(digitsOf(text).slice(2)),
   );
+/**
+ * The mobiles of South Africa, Namibia, Botswana, Nigeria, Ghana, the Philippines, Kenya, Uganda and Tanzania
+ * with their code and no "+" ("2348031234567"), as people there write them: phones in a phone field for a job there.
+ */
+const MOBILE_WITH_CODE =
+  /^(?:27[6-8]\d{8}|2648\d{8}|2677\d{7}|234[7-9]\d{9}|233[25]\d{8}|639\d{9}|254[17]\d{8}|2567\d{8}|255[67]\d{8})$/;
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/[ .-]/.test(run.text[prefix.length] ?? '');
@@ -1319,7 +1334,9 @@ function ownCountryPhone(
       // France's, Monaco's, Ivory Coast's, Senegal's and Haiti's in the same way ("Téléphone ou CNI").
       !(
         FRENCH_CODES.has(country) &&
-        (namesAnId(question) || frenchCodeAlone(run, value, FRENCH_CODES.get(country)!))
+        (namesAnId(question) ||
+          (frenchCodeAlone(run, value, FRENCH_CODES.get(country)!) &&
+            !MOBILE_WITH_CODE.test(run.digits)))
       ) &&
       // Canada's never when the question names an ID too ("Phone or SIN").
       !(country === COUNTRY_PHONES.CA && namesAnId(question)) &&
@@ -2980,13 +2997,13 @@ export function isNeverKept(
   // Nor is one the whole answer to a phone question in the job's or the person's own country's
   // form ("00244 923 123 456", fourteen digits, one in ten of which passes Luhn's check); no card
   // number starts with 0, nor is one written with 225 or 229 apart, as an Ivorian or Beninese
-  // phone is.
+  // phone is, nor has one thirteen digits from 234, as a Nigerian mobile with its code has.
   return [...value.matchAll(CARD)].some(({ 0: found, index }) => {
     const digits = found.replace(/\D/g, '');
     if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
     if (isFrenchPhoneAfter00(found.trim())) return false;
     if (
-      (digits.startsWith('0') || /^22[59][ .-]/.test(found)) &&
+      (digits.startsWith('0') || /^22[59][ .-]/.test(found) || /^234[7-9]\d{9}$/.test(digits)) &&
       ownCountryPhone(
         { text: found, digits, start: index },
         value,

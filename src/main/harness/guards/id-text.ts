@@ -291,6 +291,8 @@ export const FRENCH_SHAPES = {
  * - Ireland: +353, mobiles 83, 85, 86, 87 and 89 and seven digits, landlines of seven to nine.
  * - Australia: +61, mobiles 4, landlines 2, 3, 7 and 8, nine digits; 13, 1300 and 1800 at home.
  * - New Zealand: +64, mobiles 2 and seven to nine digits, landlines 3, 4, 6, 7 and 9 and seven.
+ * - South Africa +27, Namibia +264 (mobiles 8, landlines 6), Botswana +267 (no trunk 0), Nigeria +234, Ghana
+ *   +233, the Philippines +63, Kenya +254, Uganda +256 and Tanzania +255.
  * Sources: Wikipedia's "Telephone numbers in …" pages, read 2026-12-27, and the packs.
  */
 export const ENGLISH_SHAPES = {
@@ -307,6 +309,18 @@ export const ENGLISH_SHAPES = {
     /^640?(?:2\d{7,9}|[34679]\d{7})$/,
     /^(?:(?:(?:00)?640?|0)(?:2\d{7,9}|[34679]\d{7})|0[58]0[08]\d{5,7})$/,
   ],
+  za: [/^270?[1-8]\d{8}$/, /^(?:(?:00)?270?|0)[1-8]\d{8}$/],
+  na: [/^2640?(?:8\d{8}|6[1-7]\d{6,7})$/, /^(?:(?:00)?2640?|0)(?:8\d{8}|6[1-7]\d{6,7})$/],
+  bw: [/^267(?:7\d{7}|[2-6]\d{6})$/, /^(?:(?:00)?267)?(?:7\d{7}|[2-6]\d{6})$/],
+  ng: [
+    /^2340?(?:[7-9]\d{9}|20\d{8}|[1-9]\d{6,7})$/,
+    /^(?:(?:00)?2340?|0)(?:[7-9]\d{9}|20\d{8}|[1-9]\d{6,7})$/,
+  ],
+  gh: [/^2330?[235]\d{8}$/, /^(?:(?:00)?2330?|0)[235]\d{8}$/],
+  ph: [/^630?(?:9\d{9}|2\d{7,8}|[3-8]\d{8})$/, /^(?:(?:00)?630?|0)(?:9\d{9}|2\d{7,8}|[3-8]\d{8})$/],
+  ke: [/^2540?(?:[17]\d{8}|[2-6]\d{7,8})$/, /^(?:(?:00)?2540?|0)(?:[17]\d{8}|[2-6]\d{7,8})$/],
+  ug: [/^2560?[2-47]\d{8}$/, /^(?:(?:00)?2560?|0)[2-47]\d{8}$/],
+  tz: [/^2550?[267]\d{8}$/, /^(?:(?:00)?2550?|0)[267]\d{8}$/],
 } satisfies Record<string, [RegExp, RegExp]>;
 
 /**

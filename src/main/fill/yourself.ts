@@ -388,6 +388,13 @@ function lettersAsLetters(text: string): string {
  * Any other "°" stays punctuation, which `normalizeLabel` makes a space.
  */
 export function readSymbols(label: string): string[] {
+  // One field's label is read by many rules in a row.
+  if (lastRead?.label !== label) lastRead = { label, readings: allReadings(label) };
+  return [...lastRead.readings];
+}
+let lastRead: { label: string; readings: string[] } | undefined;
+
+function allReadings(label: string): string[] {
   const readings = symbolReadings(label);
   // Hyphens between letters: "Date-of-Birth" is also read "Date of Birth".
   for (const reading of [...readings]) readings.add(reading.replace(JOINED, ' '));

@@ -812,6 +812,19 @@ describe('the mock forms', () => {
 });
 
 describe('what the joining of the groups changed', () => {
+  it('never keeps an answer to a label that names a number, on any form', () => {
+    for (const label of [
+      'SSC number',
+      'SSNIT',
+      'PhilHealth',
+      'Pag-IBIG',
+      'GCash',
+      'M-Pesa',
+      'ZanID',
+    ])
+      expect(mayKeep(label, 'A1'), label).toBe(false);
+  });
+
   it('drafts a bare "Community" or "Relationship" box as before on other countries’ forms', () => {
     for (const label of ['Community', 'Relationship', 'Contact person']) {
       expect(isNeverDrafted(label), label).toBe(false);

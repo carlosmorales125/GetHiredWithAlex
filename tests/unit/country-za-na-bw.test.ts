@@ -1032,7 +1032,7 @@ describe('what is left to the person', () => {
     ])
       expect(isNeverDrafted(label), label).toBe(true);
     // Bare names that mean something else elsewhere: a branch of a shop, an exam.
-    for (const label of ['Branch', 'Bank name', 'Account type', 'SSC number', 'Medical scheme']) {
+    for (const label of ['Branch', 'Bank name', 'Account type', 'Medical scheme']) {
       expect(mayKeep(label, 'none'), label).toBe(true);
       expect(isNeverDrafted(label), label).toBe(false);
     }
@@ -1119,7 +1119,7 @@ describe('the forms of other countries', () => {
     for (const country of ['US', 'CA', 'SG', 'IN', 'GB', null]) {
       for (const label of ['South African ID number', 'Omang number', 'UIF number'])
         expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe('id');
-      for (const label of ['Bank name', 'Branch', 'SSC number', 'African', 'Ward', 'Home language'])
+      for (const label of ['Bank name', 'Branch', 'African', 'Ward', 'Home language'])
         expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
           yourselfReason(label, 'en', country, { packs: released }),
         );

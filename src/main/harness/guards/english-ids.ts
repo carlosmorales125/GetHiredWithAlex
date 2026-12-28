@@ -1,3 +1,21 @@
+import {
+  AFRICAN_PHILIPPINE_ID_NAMES,
+  AFRICAN_PHILIPPINE_NAMED,
+  holdsAfricanPhilippineId,
+} from './african-philippine-ids';
+import {
+  any,
+  CODE,
+  END,
+  GAP,
+  groups,
+  label,
+  MARK,
+  MIXED,
+  NAMED_SAID,
+  NUMBER_WORD,
+  SAID,
+} from './english-id-parts';
 import type { IdNaming } from './spanish-ids';
 
 /**
@@ -6,33 +24,6 @@ import type { IdNaming } from './spanish-ids';
  * number may stand below (`ENGLISH_ID_NAMES`). Many names are employers or everyday words ("NHS", "IRD",
  * "Medicare", "PPS"), so on one line only a number of the right form, right after the name, counts.
  */
-/** A name in any mix of small and capital letters; the numbers after it keep their capitals. */
-const any = (name: string) =>
-  name.replace(/\\.|\p{Ll}/gu, (part) =>
-    part.startsWith('\\') ? part : `[${part.toUpperCase()}${part}]`,
-  );
-const MARK = any('(?:numbers?|nos?\\.?|num\\.?|#)');
-/** "WWCC (VIC): …", "PPS Number (Ireland): …". */
-const ASIDE = '(?: ?\\([^()\\d|\\n]{1,30}\\))?';
-/** Between a name and its number: a number word, "is", a colon or a dash. */
-const GAP = `${ASIDE}(?: ?${MARK})?${ASIDE}(?: is)? ?[:.–-]? ?`;
-const NAMED_SAID = `${ASIDE} ?${MARK}${ASIDE}(?: is)? ?[:.–-]? ?`;
-/** The same with the number word or a colon, for names that mean much else. */
-const SAID = `(?:${NAMED_SAID}|${ASIDE} ?: ?)`;
-const END = '(?![\\p{L}\\d]|[ .,/-]\\d)';
-const groups = (...lengths: number[]) => lengths.map((n) => `\\d{${n}}`).join('[ .-]?');
-/**
- * A code of five digits or more, with letters at its ends, and no range of years, date, month or round
- * figure. `GAP` may leave its last space here, so these are looked for after one too.
- */
-const CODE =
-  '(?! ?[A-Z]{0,4} ?(?:(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|\\d{1,3}(?:[ .,]\\d{3})*[ .,]000(?!\\d)))' +
-  `[A-Z]{0,4} ?\\d(?:[ ./-]?\\d){4,18}(?: ?[A-Z]{1,2}(?:-\\d\\d)?)?${END}` +
-  // "DBS 12345 checks" is a count; "001234567890 issued 2023" isn't.
-  '(?! ?(?:(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3}|%))';
-/** Letters and digits together, two of them digits at least ("1234AB", "MORGA657054SM9IJ"). */
-const MIXED = `(?=[A-Z]*\\d[A-Z]*\\d)[A-Z\\d]{5,16}${END}`;
-
 const NI = any('(?:national ins(?:urance|\\.)?|n\\.?i\\.?|nino)');
 const NINO_START = '(?!BG|GB|KN|NK|NT|TN|ZZ)[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z]';
 const NINO_DIGITS = '[ -]?\\d{2}[ -]?\\d{2}[ -]?\\d{2}';
@@ -123,33 +114,26 @@ const holdsAbn = (line: string) =>
     );
   });
 
-/** Whether a line holds an ID number or account of the four countries. */
+/** Whether a line holds an ID number or account of the four countries, or of those in `african-philippine-ids.ts`. */
 export const holdsEnglishId = (line: string) =>
   /\d/.test(line) &&
   (NAMED.test(line) ||
     NINO.test(line) ||
     GB_LICENCE.test(line) ||
     holdsPps(line) ||
-    holdsAbn(line));
+    holdsAbn(line) ||
+    holdsAfricanPhilippineId(line));
 
 /** The name at the end of one line, its number at the start of the next. */
 export const holdsEnglishIdBelow = (above: string, line: string) =>
   !/\d/.test(above) &&
   above.length < 80 &&
   /^[\s(]*[A-Z\d]/u.test(line) &&
-  [`${above.trim()} ${line.trim()}`].some((both) => NAMED.test(both) || holdsAbn(both)) &&
+  [`${above.trim()} ${line.trim()}`].some(
+    (both) => NAMED.test(both) || holdsAbn(both) || AFRICAN_PHILIPPINE_NAMED.test(both),
+  ) &&
   !NAMED.test(line);
 
-/** Names a number may stand further below, or in a table's column. */
-const label = (name: string, digits: RegExp, letters?: RegExp): IdNaming => ({
-  name,
-  flags: 'giu',
-  digits,
-  beside: /(?!)/,
-  common: 'heading',
-  ...(letters && { letters }),
-});
-const NUMBER_WORD = '(?:number|no\\.?|#)';
 export const ENGLISH_ID_NAMES: readonly IdNaming[] = [
   label(`(?:national insurance|n\\.?i\\.?) ${NUMBER_WORD}|nino`, /(?!)/, /^[A-Z]{2}\d{6}[A-D]?$/),
   label(`unique taxpayer reference(?: ${NUMBER_WORD})?|utr(?: ${NUMBER_WORD})?`, /^\d{10}$/),
@@ -162,4 +146,5 @@ export const ENGLISH_ID_NAMES: readonly IdNaming[] = [
   label(`tax file ${NUMBER_WORD}|tfn`, /^\d{8,9}$/),
   label(`medicare(?: card)? ${NUMBER_WORD}`, /^[2-6]\d{9,10}$/),
   label(`ird ${NUMBER_WORD}|inland revenue ${NUMBER_WORD}`, /^\d{8,9}$/),
+  ...AFRICAN_PHILIPPINE_ID_NAMES,
 ];

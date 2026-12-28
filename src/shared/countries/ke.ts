@@ -67,6 +67,14 @@ export const KE_PACK: CountryPack = {
         ],
       },
     },
+    // These name a number or an account wherever they stand, so an answer to one is never kept.
+    {
+      id: 'kenyan-number-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: { en: ['M-Pesa', 'Maisha card', 'Huduma card', 'Kitambulisho'] },
+    },
     {
       // Words that are ordinary elsewhere (`ORDINARY_ELSEWHERE` in `fill/yourself.ts`).
       id: 'kenyan-names',
@@ -76,8 +84,8 @@ export const KE_PACK: CountryPack = {
       exact: {
         en: [
           ...['Bank', 'Bank name', 'Name of bank', 'Account name'],
-          ...['ID', 'PIN', 'KRA', 'NSSF', 'NHIF', 'SHIF', 'SHA', 'UPI', 'Passport', 'M-Pesa'],
-          ...['Mobile money', 'Maisha card', 'Huduma card', 'Kitambulisho'],
+          ...['ID', 'PIN', 'KRA', 'NSSF', 'NHIF', 'SHIF', 'SHA', 'UPI', 'Passport'],
+          'Mobile money',
         ],
       },
     },

@@ -147,7 +147,9 @@ export const NA_PACK: CountryPack = {
     },
     ...SOUTHERN_DOCUMENT_FIELDS,
     ...SOUTHERN_BANK_FIELDS,
-    only('namibian-names', [...SOUTHERN_BARE_NAMES.labels, 'SSC number'], {
+    // These name a number or an account wherever they stand, so an answer to one is never kept.
+    only('namibian-number-names', ['SSC number'], {}),
+    only('namibian-names', SOUTHERN_BARE_NAMES.labels, {
       exact: [...SOUTHERN_BARE_NAMES.exact, 'NamRA', 'SSC', 'GIPF', 'PSEMAS', 'Social security'],
     }),
   ],

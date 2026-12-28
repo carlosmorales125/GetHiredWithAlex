@@ -111,7 +111,15 @@ export const GH_PACK: CountryPack = {
       ],
       [],
     ),
-    ...bareNames('ghanaian-names', [], ['SSNIT', 'SSF', 'NHIS', 'E-zwich', 'Momo', 'Mobile money']),
+    // These name a number or an account wherever they stand, so an answer to one is never kept.
+    {
+      id: 'ghanaian-number-names',
+      onlyOn: 'country',
+      formOnly: true,
+      labels: {},
+      exact: { en: ['SSNIT', 'E-zwich', 'Momo'] },
+    },
+    ...bareNames('ghanaian-names', [], ['SSF', 'NHIS', 'Mobile money']),
   ],
   sensitiveQuestions: joinLabels(
     ENGLISH_FORM_QUESTIONS,

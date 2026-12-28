@@ -16,6 +16,7 @@ import {
   PORTUGUESE_FALSE_FRIENDS,
   YES_NO,
 } from './field-labels';
+import { asksOnlyAboutWork } from './nauru-marshall-micronesia-palau';
 import type { FormField } from './resolve';
 import { scriptOf } from '../harness/guards/script';
 
@@ -219,9 +220,9 @@ const PERSONAL_THERE = [
   'saint-lucian-citizenship',
   // Nauru's, the Marshall Islands', Micronesia's and Palau's (`en-nr-mh-fm-pw.ts`).
   'north-pacific-origin',
-  'north-pacific-church',
-  'north-pacific-health',
-  'north-pacific-voter',
+
+  'north-pacific-life',
+
   'north-pacific-nationals',
   'nauruan-citizenship',
   'marshallese-citizenship',
@@ -403,22 +404,16 @@ function isWorkWithOthers(label: string, field: Labelled[number]): boolean {
 const asksOne = (label: string, fields: Labelled): boolean => {
   const asked = fields.filter((field) => names(label, [field]));
   return asked.some(
-    (field) => !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)),
+    (field) =>
+      !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
+      !(field.id === 'north-pacific-words' && asksOnlyAboutWork(label)),
   );
 };
-
-/**
- * "Do you have a disability? Do you have cancer or diabetes?" is the disability question, which US forms fill from
- * the person's own equal-opportunity answer: an illness in it (`own-illness`) doesn't change that.
- */
-const NAMES_A_DISABILITY = /(?<!\p{L})disabilit(?:y|ies)(?!\p{L})/iu;
-const isDisabilityQuestion = (label: string, field: Labelled[number]): boolean =>
-  field.id === 'own-illness' && NAMES_A_DISABILITY.test(label);
 
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
 const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
   use === 'fill' || use === 'place'
-    ? everywhere(fields).filter((field) => !isDisabilityQuestion(label, field))
+    ? everywhere(fields)
     : fields.filter(
         (field) =>
           !field.onlyOn ||
@@ -1097,9 +1092,7 @@ export function holdsOtherSensitive(label: string, packs: Packs = COUNTRY_PACKS)
   return Object.values(packs).some((pack) =>
     names(
       label,
-      everywhere(pack.sensitiveQuestions).filter(
-        (field) => !EQUAL_OPPORTUNITY_IDS.has(field.id) && !isDisabilityQuestion(label, field),
-      ),
+      everywhere(pack.sensitiveQuestions).filter(({ id }) => !EQUAL_OPPORTUNITY_IDS.has(id)),
       ANYWHERE,
     ),
   );

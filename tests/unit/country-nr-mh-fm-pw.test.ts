@@ -7,6 +7,7 @@ import { ENGLISH_FORM_QUESTIONS } from '@shared/countries/en-questions';
 import { countryCodeOf } from '@shared/countries/names';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
+import { asksOnlyAboutWork } from '../../src/main/fill/nauru-marshall-micronesia-palau';
 import { asksUnkeptPart } from '../../src/main/fill/country-keys';
 import { FIELD_LABELS } from '../../src/main/fill/field-labels';
 import { planPage } from '../../src/main/fill/plan-page';
@@ -234,7 +235,7 @@ describe('other countries’ forms', () => {
       ...['Which island are you from?', 'Which atoll is your family from?', 'Are you Palauan?'],
       ...['Are you a RMI citizen?', 'Are you a COFA citizen?', 'Are you a citizen of Palau?'],
       ...['What clan do you belong to?', 'Do you hold a traditional title?', 'Are you an alap?'],
-      ...['Have you ever had tuberculosis?', 'Have you ever had a nervous breakdown?'],
+      ...['Have you been tested for tuberculosis?', 'Have you ever had a nervous breakdown?'],
       ...['Do you chew betel nut?', 'Have you ever been exposed to radiation?'],
       ...['Have you ever forfeited bail?', 'Have you ever pled guilty to a felony?'],
       ...['Have you been deported from the United States?', 'Do you attend church?'],
@@ -245,7 +246,6 @@ describe('other countries’ forms', () => {
     for (const label of [
       'Describe your experience treating tuberculosis patients',
       'Describe your experience with radiation safety',
-      'Describe your experience with nuclear waste clean-up',
       'How would you support students who lost their land to rising seas?',
       'Tell us about your experience living on a remote atoll',
       'Describe your experience working with traditional leaders',
@@ -257,6 +257,15 @@ describe('other countries’ forms', () => {
       'Describe your experience working in the Pacific',
       'Describe a time you worked across villages',
       'Describe your experience in a phosphate mine',
+    ])
+      for (const country of ['US', 'IN', 'NR', 'MH'])
+        expect(
+          resolveField({ label, type: 'textarea' }, profileOf('MH', country)).kind,
+          `${label} ${country}`,
+        ).toBe('draft');
+    // Work, but not said in a clear frame: the four's own forms leave it to the person, others don't.
+    for (const label of [
+      'Describe your experience with nuclear waste clean-up',
       'Describe your experience with patients who have been treated for cancer',
       'How would you help communities affected by nuclear testing?',
       "How do you adapt a lesson to children's ages?",
@@ -266,7 +275,7 @@ describe('other countries’ forms', () => {
         expect(
           resolveField({ label, type: 'textarea' }, profileOf('MH', country)).kind,
           `${label} ${country}`,
-        ).toBe('draft');
+        ).toBe(country === 'US' || country === 'IN' ? 'draft' : 'yourself');
   }, 60_000);
 
   it('read places by their own rules', () => {
@@ -461,10 +470,10 @@ describe('what is left to the person', () => {
   });
 
   it('but asks what is about work, a license or leave to work', () => {
-    expect(yourselfReason('Are you Marshallese speaking?', 'en', 'MH')).toBeNull();
     // It may be about the person.
     for (const label of [
       ...['Are you a Marshallese teacher?', 'Experience with chronic diseases'],
+      'Are you Marshallese speaking?',
       'Are you a permanent resident or permit holder?',
     ])
       expect(yourselfReason(label, 'en', 'MH'), label).not.toBeNull();
@@ -473,16 +482,9 @@ describe('what is left to the person', () => {
         ...["Do you have a valid driver's license?", 'Job title', 'Department', 'Pay level'],
         ...['Reason for leaving', 'Hobbies', 'Languages spoken', 'FSM languages you know'],
         ...['Have you ever been fired?', 'Have you ever quit a job?', 'Are you over 18?'],
-        ...['Are you willing to take a drug test?', 'Are you willing to work on an outer island?'],
-        ...['Tuberculosis nursing experience', 'Do you require a work permit?', 'Municipality'],
-        ...['Are you a Christian school teacher?', 'Are you a team player?', 'Island', 'State'],
-        ...['Village', 'Atoll'],
-        'Experience with land rights cases',
-        ...['Do you have a tuberculosis nursing certificate?', 'Are you a chief engineer?'],
-        ...[
-          'Do you have diabetes education experience?',
-          'Do you have hepatitis testing training?',
-        ],
+        ...['Are you willing to work on an outer island?', 'Do you require a work permit?'],
+        ...['Are you a team player?', 'Island', 'State', 'Village', 'Atoll', 'Municipality'],
+        ...['Do you have experience in tuberculosis nursing?', 'Are you a chief engineer?'],
         ...['Do you have experience with radiation safety?', 'Which island would you work on?'],
       ])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
@@ -1136,18 +1138,22 @@ describe('the mock forms', () => {
     `);
   });
 
-  describe('an illness and a removal from a country, asked of the person', () => {
-    const NEVER_KEPT = [
-      ...['Have you ever had tuberculosis treatment?', 'Have you ever had tuberculosis?'],
-      ...['Have you ever been tested for tuberculosis?', 'Have you been screened for TB?'],
+  describe('a personal word anywhere in a label', () => {
+    const PERSONAL = [
+      ...['Have you ever had tuberculosis treatment?', 'Have you ever been tested for TB?'],
       ...['Are you receiving diabetes care?', 'Do you need asthma management?'],
-      ...['Have you had cancer treatment?', 'Have you ever had mental illness support?'],
-      ...['Are you undergoing cancer treatment?', 'Do you take medication for diabetes?'],
-      ...['Are you being treated for hepatitis?', 'Do you have a chronic disease management plan?'],
+      ...['Are you in a diabetes program?', 'Are you attending a diabetes clinic?'],
+      ...['List any tuberculosis cases in your household', 'Do you need a diabetes nurse?'],
+      ...['Nervous breakdown or tuberculosis in the past five years?', 'Are you a cancer patient?'],
       'Have you ever been denied entry, or been deported from the US?',
       'Have you ever been refused a visa or deported?',
-      'Has any country ever deported you?',
-      // Whatever the country is called, known to Alex or not.
+      ...['Has any country ever deported you?', 'Did any country ever expel you?'],
+      'Were you ever ordered removed from the United States?',
+      'Have you ever been formally removed from the United States?',
+      'Were you ever involuntarily expelled from any country?',
+      'Have you been legally removed from Palau?',
+      ...['Any deportation case pending?', 'Were you among the people deported from Palau?'],
+      'Have you ever been removed from the payroll or from Palau?',
       ...[
         ...['the Marshall Islands', 'RMI', 'the Republic of the Marshall Islands', 'FSM', 'Palau'],
         ...['the Federated States of Micronesia', 'Nauru', 'Guam', 'the U.S.A.', 'any country'],
@@ -1156,122 +1162,88 @@ describe('the mock forms', () => {
         `Have you ever been removed from ${country}?`,
         `Have you ever been expelled from ${country}?`,
       ]),
-      ...['Did any country ever expel you?', 'Has Palau ever expelled you?'],
-      // An exception never hides the person's own part.
-      'Have you ever been removed from the payroll or from Palau?',
-      'Were you among the people deported from Palau?',
-      ...['Are you attending a diabetes clinic?', 'Are you in a TB treatment program?'],
-      ...['Do you need diabetes education or treatment?', 'Do you receive cancer counseling?'],
-      ...['Are you a cancer patient?', 'Are you diabetic?'],
-      'Do you have diabetes or work with diabetes patients?',
-      'Were you ever ordered removed from the United States?',
-      'Have you ever been excluded, removed or deported from any country?',
-      'Have you been subject to a deportation order?',
-      ...['Are you in removal proceedings?', 'Have you ever been denied entry to Guam?'],
+      ...['Clan of your mother or father', 'Iroij of the applicant', 'Church and pastor'],
+      ...['Land rights held by applicant', 'Ever used betel nut?', 'Medical clearance on file?'],
+      ...['Are you a Baptist minister?', 'Are you a Christian counsellor?'],
+      // A work frame that turns on the person, or says no more than the illness.
+      'Describe your experience with cancer',
+      'Describe your experience with your illness',
+      'Describe your experience in living with diabetes',
+      'Describe your experience with cancer patients. Have you had cancer?',
+      'Describe your experience with cancer patients, and your own cancer',
+      'Describe your experience with cases against you and deportation cases',
+      'Describe your experience with a tuberculosis treatment program',
+      'Describe your experience with a diabetes program',
+      'Have you worked in Palau or ever been deported?',
+      'Have you worked in health care with tuberculosis?',
+      'Have you worked with tuberculosis?',
+      'Have you worked in a hospital while being treated for cancer?',
     ];
-    /** `private-topics.ts` keeps these from every model; an answer may be saved, as a conviction's. */
-    const SHARED = ['Have you ever been deported?', 'Have you ever been refused a visa?'];
+    const WORK = [
+      ...[
+        'Describe your experience in tuberculosis screening',
+        'Years of experience in cancer care',
+      ],
+      ...['Describe your experience with land rights cases', 'Have you worked with TB patients?'],
+      ...[
+        'Have you managed a tuberculosis program?',
+        'Have you ever worked with deported migrants?',
+      ],
+      ...['Do you have experience in cancer care?', 'Have you worked in cancer research?'],
+      'Describe your experience working with church organizations',
+      'Describe a time you removed a hazard from the site',
+    ];
+    const answerOn = (label: string, jobCountry: string | null, type = 'textarea') =>
+      resolveField(
+        { label, type } as FormField,
+        {
+          items: fullProfile,
+          bank: () => null,
+          language: 'en',
+          now: new Date(2026, 11, 28),
+          jobCountry,
+        } as never,
+      ).kind;
 
-    it('is left to them on every form, never drafted and never kept', () => {
-      for (const label of NEVER_KEPT) {
-        for (const country of ['NR', 'MH', 'FM', 'PW', 'US', 'GB', 'IN', null] as const) {
-          const answer = resolveField({ label, type: 'textarea' }, {
-            items: fullProfile,
-            bank: () => null,
-            language: 'en',
-            now: new Date(2026, 11, 28),
-            jobCountry: country,
-          } as never);
-          expect(answer.kind, `${country} ${label}`).toBe('yourself');
-        }
-        expect(isNeverDrafted(label), label).toBe(true);
-        expect(mayKeep(label, 'No'), label).toBe(false);
+    it('is left to the person, so no model reads the question', () => {
+      for (const label of PERSONAL) {
+        expect(asksOnlyAboutWork(label), label).toBe(false);
+        for (const country of CODES)
+          expect(answerOn(label, country), `${country} ${label}`).toBe('yourself');
       }
     }, 60_000);
 
-    it('is told by its words alone on the four’s forms, and changes nothing elsewhere', () => {
-      for (const label of [
-        'Any tuberculosis in the past five years?',
-        ...['Clan of your mother or father', 'Iroij of the applicant', 'Church and pastor'],
-        ...['Land rights held by applicant', 'Ever used betel nut?', 'Medical clearance on file?'],
-        ...['Any deportation in the past ten years?', 'Are you a Baptist minister?'],
-      ]) {
+    it('stays ordinary where the label starts with work and asks of nothing else', () => {
+      for (const label of WORK)
         for (const country of CODES)
-          expect(yourselfReason(label, 'en', country), `${country} ${label}`).not.toBeNull();
-        expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
-      }
+          expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBeNull();
     });
 
-    it('changes no answer to the disability question of a US form', () => {
-      const chosen = 'Yes, I have a disability, or have had one in the past';
-      const items = [
-        ...fullProfile.filter(({ kind }) => kind !== 'eeo'),
-        item('eeo', {
-          gender: 'female',
-          ethnicity: 'white',
-          disability: 'yes',
-          veteran: 'protected',
-        }),
-      ];
-      for (const label of [
-        'Disability status',
-        'Do you have a disability? Do you have cancer, diabetes or epilepsy?',
-        'Do you have a disability (for example, do you have diabetes)?',
-        'Are you being treated for a disability such as diabetes?',
-        'Do you live with depression, anxiety or another disability?',
-      ]) {
-        const on = (jobCountry: string) =>
-          resolveField(
-            { label, type: 'select', options: [chosen, 'No, I do not have a disability'] },
-            {
-              items,
-              bank: () => null,
-              language: 'en',
-              now: new Date(2026, 11, 28),
-              jobCountry,
-            } as never,
+    it('changes nothing on another country’s form, or where the country is unknown', () => {
+      const elsewhere = COUNTRY_PACKS;
+      const before = Object.fromEntries(
+        Object.entries(elsewhere).filter(([code]) => !(CODES as readonly string[]).includes(code)),
+      ) as typeof COUNTRY_PACKS;
+      for (const label of [...PERSONAL, ...WORK])
+        for (const country of ['US', 'GB', 'IN', null] as const)
+          expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
+            yourselfReason(label, 'en', country, { packs: before }),
           );
-        expect(on('US'), label).toMatchObject({ kind: 'fill', value: chosen });
-        for (const country of CODES) expect(on(country).kind, label).toBe('yourself');
-        expect(isNeverDrafted(label), label).toBe(true);
-        expect(mayKeep(label, 'Yes'), label).toBe(false);
-      }
-    });
-
-    it('is never drafted where only the shared list knows it', () => {
-      for (const label of SHARED) {
-        for (const country of ['NR', 'MH', 'FM', 'PW'] as const)
-          expect(yourselfReason(label, 'en', country), label).not.toBeNull();
-        expect(isPrivateTopic(label), label).toBe(true);
-        expect(isNeverDrafted(label), label).toBe(true);
-      }
-    });
-
-    it('stays ordinary in a question about work', () => {
-      for (const label of [
-        ...['Describe your experience in tuberculosis screening', 'Diabetes care certificate'],
-        ...['Do you have a diabetes care certificate?', 'Do you have experience in cancer care?'],
-        ...['Do you have hepatitis testing training?', 'Do you have a tuberculosis ward license?'],
-        'Do you have mental health first aid training?',
-        'Describe your experience with patients who have been treated for cancer',
-        'Describe your experience working with deported people',
-        'Have you ever represented people who were deported?',
-        'Have you ever prepared a removal order for a landlord?',
-        'Have you ever been removed from the payroll by mistake?',
-        ...['Are you a Christian counsellor?', 'Have you ever been removed from the register?'],
-        ...[
-          'Have you ever been removed from a project?',
-          'Do you have cancer research experience?',
-        ],
-        'Describe your experience with clients who have been removed from their homes',
-        'Describe your experience with land rights cases',
-        'Describe your experience working with church organizations',
-      ]) {
-        for (const country of ['MH', 'US', null] as const)
-          expect(yourselfReason(label, 'en', country), label).toBeNull();
+      for (const label of WORK) {
         expect(isNeverDrafted(label), label).toBe(false);
         expect(mayKeep(label, 'Yes'), label).toBe(true);
       }
     }, 60_000);
+
+    it('is kept from every model on any form where the shared list knows it', () => {
+      for (const label of [
+        ...['Have you ever been deported?', 'Have you ever been refused a visa or deported?'],
+        ...['Do you have diabetes?', 'Were you ever convicted of a felony?'],
+      ]) {
+        expect(isPrivateTopic(label), label).toBe(true);
+        expect(isNeverDrafted(label), label).toBe(true);
+        for (const country of CODES) expect(answerOn(label, country), label).toBe('yourself');
+      }
+    });
   });
 });

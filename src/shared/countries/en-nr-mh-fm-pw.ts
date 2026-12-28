@@ -29,207 +29,53 @@ const PLACES_OF_A_FAMILY = [
   ...['Community', 'Town'],
 ];
 /** Illnesses the forms read ask about, those a clinic of the islands knows best, and other common ones. */
-const CONDITIONS = [
-  ...['nervous breakdown', 'tuberculosis', 'TB', 'chronic disease', 'chronic diseases', 'leprosy'],
-  ...['chronic illness', 'chronic illnesses', 'communicable disease', 'communicable diseases'],
-  ...['contagious disease', 'contagious diseases', "Hansen's disease", 'diabetes', 'hepatitis'],
-  ...['high blood pressure', 'hypertension', 'physical handicap', 'physical handicaps'],
-  ...['mental illness', 'mental health', 'depression', 'anxiety', 'cancer', 'asthma', 'epilepsy'],
-  ...['heart disease', 'kidney disease', 'HIV', 'AIDS', 'malaria', 'dengue'],
-];
-/** Right before an illness, these ask whether the person has or had it, or gets care for it. */
-const SUFFERED = [
-  ...['Have you ever had', 'Have you had', 'Do you have', 'Did you have', 'Did you ever have'],
-  ...['Do you need', 'Do you require', 'Do you currently have', 'Do you receive', 'Do you get'],
-  ...['Did you receive', 'Have you received', 'Have you ever received', 'Have you ever needed'],
-].flatMap((ask) => ['', ' a', ' any', ' ongoing', ' active'].map((article) => ask + article));
-/** Anywhere in a question that names an illness, these ask it of the person. */
-const OF_ONES_HEALTH = [
-  ...['Do you suffer from', 'you ever suffered from', 'Have you suffered from', 'Do you live with'],
-  ...['Are you suffering from', 'Are you living with', 'Are you receiving', 'Are you undergoing'],
-  ...['Are you getting', 'Are you being treated', 'Have you undergone', 'you ever undergone'],
-  ...['Are you under treatment', 'Are you on treatment', 'Are you in treatment'],
-  ...['you ever had treatment', 'Have you had treatment', 'you receive treatment'],
-  ...['you received treatment', 'you ever received treatment', 'Do you need treatment'],
-  ...['Do you take medication', 'Are you taking medication', 'Are you on medication'],
-  ...['Do you have a history of', 'Do you have a personal history of', 'Do you carry'],
-  ...[
-    'Are you attending',
-    'Do you attend',
-    'Are you enrolled in',
-    'Are you in a',
-    'Are you a patient',
-  ],
-  ...['How are you managing', 'Are you managing your', 'How do you manage your', 'your own'],
-  ...['diagnosed with', 'treated for', 'tested for', 'tested positive for', 'screened for'].flatMap(
-    (what) =>
-      ['you been', 'you ever been', 'were you', 'were you ever'].map((ask) => `${ask} ${what}`),
-  ),
+const ILLNESSES = [
+  ...['nervous breakdown', 'tuberculosis', 'TB', 'leprosy', "Hansen's disease", 'diabetes'],
+  ...['hepatitis', 'high blood pressure', 'hypertension', 'mental illness', 'depression'],
+  ...['anxiety', 'cancer', 'asthma', 'epilepsy', 'heart disease', 'kidney disease', 'HIV', 'AIDS'],
+  ...['malaria', 'dengue', 'a chronic disease', 'a chronic illness', 'a communicable disease'],
 ];
 /**
- * Right after an illness, these ask about work: "a diabetes care certificate", "cancer research". Nothing that may
- * be the person's own care ("a diabetes clinic", "a TB treatment program", "cancer counseling") is let off.
- */
-const WORK_WORDS = [
-  ...['certificate', 'certificates', 'certification', 'experience', 'training', 'credentials'],
-  ...['qualification', 'qualifications', 'skills', 'license', 'research', 'patients'],
-];
-const CARE_AS_WORK = [
-  ...WORK_WORDS,
-  ...[
-    ...['treatment', 'management', 'care', 'testing', 'screening', 'support', 'services'],
-    ...['first aid', 'medication', 'nursing', 'nurse', 'education', 'educator', 'counseling'],
-    ...['counselling', 'counselor', 'counsellor', 'control', 'prevention', 'ward', 'clinic'],
-  ].flatMap((care) => WORK_WORDS.map((work) => `${care} ${work}`)),
-];
-
-/** People someone worked with: "Have you ever worked with deported migrants?", but not "among the people deported". */
-const OTHERS_REMOVED = ['with', 'for', 'represented', 'helped', 'supported', 'assisted'].flatMap(
-  (verb) =>
-    ['people', 'persons', 'migrants', 'immigrants', 'workers', 'clients', 'families'].flatMap(
-      (one) => [
-        `${verb} deported ${one}`,
-        ...['deported', 'removed from', 'expelled from', 'denied entry', 'refused entry'].flatMap(
-          (what) => [
-            `${verb} ${one} ${what}`,
-            ...['were', 'are', 'have been', 'had been', 'was'].map(
-              (been) => `${verb} ${one} who ${been} ${what}`,
-            ),
-          ],
-        ),
-        ...['removal', 'deportation'].map((what) => `${verb} ${one} in ${what} proceedings`),
-      ],
-    ),
-);
-/** What else someone may be removed from. Any other name is taken for a country, known to Alex or not. */
-const REMOVED_AT_WORK = ['the', 'a', 'any', 'your'].flatMap((article) =>
-  ['payroll', 'register', 'project', 'team', 'schedule', 'roster'].flatMap((what) =>
-    ['removed', 'expelled'].map((how) => `${how} from ${article} ${what}`),
-  ),
-);
-/**
- * An illness, and a removal from a country, put as questions to the person. Nothing here is ordinary on another
- * country's form, so these count on every form and where the job's country is unknown: the person answers, no
- * model reads or drafts one, and no answer is kept. They are questions, so they take no line out of a resume.
- */
-const ON_EVERY_FORM: Questions = [
-  {
-    id: 'own-illness',
-    formOnly: true,
-    labels: {
-      en: [
-        ...SUFFERED.flatMap((ask) => CONDITIONS.map((one) => `${ask} ${one}`)),
-        ...['Are you a', 'Were you a', 'I am a'].flatMap((ask) =>
-          CONDITIONS.flatMap((one) => [`${ask} ${one} patient`, `${ask} ${one} survivor`]),
-        ),
-        ...['Are you', 'Are you a', 'Are you an', 'I am', 'I am a'].flatMap((ask) =>
-          ['diabetic', 'HIV positive', 'asthmatic', 'epileptic'].map((one) => `${ask} ${one}`),
-        ),
-      ],
-    },
-    words: { en: OF_ONES_HEALTH.flatMap((ask) => CONDITIONS.map((one) => [ask, one])) },
-    except: {
-      en: [
-        ...CONDITIONS.flatMap((one) => CARE_AS_WORK.map((work) => `${one} ${work}`)),
-        ...['diabetic nurse', 'diabetic educator', 'diabetic care certificate'],
-      ],
-    },
-  },
-  {
-    id: 'removed-from-a-country',
-    formOnly: true,
-    // A bare "Have you ever been deported?" stays with the convictions (`court-outcomes`), whose saved
-    // answers other countries' forms use.
-    labels: {
-      en: [
-        ...['deported you', 'deport you', 'expelled you', 'expel you', 'removed you from'],
-        ...['remove you from', 'you ever ordered deported'],
-      ],
-    },
-    words: {
-      en: [
-        ...[
-          // Whatever the country is called.
-          ...['been removed from', 'been expelled from', 'or removed from', 'or expelled from'],
-          ...['forcibly removed from', 'got removed from', 'being removed from', 'removed or'],
-          ...[
-            'were you removed',
-            'you ever removed from',
-            'you expelled from',
-            'you ever expelled',
-          ],
-          // "Removed from the payroll or from Palau", once the payroll is left out.
-          'been or from',
-          ...[
-            'or deported',
-            'or been deported',
-            'deported or',
-            'people deported',
-            'who were deported',
-          ],
-          ...['those deported', 'ordered removed', 'ordered deported', 'ordered to leave the'],
-          ...['deportation', 'removal'].flatMap((what) =>
-            [
-              ...['subject to', 'subject of', 'under', 'given', 'issued', 'served with'],
-              'received',
-            ].flatMap((how) => [`${how} a ${what} order`, `${how} an order of ${what}`]),
-          ),
-          ...['in removal proceedings', 'in deportation proceedings', 'subject to deportation'],
-          ...['in removal or deportation proceedings', 'denied entry', 'refused entry'],
-          ...['denied admission to the United States', 'denied admission to any country'],
-          ...['turned away at the border', 'banned from entering'],
-        ].map((what) => ['you', what]),
-        ['has any country', 'deported'],
-        ['has any country', 'denied you'],
-        ['has any country', 'refused you'],
-      ],
-    },
-    except: {
-      en: [
-        ...REMOVED_AT_WORK,
-        ...OTHERS_REMOVED,
-        ...['trained in removal proceedings', 'experience in removal proceedings'],
-        ...['appeared in removal proceedings', 'worked in removal proceedings'],
-      ],
-    },
-  },
-];
-
-/**
- * Words that are the person's own anywhere in a label of one of the four's forms, however it is put ("Any
- * tuberculosis in the past five years?", "Clan of your mother"). They change nothing on another country's form.
+ * Words that are the person's own anywhere in a label of one of the four's forms, however it is put ("List any
+ * tuberculosis cases in your household"), unless `asksOnlyAboutWork` says the label asks only about their work.
+ * Asking the person once too often is fine here; a personal question in a request to a model is not. They change
+ * nothing on another country's form (`ONLY_THERE` in `fill/yourself.ts`).
  */
 const PERSONAL_WORDS = [
-  ...CONDITIONS.filter((one) => one !== 'AIDS'),
-  ...['clan', 'iroij', 'iroijlaplap', 'alap', 'dri jerbal', 'land rights', 'traditional title'],
-  ...['church', 'pastor', 'place of worship', 'betel nut', 'betelnut', 'medical clearance'],
-  ...['drug test', 'radiation exposure', 'nuclear claims', 'nuclear survivor', 'deported'],
-  ...['deportation', 'removal proceedings', 'forfeited bail', 'felony', 'felonies'],
-  ...['moral turpitude', 'police record', 'police clearance', 'registered voter'],
-  'registered to vote',
-];
-/** What lets one off: work with it, never a word that could be about the person ("managing diabetes"). */
-const WORK_WITH_IT = {
-  before: [
-    ...['experience in', 'experience treating', 'experience working with', 'experience handling'],
-    ...['work in', 'worked in', 'working in', 'worked with', 'work with', 'working with'],
-    ...['trained in', 'training in', 'taught', 'taught students about', 'teach', 'research on'],
-    ...['managed a', 'run a', 'patients who have been treated for', 'students about'],
-    ...['worked with patients with', 'work with patients with', 'experience with patients with'],
-    ...['worked with people with', 'work with people with', 'experience with people with'],
+  // Health.
+  ...ILLNESSES.filter((one) => !one.startsWith('a ')),
+  ...['disease', 'diseases', 'illness', 'illnesses', 'disorder', 'mental health', 'handicap'],
+  ...['handicaps', 'handicapped', 'diabetic', 'asthmatic', 'epileptic', 'medication', 'surgery'],
+  ...[
+    'medical clearance',
+    'drug test',
+    'drug testing',
+    'drugs',
+    'betel nut',
+    'betelnut',
+    'tobacco',
   ],
-  after: [
-    ...CARE_AS_WORK,
-    ...['cases', 'case', 'program', 'programs', 'campaign', 'awareness', 'cessation'],
-    ...['organizations', 'screening program', 'testing program', 'policy', 'law'],
-  ],
-};
-
-const CHURCHES = [
-  ...['Catholic', 'Roman Catholic', 'Protestant', 'Congregational', 'Congregationalist'],
-  ...['Seventh-day Adventist', 'Seventh Day Adventist', 'Adventist', 'Mormon', 'Baptist'],
-  ...["Jehovah's Witness", 'Latter-day Saint', 'Christian', 'born again Christian', "Baha'i"],
-  ...['baptized', 'baptised'],
+  ...['smoker', 'sakau', 'radiation', 'nuclear', 'height (ft)', 'weight (lbs)', 'height/weight'],
+  // The faith, and the pastor who vouches for the person.
+  ...['church', 'churches', 'pastor', 'pastoral', 'worship', 'sabbath', 'baptism', 'baptized'],
+  ...['baptised', 'Modekngei', 'Catholic', 'Protestant', 'Congregational', 'Congregationalist'],
+  ...['Adventist', 'Mormon', 'Baptist', "Jehovah's Witness", 'Latter-day Saint', 'Christian'],
+  "Baha'i",
+  // The clan and its land.
+  ...['clan', 'clans', 'lineage', 'iroij', 'iroijlaplap', 'alap', 'dri jerbal', 'land rights'],
+  ...['landowner', 'traditional title', 'chiefly title', 'traditional leader', 'village chief'],
+  ...['by birth', 'your family', 'family members', 'household', 'children', 'dependents'],
+  ...['adopted', 'spouse', 'maiden'],
+  // A removal from a country, whatever it is called, a court and the police.
+  ...['removed from', 'removed or', 'or removed', 'removed you', 'remove you', 'ordered removed'],
+  ...['removal order', 'order of removal', 'removal proceedings', 'expelled', 'expel', 'expulsion'],
+  ...['deport', 'deported', 'deportation', 'ordered to leave', 'denied entry', 'refused entry'],
+  ...['denied admission', 'refused a visa', 'denied a visa', 'visa refused', 'visa denied'],
+  ...['turned away', 'banned from', 'inadmissible', 'bail', 'guilty', 'nolo contendere', 'felony'],
+  ...['felonies', 'misdemeanor', 'misdemeanors', 'convicted', 'conviction', 'convictions'],
+  ...['arrested', 'probation', 'parole', 'offender', 'criminal', 'moral turpitude'],
+  ...['police record', 'police records', 'police report', 'police clearance', 'court clearance'],
+  ...['registered voter', 'registered to vote', 'voting district', 'voter registration'],
 ];
 
 const NORTH_PACIFIC_QUESTIONS: Questions = [
@@ -296,99 +142,6 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
       ],
     },
   ),
-  // The islands' own churches and the pastor who vouches for the person. "Which church …?" is in the
-  // shared list.
-  {
-    ...monitoring(
-      'north-pacific-church',
-      [
-        'Your pastor',
-        "Your pastor's",
-        'Name of your pastor',
-        'Reference from your pastor',
-        'Letter from your pastor',
-        'Do you attend church',
-        'Do you go to church',
-        'Are you a member of a church',
-        'Are you a member of any church',
-        'Are you a member of the church',
-        ...['do you', 'are you', 'did you'].flatMap((ask) => [
-          `Which church ${ask}`,
-          `What church ${ask}`,
-        ]),
-        'Have you been baptized',
-        'Have you been baptised',
-        'Do you observe the Sabbath',
-        'Do you keep the Sabbath',
-      ],
-      {
-        traits: [...CHURCHES, 'Modekngei', 'church member'],
-        nouns: ['Church affiliation', 'Church membership'],
-        exact: [
-          ...['Place of worship', 'Name of church', 'Pastor', "Pastor's reference", 'Which church'],
-          ...['What church', "Pastor's name", 'Name of pastor'],
-          ...["Pastor's recommendation", 'Pastoral reference', 'Pastor reference', 'Baptism'],
-        ],
-      },
-    ),
-    // "Are you a Christian school teacher?" is a job. "Are you a Baptist minister?" may ask for the faith.
-    except: {
-      en: CHURCHES.flatMap((one) =>
-        [
-          ...['school teacher', 'school principal', 'charity worker', 'counselor', 'counsellor'],
-          'education',
-        ].map((what) => `${one} ${what}`),
-      ),
-    },
-  },
-  // The supreme court of the FSM asks for a nervous breakdown and tuberculosis; the public service of the
-  // Marshall Islands for a medical clearance. The tests in the Marshall Islands left illness and claims.
-  {
-    ...monitoring(
-      'north-pacific-health',
-      [
-        'Your drug test',
-        'Do you chew betel nut',
-        'Do you chew betelnut',
-        'Do you chew tobacco',
-        'Do you use tobacco',
-        'Do you use drugs',
-        'Do you use any drugs',
-        'Do you use illegal drugs',
-        'Do you use any illegal drugs',
-        'Do you drink sakau',
-        'Were you exposed to radiation',
-        'Have you been exposed to radiation',
-        'Have you ever been exposed to radiation',
-        ...[
-          'Were you',
-          'Are you',
-          'Have you been',
-          'Was your family',
-          'Has your family been',
-        ].flatMap((ask) => [
-          `${ask} affected by the nuclear tests`,
-          `${ask} affected by nuclear testing`,
-        ]),
-        'Your award from the Nuclear Claims Tribunal',
-        'Did you receive an award from the Nuclear Claims Tribunal',
-      ],
-      {
-        traits: ['handicapped', 'physically handicapped', 'nuclear victim', 'nuclear survivor'],
-        nouns: [
-          ...['Physical handicap', 'Physical handicaps', 'Handicap', 'Chronic disease'],
-          ...['Medical clearance', 'Medical clearance certificate', 'Drug testing clearance'],
-          ...['Drug test clearance', 'Nuclear claims award'],
-        ],
-        exact: [
-          ...['Copy of medical clearance', 'Certificate of medical clearance', 'Tuberculosis'],
-          ...['TB test', 'TB test result', 'TB clearance', 'Nervous breakdown', 'Chronic diseases'],
-          ...['Communicable disease', 'Smoker/betel nut', 'Betel nut use', 'Tobacco use'],
-          ...['Height (ft)', 'Weight (lbs)', 'Height/Weight'],
-        ],
-      },
-    ),
-  },
   // Joined with the shared family questions by the id.
   there(
     'family-details',
@@ -450,23 +203,26 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
       ],
     },
   ),
-  {
-    ...there('north-pacific-words', PERSONAL_WORDS),
-    except: {
-      en: [
-        ...PERSONAL_WORDS.flatMap((one) => [
-          ...WORK_WITH_IT.before.map((work) => `${work} ${one}`),
-          ...WORK_WITH_IT.after.map((work) => `${one} ${work}`),
-        ]),
-        ...OTHERS_REMOVED,
-        // A condition of the job, not a result.
-        ...['willing to take a drug test', 'agree to take a drug test'],
-      ],
-    },
-  },
-  there('north-pacific-voter', ['Are you a registered voter', 'Where are you registered to vote'], {
-    exact: ['Registered voter', 'Voting district', 'Voter registration'],
-  }),
+  // No sentence about work holds these, so no form's question with one goes to a model.
+  there('north-pacific-life', [
+    ...ILLNESSES.flatMap((illness) =>
+      ['suffer from', 'suffered from', 'suffering from', 'diagnosed with', 'tested for'].flatMap(
+        (what) =>
+          [
+            'Do you',
+            'Are you',
+            'Have you',
+            'Have you ever',
+            'Have you been',
+            'Have you ever been',
+          ].map((ask) => `${ask} ${what} ${illness}`),
+      ),
+    ),
+    ...['Have you ever had a nervous breakdown', 'Do you attend church', 'Do you go to church'],
+    ...['Do you chew betel nut', 'Do you chew betelnut', 'Were you exposed to radiation'],
+    ...['Have you been exposed to radiation', 'Have you ever been exposed to radiation'],
+  ]),
+  there('north-pacific-words', PERSONAL_WORDS),
 ];
 
 /** People told by a citizenship. Which of them may work without a permit is asked apart. */
@@ -533,25 +289,11 @@ export const northPacificQuestions = (
     TRIBE_AND_TONGUE,
     PARENTS_AND_CASES,
     NORTH_PACIFIC_QUESTIONS,
-    ON_EVERY_FORM,
     citizenship(id, statusesOf(people, codes, countries), [
       ...[...people, ...codes].map((one) => `${one} citizenship`),
       'Proof of citizenship',
       ...WAYS_TO_BE_A_CITIZEN,
     ]),
-    // "Are you Marshallese speaking?" asks for a language.
-    [
-      {
-        ...there(id, []),
-        except: {
-          en: people.flatMap((one) =>
-            ['speaking', 'speaker', 'language', 'translator', 'interpreter'].map(
-              (what) => `${one} ${what}`,
-            ),
-          ),
-        },
-      },
-    ],
     citizenship('north-pacific-nationals', NATIONALS, [
       'How did you acquire your citizenship',
       'How did you acquire citizenship',

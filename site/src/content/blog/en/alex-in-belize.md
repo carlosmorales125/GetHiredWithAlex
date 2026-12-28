@@ -52,7 +52,7 @@ The details Alex does keep stay on your computer, in an encrypted database where
 
 We built this support from public sources: the Central Bank's form, the postal union's address guide and [the tax number's description by the OECD](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Belize-TIN.pdf). Each is listed in Alex's code with the date we read it. One employer's form is a small sample. Nobody who lives in Belize and fills these forms has checked the labels yet.
 
-Alex reads job forms in Belize in English. It can read forms in Spanish too, but we found none from an employer in Belize, so nothing there was tuned for them.
+Alex reads job forms in Belize in English. We found no form in Spanish from an employer there, so nothing was tuned or tested for one.
 
 That is why Your details shows a note when Belize is your home country, with a **Report a problem** link. It opens your own email app with a message to us; Alex itself sends nothing. A one-line email with the field's label helps.
 

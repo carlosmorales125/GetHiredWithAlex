@@ -20,6 +20,9 @@ export const ANTIGUAN_TO_LUCIAN_CITIES: Readonly<Record<Own, string[]>> = {
   LC: ['Castries', 'Gros Islet', 'Rodney Bay', 'Anse La Raye', 'Micoud'],
 };
 
+const saints = (names: string) =>
+  names.split(' ').flatMap((name) => [`Saint ${name}`, `St. ${name}`, `St ${name}`]);
+
 /** Places before the country's name or code only ("Roseau, DM", "St. John's, AG"). */
 export const ANTIGUAN_TO_LUCIAN_TOWNS: Readonly<Record<Own, string[]>> = {
   AG: [
@@ -27,11 +30,13 @@ export const ANTIGUAN_TO_LUCIAN_TOWNS: Readonly<Record<Own, string[]>> = {
     ...['St Johns', 'St. Johns', 'All Saints', 'English Harbour', 'Falmouth', 'Falmouth Harbour'],
     ...['Parham', 'Old Road', 'Codrington', 'Bolans', 'Liberta', 'Coolidge', 'Piggotts'],
     ...['Antigua', 'Barbuda'],
+    ...saints('George John Mary Paul Peter Philip'),
   ],
   DM: [
     ...['Roseau', 'Portsmouth', 'Marigot', 'Soufriere', 'Soufrière', 'Canefield', 'Grand Bay'],
     ...['Castle Bruce', 'Mahaut', 'St. Joseph', 'Saint Joseph', 'Salisbury', 'Wesley'],
     ...['La Plaine', 'Pointe Michel', 'Colihaut'],
+    ...saints('Andrew David George John Luke Mark Patrick Paul Peter'),
   ],
   KN: [
     ...['Charlestown', 'Sandy Point', 'Sandy Point Town', 'Cayon', 'Dieppe Bay', 'Newcastle'],
@@ -82,6 +87,10 @@ export const CITIES_BESIDE_THE_FOUR: Readonly<Record<string, CountryCode>> = {
   "st george's": 'GD',
   kingstown: 'VC',
   'port of spain': 'TT',
+  trinidad: 'TT',
+  tobago: 'TT',
+  'st. vincent': 'VC',
+  'saint vincent': 'VC',
   'fort-de-france': 'MQ',
   'fort de france': 'MQ',
   'the valley': 'AI',

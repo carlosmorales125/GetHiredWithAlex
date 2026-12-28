@@ -56,7 +56,7 @@ export const asksIslandKey: Own = (text) =>
 type Currencies = readonly (readonly [pattern: RegExp, code: string])[];
 export const EASTERN_CARIBBEAN_MONEY: Currencies = [
   [
-    /(?<!\p{L})(?:xcd|e\.?c\.? ?\$|\$ ?e\.?c\.?(?!\p{L})|\(e\.?c\.?\)|e\.?c\.? ?dollars?|(?:east(?:ern)?[- ])?caribbean dollars?)/u,
+    /(?<!\p{L})(?:xcd|e\.?c\.? ?\$|\$ ?e\.?c\.?(?!\p{L})|\(e\.?c\.?\)|e\.? ?c\.? ?dollars?|(?:east(?:ern)?[- ])?caribbean dollars?)/u,
     'XCD',
   ],
   [/(?<!\p{L})(?:bbd|bds ?\$?|barbad(?:os|ian) dollars?)(?!\p{L})/u, 'BBD'],
@@ -68,7 +68,7 @@ export const EASTERN_CARIBBEAN_MONEY: Currencies = [
  * asked. "US$", "EC$" and "$ (XCD)" name theirs.
  */
 const BARE_DOLLAR =
-  /(?<!(?<!\p{L})(?:(?:u\.?s\.?|e\.?c\.?|usd|xcd) ?|\p{L}{1,3}))\$(?! ?\(?(?:u\.?s|e\.?c|xcd)(?!\p{L}))|(?<!(?:u\.?s\.?|e\.?c\.?|american|caribbean) )(?<!\p{L})dollars?(?!\p{L})/u;
+  /(?<!(?<!\p{L})(?:(?:u\.?s\.?|e\.?c\.?|usd|xcd) ?|\p{L}{1,3}))\$(?! ?\(?(?:u\.?s|e\.?c|xcd)(?!\p{L}))|(?<!(?:u\.? ?s\.?|e\.? ?c\.?|american|caribbean) )(?<!\p{L})dollars?(?!\p{L})/u;
 export const EASTERN_CARIBBEAN_PAY = new RegExp(`${PAY_THERE.source}|${BARE_DOLLAR.source}`, 'u');
 
 const FOUR: ReadonlySet<CountryCode> = new Set(['AG', 'DM', 'KN', 'LC']);

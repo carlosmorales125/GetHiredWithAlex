@@ -2074,6 +2074,87 @@ const MALTESE_FIELDS = [
 ];
 
 /**
+ * Antigua and Barbuda: no employer's form was found there, so labels of the Eastern Caribbean Supreme Court's,
+ * which serves the country, with the parish and the island's own funds.
+ */
+const ANTIGUAN_FIELDS = [
+  text('lastName', 'Last Name', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('homeAddress', 'Home Address'),
+  text('town', 'Town/Village'),
+  select('parish', 'Parish', ['Parish of St. George', 'Parish of St. John', 'Barbuda']),
+  text('postal', 'Postal Address'),
+  text('email', 'E-mail Address', 'email', true),
+  text('cell', 'Cell Phone', 'tel'),
+  text('nationality', 'Nationality'),
+  select('caricom', 'Are you a CARICOM national?', ['Yes', 'No']),
+  text('socialSecurity', 'Social Security Number'),
+  text('medicalBenefits', 'Medical Benefits Number'),
+  text('expected', 'Expected monthly salary (EC$)'),
+  text('gross', 'Expected gross monthly salary'),
+];
+
+/** Dominica: labels of the Electoral Office's form (constituency, polling district), with the parish. */
+const DOMINICA_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstNames', 'First Name(s)', 'text', true),
+  text('age', 'Age'),
+  text('address', 'Address'),
+  text('town', 'City/Town'),
+  text('parish', 'Parish'),
+  text('constituency', 'Constituency'),
+  text('polling', 'Polling District'),
+  text('email', 'Email', 'email', true),
+  text('telephone', 'Telephone Number', 'tel'),
+  select('citizen', 'Are you a citizen of Dominica?', ['Yes', 'No']),
+  text('socialSecurity', 'Social Security No.'),
+  text('expected', 'Expected monthly salary (XCD)'),
+  text('dollars', 'Expected monthly salary ($)'),
+];
+
+/** Saint Kitts and Nevis: labels of the civil service's form (Christian names, spouse, children). */
+const KITTITIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('christianNames', 'Christian Name(s)', 'text', true),
+  text('sex', 'Sex'),
+  text('age', 'Age at last Birthday'),
+  text('address', 'Present Address'),
+  text('town', 'Town'),
+  text('parish', 'Parish'),
+  select('island', 'Island', ['Saint Kitts', 'Nevis']),
+  text('postcode', 'Postal Code'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile', 'tel'),
+  text('socialSecurity', 'Social Security Number'),
+  text('maritalStatus', 'Marital Status'),
+  text('spouse', "Spouse's nationality at birth"),
+  text('children', 'Number of Children'),
+  text('expected', 'Expected monthly salary (EC$)'),
+  text('salary', 'Present salary'),
+];
+
+/** Saint Lucia: labels of the government's and the police's forms (NIS number, maiden name, police record). */
+const SAINT_LUCIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('forenames', 'Forename(s)', 'text', true),
+  text('maidenName', 'Maiden Name'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  text('nis', 'NIS No.'),
+  text('contactAddress', 'Contact Address'),
+  text('town', 'Town'),
+  select('district', 'District', ['Anse-la-Raye', 'Castries District', 'Gros-Islet']),
+  text('postcode', 'Postcode'),
+  text('email', 'Email address', 'email', true),
+  text('home', 'Telephone (Home)', 'tel'),
+  text('mobile', 'Telephone (Mobile)', 'tel'),
+  text('police', 'Police Record'),
+  text('expected', 'Expected monthly salary (EC$)'),
+  text('expectations', 'Salary Expectations'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -3181,6 +3262,34 @@ const COUNTRY_FORMS = {
     fields: MALTESE_FIELDS,
     submit: 'Submit application',
   },
+  ag: {
+    lang: 'en-AG',
+    title: 'Application – Acme Antigua',
+    heading: 'Senior Engineer',
+    fields: ANTIGUAN_FIELDS,
+    submit: 'Submit application',
+  },
+  dm: {
+    lang: 'en-DM',
+    title: 'Application – Acme Dominica',
+    heading: 'Senior Engineer',
+    fields: DOMINICA_FIELDS,
+    submit: 'Submit application',
+  },
+  kn: {
+    lang: 'en-KN',
+    title: 'Application – Acme St. Kitts',
+    heading: 'Senior Engineer',
+    fields: KITTITIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  lc: {
+    lang: 'en-LC',
+    title: 'Application – Acme St. Lucia',
+    heading: 'Senior Engineer',
+    fields: SAINT_LUCIAN_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3546,6 +3655,10 @@ export async function startMockAts(
       sl: {},
       gm: {},
       mt: {},
+      ag: {},
+      dm: {},
+      kn: {},
+      lc: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3789,7 +3902,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|ag|dm|kn|lc)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3863,6 +3976,10 @@ export async function startMockAts(
             sl: ['Sierra Leone', 'Freetown'],
             gm: ['Gambia', 'Banjul'],
             mt: ['Malta', 'Sliema, Malta'],
+            ag: ['Antigua', "St. John's, Antigua"],
+            dm: ['Dominica', 'Roseau, Dominica'],
+            kn: ['St. Kitts', 'Basseterre'],
+            lc: ['St. Lucia', 'Castries'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3952,6 +4069,10 @@ export async function startMockAts(
             | 'sl'
             | 'gm'
             | 'mt'
+            | 'ag'
+            | 'dm'
+            | 'kn'
+            | 'lc'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -4016,7 +4137,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|ag|dm|kn|lc)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

@@ -301,7 +301,7 @@ const CARDS = [
     "Voter's card",
     'Voter ID card',
   ],
-  ...["Voter's ID", 'Elector identification card', 'Multi-purpose ID card'],
+  ...["Voter's ID", "Voter's ID card", 'Elector identification card', 'Multi-purpose ID card'],
 ];
 /** Papers that carry a number. */
 const PAPERS = ['Work permit', 'Residence permit', 'Birth certificate'];

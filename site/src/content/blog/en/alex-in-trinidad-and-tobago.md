@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-trinidad-and-tobago'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Trinidad and Tobago, but the application form was still up to you. Forms there can ask a lot before they get to your work. [One credit union's application form](https://policecreditunion.com/wp-content/uploads/2023/09/PCU-Plus-Employment-Application-Form-Revised-Sep-20-2023.docx), for example, asks for your nationality at birth, your National Insurance number and whether you have any summonses pending.

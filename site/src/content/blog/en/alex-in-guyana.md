@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-guyana'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Guyana, but the application form was still up to you. Forms there can go deep into your private life. [One application form of the Judicial Service Commission](https://supremecourt.gy/sites/default/files/Application%20Form%20for%20Registrar%20of%20Deeds.pdf), for example, asks for your marital status, your ailments and any judgment ever entered against you.

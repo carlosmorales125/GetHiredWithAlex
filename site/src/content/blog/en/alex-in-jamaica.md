@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-jamaica'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Jamaica, but the application form was still up to you. Forms there can ask a lot before they get to your work. [The University of the West Indies' application form](https://www.uwi.edu/jobs/sites/jobs/files/2025-05/Application%20For%20Employment%20%28all%20campuses%29.pdf), for example, asks for your gender, nationality, date of birth and passport number.

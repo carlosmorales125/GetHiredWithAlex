@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-antigua-and-barbuda'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Antigua and Barbuda, but the application form was still up to you. Forms in the region can ask personal things before they get to your work. [The Eastern Caribbean Supreme Court's application form](https://gov.ai/document/ECSC%20Application%20Form.pdf), for example, is used for jobs in nine countries and territories, Antigua and Barbuda among them.

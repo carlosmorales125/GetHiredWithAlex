@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-saint-lucia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Saint Lucia, but the application form was still up to you. Forms there can ask personal things before they get to your work. [The government's application form](https://www.govt.lc/media.govt.lc/www/resources/forms/employment-application-form.pdf), for example, asks for your maiden name, your age at your last birthday, your parents' nationality and your NIS number.

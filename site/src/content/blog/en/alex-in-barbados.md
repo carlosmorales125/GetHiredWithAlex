@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-barbados'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Barbados, but the application form was still up to you. Forms there can ask personal things before they get to your work. [The public service's application form](https://mps.gov.bb/People_Resourcing/pdfs/SC21%202.pdf), for example, asks for your age last birthday, whether you are single, married, widowed or divorced, and your husband's or wife's full name.

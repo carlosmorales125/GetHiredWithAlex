@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-saint-vincent-and-the-grenadines'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Saint Vincent and the Grenadines, but the application form was still up to you. Forms there can ask personal things before they get to your work. [The government's work placement form](https://www.gov.vc/images/pdf_documents/ON_SITE_Intern_Application_Form_2025.pdf), for example, asks for your ID and NIS numbers, your next of kin, and whether you have a serious health condition.

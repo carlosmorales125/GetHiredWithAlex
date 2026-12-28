@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-saint-kitts-and-nevis'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Saint Kitts and Nevis, but the application form was still up to you. Forms there can ask personal things before they get to your work. [The civil service's application form](http://www.gov.kn/wp-content/uploads/2022/10/Civil-Service-Application-Form-2.pdf), for example, asks for your age at your last birthday, your Social Security number and your spouse's nationality at birth.

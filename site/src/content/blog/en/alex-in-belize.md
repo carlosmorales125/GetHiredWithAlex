@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-belize'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Belize, but the application form was still up to you. Forms there can mix plain questions with personal ones. [The Central Bank of Belize's online application](https://www.centralbank.org.bz/careers/apply-online), for example, asks for your date of birth, your gender and your legal status, next to your street and your phone number.

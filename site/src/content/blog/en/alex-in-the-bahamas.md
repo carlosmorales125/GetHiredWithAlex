@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-the-bahamas'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in the Bahamas, but the application form was still up to you. Applying there can mean gathering papers before you ever talk about your work. [The Department of Labour's job portal](https://jobseekers.bahamas.gov.bs/), for example, asks job seekers for a NIB card, a passport or a voter's card, and a police record.

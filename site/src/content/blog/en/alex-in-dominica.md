@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-dominica'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Dominica, but the application form was still up to you. Forms there can ask personal things before they get to your work. [The Electoral Office's application form](https://electoraloffice.gov.dm/images/docs/enrollment_officer_application_form.docx), for example, asks for your age, your constituency and your polling district.

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-grenada'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Grenada, but the application form was still up to you. Forms there can ask personal things before they get to your plans. [The government's training application form](https://nowgrenada.com/wp-content/uploads/2023/09/NON-PUBLIC-OFFICERS-TRAINING-FORM-.pdf), for example, asks for your date of birth, nationality, sex and marital status, and for a photo.

@@ -373,12 +373,35 @@ function authorizationFor(
 const districtFits = (home: CountryCode | null, label: string, jobCountry: CountryCode | null) =>
   home === 'RW' ? namesDistrict(label) : jobCountry !== 'RW' || !namesDistrict(label);
 
+/**
+ * Words after "experience" that still ask for all the years. Any other ("with Kubernetes", "in Malta", "as a
+ * nurse") asks for the years with one thing, which only a saved skill answers.
+ */
+const ALL_THE_YEARS = new Set(
+  (
+    'do does you have has had got the candidate applicant in total overall altogether so far to date now today currently ' +
+    'professional work working paid full time part number of years year yrs months please enter select specify state ' +
+    'required optional numbers only digits numeric eg e g example'
+  ).split(' '),
+);
+const YEARS_WITH_ONE_THING =
+  /(?:experiencia|experiência|expérience|experience professionnelle|erfahrung|ervaring)(?: (?:laboral|profesional|profissional|professionnelle|tiene|tienes|tem|você tem|avez-vous|haben sie|heb je|heeft u))* (?:en|con|como|em|com|no|na|nos|nas|avec|dans|comme|sur|mit|in|im|als|met)(?! (?:total|insgesamt|gesamt|totaal|tout)) \p{L}/u;
+const asksYearsWithOneThing = (label: string) => {
+  const text = normalizeLabel(label);
+  if (YEARS_WITH_ONE_THING.test(text)) return true;
+  const after = /(?<!\p{L})experience(?!\p{L})(.*)$/su.exec(text)?.[1] ?? '';
+  // French "Années d'expérience" without its accents has French words after it.
+  if (!/(?<!\p{L})(?:years?|yrs|total)(?!\p{L})/u.test(text)) return false;
+  return (after.match(/\p{L}[\p{L}+#.]*/gu) ?? []).some((word) => !ALL_THE_YEARS.has(word));
+};
+
 /** Years: with one skill when the question names it, else counted from the jobs. */
 function years(items: readonly PersonalItem[], label: string, now: Date): Found | null {
   const skill = ofKind(items, 'skill').find(
     ({ data }) => data.name.trim() && holds(label, normalizeLabel(data.name)),
   );
   if (skill) return skill.data.years === null ? null : text(String(skill.data.years), skill);
+  if (asksYearsWithOneThing(label)) return null;
   const employment = ofKind(items, 'employment')[0];
   if (employment && employment.data.yearsOverride !== null) {
     return text(String(employment.data.yearsOverride), employment);

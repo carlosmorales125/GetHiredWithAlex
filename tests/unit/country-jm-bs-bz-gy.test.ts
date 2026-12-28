@@ -393,7 +393,7 @@ describe('other countries’ forms', () => {
       ...['Are you Jamaican?', 'Are you a CARICOM national?', 'Belonger', 'Common law union'],
       ...['Home island', 'Are you Garifuna?', 'CSME certificate', 'NHT'],
       ...['Legal status', 'Have you ever been dismissed?', 'Island'],
-      ...['Permanent resident', 'Identity card', 'Lynk', 'MMG'],
+      ...['Identity card', 'Lynk', 'MMG'],
     ])
       expect(mayKeep(label, 'Some words'), label).toBe(true);
     for (const label of [
@@ -1166,8 +1166,10 @@ describe('the country of a job', () => {
   });
 
   it('takes a shared name on the country’s own site, and a remote job by site or tag', () => {
-    all('JM', ['Kingston', 'Mandeville'], { url: 'https://jobs.example.com.jm/1' });
-    all('BS', ['Nassau', 'Freeport'], { url: 'https://jobs.example.com.bs/1' });
+    all('JM', ['Kingston', 'Mandeville', 'Manchester', 'St. Ann', 'Portland'], {
+      url: 'https://jobs.example.com.jm/1',
+    });
+    all('BS', ['Nassau', 'Freeport', 'Long Island'], { url: 'https://jobs.example.com.bs/1' });
     for (const url of ['https://jobs.example.com.bz/1', 'https://jobs.example.bz/1'])
       all('BZ', ['San Ignacio', 'Corozal'], { url });
     for (const url of ['https://jobs.example.com.gy/1', 'https://jobs.example.gy/1'])

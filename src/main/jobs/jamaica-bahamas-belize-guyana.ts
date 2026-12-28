@@ -120,6 +120,15 @@ export const JAMAICA_TO_GUYANA_SHARED_NAMES: Readonly<Record<string, CountryCode
   linden: ['GY'],
 };
 
+const TOWNS_BY_COUNTRY = new Map<CountryCode, ReadonlySet<string>>(
+  Object.entries(JAMAICAN_TO_GUYANESE_TOWNS).map(([code, names]) => [code, folded(names)]),
+);
+/** A town, parish or island alone on a site of its own country: "Manchester" on a `.jm` site is the parish. */
+export const isTownOnItsOwnSite = (host: CountryCode | null, location: string): boolean =>
+  host !== null &&
+  location.length < 60 &&
+  TOWNS_BY_COUNTRY.get(host)?.has(folded([location]).values().next().value ?? '') === true;
+
 /** Streets named after the four: Jamaica Road in London, Jamaica Street in Glasgow, Jamaica Avenue in Queens. */
 export const NAMED_AFTER_JAMAICA_TO_GUYANA =
   /(?<![\p{L}\p{N}])(?:jamaica|(?:the )?bahamas|belize|guyana) (?:house|square|road|rd|street|st|avenue|ave|drive|close|lane|crescent|terrace|inn|wharf|park|place|way|court)(?![\p{L}\p{N}])/giu;

@@ -51,6 +51,7 @@ import {
   JAMAICAN_TO_GUYANESE_CITIES,
   JAMAICAN_TO_GUYANESE_TOWN_AND_REGION,
   JAMAICAN_TO_GUYANESE_TOWNS,
+  isTownOnItsOwnSite,
   NAMED_AFTER_JAMAICA_TO_GUYANA,
   withoutCaribbeanNamesakes,
 } from './jamaica-bahamas-belize-guyana';
@@ -4312,6 +4313,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const host = fromHost(input.url);
   const shared = Object.hasOwn(SHARED_NAMES, own) ? SHARED_NAMES[own] : undefined;
   if (Array.isArray(shared) && host && shared.includes(host)) return host;
+  if (host && isTownOnItsOwnSite(host, own)) return host;
   // "Victoria" or "Mahe" on a .sc site, a domain that alone says nothing (`WORLD_TLDS`).
   if (shared?.includes('SC') && /\.sc$/i.test(URL.parse(input.url)?.hostname ?? '')) return 'SC';
   // "Georgetown" on a .gy site and "San Ignacio" on a .bz one, in the same way.

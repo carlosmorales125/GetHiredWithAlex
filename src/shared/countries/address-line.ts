@@ -37,6 +37,8 @@ const GENERIC = '%A%n%C, %S %Z';
 const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   DJ: '%A%n%D%n%Z %C',
   GN: '%A%n%D%n%Z %C',
+  // Uganda: no bundled format; the postcode of 2026 goes before the town (UPU: "10000 KAMPALA").
+  UG: '%A%n%Z %C',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -63,6 +65,10 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'TG',
   // The UN's own, in Kigali: "4 KN 67St".
   'RW',
+  // UPU: "22 Siad Barre Avenue", "22 Samora Avenue"; Kenya's streets are written the same way.
+  'KE',
+  'TZ',
+  'UG',
   // UPU: "12, rue Kakamoueka".
   'CG',
   // UPU: "1 AVENUE DE L HERMITAGE".

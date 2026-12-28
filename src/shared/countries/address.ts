@@ -292,12 +292,104 @@ const COMORIAN_ISLANDS: readonly (readonly [string, string, ...string[]])[] = [
   ['Anjouan', 'أنجوان', 'Ndzuwani', 'Nzwani', 'Ndzwani', 'Ndzouani'],
   ['Mohéli', 'موهيلي', 'Mwali', 'Moheli'],
 ];
+/**
+ * Kenya's 47 counties, each with the other ways lists write it. "Taita/Taveta" is read as its two halves
+ * (`regionOption`), so they are listed too.
+ */
+const KENYAN_COUNTIES: readonly (readonly string[])[] = [
+  ['Baringo'],
+  ['Bomet'],
+  ['Bungoma'],
+  ['Busia'],
+  ['Elgeyo-Marakwet', 'Elgeyo', 'Marakwet', 'Keiyo-Marakwet', 'Keiyo'],
+  ['Embu'],
+  ['Garissa'],
+  ['Homa Bay', 'Homabay'],
+  ['Isiolo'],
+  ['Kajiado'],
+  ['Kakamega'],
+  ['Kericho'],
+  ['Kiambu'],
+  ['Kilifi'],
+  ['Kirinyaga'],
+  ['Kisii'],
+  ['Kisumu'],
+  ['Kitui'],
+  ['Kwale'],
+  ['Laikipia'],
+  ['Lamu'],
+  ['Machakos'],
+  ['Makueni'],
+  ['Mandera'],
+  ['Marsabit'],
+  ['Meru'],
+  ['Migori'],
+  ['Mombasa'],
+  ["Murang'a", 'Murang’a', 'Muranga'],
+  ['Nairobi', 'Nairobi City'],
+  ['Nakuru'],
+  ['Nandi'],
+  ['Narok'],
+  ['Nyamira'],
+  ['Nyandarua'],
+  ['Nyeri'],
+  ['Samburu'],
+  ['Siaya'],
+  ['Taita-Taveta', 'Taita', 'Taveta'],
+  ['Tana River'],
+  ['Tharaka-Nithi', 'Tharaka', 'Nithi'],
+  ['Trans Nzoia', 'Trans', 'Nzoia', 'Transnzoia'],
+  ['Turkana'],
+  ['Uasin Gishu'],
+  ['Vihiga'],
+  ['Wajir'],
+  ['West Pokot'],
+];
+/** Tanzania's 31 regions, Zanzibar's five in Swahili and English. */
+const TANZANIAN_REGIONS: readonly (readonly string[])[] = [
+  ['Arusha'],
+  ['Dar es Salaam', 'Dar es Salam'],
+  ['Dodoma'],
+  ['Geita'],
+  ['Iringa'],
+  ['Kagera'],
+  ['Katavi'],
+  ['Kigoma'],
+  ['Kilimanjaro'],
+  ['Lindi'],
+  ['Manyara'],
+  ['Mara'],
+  ['Mbeya'],
+  ['Morogoro'],
+  ['Mtwara'],
+  ['Mwanza'],
+  ['Njombe'],
+  ['Pwani', 'Coast'],
+  ['Rukwa'],
+  ['Ruvuma'],
+  ['Shinyanga'],
+  ['Simiyu'],
+  ['Singida'],
+  ['Songwe'],
+  ['Tabora'],
+  ['Tanga'],
+  ['Mjini Magharibi', 'Urban West', 'Zanzibar Urban West', 'Zanzibar Urban', 'West'],
+  ['Kaskazini Unguja', 'Unguja North', 'North Unguja', 'Zanzibar North'],
+  ['Kusini Unguja', 'Unguja South', 'South Unguja', 'Zanzibar South'],
+  ['Kaskazini Pemba', 'Pemba North', 'North Pemba'],
+  ['Kusini Pemba', 'Pemba South', 'South Pemba'],
+];
+
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   BI: BURUNDIAN_PROVINCES,
   RW: RWANDAN_PROVINCES,
+  KE: KENYAN_COUNTIES,
+  TZ: TANZANIAN_REGIONS,
+  // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
+  UG: [],
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
@@ -335,6 +427,19 @@ const foldRegion = (text: string) =>
     .replace(/ة/g, 'ه')
     .replace(/^(?:ولايه|مدينه) /, '');
 
+/** "047 - Nairobi City County", "County of Kisumu" and "KAMPALA DISTRICT", as the name alone. */
+const EAST_AFRICAN_WORDS: Readonly<Record<string, RegExp>> = {
+  KE: /^county (?:government )?of |(?: city)? county$/,
+  UG: /^district of | district$/,
+};
+const foldName = (country: string, text: string): string => {
+  if (country !== 'KE' && country !== 'UG' && country !== 'TZ') return foldRegion(text);
+  const name = foldRegion(text.replace(/^\s*\d{1,3}(?:\s*[-–.:]\s*|\s+)/u, ''));
+  return Object.hasOwn(EAST_AFRICAN_WORDS, country)
+    ? name.replace(EAST_AFRICAN_WORDS[country]!, '')
+    : name;
+};
+
 /**
  * The names of a saved région, province, préfecture or island of a country of
  * `CENTRAL_AFRICAN_REGIONS`, or null when it isn't one. Their
@@ -343,10 +448,10 @@ const foldRegion = (text: string) =>
  */
 function centralAfricanRegion(country: string, region: string): readonly string[] | null {
   if (!Object.hasOwn(CENTRAL_AFRICAN_REGIONS, country)) return null;
-  const saved = foldRegion(region);
+  const saved = foldName(country, region);
   return (
     CENTRAL_AFRICAN_REGIONS[country]!.find((names) =>
-      names.some((name) => foldRegion(name) === saved),
+      names.some((name) => foldName(country, name) === saved),
     ) ?? null
   );
 }
@@ -370,11 +475,13 @@ export function regionOption(
     options.some((option) => OLD_BURUNDIAN_PROVINCES.has(foldRegion(option)))
   )
     return null;
-  const wanted = new Set((known ?? [region]).map((name) => foldRegion(name)));
+  const wanted = new Set((known ?? [region]).map((name) => foldName(country, name)));
   const found = options.filter((option) => {
     const names = option
       .split(/[/(),;|]/)
-      .map(foldRegion)
+      // "Nairobi (047)": a county's code.
+      .filter((part) => country !== 'KE' || !/^\s*\d{1,3}\s*$/u.test(part))
+      .map((part) => foldName(country, part))
       .filter(Boolean);
     return names.length > 0 && names.every((name) => wanted.has(name));
   });
@@ -427,6 +534,21 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   },
   // Botswana: no postcode (UPU) and no region; the ward or suburb is the area.
   BW: { f: '%N%n%O%n%A%n%D%n%C', a: 'neighborhood', r: 'AC' },
+  // Kenya: forms ask the county, which the bundled layout leaves out.
+  KE: {
+    f: '%N%n%O%n%A%n%C%n%S%n%Z',
+    s: 'county',
+    k: KENYAN_COUNTIES.map((names) => [...names]),
+  },
+  // Uganda: no bundled layout. Forms ask the district, free text: lists spell them in many ways, and new
+  // ones are made. The five-digit postcode is of 2026 (UPU).
+  UG: { f: '%N%n%O%n%A%n%Z %C%n%S', s: 'district', r: 'AC', z: '\\d{5}' },
+  // Tanzania: the region stands under the postcode and town (UPU), which the bundled layout leaves out.
+  TZ: {
+    f: '%N%n%O%n%A%n%Z %C%n%S',
+    s: 'region',
+    k: TANZANIAN_REGIONS.map((names) => [...names]),
+  },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
   NE: {

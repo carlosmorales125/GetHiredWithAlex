@@ -1739,6 +1739,190 @@ const BOTSWANAN_FIELDS = [
 ];
 
 /**
+ * Nigeria: labels of two employers' online forms and the national oil company's guide (Surname, State of
+ * Origin, Local Government Area, Residential Address, NYSC), with the pay in naira a month.
+ */
+const NIGERIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('otherName', 'Other Name'),
+  text('email', 'Email Address', 'email', true),
+  text('phone', 'Phone number', 'tel'),
+  text('whatsapp', 'WhatsApp number', 'tel'),
+  text('dob', 'Date of Birth', 'date'),
+  select('gender', 'Gender', ['Male', 'Female']),
+  select('marital', 'Marital Status', ['Single', 'Married']),
+  select('origin', 'State of Origin', ['Anambra', 'FCT', 'Lagos', 'Oyo']),
+  text('lga', 'Local Government Area'),
+  text('address', 'Residential Address'),
+  text('permanent', 'Permanent Home Address'),
+  text('city', 'City'),
+  select('state', 'State of Residence', [
+    'Abuja (FCT)',
+    'Anambra State',
+    'Lagos State',
+    'Niger State',
+  ]),
+  text('nin', 'National Identification Number (NIN)'),
+  text('bvn', 'BVN'),
+  text('nysc', 'NYSC year of discharge'),
+  text('tribe', 'Tribe'),
+  text('genotype', 'Genotype'),
+  text('expected', 'Expected monthly salary (₦)'),
+  text('current', 'Current monthly salary (₦)'),
+  select('authorized', 'Are you legally authorized to work in Nigeria?', ['Yes', 'No']),
+  text('guarantor', "Guarantor's name"),
+];
+
+/**
+ * Ghana: labels of two universities', a state apprenticeship's and an embassy's forms (First Names, Home
+ * Town, Ghana Card ID, District, Region, Guarantors, leave to work), with the digital address.
+ */
+const GHANAIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstNames', 'First Names', 'text', true),
+  text('formerNames', 'Former names'),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Mobile No.', 'tel'),
+  text('dob', 'Date of Birth', 'date'),
+  text('homeTown', 'Home Town'),
+  text('nationality', 'Nationality'),
+  text('address', 'Residential Address'),
+  text('digital', 'Digital Address (Ghana Post GPS)'),
+  text('postal', 'Postal Address'),
+  text('town', 'Town/City'),
+  text('district', 'District'),
+  select('region', 'Region', ['Ashanti', 'Bono', 'Bono East', 'Greater Accra', 'Western North']),
+  text('ghanaCard', 'Ghana Card Number'),
+  text('ssnit', 'SSNIT No.'),
+  text('service', 'Year of national service'),
+  text('expected', 'Expected monthly salary (GH₵)'),
+  text('present', 'Present Salary'),
+  select('authorized', 'Do you have the legal right to work in Ghana?', ['Yes', 'No']),
+  text('spouse', 'Name of spouse'),
+  text('guarantor', 'Name of guarantor'),
+];
+
+/**
+ * The Philippines: labels of the civil service's personal data sheet and two agencies' application forms
+ * (Name Extension, City/Municipality, Barangay, ZIP Code, SSS No., Provincial Address, Civil Status).
+ */
+const PHILIPPINE_FIELDS = [
+  text('lastName', 'Last Name', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('middleName', 'Middle Name'),
+  text('extension', 'Name Extension (Jr., Sr.)'),
+  text('email', 'Email Address', 'email', true),
+  text('cellphone', 'Cellphone No.', 'tel'),
+  text('dob', 'Date of Birth', 'date'),
+  text('age', 'Age'),
+  select('civil', 'Civil Status', ['Single', 'Married', 'Widowed']),
+  text('height', 'Height (cm)'),
+  text('address', 'Present Address'),
+  text('subdivision', 'Subdivision/Village'),
+  text('barangay', 'Barangay'),
+  text('city', 'City/Municipality'),
+  select('province', 'Province', ['Cavite', 'Laguna', 'Metro Manila', 'Rizal']),
+  text('zip', 'ZIP Code'),
+  text('permanent', 'Permanent Address'),
+  text('provincial', 'Provincial Address'),
+  text('sss', 'SSS No.'),
+  text('philhealth', 'PhilHealth No.'),
+  text('pagibig', 'Pag-IBIG No.'),
+  text('tin', 'TIN'),
+  select('solo', 'Are you a solo parent?', ['Yes', 'No']),
+  text('expected', 'Expected monthly salary (PHP)'),
+  text('gross', 'Expected monthly gross salary'),
+  select('authorized', 'Are you legally authorized to work in the Philippines?', ['Yes', 'No']),
+];
+
+/**
+ * Kenya: labels of two county boards' forms (surname and other names, ID, PIN, ethnicity, home county and ward,
+ * postal address, impairment, gross monthly pay), with where the person lives.
+ */
+const KENYAN_FIELDS = [
+  select('title', 'Title', ['Prof', 'Dr', 'Mr', 'Mrs', 'Miss', 'Ms', 'Rev']),
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('idNo', 'ID/Passport No'),
+  text('pin', 'PIN NO'),
+  text('ethnicity', 'Ethnicity'),
+  text('homeCounty', 'Home County'),
+  text('homeWard', 'Home Ward'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile No.', 'tel'),
+  text('postal', 'Postal Address'),
+  text('address', 'Physical Address'),
+  text('town', 'Town/City'),
+  text('postcode', 'Postal Code'),
+  select('county', 'County of Residence', ['001 Mombasa', '045 Kisii', '047 Nairobi City']),
+  text('subCounty', 'Sub-County'),
+  select('impairment', 'Do you suffer from any physical impairment?', ['Yes', 'No']),
+  select(
+    'convicted',
+    'Have you ever been convicted of any criminal offence or a subject of probation order?',
+    ['Yes', 'No'],
+  ),
+  text('gross', 'Gross Salary (monthly) Ksh'),
+  text('expected', 'Expected annual salary (KES)'),
+  text('monthly', 'Expected salary (KES)'),
+  text('contact', 'Alternative contact person'),
+];
+
+/**
+ * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
+ * residence, NIN, voter number, parents), with the district the person lives in.
+ */
+const UGANDAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('sex', 'Sex'),
+  text('dob', 'Date of Birth', 'date'),
+  text('marital', 'Marital Status'),
+  text('religion', 'Religion'),
+  text('nin', 'National Identification No (NIN)'),
+  text('voter', 'Personal Voter Number'),
+  text('homeDistrict', 'Home District'),
+  text('email', 'Email Address', 'email', true),
+  text('phone', 'Telephone Contact', 'tel'),
+  text('address', 'Residential Address'),
+  text('town', 'Town/City'),
+  select('district', 'District of Residence', ['Gulu', 'KAMPALA', 'Kampala Central', 'Wakiso']),
+  text('subCounty', 'Sub-county'),
+  text('village', 'Village/LCI'),
+  text('father', "Father/Guardian's name"),
+  text('current', 'Current Salary'),
+  text('expected', 'Expected annual salary (UGX)'),
+  text('referee', 'Name of referee'),
+];
+
+/**
+ * Tanzania: labels of the Ministry of Health's and the Prisons Service's portals (NIDA number, region,
+ * council, index number, next of kin), and one in Swahili.
+ */
+const TANZANIAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('surname', 'Surname', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('nida', 'NIDA Number'),
+  text('index', 'Form IV Index Number'),
+  text('tribe', 'Kabila'),
+  select('marital', 'Marital Status', ['Single', 'Married', 'Divorced', 'Widowed']),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('postal', 'Postal Address'),
+  text('address', 'Physical Address'),
+  text('city', 'City/Town'),
+  select('region', 'Region of Residence', ['Arusha', 'Dar es Salaam', 'Mara', 'Pwani']),
+  text('council', 'Council'),
+  text('ward', 'Ward'),
+  text('kin', 'Next of Kin Mobile', 'tel'),
+  text('expected', 'Expected annual salary (TZS)'),
+  text('current', 'Current salary (TZS)'),
+];
+
+/**
  * United Kingdom: labels of two councils' forms (Forename(s), Post Code, NI Number, care leaver, referees),
  * with the county and Northern Ireland's community background.
  */
@@ -2606,6 +2790,48 @@ const COUNTRY_FORMS = {
     fields: BOTSWANAN_FIELDS,
     submit: 'Submit application',
   },
+  ng: {
+    lang: 'en-NG',
+    title: 'Application – Acme Nigeria',
+    heading: 'Senior Engineer',
+    fields: NIGERIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  gh: {
+    lang: 'en-GH',
+    title: 'Application – Acme Ghana',
+    heading: 'Senior Engineer',
+    fields: GHANAIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  ph: {
+    lang: 'en-PH',
+    title: 'Application – Acme Philippines',
+    heading: 'Senior Engineer',
+    fields: PHILIPPINE_FIELDS,
+    submit: 'Submit application',
+  },
+  ke: {
+    lang: 'en-KE',
+    title: 'Application – Acme Kenya',
+    heading: 'Senior Engineer',
+    fields: KENYAN_FIELDS,
+    submit: 'Submit application',
+  },
+  ug: {
+    lang: 'en-UG',
+    title: 'Application – Acme Uganda',
+    heading: 'Senior Engineer',
+    fields: UGANDAN_FIELDS,
+    submit: 'Submit application',
+  },
+  tz: {
+    lang: 'en-TZ',
+    title: 'Application – Acme Tanzania',
+    heading: 'Senior Engineer',
+    fields: TANZANIAN_FIELDS,
+    submit: 'Submit application',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -2881,6 +3107,12 @@ export async function startMockAts(
       za: {},
       na: {},
       bw: {},
+      ng: {},
+      gh: {},
+      ph: {},
+      ke: {},
+      ug: {},
+      tz: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3124,7 +3356,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3179,6 +3411,12 @@ export async function startMockAts(
             za: ['South Africa', 'Newcastle, KwaZulu-Natal'],
             na: ['Namibia', 'Windhoek'],
             bw: ['Botswana', 'Gaborone'],
+            ng: ['Lagos', 'Ikeja, Lagos'],
+            gh: ['Kumasi', 'Kumasi, Ashanti'],
+            ph: ['Makati', 'Makati, Metro Manila'],
+            ke: ['Kenya', 'Westlands, Nairobi'],
+            ug: ['Uganda', 'Kampala'],
+            tz: ['Tanzania', 'Dar es Salaam'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3249,6 +3487,12 @@ export async function startMockAts(
             | 'za'
             | 'na'
             | 'bw'
+            | 'ng'
+            | 'gh'
+            | 'ph'
+            | 'ke'
+            | 'ug'
+            | 'tz'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -3313,7 +3557,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

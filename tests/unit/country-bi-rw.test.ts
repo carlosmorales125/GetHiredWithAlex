@@ -780,11 +780,9 @@ describe('the country of a job', () => {
       'Remote, RW',
       'Power BI, Newcastle',
       'Nyanza',
-      'Kisumu, Nyanza',
       'Muhanga',
       'Eastern Province',
       'Dammam, Eastern Province',
-      'Kibuye, Kampala',
       'Ngoma',
       'Kigali / Bujumbura',
       'Kigali - Bujumbura',
@@ -793,6 +791,9 @@ describe('the country of a job', () => {
       'East Africa',
     ])
       expect(at(place), place).toBeNull();
+    // The old province of Kenya, by its town.
+    expect(at('Kisumu, Nyanza')).toBe('KE');
+    expect(at('Kibuye, Kampala')).toBe('UG');
     expect(at('Nyanza, Kenya')).toBe('KE');
     expect(at('Biella (BI)')).toBe('IT');
     expect(at('Bielefeld, BI')).toBe('DE');

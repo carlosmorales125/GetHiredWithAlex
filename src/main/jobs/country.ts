@@ -22,6 +22,12 @@ import {
   SOUTHERN_AFRICAN_AMBIGUOUS,
   SOUTHERN_AFRICAN_SHARED_NAMES,
 } from './southern-africa';
+import {
+  besideEastAfrica,
+  EAST_AFRICAN_CITIES,
+  EAST_AFRICAN_SHARED_NAMES,
+  NAMED_AFTER_EAST_AFRICA,
+} from './east-africa';
 
 const normalize = (text: string) =>
   text
@@ -36,6 +42,8 @@ const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script
 
 /** Well-known cities of countries with a pack that regions alone don't name. */
 const CITIES: Record<CountryCode, string[]> = {
+  // Kenya's, Uganda's and Tanzania's: which count alone, and why (`east-africa.ts`).
+  ...EAST_AFRICAN_CITIES,
   AU: AUSTRALIAN_CITIES,
   NZ: NEW_ZEALAND_CITIES,
   GB: BRITISH_CITIES,
@@ -2956,15 +2964,19 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
 /**
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
  * and "Adamawa", a state of Nigeria; Benin's "Littoral" and "Plateau", and Togo's "Maritime";
- * Madagascar's "Sofia" and "Diana", Vanuatu's "Torba", and Rwanda's "Eastern Province"): read as places
- * only before the country's code (`PLACES`).
+ * Madagascar's "Sofia" and "Diana", Vanuatu's "Torba", Rwanda's "Eastern Province", Kenya's "Meru"
+ * and Tanzania's "Mara" and "Tanga"): read as places only before the country's code (`PLACES`), or by
+ * the lists of `east-africa.ts`.
  */
 const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
   'BJ',
   'CM',
+  'KE',
   'MG',
   'RW',
   'TG',
+  'TZ',
+  'UG',
   'VU',
 ]);
 
@@ -3069,6 +3081,8 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...AUSTRALASIAN_SHARED_NAMES,
   // South Africa's, Namibia's and Botswana's.
   ...SOUTHERN_AFRICAN_SHARED_NAMES,
+  // Kenya's, Uganda's and Tanzania's.
+  ...EAST_AFRICAN_SHARED_NAMES,
   // A state of Nigeria, on a Nigerian site.
   niger: ['NE', 'NG'],
   luxembourg: ['LU', 'BE'],
@@ -3171,7 +3185,16 @@ const LUXEMBOURG_PROVINCE =
   /(?:\b(?:province|provincie)\b.*\bluxemb(?:ourg|urg)\b|\bluxemb(?:ourg|urg)\b.*\b(?:province|provincie)\b)/;
 
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
-const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira', 'nice', 'tours', 'pau']);
+const WHOLE_LOCATION_ONLY = new Set([
+  'hcm',
+  'bsd',
+  'solo',
+  'beira',
+  'nice',
+  'tours',
+  'pau',
+  'jinja',
+]);
 
 /**
  * Names several places share, which give no country on their own: they count only through their
@@ -3709,6 +3732,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_CANADA, ' ')
     .replace(NAMED_AFTER_AUSTRALASIA, ' ')
     .replace(NAMED_AFTER_SOUTHERN_AFRICA, ' ')
+    .replace(NAMED_AFTER_EAST_AFRICA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4127,6 +4151,18 @@ const isListedOutsideBritishIsles = (text: string) =>
       code !== 'GB' && code !== 'IE' && cities.some((city) => normalize(city) === normalize(text)),
   );
 
+let cityCountries: Map<string, CountryCode | null> | null = null;
+/** The country that lists a city, where only one does. */
+function listedCityOf(text: string): CountryCode | null {
+  if (!cityCountries) {
+    cityCountries = new Map();
+    for (const [code, cities] of Object.entries(CITIES))
+      for (const city of new Set(cities.map(normalize)))
+        cityCountries.set(city, cityCountries.has(city) ? null : code);
+  }
+  return cityCountries.get(normalize(text)) ?? null;
+}
+
 /** A state of the US or a province of Canada, by its code in capitals or its name. */
 const isStateOrProvince = (text: string) =>
   US_STATES.has(text) ||
@@ -4157,6 +4193,16 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
     isStateOrProvince,
   );
   if (southern !== undefined) return southern;
+  if (
+    besideEastAfrica(
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      codeOf,
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
   const british = readsBritishIsles
     ? fromBritishIsles(input.location, {
         place: (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
@@ -4245,7 +4291,7 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW)|af[-_](ZA|NA))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ)|af[-_](ZA|NA))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

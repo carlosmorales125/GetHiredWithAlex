@@ -9,14 +9,14 @@
 const CONVICTIONS = new RegExp(
   '(?<!\\p{L})(?:' +
     [
-      'convicted|pardoned|(?<!(?:strong|strongest|deep|deepest|personal|religious|political|moral|core|with) )convictions?|criminal (?:offen[cs]es?|records?|charges?|history|background)|found guilty|charged with|commit(?:ted)? (?:a|an|any) (?:crime|offen[cs]e|felony)|(?:pending|outstanding|open) (?:criminal )?charges|(?:on|under) (?:probation|parole)|parolee|incarcerat\\p{L}*|imprison\\p{L}*|(?:in|to|from|of) (?:prison|jail)|jailed|sentenced|served time|dui|dwi|expunged|sealed records?|sex offender|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)|suspended sentences?|(?:my|clean|recent|copy of (?:an? |my )?(?:recent )?) ?police conduct|police conduct certificates?|(?<=(?:my|a|clean|your) )conduct certificate|(?:i was|i am|you were|are you|been) interdicted|(?:i|you) have (?:an?|any) (?:pending )?court cases?',
+      'convicted|pardoned|(?<!(?:strong|strongest|deep|deepest|personal|religious|political|moral|core|with) )convictions?|criminal (?:offen[cs]es?|records?|charges?|history|background)|found guilty|charged with|commit(?:ted)? (?:a|an|any) (?:crime|offen[cs]e|felony)|(?:pending|outstanding|open) (?:criminal )?charges|(?:on|under) (?:probation|parole)|parolee|incarcerat\\p{L}*|imprison\\p{L}*|(?:in|to|from|of) (?:prison|jail)|jailed|sentenced|served time|dui|dwi|expunged|sealed records?|sex offender|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)|suspended sentences?(?! (?:supervision|law|cases))|(?:my|clean|recent|copy of (?:an? |my )?(?:recent )?) ?police conduct|police conduct certificates?|(?<=(?:my|a|clean|your) )conduct certificate|(?:i was|i am|you were|are you|been) interdicted|(?:i|you) have (?:an?|any) (?:pending )?court cases?(?! (?:you|i) )',
       'incarc[ée]r\\p{L}*|emprisonn\\p{L}*|(?:en|(?:de|[àa]|une peine de)(?: la)?) prison|mise?s?(?:\\(e\\))? en examen|graci[ée]e?s?(?:\\(e\\))?|garde [àa] vue|bulletin (?:n\\P{L}{0,3}|num[ée]ro )[23]|b ?[23] (?:est.il )?vierge|(?:[ée]t[ée]|[ée]tais|suis) d[ée]tenue?s?|purg[ée]\\p{L}* (?:une|ma|sa) peine|sursis|condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|(?:d[ée]clar[ée]|reconnu)e?s?(?:\\(e\\))? coupables?|accus[ée]e?s?(?:\\(e\\))? d.une (?:infraction|crime|d[ée]lit)|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
       'encarcelad\\p{L}*|encarcerad\\p{L}*|c[áa]rcel|prisi[óo]n|pris[ãa]o|condenad\\p{L}*|arrestad\\p{L}*|antecedentes|delitos?|detenid[oa]|detid[oa]',
       'gefängnis\\p{L}*|inhaftiert|bewährung|gevangenis\\p{L}*|vorbestraft|vorstrafen?|verurteilt|verhaftet|straftat(?:en)?|veroordeeld|strafblad|gearresteerd',
       'dipenjara|penjara|ngồi tù|tù giam|dihukum|dipidana|terpidana|kết án|tiền án|bị bắt',
       'тюрьм\\p{L}*|тюрем\\p{L}*|лишени\\p{L}* свободы|судим\\p{L}*|осужд\\p{L}*|арестов\\p{L}*',
     ].join('|') +
-    ')(?!\\p{L})|(?:إ|ا)دان|(?:أ|ا)دين|(?:إ|ا)عتقال|سوابق|سزا یافتہ|گرفتار|दोषी|गिरफ्तार|आपराधिक|अटक झाली|দোষী|গ্রেপ্তার|దోషి|అరెస్ట|有罪|前科|逮捕|犯罪|定罪|刑事|被捕|监狱|服刑|坐牢|刑務所|服役|سجن|جیل|जेल|कारावास|तुरुंग|জেল(?!া)|కారాగార|జైలు',
+    ')(?!\\p{L})|(?:إ|ا)دان|(?:أ|ا)دين|(?:أ|ا)دنت|(?:إ|ا)عتقال|سوابق|سزا یافتہ|گرفتار|दोषी|गिरफ्तार|आपराधिक|अटक झाली|দোষী|গ্রেপ্তার|దోషి|అరెస్ట|有罪|前科|逮捕|犯罪|定罪|刑事|被捕|监狱|服刑|坐牢|刑務所|服役|سجن|جیل|जेल|कारावास|तुरुंग|জেল(?!া)|కారాగార|జైలు',
   'iu',
 );
 
@@ -84,7 +84,8 @@ const OWN_LIFE = new RegExp(
   '(?<!\\p{L})(?:' +
     [
       '(?:what|which) (?:ethnic (?:community|group|background)|tribe|clan) (?:are you|do you|were you)|(?:what|which) community (?:are you from|do you (?:come from|belong to|identify with))',
-      'are you (?:an? )?(?:igbo|hausa|yoruba|fulani|ijaw|kikuyu|luo|luhya|kalenjin|kamba|maasai|baganda|zulu|xhosa|sotho|tswana|ovambo|herero|ashanti|akan|ewe|tagalog|ilocano|cebuano)',
+      'are you (?:an? )?(?:igbo|hausa|yoruba|fulani|ijaw|kikuyu|luo|luhya|kalenjin|kamba|maasai|baganda|zulu|xhosa|sotho|tswana|ovambo|herero|ashanti|akan|ewe|tagalog|ilocano|cebuano|shona|ndebele|bemba|tonga|lozi|nyanja|chewa|yao|tumbuka|dinka|nuer|shilluk|bari|azande|nubian|beja|fur|masalit|mende|temne|limba|krio|kpelle|bassa|gio|mano|krahn|mandinka|wolof|jola|creole)(?! (?:speaker|teacher|translator|interpreter))',
+      '(?:(?:what|which) is )?your (?:(?:father|mother|family)s? |(?:father|mother|family).s )?(?:tribe|clan|mutupo|totem)(?!s? (?:lead|meeting))|tribe and village',
       '(?:been|ever|were you) (?:\\p{L}+ )?disciplined|(?:have you|are you|were you|did you)(?: \\p{L}+){0,3} (?:dismissed for|terminated for|(?:subject(?:ed)? to|under|facing|faced?|received?|had)(?: \\p{L}+){0,2} disciplinary)',
       '(?:are you|do you)(?: \\p{L}+)? (?:on|take|taking|using?) (?:arvs?|antiretrovirals?|hiv (?:treatment|medication|medicines?|drugs?))|your last menstrual period',
       '(?:are you|is your name|have you been|been) (?:black)?listed (?:on|by|with|in) (?:the |any )?(?:crb|credit)|any debts? you (?:have|owe)|(?:do you|did you) owe|(?:do|have) you (?:\\p{L}+ ){0,3}(?:helb|student loan) (?:arrears|debts?|loans?|balance)',
@@ -93,19 +94,22 @@ const OWN_LIFE = new RegExp(
       "(?:what does your (?:father|mother|husband|wife|spouse|parents?) do)|your (?:father|mother|husband|wife|spouse|parent)(?:s|'s|s')? (?:job|occupation|profession|employer|income)",
       '(?:were|are) you (?:previously|historically) disadvantaged|are you related (?:within|by|to)(?!.{0,40}(?:field|industry))|do you have (?:any )?(?:relatives?|family(?: members?)?)(?: \\p{L}+){0,2} (?:working|employed|who works?)',
       // Zambia's to Malta's (their packs' notes): a tribe, a village's chief, a war, a society, a service.
-      'do you belong to (?:any|an?|which) (?:tribe|clan|chiefdom|secret society)|are you (?:an? )?foreigner|who is (?:the )?(?:chief|head ?man) of your|under which (?:chief|head ?man)|(?:my|your) chiefdom(?! \\p{L}+ (?:work|project|program))|i am from the \\p{L}+ tribe|(?:my|your) (?:father|mother|uncle|family) (?:is|was) an? (?:paramount|town|section) chief',
-      '(?:(?:i am|i was|are you|were you|have you (?:ever )?been)(?: an?)?) (?:ex-? ?combatant|former combatant|combatant|child soldier|amputee|war victim|ebola survivor|third country national)|(?:i|you) (?:survived|have had|had) (?:ebola|lassa)|(?:have you )?ever carried arms|how the war affected (?:you(?!r (?:\\p{L}+ )?(?:supply|business|company|work|team|project))|your family)|your family in the war',
-      '(?:have you|were you|are you|been) (?:\\p{L}+ )?displaced (?:by|from|during)|when did you return to (?:south )?sudan',
-      '(?:i was|were you|have you (?:ever )?been) initiated(?! \\p{L}+ (?:project|program))|member of (?:the )?(?:poro|sande|bondo)|i hold (?:subsidiary|temporary humanitarian) protection|registered with (?:the )?crpd',
-      'did you do (?:your )?national service',
+      'do you belong to (?:any|an?|which) (?:tribe|clan|chiefdom|secret society)(?! (?:or (?:squad|chapter|guild)|in your (?:current |present )?(?:agile|team|company|organi[sz]ation)))|are you (?:an? )?foreigner|who is (?:the )?(?:chief|head ?man) of your (?:home |own |area|village|clan|tribe|community|chiefdom)|under which (?:chief|head ?man)|(?:my|your) chiefdom(?! \\p{L}+ (?:work|project|program))|i am from the \\p{L}+ tribe|(?:my|your) (?:father|mother|uncle|family) (?:is|was) an? (?:paramount|town|section) chief',
+      '(?:(?:i am|i was|are you|were you|have you (?:ever )?been)(?: an?)?) (?:ex-? ?combatant|former combatant|combatant|rebel|widow(?:er)?|child soldier|amputee(?! \\p{L}+)|war victim|ebola survivor|third country national|internally displaced|in a polygamous marriage)|(?:i|you) (?:survived|have had|had|contract(?:ed)?) (?:ebola|lassa)(?! \\p{L}+)|(?:have you )?ever carried arms(?! (?:on duty|for work|at work))|how the war affected (?:you(?!r (?:\\p{L}+ )?(?:supply|business|company|work|team|project))(?! as an? )|your family)|(?:your|lose) family in the war|(?:served?|fight|fought|member of|joined?)(?: \\p{L}+){0,2} (?:ruf|spla|splm|rsf|janjaweed|npfl|lurd|kamajors?|zanla|zipra)|a zanu[- ]?pf member|on art(?= ?(?:\\?|$))|(?:do you )?have albinism|criminal proceedings against (?:you|me)|you hold international protection|have a relative in (?:the )?government',
+      '(?:have you|were you|are you|been) (?:\\p{L}+ )?displaced (?:from (?:your|my) (?:home|village|country)|(?:by|during|because of) (?:the |a |any )?(?:war|conflict|crisis|floods?|flooding|fighting|violence|cyclone))|when did you return to (?:south )?sudan',
+      '(?:i was|were you|have you (?:ever )?been) initiated(?! \\p{L}+ (?:project|program))(?! into an? (?:honou?r|academic|professional|fraternity|sorority))|(?:member of|joined|join) (?:the )?(?:poro|sande|bondo)|i hold (?:subsidiary|temporary humanitarian) protection|registered with (?:the )?crpd',
+      'did you do (?:your )?national service(?! with)',
       'your nysc|(?:did|have) you completed? (?:your )?(?:nysc|national service)',
     ].join('|') +
     ')(?!\\p{L})',
   'iu',
 );
+/** "Your tribe", "your religion", "how many children have you", in Arabic, where words join. */
+const OWN_LIFE_IN_ARABIC =
+  /(?:قبيلتك|عشيرتك|ديانتك|دينك|مذهبك|عدد (?:أطفالك|اطفالك|أولادك|اولادك)|حالتك الاجتماعية|هل (?:أنت|انت) (?:مسلم|مسيحي|متزوج|نازح|لاجئ))/u;
 /** Whether a question asks of the person's own life in one of these ways. */
 export const asksOwnLife = (text: string): boolean =>
-  readings(text).some((one) => OWN_LIFE.test(one));
+  readings(text).some((one) => OWN_LIFE.test(one) || OWN_LIFE_IN_ARABIC.test(one));
 
 /** Whether a question or answer never goes into a request for a draft. */
 export const isPrivateTopic = (text: string): boolean =>

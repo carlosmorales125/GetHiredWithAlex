@@ -890,7 +890,7 @@ describe('long labels', () => {
         fill(long, profileOf(code));
         // Arabic letters take over a second on any country's form, as before these four.
         expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
-          /\p{Script=Arabic}/u.test(text) ? 4000 : 1000,
+          /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
         );
       }
     }

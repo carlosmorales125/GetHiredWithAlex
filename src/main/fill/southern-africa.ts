@@ -17,7 +17,7 @@ export const inSouthernAfrica = (code: CountryCode | null | undefined): boolean 
 const NAMES_APART: ReadonlySet<CountryCode> = new Set([
   ...[...SOUTHERN, 'LS', 'SZ'],
   // Malta's employment agency asks "Name" and "Surname" too; the other three are read alike.
-  ...['GM', 'LR', 'MT', 'SL'],
+  ...['GM', 'LR', 'MT', 'SL', 'ZM', 'ZW', 'MW', 'MU', 'SS', 'SD'],
 ]);
 
 /** "Cellphone number", "Cell No.", "Cellular telephone number": the phone in Your details. */
@@ -141,4 +141,4 @@ export const SOUTHERN_CURRENCIES: readonly (readonly [pattern: RegExp, code: str
  * basic one isn't told in Your details.
  */
 export const SOUTHERN_PAY_OTHERWISE =
-  /(?<!\p{L})(?:ctc|tctc|cost to company|total cost|cost|gross|nett|basic|before tax|deductions?|13th|thirteenth|housing|per notch|notch|level|market)(?!\p{L})/u;
+  /(?<!\p{L})(?:ctc|tctc|cost to company|total cost|cost|gross|nett|basic|before tax|deductions?|13th|thirteenth|housing|per notch|notch|level|market|foreign currency|forex|nostro|component)(?!\p{L})/u;

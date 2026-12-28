@@ -1,6 +1,6 @@
 import {
   AFRICAN_MALTESE_ID_NAMES,
-  AFRICAN_MALTESE_NAMED,
+  namesAfricanMalteseId,
   holdsAfricanMalteseId,
 } from './african-maltese-ids';
 import {
@@ -140,7 +140,7 @@ export const holdsEnglishIdBelow = (above: string, line: string) =>
       NAMED.test(both) ||
       holdsAbn(both) ||
       AFRICAN_PHILIPPINE_NAMED.test(both) ||
-      AFRICAN_MALTESE_NAMED.test(both),
+      namesAfricanMalteseId(both),
   ) &&
   !NAMED.test(line);
 

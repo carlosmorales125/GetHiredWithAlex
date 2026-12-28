@@ -108,11 +108,28 @@ const SAME_NAME = [
   /(?<=(?<![\p{L}\p{N}])guanacaste[\s,(/-]{1,3})liberia(?![\p{L}\p{N}])/giu,
   /(?<![\p{L}\p{N}])malta(?=[\s,(/-]{1,3}(?:pb|para[íi]ba|carinthia|kärnten|austria|österreich|latvia|latvija)(?![\p{L}\p{N}]))/giu,
   /(?<![\p{L}\p{N}])freetown (?=christiania)/giu,
+  // Sinop in Mato Grosso, not the Turkish one.
+  /(?<![\p{L}\p{N}])sinop(?= ?[(/–-] ?mt(?![\p{L}\p{N}]))/giu,
 ];
 export const withoutNamesakes = (location: string): string =>
   location.length > 400
     ? location
-    : SAME_NAME.reduce((text, one) => text.replace(one, ' '), location);
+    : SAME_NAME.reduce(
+        (text, one) => text.replace(one, ' '),
+        // "S. Sudan" and "Southern Sudan" are South Sudan.
+        location.replace(/(?<![\p{L}\p{N}])s(?:\.|outhern) ?sudan(?!\p{L})/giu, 'South Sudan'),
+      );
+
+/** Cities that make a list of places one of several countries beside the four's capitals. */
+export const CITIES_BESIDE: Readonly<Record<string, CountryCode>> = {
+  freetown: 'SL',
+  banjul: 'GM',
+  conakry: 'GN',
+  dakar: 'SN',
+  abidjan: 'CI',
+  boston: 'US',
+  'washington dc': 'US',
+};
 
 /** Regions of the four that a neighbour has too ("Nimba, Guinea"): with it beside them, its own. */
 export const NAMESAKES_BESIDE: Readonly<Record<string, readonly CountryCode[]>> = {

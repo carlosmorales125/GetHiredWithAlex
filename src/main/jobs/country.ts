@@ -44,6 +44,7 @@ import {
   NAMED_AFTER_LESOTHO_ESWATINI_SUDANS,
 } from './lesotho-eswatini-sudans';
 import {
+  CITIES_BESIDE,
   IN_A_LIST,
   NAMESAKES_BESIDE,
   withoutNamesakes,
@@ -4263,6 +4264,8 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const countries = language ? LANGUAGE_COUNTRIES[language] : [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
+  // "Sorriso - MT", "Sinop/MT": Mato Grosso, not Malta.
+  if (brazilHint && /^\p{L}[\p{L} '’.-]* ?[(/–-] ?MT\)?$/u.test(asked.location.trim())) return 'BR';
   const indonesiaHint =
     fromHost(input.url) === 'ID' || (countries.length === 1 && countries[0] === 'ID');
   const own = normalize(input.location).replace(WORK_MODE, ' ').trim();
@@ -4312,7 +4315,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     besideNeighbors(
       {
         here: LIBERIA_TO_MALTA,
-        cities: CITIES_ELSEWHERE,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE },
         inList: IN_A_LIST,
         namesakes: NAMESAKES_BESIDE,
       },

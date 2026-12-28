@@ -94,6 +94,10 @@ import {
   type YourselfReason,
 } from './yourself';
 
+/** Countries whose forms take a region only from an address there: Zambia to Malta, and Kenya's counties. */
+const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
+  ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
+]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL']);
 
@@ -699,8 +703,10 @@ function lookUp(
         !asksWhereTheyLive(label)
       )
         return null;
-      // Malawi's "District" is no other country's region.
-      if (profile.jobCountry === 'MW' && country !== 'MW' && /district/iu.test(label)) return null;
+      // "District", "County" or "State" there is no other country's region: a South African's is no district of
+      // Lesotho.
+      if (OWN_REGIONS_ONLY.has(profile.jobCountry ?? '') && country !== profile.jobCountry)
+        return null;
       // "State" beside "LGA" and "Home Town" is the state of origin.
       if (profile.jobCountry === 'NG' && profile.page?.homeTown && !asksWhereTheyLive(label))
         return null;

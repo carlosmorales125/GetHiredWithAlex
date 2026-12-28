@@ -151,6 +151,8 @@ const PLACES = Object.fromEntries(
   ]),
 ) as Record<Own, RegExp>;
 
+const THEIR_NAMES = words('nauru|naoero|marshall islands|micronesia|palau|belau');
+
 /** The town of Sardinia, the one in Coahuila, and "palace" in Catalan. */
 const OTHER_PALAU = words(
   "palau[- ](?:de|del|dels|de la|solit[àa]|saverdera|d['’]anglesola|robert|nacional|blaugrana|sant jordi|g[üu]ell)",
@@ -191,7 +193,11 @@ const MAHARASHTRA = /(?<=,\s*)MH(?=\s*$)/u;
  * Italian, Spanish or Catalan.
  */
 export function inNorthPacificNames(location: string, indian: boolean, latin: boolean): string {
-  if (location.length > 400) return location;
+  // Too long to read whole: no country rather than a wrong one, where it names a place of theirs.
+  if (location.length > 400)
+    return THEIR_NAMES.test(location) || Object.values(PLACES).some((one) => one.test(location))
+      ? 'Basin'
+      : location;
   if (IN_THE_US.test(location) && Object.values(PLACES).some((one) => one.test(location)))
     return 'United States';
   let text = location;

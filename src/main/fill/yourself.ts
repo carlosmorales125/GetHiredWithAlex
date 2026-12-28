@@ -782,6 +782,8 @@ const NORTH_PACIFIC = new Set<CountryCode>(['NR', 'MH', 'FM', 'PW']);
 /** Their personal questions, which no form drafts, also with words after them ("If yes, please explain"). */
 const holdsNorthPacificQuestion = (label: string): boolean => {
   const questions = questionsIn(label);
+  // Too long to read whole: it may hold one.
+  if (questions === null) return true;
   if (questions.length === 0) return false;
   return [...NORTH_PACIFIC].some((code) => {
     const fields = COUNTRY_PACKS[code]!.sensitiveQuestions.filter(({ id }) =>
@@ -1658,12 +1660,15 @@ export function yourselfReason(
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
   if (pack && asksOne(label, pack.sensitiveQuestions)) return 'sensitive';
   // "Citizen? If yes, please explain": each question by itself, on the forms of Nauru to Palau.
-  if (pack && NORTH_PACIFIC.has(pack.code))
-    for (const question of questionsIn(label)) {
+  if (pack && NORTH_PACIFIC.has(pack.code)) {
+    const questions = questionsIn(label);
+    if (questions === null) return 'sensitive';
+    for (const question of questions) {
       if (asksOne(question, pack.sensitiveQuestions)) return 'sensitive';
       if (!yesNo && names(question, pack.idFields) && !asksCardAddress(label, language))
         return 'id';
     }
+  }
   // Convictions and arrests, in any words, where an answer to them is never used again.
   if (
     (jobCountry === null || pack?.sensitiveQuestions.some(({ id }) => RECORD_IDS.has(id))) &&

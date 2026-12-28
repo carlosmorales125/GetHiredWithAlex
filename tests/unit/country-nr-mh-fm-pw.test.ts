@@ -7,7 +7,10 @@ import { ENGLISH_FORM_QUESTIONS } from '@shared/countries/en-questions';
 import { countryCodeOf } from '@shared/countries/names';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
-import { asksOnlyAboutWork } from '../../src/main/fill/nauru-marshall-micronesia-palau';
+import {
+  asksOnlyAboutWork,
+  questionsIn,
+} from '../../src/main/fill/nauru-marshall-micronesia-palau';
 import { asksUnkeptPart } from '../../src/main/fill/country-keys';
 import { FIELD_LABELS } from '../../src/main/fill/field-labels';
 import { planPage } from '../../src/main/fill/plan-page';
@@ -947,6 +950,12 @@ describe('the country of a job', () => {
       expect(at('Remote', { formLanguage: `en-${code}`, home: 'US' })).toBe(code);
   });
 
+  it('gives no country to a list too long to read that names one of theirs', () => {
+    const long = 'Remote work in our many offices, '.repeat(15);
+    for (const name of ['Palau', 'Majuro, MH', 'Micronesia', 'Yaren, Nauru'])
+      expect(at(`${long}${name}`), name).toBeNull();
+  });
+
   it('reads long locations fast', () => {
     const start = performance.now();
     for (const text of ['Palau, ', 'Majuro and ', 'Micronesia or ', '(Nauru) ', 'MH 96960 '])
@@ -1304,6 +1313,50 @@ describe('the mock forms', () => {
                 expect(isNeverDrafted(one + after), `${id}: ${one}${after}`).toBe(true);
       }
     }, 240_000);
+
+    it('is never hidden by a long text before or after it', () => {
+      const LONG = 'We value every applicant and read each answer with care. '.repeat(40);
+      const PARTS = Array.from({ length: 45 }, (_, i) => `Part ${i + 1}`).join('. ');
+      expect(LONG.length).toBeGreaterThan(2_000);
+      expect(PARTS.length).toBeLessThan(2_000);
+      expect(questionsIn(LONG)).toBeNull();
+      expect(questionsIn(PARTS)).toBeNull();
+      for (const around of [LONG, `${PARTS}. `])
+        for (const question of [
+          ...['Do you have tuberculosis?', 'Have you ever had cancer? If yes, give details'],
+          ...['Are you a Catholic? (Yes/No)', 'Are you Palauan?', 'Citizenship', 'Passport'],
+        ])
+          for (const label of [`${around}${question}`, `${question} ${around}`]) {
+            for (const country of CODES)
+              expect(answerOn(label, country), `${country} ${question}`).toBe('yourself');
+            expect(isNeverDrafted(label), question).toBe(true);
+            for (const country of ['US', 'GB', null])
+              expect(answerOn(label, country), `${country} ${question}`).not.toBe('draft');
+          }
+      // Right at the bounds every question is still read.
+      const forty = `${Array.from({ length: 39 }, (_, i) => `Part ${i + 1}`).join('. ')}. `;
+      expect(questionsIn(`${forty}Do you have cancer?`)).toHaveLength(40);
+      expect(answerOn(`${forty}Do you have cancer?`, 'PW')).toBe('yourself');
+      expect(isNeverDrafted(`${forty}Do you have cancer?`)).toBe(true);
+      expect(isNeverDrafted(`${forty}What did you learn?`)).toBe(false);
+      // A work question over the length `asksOnlyAboutWork` reads is the person's too.
+      expect(
+        asksOnlyAboutWork(`Describe your experience with ${'very '.repeat(50)}ill patients`),
+      ).toBe(false);
+    }, 120_000);
+
+    it('is read fast in a long label', () => {
+      for (const text of ['Describe your experience in schools. ', 'a, ', 'if yes ', ' - ', '(']) {
+        const label = text.repeat(Math.ceil(30_000 / text.length));
+        const start = performance.now();
+        expect(questionsIn(label)).toBeNull();
+        expect(performance.now() - start, text).toBeLessThan(1000);
+      }
+      const near = 'if yes - '.repeat(222);
+      const start = performance.now();
+      questionsIn(near);
+      expect(performance.now() - start).toBeLessThan(1000);
+    });
 
     it('is kept from every model on any form where the shared list knows it', () => {
       for (const label of [

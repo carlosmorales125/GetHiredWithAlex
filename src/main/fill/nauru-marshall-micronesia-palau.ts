@@ -126,10 +126,11 @@ export function asksOnlyAboutWork(label: string): boolean {
 
 /**
  * The questions a label holds, each without what follows it: "Do you have TB? If yes, please explain (Yes/No)" is
- * "Do you have TB". A wording that counts only as a whole label is looked for in each of them too.
+ * "Do you have TB". A wording that counts only as a whole label is looked for in each of them too. Null when the
+ * label is too long, or holds too many, to read them all quickly: it may ask anything then, so the person answers.
  */
-export function questionsIn(label: string): string[] {
-  if (label.length > 2_000) return [];
+export function questionsIn(label: string): string[] | null {
+  if (label.length > 2_000) return null;
   const parts = label
     .normalize('NFKC')
     .split(
@@ -137,5 +138,6 @@ export function questionsIn(label: string): string[] {
     )
     .map((part) => part.trim())
     .filter((part) => part !== '' && part !== label.trim());
-  return [...new Set(parts)].slice(0, 40);
+  const questions = [...new Set(parts)];
+  return questions.length > 40 ? null : questions;
 }

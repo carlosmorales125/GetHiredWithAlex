@@ -23,7 +23,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **The pay you want, not the pay you have.** "Expected monthly salary (Rs)" gets the pay you want from Your details, when you saved it by the month and in Mauritian rupees. Indian or Seychelles rupees are never mixed up with them. The Bank of Mauritius only writes "Salary Expected : Rs", with no month or year, so Alex asks you. Gross, net and basic pay are asked too, and so is your current salary.
 
-**Three phone numbers, one of them yours to give.** Forms there may ask for an office, a home and a mobile number. "Mobile" gets the phone in Your details. "Home" and "Office" are asked.
+**Three phone numbers, only one of them in Your details.** Forms there may ask for an office, a home and a mobile number. "Mobile" gets the phone in Your details. "Home" and "Office" are asked.
 
 **Permission to work.** A plain question such as "Are you legally authorized to work in Mauritius?" is answered only from a permission you saved for Mauritius. One saved for South Africa doesn't count, and a question about the Indian Ocean region is always asked.
 

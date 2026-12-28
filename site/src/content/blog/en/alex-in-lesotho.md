@@ -55,7 +55,7 @@ Alex is built never to keep government ID numbers, payment details or dates of b
 
 ## Not yet checked by someone in Lesotho
 
-We built this support from public sources, such as the revenue service's form, a bank's form and summaries of the two laws. Each is listed in Alex's code with the date we read it. It was the only employer's form we found, and nobody who lives in Lesotho and fills these forms has checked the labels yet. Alex doesn't read forms in Sesotho: it asks you about those labels.
+We built this support from public sources, such as the revenue service's form, a bank's form and summaries of the two laws. Each is listed in Alex's code with the date we read it. The revenue service's form was the only employer's form we found, and nobody who lives in Lesotho and fills these forms has checked the labels yet. Alex doesn't read forms in Sesotho: it asks you about those labels.
 
 That is why Your details shows a note when Lesotho is your home country, with a **Report a problem** link. It opens your own email app with a message to us; Alex itself sends nothing. A one-line email with the field's label helps.
 

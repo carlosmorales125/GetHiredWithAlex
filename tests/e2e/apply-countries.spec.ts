@@ -6355,7 +6355,7 @@ test.describe('The Gambia', () => {
     const { page } = await launch(env());
     await fillDachForm(page, {
       country: theGambia,
-      shows: ['Isatou', 'Ceesay', '21 Liberation Avenue', 'Bakau', '25000'],
+      shows: ['Isatou', 'Ceesay', '21 Liberation Avenue', 'KMC', '25000'],
       yourself: [
         'Sex',
         'Date of Birth',

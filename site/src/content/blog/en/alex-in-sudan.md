@@ -57,7 +57,7 @@ Alex writes your documents and keeps your details without a connection if you us
 
 ## Not yet checked by someone in Sudan
 
-We should be plain about how much we know. We read one form, for a traineeship at an embassy in Khartoum, and found no local employer's form in English or Arabic that we could read. The Arabic labels are ordinary Modern Standard Arabic. Each source is listed in Alex's code with the date we read it. Nobody who lives in Sudan or fills these forms has checked the labels yet.
+We should be plain about how much we know. We read one form, for a traineeship at an embassy in Khartoum, and found no local employer's form in English or Arabic that we could read. The Arabic labels are ordinary Modern Standard Arabic. Each source is listed in Alex's code with the date we read it. Nobody who lives in Sudan and fills these forms has checked the labels yet.
 
 That is why Your details shows a note when Sudan is your home country, with a **Report a problem** link. It opens your own email app with a message to us; Alex itself sends nothing. A one-line email with the field's label helps.
 

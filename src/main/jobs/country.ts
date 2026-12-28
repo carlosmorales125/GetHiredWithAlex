@@ -55,7 +55,7 @@ import {
   NAMED_AFTER_LIBERIA_TO_MALTA,
 } from './liberia-sierra-leone-gambia-malta';
 import {
-  ANTIGUA_ELSEWHERE,
+  CARIBBEAN_NAMESAKES,
   ANTIGUA_TO_LUCIA,
   ANTIGUA_TO_LUCIA_SHARED_NAMES,
   ANTIGUAN_TO_LUCIAN_CITIES,
@@ -4377,7 +4377,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
         here: ANTIGUA_TO_LUCIA,
         cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE, ...CITIES_BESIDE_THE_FOUR },
         inList: IN_A_CARIBBEAN_LIST,
-        namesakes: ANTIGUA_ELSEWHERE,
+        namesakes: CARIBBEAN_NAMESAKES,
       },
       input.location,
       (location) => placeOf({ location, url: '', formLanguage: '', home: null }),

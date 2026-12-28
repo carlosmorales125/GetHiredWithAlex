@@ -172,10 +172,13 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'the commonwealth of dominica': 'DM',
   'dominica commonwealth of': 'DM',
   'dominica (commonwealth of)': 'DM',
-  ...Object.fromEntries(
-    ['saint', 'st'].flatMap((saint) => [
+  ...Object.fromEntries<CountryCode>(
+    ['saint', 'st'].flatMap((saint): [string, CountryCode][] => [
       ...['kitts', 'christopher'].flatMap((one) =>
-        [' and ', ' & ', '-', '/', ' '].map((link) => [`${saint} ${one}${link}nevis`, 'KN']),
+        [' and ', ' & ', '-', '/', ' '].map((link): [string, CountryCode] => [
+          `${saint} ${one}${link}nevis`,
+          'KN',
+        ]),
       ),
       [`${saint} kitts`, 'KN'],
       [`${saint} lucia`, 'LC'],

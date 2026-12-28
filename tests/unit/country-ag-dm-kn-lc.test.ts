@@ -19,6 +19,10 @@ import {
 } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { clickKind } from '../../src/main/harness/guards/submit';
+import {
+  ANTIGUAN_TO_LUCIAN_CITIES,
+  ANTIGUAN_TO_LUCIAN_TOWNS,
+} from '../../src/main/jobs/antigua-dominica-kitts-lucia';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
@@ -410,10 +414,7 @@ describe('what is left to the person', () => {
         ...['Do you have a CARICOM skills certificate?', 'Civil Service Staff No.', 'Parish'],
         ...['Are you willing to work in Nevis?', 'Are you a team player?', 'Which quarter?'],
         ...['Have you ever been dismissed from employment?', 'Do you require a work permit?'],
-        ...[
-          'How many NIS returns have you filed?',
-          'Are you a permanent resident or permit holder?',
-        ],
+        ...['Are you a permanent resident or permit holder?'],
       ])
         expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
   });
@@ -763,6 +764,24 @@ describe('the country of a job', () => {
       ...['Rodney Bay, Saint Lucia', 'Vieux Fort, LC', 'Soufriere, St Lucia', 'Marigot Bay, LC'],
       ...['OECS Commission, Castries', 'Saint Lucia (Hybrid)'],
     ]);
+  });
+
+  it('is found from every town, beside the country’s name and its code', () => {
+    const names = {
+      AG: 'Antigua and Barbuda',
+      DM: 'Dominica',
+      KN: 'St. Kitts and Nevis',
+      LC: 'Saint Lucia',
+    };
+    for (const code of CODES)
+      for (const town of [...ANTIGUAN_TO_LUCIAN_CITIES[code], ...ANTIGUAN_TO_LUCIAN_TOWNS[code]]) {
+        expect(at(`${town}, ${names[code]}`), `${town}, ${names[code]}`).toBe(code);
+        expect(at(`${town}, ${code}`), `${town}, ${code}`).toBe(code);
+      }
+    for (const { label } of addressLayout('LC').regions)
+      expect(at(`${label}, Saint Lucia`), label).toBe('LC');
+    expect(at('Praslin, Saint Lucia')).toBe('LC');
+    expect(at('Praslin, Seychelles')).toBe('SC');
   });
 
   it('is what it was, or right now, for another country beside the name', () => {

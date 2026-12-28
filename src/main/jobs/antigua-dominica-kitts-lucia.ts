@@ -76,8 +76,9 @@ export const IN_A_CARIBBEAN_LIST: Readonly<Record<string, CountryCode>> = {
   roseau: 'DM',
   charlestown: 'KN',
 };
-/** With Guatemala or Spain beside it, "Antigua" is theirs. */
-export const ANTIGUA_ELSEWHERE: Readonly<Record<string, readonly CountryCode[]>> = {
+/** Names two countries share: no list of two, with one of these beside them. Praslin is Seychelles' too. */
+export const CARIBBEAN_NAMESAKES: Readonly<Record<string, readonly CountryCode[]>> = {
+  praslin: ['LC'],
   antigua: ['GT', 'ES'],
 };
 /** Cities that make a list of places one of several countries beside the four's. */

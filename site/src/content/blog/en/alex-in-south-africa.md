@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in South Africa'
 description: 'Alex fills South African job forms, province and suburb included. Your ID number, race and any pending cases stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-south-africa'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in South Africa, but the application form was still up to you. The forms there ask a lot. [The public service's form, the Z83](https://www.education.gov.za/portals/0/vacancies/z83.pdf), wants your identity number, your race, whether you have a disability, your citizenship, and any convictions, pending cases and dismissals.

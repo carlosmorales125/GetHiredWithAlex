@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Tanzania'
 description: 'Alex now fills Tanzanian job forms, with your town, region and pay in place. Your NIDA number, tribe, religion and exam number stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-tanzania'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Tanzania, but the application form was still up to you. Some public employers there take applications through an online portal. [The Ministry of Health's portal](https://ajira.moh.go.tz/uploads/Ajira_portal_user_guide.pdf) asks for your NIDA number, region, council, marital status and any disabilities before you can apply.

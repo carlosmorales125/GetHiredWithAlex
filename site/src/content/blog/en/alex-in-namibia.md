@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Namibia'
 description: 'Alex fills Namibian job forms, with your town and region in place. Your ID number and Affirmative Action group stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-namibia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Namibia, but the application form was still up to you. The forms there can be long. [The public service's application form](https://www.npc.gov.na/wp-content/uploads/2022/09/Application-Form.pdf) asks for your maiden name, identity number, citizenship, convictions and pending cases, and comes with a health questionnaire that asks for your height and body mass.

@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Ghana'
 description: 'Alex now fills Ghanaian job forms, digital address and region included. Your Ghana Card, SSNIT number and hometown stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-ghana'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Ghana, but the application form was still up to you. Some of those forms are long. [One university's form](https://www.ug.edu.gh/hrodd/sites/hrodd/files/2024-11/fillable%201%20appl%20JS%20and%20SS.pdf) wants personal details such as your hometown and family before it gets to your work.

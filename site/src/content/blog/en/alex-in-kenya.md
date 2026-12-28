@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Kenya'
 description: 'Alex now fills Kenyan job forms, with your county, town and pay in place. Your KRA PIN, ID number, ethnicity and home county stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-kenya'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Kenya, but the application form was still up to you. The forms there can ask a lot before they get to your work. [Kisumu County's form](https://www.kisumu.go.ke/wp-content/uploads/2020/02/Job-Application-Form-1.pdf) wants your title, date of birth, PIN, ID number, ethnicity, home county and home ward on its first page.

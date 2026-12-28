@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Nigeria'
 description: 'Alex now fills Nigerian job forms, with your state and monthly pay in naira. Your NIN, BVN, state of origin and tribe stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-nigeria'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Nigeria, but the application form was still up to you. The forms there ask for a lot. [The national oil company's guide for applicants](https://careers.nnpcgroup.com/how-to) goes through your marital status, state of origin, local government area, NIN and two home addresses, along with your education and national service.

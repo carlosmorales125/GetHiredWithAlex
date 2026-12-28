@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Uganda'
 description: 'Alex now fills Ugandan job forms, with your town, district and pay in place. Your NIN, home district, religion and parents stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-uganda'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Uganda, but the application form was still up to you. The forms there can be long. [The Electoral Commission's form](https://www.ec.or.ug/hrm/Karamoja-Application%20Form.pdf) asks for your NIN, your voter number, your home district down to the village, your parents and your spouse, as well as your schools and jobs.

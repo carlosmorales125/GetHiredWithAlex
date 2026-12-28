@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Botswana'
 description: 'Alex fills job forms in Botswana with your name, town and contact details. Your Omang, home village and ward stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-botswana'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Botswana, but the application form was still up to you. [The National Sport Commission's form](https://www.bnsc.co.bw/sites/default/files/BOTSWANA%20NATIONAL%20SPORT%20COMMISSION%20EMPLOYMENT%20APPLICATION%20FORM_0_0.pdf), for example, asks for your name and surname, ID number, gender, nationality, and postal address, and wants a copy of your Omang, the national identity card.

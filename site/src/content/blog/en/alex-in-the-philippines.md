@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in the Philippines'
 description: 'Alex now fills Philippine job forms, barangay and province included. Your SSS, PhilHealth and Pag-IBIG numbers stay with you.'
-date: 2026-12-27
+date: 2026-12-28
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-the-philippines'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in the Philippines, but the application form was still up to you. The forms there can be long. [The civil service's Personal Data Sheet](https://generaltrias.gov.ph/storage/pdf_files/CS%20Form%20No.%20212%20Personal%20Data%20Sheet.pdf) asks for your height, weight, blood type, two addresses and a row of government numbers before it gets to your work.

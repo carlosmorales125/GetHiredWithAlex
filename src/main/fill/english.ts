@@ -243,6 +243,15 @@ const GIVEN_NAMES =
 export const asksEveryGivenName = (label: string, jobCountry: CountryCode | null): boolean =>
   readsEnglishForms(jobCountry) && GIVEN_NAMES.test(read(label, formsOf(jobCountry)));
 
+/** "Full name (surname first)", "Full name: Last, First, Middle": the family name before the others. */
+const SURNAME_FIRST =
+  /(?<!\p{L})full name(?!\p{L}).{0,40}(?<!\p{L})(?:surname|(?:last|family)(?: name)?)(?!\p{L}).{0,20}(?<!\p{L})(?:first|given|forenames?|other names?)(?!\p{L})/u;
+/** Whether a label on a form in one of these countries asks for the whole name in that order. */
+export const asksSurnameFirst = (label: string, jobCountry: CountryCode | null): boolean =>
+  readsEnglishForms(jobCountry) &&
+  label.length <= LONGEST &&
+  SURNAME_FIRST.test(normalizeLabel(label));
+
 /** "Known as", "Preferred name / known as", "Name you would like to be known by". */
 const KNOWN_AS =
   /^(?:(?:preferred (?:first )?name ?(?:\/|or|-)? ?)?known as(?: name)?|(?:what )?name (?:do )?you (?:would like|would prefer|like|wish|want|prefer) to be (?:known|called)(?: (?:as|by))?)$/u;

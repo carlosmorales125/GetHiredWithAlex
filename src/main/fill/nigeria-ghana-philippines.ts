@@ -12,7 +12,7 @@ const words = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\
 
 /** People who vouch for the applicant, and what is near a home: never the person's own details. */
 const OTHERS = words(
-  "guarantors?|guarantor's|suret(?:y|ies)|next-of-kin|nok|nearest (?:bus ?stop|landmark|relative|police station)|bus ?stop|landmark|alternat(?:e|ive) (?:contact )?(?:numbers?|nos?)",
+  "guarantors?|guarantor's|suret(?:y|ies)|next-of-kin|nok|nearest (?:bus ?stop|landmark|relative|police station)|bus ?stop|landmark|alternat(?:e|ive) (?:contact )?(?:numbers?|nos?)|(?:whats ?app|viber|telegram)(?: (?:numbers?|nos?|contact))?",
 );
 /** A post box or the address for letters, which few people's homes have there. */
 const LETTERS = words('(?:postal|mailing|postbox) address|p ?o ?box|private mail bag|pmb');
@@ -37,7 +37,7 @@ export const nigerianKey: Own = (text) => {
 
 /** "Digital address", "GhanaPost GPS address", "GPS code", "Residential digital address". */
 const DIGITAL_ADDRESS =
-  /^(?:(?:your|home|residential|current|house|the) )*(?:ghana ?post(?:al)? )?(?:(?:gps|digital)(?: (?:gps|digital))?(?: (?:address|code|location))?|(?:gps )?address code|ghana ?post ?(?:gps|address)(?: address)?)(?: (?:number|no))?$/u;
+  /^(?:(?:your|home|residential|current|house|the) )*(?:ghana ?post(?:al)? )?(?:(?:gps|digital)(?: (?:gps|digital))?(?: (?:address|code|location))?(?: (?:ghana ?post(?:al)? ?)?gps)?|(?:gps )?address code|ghana ?post ?(?:gps|address)(?: address)?)(?: (?:number|no))?$/u;
 /** Any other label that holds it: "Residential address / Digital address", "House no. and GPS". */
 const DIGITAL = words('digital|gps|ghana ?post(?:al)?|ghanapostgps');
 

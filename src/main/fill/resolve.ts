@@ -21,7 +21,13 @@ import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from 
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { asksDigitalAddress, isDigitalAddress, namesBarangay } from './nigeria-ghana-philippines';
-import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
+import {
+  asksEircode,
+  asksSurnameFirst,
+  asksEveryGivenName,
+  englishPay,
+  readsEnglishForms,
+} from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
 import { FOUND_BY_NAME, mayMeanAnotherGuinea, namedOption } from './named-option';
@@ -529,7 +535,9 @@ function lookUp(
               ? givenNames(person?.data)
               : first,
             last,
-            parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
+            parts
+              ? parts.indexOf('family') < parts.indexOf('given')
+              : namesFamilyFirst() || asksSurnameFirst(label, profile.jobCountry ?? null),
             language,
             parts ? '' : middle,
           ),

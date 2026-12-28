@@ -504,6 +504,7 @@ const lusophoneProfile = (
   address: Record<string, string>,
   currency: string,
   salaryAmount: number,
+  salaryPeriod: 'year' | 'month' = 'year',
 ) => [
   { kind: 'person', data: person },
   {
@@ -518,7 +519,7 @@ const lusophoneProfile = (
   },
   { kind: 'phone', data: { number: phone, primary: true } },
   { kind: 'address', data: address },
-  { kind: 'availability', data: { salaryAmount, salaryCurrency: currency, salaryPeriod: 'year' } },
+  { kind: 'availability', data: { salaryAmount, salaryCurrency: currency, salaryPeriod } },
   { kind: 'eeo', data: { gender: 'female', ethnicity: 'black' } },
 ];
 const angolanProfile = lusophoneProfile(
@@ -992,6 +993,60 @@ const newZealandProfile = lusophoneProfile(
   'NZD',
   85000,
 );
+const nigerianProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Chidinma', lastName: 'Okafor' },
+    '+234 803 123 4567',
+    {
+      street: '34 Alayande Close',
+      area: 'Garki',
+      city: 'Abuja',
+      region: 'Federal Capital Territory',
+      postalCode: '900001',
+      country: 'NG',
+    },
+    'NGN',
+    450000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'NG', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const ghanaianProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Kwame', lastName: 'Mensah' },
+    '+233 24 123 4567',
+    {
+      street: '7 Asafoatse Nettey Road',
+      area: 'East Legon',
+      city: 'Accra',
+      region: 'Greater Accra',
+      postalCode: 'GA-183-8164',
+      country: 'GH',
+    },
+    'GHS',
+    6000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'GH', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const philippineProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Maria', lastName: 'Dela Cruz' },
+    '+63 917 123 4567',
+    {
+      street: '7117 Kundiman Street',
+      area: 'Sampaloc',
+      city: 'Manila',
+      region: 'Metro Manila',
+      postalCode: '1008',
+      country: 'PH',
+    },
+    'PHP',
+    45000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'PH', authorized: 'yes', needsSponsorship: 'no' } },
+];
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -1647,6 +1702,21 @@ const newZealand = {
   profile: newZealandProfile,
   job: jobIn('Acme Aotearoa', 'Christchurch, Canterbury'),
   code: 'nz',
+};
+const nigeria = {
+  profile: nigerianProfile,
+  job: jobIn('Acme Lagos', 'Ikeja, Lagos'),
+  code: 'ng',
+};
+const ghana = {
+  profile: ghanaianProfile,
+  job: jobIn('Acme Kumasi', 'Kumasi, Ashanti'),
+  code: 'gh',
+};
+const philippines = {
+  profile: philippineProfile,
+  job: jobIn('Acme Makati', 'Makati, Metro Manila'),
+  code: 'ph',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -5023,6 +5093,160 @@ test.describe('Australia', () => {
       rtlProbe: 'Superannuation fund name',
     });
     expect(site.state.forms.au.mobile?.replace(/\D/g, '')).toContain('412345678');
+  });
+});
+
+test.describe('Nigeria', () => {
+  test('fills the state in a list and the monthly pay in naira, asks the local government area and national service, and leaves the origin, NIN and tribe', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: nigeria,
+      shows: ['Okafor', 'Chidinma', '34 Alayande Close', 'Abuja (FCT)', '450000'],
+      yourself: [
+        'Other Name',
+        'Date of Birth',
+        'Gender',
+        'Marital Status',
+        'State of Origin',
+        'National Identification Number (NIN)',
+        'BVN',
+        'Tribe',
+        'Genotype',
+      ],
+      form: {
+        surname: 'Okafor',
+        firstName: 'Chidinma',
+        email: 'chidinma.okafor@example.com',
+        address: '34 Alayande Close',
+        city: 'Abuja',
+        state: 'Abuja (FCT)',
+        expected: '450000',
+        authorized: 'Yes',
+        otherName: '',
+        whatsapp: '',
+        dob: '',
+        gender: '',
+        marital: '',
+        origin: '',
+        lga: '',
+        permanent: '',
+        nin: '',
+        bvn: '',
+        nysc: '',
+        tribe: '',
+        genotype: '',
+        current: '',
+        guarantor: '',
+      },
+      note: null,
+      rtlProbe: 'State of Origin',
+    });
+    expect(site.state.forms.ng.phone?.replace(/\D/g, '')).toContain('8031234567');
+  });
+});
+
+test.describe('Ghana', () => {
+  test('fills the digital address and the region, asks the district, and leaves the home town and Ghana Card', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: ghana,
+      shows: ['Mensah', 'Kwame', '7 Asafoatse Nettey Road', 'GA-183-8164', 'Greater Accra', '6000'],
+      yourself: [
+        'Former names',
+        'Date of Birth',
+        'Home Town',
+        'Nationality',
+        'Ghana Card Number',
+        'SSNIT No.',
+        'Name of spouse',
+      ],
+      form: {
+        surname: 'Mensah',
+        firstNames: 'Kwame',
+        email: 'kwame.mensah@example.com',
+        address: '7 Asafoatse Nettey Road',
+        digital: 'GA-183-8164',
+        town: 'Accra',
+        region: 'Greater Accra',
+        expected: '6000',
+        authorized: 'Yes',
+        formerNames: '',
+        dob: '',
+        homeTown: '',
+        nationality: '',
+        postal: '',
+        district: '',
+        ghanaCard: '',
+        ssnit: '',
+        service: '',
+        present: '',
+        spouse: '',
+        guarantor: '',
+      },
+      note: GERMAN_NOTE('Ghana'),
+      rtlProbe: 'Ghana Card Number',
+    });
+    expect(site.state.forms.gh.mobile?.replace(/\D/g, '')).toContain('241234567');
+  });
+});
+
+test.describe('The Philippines', () => {
+  test('fills the barangay, the city and the province, asks the permanent and provincial addresses, and leaves the SSS, PhilHealth and Pag-IBIG numbers', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: philippines,
+      shows: ['Dela Cruz', 'Maria', '7117 Kundiman Street', 'Sampaloc', 'Metro Manila', '45000'],
+      yourself: [
+        'Date of Birth',
+        'Age',
+        'Civil Status',
+        'Height (cm)',
+        'SSS No.',
+        'PhilHealth No.',
+        'Pag-IBIG No.',
+        'TIN',
+        'Are you a solo parent?',
+      ],
+      form: {
+        lastName: 'Dela Cruz',
+        firstName: 'Maria',
+        email: 'maria.dela@example.com',
+        address: '7117 Kundiman Street',
+        barangay: 'Sampaloc',
+        city: 'Manila',
+        province: 'Metro Manila',
+        zip: '1008',
+        expected: '45000',
+        authorized: 'Yes',
+        middleName: '',
+        extension: '',
+        dob: '',
+        age: '',
+        civil: '',
+        height: '',
+        subdivision: '',
+        permanent: '',
+        provincial: '',
+        sss: '',
+        philhealth: '',
+        pagibig: '',
+        tin: '',
+        solo: '',
+        gross: '',
+      },
+      note: null,
+      rtlProbe: 'SSS No.',
+    });
+    expect(site.state.forms.ph.cellphone?.replace(/\D/g, '')).toContain('9171234567');
   });
 });
 

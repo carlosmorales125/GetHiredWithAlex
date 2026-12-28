@@ -109,6 +109,9 @@ const EASTERN_CARIBBEAN_NAMES = [
  * number (`samoan-number-names`) are never here.
  */
 const SAMOAN_TO_KIRIBATI_NAMES = [
+  // Bare words such as "health" and "court", which other forms use of work. A question that asks them of the
+  // person is another entry (`pacific-asked-of-you`), which is never kept or drafted on any form.
+  'pacific-personal-words',
   ...['samoan-names', 'tongan-names', 'tuvaluan-names', 'kiribati-names'],
 ];
 /**
@@ -323,6 +326,8 @@ const ONLY_THERE = new Set([
 const OF_OTHERS_TOO = new Set([
   // "Barred from working with children" holds such words itself, so it always counts.
   ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
+  'pacific-asked-of-you',
+  'pacific-peoples',
   'employment-equity',
   'employment-equity-group',
   'race-group',

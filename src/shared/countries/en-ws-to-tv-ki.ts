@@ -9,6 +9,7 @@ import {
 } from './en-ng-gh-ph';
 import { askedOfTraits, monitoring, there } from './en-questions';
 import { numbersOf } from './east-africa';
+import { PACIFIC_WORDS } from './en-ws-to-tv-ki-words';
 import type { CountryPack } from './schema';
 
 type Questions = CountryPack['sensitiveQuestions'];
@@ -30,6 +31,8 @@ const PLACES_OF_A_FAMILY = [
 export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
   ...BODY_FAMILY_AND_RECORD,
   ...PARENTS_AND_CASES,
+  // Every mention of health, a church, a rank or a record, in any wording.
+  ...PACIFIC_WORDS,
   // Samoa's government and a Tongan association ask the mother tongue.
   ...TRIBE_AND_TONGUE,
   monitoring(
@@ -91,18 +94,19 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
         `Including ${title}`,
       ])
       .concat([
-        ...['Do you hold a title', 'Do you hold any title', 'Do you hold a rank', 'Your rank in'],
+        // Not "Do you hold a title" alone: "Do you hold a title agent license?" is about work.
+        ...['a title', 'any title', 'any titles', 'a rank'].flatMap((what) =>
+          ['your community', 'your village', 'the community'].map(
+            (where) => `Do you hold ${what} in ${where}`,
+          ),
+        ),
         ...['Name of your noble', 'Who is your noble', 'Which noble do you', 'What noble do you'],
         ...[
           'Which noble estate do you',
           'Which estate do you live on',
           'Name of your village chief',
         ],
-        ...[
-          'Who is your village chief',
-          'Are you related to a noble',
-          'Are you related to a chief',
-        ],
+        ...['Who is your village chief'],
         ...[
           'What is your kāinga',
           'What is your kainga',
@@ -112,7 +116,7 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       ]),
     {
       traits: [
-        ...['a matai', 'matai', 'a chief', 'a high chief', 'a paramount chief', 'a noble'],
+        ...['a matai', 'matai', 'a high chief', 'a paramount chief', 'a village chief'],
         ...['of noble birth', 'a member of the nobility', 'a title holder'],
       ],
       nouns: [
@@ -121,6 +125,16 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
         ...['Community status', 'Matai status', 'Noble status', 'Chiefly status'],
       ],
       exact: [
+        // On other forms whole questions only ("Are you a chief engineer?"); any mention on these (`PACIFIC_WORDS`).
+        ...['chief', 'noble'].flatMap((rank) => [
+          `a ${rank}`,
+          `Are you a ${rank}`,
+          `I am a ${rank}`,
+        ]),
+        'Are you a chief or noble',
+        'Are you related to a noble',
+        'Are you related to a chief',
+        'Are you a noble or chief',
         ...['Matai', 'Matai (if any)', 'Chief', 'High chief', 'Noble', 'Nobility', 'Estate'],
         ...[
           'Name of noble',
@@ -173,9 +187,7 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
         'baptized',
         'baptised',
         'a churchgoer',
-        ...['an active church member', 'an active member of a church', 'a Christian', 'Christian'],
-        ...['Catholic', 'a Catholic', 'Methodist', 'a Methodist', 'LDS', 'a Mormon', 'Mormon'],
-        ...['a Seventh-day Adventist', 'Seventh-day Adventist', 'a Protestant', 'Protestant'],
+        ...['an active church member', 'an active member of a church'],
       ],
       nouns: [
         ...['Church affiliation', 'Church membership', 'Church denomination', 'Home church'],
@@ -183,6 +195,10 @@ export const POLYNESIAN_AND_GILBERTESE_QUESTIONS: Questions = [
       ],
       exact: [
         ...['Church', 'Denomination', 'Congregation', 'Church/denomination', 'Religion/church'],
+        // On other forms whole questions only; any mention on these (`PACIFIC_WORDS`).
+        ...['Christian', 'Catholic', 'Methodist', 'LDS', 'Mormon', 'Seventh-day Adventist'].flatMap(
+          (faith) => [faith, `Are you ${faith}`, `Are you a ${faith}`, `I am a ${faith}`],
+        ),
         ...[
           'Denominations',
           'Church activities',
@@ -284,15 +300,20 @@ export const pacificCitizenship = (
     [
       ...people.flatMap((one) => [
         `${one} citizenship`,
-        `${one} descent`,
-        `${one} heritage`,
-        `${one} ancestry`,
+        // Never the bare words: "Describe a Tongan heritage project" is about work.
+        ...['descent', 'heritage', 'ancestry'].flatMap((what) => [
+          `Your ${one} ${what}`,
+          `Do you have ${one} ${what}`,
+          `Do you have any ${one} ${what}`,
+          `Are you of ${one} ${what}`,
+        ]),
         `Do you hold a ${one} passport`,
         `Do you have a ${one} passport`,
         `Are your parents ${one}`,
         `Is your father ${one}`,
         `Is your mother ${one}`,
-        `${one} passport holder`,
+        `Are you a ${one} passport holder`,
+        `Are you an ${one} passport holder`,
       ]),
       'Proof of citizenship',
       ...WAYS_TO_BE_A_CITIZEN,

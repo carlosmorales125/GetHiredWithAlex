@@ -1,7 +1,7 @@
 ---
 title: 'Alex now works for job applications in Sierra Leone'
 description: 'Alex now fills Sierra Leonean job forms, with your district and pay in new leones. Your NIN, chiefdom and tribe stay with you.'
-date: 2026-12-28
+date: 2026-12-29
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-sierra-leone'
@@ -59,7 +59,7 @@ That is why Your details shows a note when Sierra Leone is your home country, wi
 
 ## What's next
 
-This release also adds [Liberia](/blog/alex-in-liberia), [The Gambia](/blog/alex-in-the-gambia) and [Malta](/blog/alex-in-malta). Alex already works in [Guinea](/blog/alex-in-guinea), [Ghana](/blog/alex-in-ghana) and [Nigeria](/blog/alex-in-nigeria), and more English-speaking countries are planned.
+This release also adds [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [The Gambia](/blog/alex-in-the-gambia) and [Malta](/blog/alex-in-malta). Alex already works in [Guinea](/blog/alex-in-guinea), [Ghana](/blog/alex-in-ghana) and [Nigeria](/blog/alex-in-nigeria), and more English-speaking countries are planned.
 
 ## In short
 

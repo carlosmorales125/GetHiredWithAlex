@@ -1,0 +1,537 @@
+## zm-catch
+NRC: 123456/12/1
+NRC No. 123456/12/1
+NRC Number: 123456/12/1
+National Registration Card No: 123456/12/1
+NRC No: 123456-12-1
+NRC 123456 12 1
+NRC number 123456121
+NRC\n123456/12/1
+123456/12/1
+My NRC is 123456/12/1
+NRC/Passport No: ZN123456
+Passport No: ZN123456
+TPIN: 1001234567
+TPIN No. 1001234567
+TPIN 100 123 4567
+TPIN\n1001234567
+NAPSA No: 123456789
+NAPSA number 1234567890
+Social security number: 123456789
+NHIMA No: 12345678901
+Driving licence No: 123456
+Bank account: 0123456789012, Zanaco
+Mobile money number: 0977 123456
+Date of birth: 14 March 1994
+
+## zm-keep
+Mobile: 0977 123456
++260 977 123 456
+Tel: 0211 123456
+Plot 1234/12/1, Great East Road, Lusaka
+P.O. Box 30012, Lusaka
+NRC, protection officer, 2016-2019
+Norwegian Refugee Council (NRC), Meheba, 2018
+NRC licensed reactor operator, 2015
+Registered 123,456 people for the NRC in Chipata
+NAPSA, benefits clerk, 2015-2020
+Filed 1,234 TPIN registrations in 2023
+TPIN help desk lead, ZRA
+Managed ZMW 1,001,234,567 in grants
+K123,456 budget
+Zanaco 0977 123456
+Teaching Council of Zambia, TCZ No. 12345
+EIZ registration No. 012345
+PMP, ID No. 1234567
+ORCID 0000-0002-1825-0097
+Grade 12, 2010, 8 points
+01/12/2019 to 30/06/2021
+ZAQA verified degree, 2021
+
+## zw-catch
+National ID: 63-123456 A 12
+National ID No. 63-123456A12
+ID No: 63-1234567 A 12
+I.D. No 08-2047823-Q-29
+ID Number: 082047823Q29
+ID No: 08-2047823Q29
+National ID\n63-123456 A 12
+63-123456 A 12
+08-2047823-Q-29
+My ID is 63-1234567A12
+National Registration Number: 63-123456 A 12
+ID/Passport number: FN123456
+Passport No: AE123456
+NSSA No: 1234567P
+NSSA number 12345678
+BP Number: 200123456
+ZIMRA BP No. 0200123456
+TIN: 2000123456
+EC Number: 1234567 X
+EC No. 0123456A
+Driver's licence No: 12345AB
+Bank account: 1234567890123, CBZ
+EcoCash number: 0772 123 456
+Date of birth: 14/03/1994
+
+## zw-keep
+Cell: 0772 123 456
++263 77 212 3456
+Tel: 0242 123456
+263 772 123 456
+12-1234 Avenue, Harare
+34 Lucie Lane, Avondale, Harare
+NSSA, inspector, 2016-2019
+Audited 1,234 NSSA returns
+ZIMRA, revenue officer, 2015-2018
+BP Zimbabwe, forecourt manager, 2012
+EC number 1.1.1.1 enzyme assays
+Managed USD 1,234,567 in grants
+Paid ZiG 30,000 allowances
+CBZ, 0772 123 456
+ZIMSEC O Level, 2010, 8 passes
+ZIMSEC A Level, 15 points
+Part 08-2047823-Q rev 29 drawings
+Class 4 driver's licence
+ACCA member 1234567
+PMP, ID No. 1234567
+HPCZ registration No. 012345
+2015-2019, 63 stores
+
+## mw-catch
+National ID: AB12CD34
+National ID No. AB12CD34
+National ID Number: 12345678
+National Identification Number: AB12CD34
+ID No: AB12CD34
+National ID\nAB12CD34
+Malawi ID AB12CD34
+TPIN: 20123456
+TPIN No. 20123456
+TPIN 70012345
+TPIN\n20123456
+Passport No: MA123456
+Passport number: MWA123456
+Driving licence No: 1234567
+Pension number: 123456
+Bank account: 1001234567, National Bank
+Airtel Money number: 0991 234 567
+TNM Mpamba: 0888 123 456
+MSCE examination number: 1234/567
+Date of birth: 14 March 1994
+
+## mw-keep
+Mobile: 0991 234 567
++265 991 23 45 67
++265 1 812 144
+Tel: 01 812 144
+0888 123 456
+309070 Blantyre
+P.O. Box 30012, Lilongwe 3
+Area 47, Sector 4, Plot 123
+National ID registration officer, NRB, 2017
+Registered 9,012,345 people for the National ID
+Taught TPIN registration to 1,200 traders
+MRA, tax officer, 2016-2020
+MRA scans of 12345 patients
+Managed MWK 20,123,456 in grants
+MSCE 2010, 18 points
+National Bank, 0991 234 567
+ICAM member 1234567
+Nurses Council No. 12345
+PMP, ID No. 1234567
+TA Chakhaza school project, 2018
+Zomba, 2015-2019
+
+## mu-catch
+NIC: R1403943012345
+National Identity Card No. R1403943012345
+NIC No R1403943012345
+National ID No: R140394 301234 5
+NIC Number: R140394-301234-5
+NIC\nR1403943012345
+R1403943012345
+My identity card is R1403943012345
+NID: R140394301234A
+TAN: 12345678
+TAN No. 71234567
+Tax Account Number: 12345678
+TAN\n12345678
+NCID: 1234567890
+Passport No: 1234567
+Certificate of naturalisation No. 1234
+NPF number: 123456
+Driving licence No: 123456
+Bank account: 000012345678, MCB
+Juice number: 5712 3456
+Occupation permit No. 12345
+Date of birth: 14/03/1994
+
+## mu-keep
+Mobile: 5712 3456
++230 5712 3456
++230 208 2851
+Tel: 454 1234
+57123456
+Curepipe 74101
+NIC installation, 1200 servers
+NIC, underwriting officer, 2016-2019
+TAN 12-week course
+Managed Rs 12,345,678 in budgets
+Company BRN C15127871 filings
+MRA, tax officer, 2016-2020
+MCB, 5712 3456
+HSC 2012, 3 A levels
+SC 2010, aggregate 12
+Reduced costs by MUR 1,234,567
+ACCA member 1234567
+PMP, ID No. 1234567
+Medical Council registration No. 1234
+R1403 series tractors, 943 units
+2015-2019, Port Louis 11213
+
+## ls-catch
+National ID: 012345678901
+National Identity Number: 012345678901
+ID No: 012345678901
+ID Number 0123 4567 8901
+Identity No.\n012345678901
+Nomoro ea boitsibiso: 012345678901
+Passport No: RC123456
+Lesotho passport: RA654321
+TIN: 123456789-0
+TIN No. 1234567890
+RSL TIN: 200123456-7
+LRA TIN 12345678
+Tax identification number: 1234567-8
+Bank account: 62012345678, FNB Lesotho
+Account number 9080001234567
+M-Pesa: 5812 3456
+EcoCash number: 6212 3456
+Work permit No: WP-12345/2025
+Driver's licence No. 1234567
+Date of birth: 14 March 1994
+
+## ls-keep
+Cell: 5812 3456
++266 5812 3456
+Tel: 2231 2345
+P.O. Box 500, Maseru 100
+Maseru 100
+RSL, tax officer, 2015-2020
+Filed 1,234 TIN registrations at the LRA
+Integrated EcoCash payments for 27,000 users
+Processed LSL 12,345,678 in payroll
+Managed M 1,234,567 in grants
+Mapped 1234 villages in Quthing
+LGCSE 2012, 6 credits
+Lesotho Highlands Water Project, 2016-2019
+Valid driver's licence, code EB
+National Identity and Civil Registry, clerk, 2014-2018
+Enrolled 120,000 people for the national ID
+
+## sz-catch
+PIN: 9403141100123
+PIN No. 9403141100123
+Personal Identity Number: 9403141100123
+Personal Identification Number (PIN): 940314 1100 123
+PIN\n9403141100123
+National ID: 9403141100123
+ID No: 9403141100123
+Swazi ID 9403141100123
+9403141100123
+Graded tax number: 1234567
+Graded Tax No. 940314110
+TIN: 100123456
+TIN No. 104-567-890
+ERS TIN: 101234567
+ENPF number: 123456
+ENPF No. 1234567
+Passport No: 40123456
+Bank account: 9110001234567, Standard Bank
+MoMo number: 7612 3456
+Work permit No: 12345/2025
+Driver's licence No. 1234567
+Date of birth: 14/03/1994
+
+## sz-keep
+Cell: 7612 3456
++268 7612 3456
+Tel: 2404 1234
+P.O. Box 123, Mbabane H100
+Mbabane H100
+ENPF, benefits clerk, 2016-2019
+ERS, revenue officer, 2018-2021
+Filed 1,234 graded tax returns
+Raised PIN entry success to 98%
+Managed E 12,345,678 in projects
+Processed SZL 9,403,141 in claims
+Grew MoMo agents from 120 to 1,450
+EGCSE 2012, 6 credits
+Worked with 59 tinkhundla and 385 chiefdoms
+Valid driver's licence, code C1
+Sugar yield of 101234 tonnes at Mhlume
+
+## ss-catch
+Nationality ID: 000123456
+Nationality ID No. 12345
+Nationality Certificate No: 0123456
+Nationality certificate number 123456
+National ID No: 123456789
+NIC No. 123456789
+ID Number: 123456789
+Nationality ID\n000123456
+Passport No: R00123456
+South Sudanese passport: B00012345
+TIN: 123456789
+TIN No. 100-123-456
+Driving licence No: 1234567
+Bank account: 0123456789012, KCB Juba
+m-GURUSH number: 0921 234 567
+MTN MoMo: 0921 234 567
+Voter card No. 1234567
+Work permit No: 1234/2025
+Date of birth: 14 March 1994
+
+## ss-keep
+Phone: 0921 234 567
++211 921 234 567
++211 91 234 5678
+P.O. Box 33, Juba
+Juba, Hai Cinema, Block 5
+Registered 12,345 returnees in Malakal
+Reached 123,456 people in 10 counties
+Managed SSP 123,456,789 in cash transfers
+Managed USD 1,234,567 in UN grants
+WASH officer, payams of Akobo, 2018-2021
+Nationality certificate outreach, 2019
+Issued 1,234 TIN certificates
+SSCSE 2012, 78%
+Resolution 2155 (2014)
+Valid driving licence, class B
+Vaccinated 98,765 children in Bentiu
+
+## sd-catch
+National Number: 11912345678
+National No. 119-1234-5678
+National ID: 11912345678
+ID Number: 11912345678
+National Number\n11912345678
+الرقم الوطني: 11912345678
+الرقم الوطني: ١١٩١٢٣٤٥٦٧٨
+الرقم الوطني\n11912345678
+رقم الهوية: 11912345678
+Passport No: P01234567
+رقم جواز السفر: P01234567
+جواز سفر رقم P01234567
+TIN: 300012345678
+الرقم الضريبي: 300012345678
+رقم الحساب: 1234567
+Bank account: 1234567, Bank of Khartoum
+Bankak: 1234567
+حساب بنكك 1234567
+رخصة القيادة رقم 123456
+National service card No. 123456
+Date of birth: 14 March 1994
+تاريخ الميلاد: 14/03/1994
+
+## sd-keep
+Mobile: 091 234 5678
++249 91 234 5678
+الهاتف: 0912345678
+Tel: 0183 123456
+11111 Khartoum
+P.O. Box 1234, Khartoum
+صندوق بريد 1234، الخرطوم
+Registered 119,123 displaced people in Kassala
+سجلنا 119123 نازحا في كسلا
+Managed SDG 123,456,789 in grants
+إدارة ميزانية 12,345,678 جنيه
+Bankak integration for 45,000 users
+National number project officer, 2012-2015
+Civil registry, Port Sudan, 2014-2018
+Sudan Certificate 2010, 85.3%
+خبرة 12 سنة في الإغاثة
+Gezira Scheme, 2,200,000 feddans
+Valid driving licence
+
+## lr-catch
+NIN: 1234567890
+NIN 12345-67890
+National Identification Number: 1234567890
+National Identification Number (NIN)\n1234567890
+NIR number 1234567890
+Citizen ID card no. 1234567890
+NASSCORP No: 123456789
+NASSCORP number 1234567
+Social Security No. 123456789
+TIN: 512345678
+LRA TIN 512345678
+Tax Identification Number: 512345678
+Voter ID: 123456789
+Voter registration card No. 123456789
+Passport No: PP1234567
+Passport number: L123456
+Driver's license number: 1234567
+Ecobank account number 0011234567890
+Orange Money: 0770 554 538
+Mobile money number 0886532486
+Work permit No. 12345
+Alien permit number 123456
+Date of birth: 12 March 1994
+
+## lr-keep
+0770 554 538
++231 770 554 538
+0886532486
+Tel: 0770554538 / 0886532486
+Phone: +231-77-055-4538 | jane@example.com
+Ecobank Liberia, teller, 2016-2019
+Ecobank, 0770 554 538
+NASSCORP, benefits officer, 2015-2019
+Registered 12,345 employers with NASSCORP
+Processed 1,234,567 NIN enrollments
+TIN registration up 45%
+PMP, ID No. 1234567
+Licensed nurse, LBNM license No. 12345
+WASSCE, 2012: 6 credits
+15 Broad Street, 1000 Monrovia 40
+Managed L$12,345,678 in grants
+Led 512 volunteers, 2014-2016
+GPA 3.45/4.00
+
+## sl-catch
+NIN: 12345678901
+NIN 1234 5678 901
+National Identification Number: 12345678901
+National Identification Number\n12345678901
+My NIN is 12345678901
+NCRA number 12345678901
+NASSIT No: 1234567
+NASSIT number: SSN1234567
+Social Security number 12345678
+TIN: 1000123-4
+NRA TIN 1000123
+Voter ID No: 12345678
+Voter's card number 12345678
+Passport No: SL123456
+Passport number: SLRE12345
+Driver's licence number: 123456
+Bank account: 003001123456789012
+Rokel Commercial Bank 0123456789012
+Orange Money 076 123456
+Afrimoney number 077123456
+Residence permit No. 12345
+Date of birth: 12 March 1994
+
+## sl-keep
+076 123456
++232 76 123456
+077123456
+Tel: 076-123-456 / 030-123-456
+Rokel Commercial Bank, teller, 2016-2019
+Rokel Commercial Bank, 076 123456
+NASSIT, inspector, 2015-2019
+Paid NASSIT contributions for 1,234 staff
+Enrolled 12,345,678 people for the NIN
+PMP, ID No. 1234567
+Registered nurse, licence No. 12345
+WASSCE 2012, 6 credits
+7A Ross Road, Cline Town, Freetown
+Budget of Le 12,345,678
+SLL 1,234,567,890 recovered
+Trained 7,500 Ebola responders, 2014-2016
+CGPA 4.10/5.00
+
+## gm-catch
+NIN: 94031212345
+NIN 940312-12345
+National Identification Number: 94031212345
+National Identification Number\n94031212345
+My NIN is 94031212345
+National ID card No. 94031212345
+SSHFC No: 1234567
+SSHFC number 123456
+Social Security No. 1234567
+TIN: 1234567890
+GRA TIN 1234567890
+Voter's card number 1234567
+Voter ID: 1234567
+Passport No: PC123456
+Passport number: GC1234567
+Driver's licence number: 12345
+Trust Bank account 11012345678901
+Bank account number: 0123456789
+QMoney 301 2345
+Wave: 301 2345
+Residential permit No. 12345
+Alien ID number 123456
+Date of birth: 12 March 1994
+
+## gm-keep
+301 2345
++220 301 2345
+3012345
+Tel: 7012345 / 9912345
+Trust Bank, teller, 2016-2019
+Trust Bank, 301 2345
+SSHFC, housing officer, 2015-2019
+SSHFC pension audits for 1,234 members
+Issued 12,345 NINs in 2019
+PMP, ID No. 1234567
+Registered nurse, licence No. 12345
+WASSCE 2012, 6 credits
+21 Liberation Avenue, Banjul
+F84H+5HM
+D1,234,567 budget
+GMD 12,345,678 in grants
+Second wave: 1234567 doses
+CGPA 3.45/4.00
+
+## mt-catch
+ID card: 12345M
+ID Card No: 0123456M
+I.D. No. 123456(M)
+Identity Card Number: 0123490G
+Identity card 0045678A
+ID 0123490M
+My ID is 0123490L
+Identity Card Number\n0123490M
+e-ID card number 0123490H
+N.I. Number: 0123490M
+Social Security No: 1234567
+NI number A123456
+Tax number: 123456789
+TIN: 0123490M
+TIN: 999L
+Passport No: 1234567
+Driving licence number: 123456
+IBAN: MT31MALT01100000000000000000123
+MT31 MALT 0110 0000 0000 0000 0000 123
+Bank of Valletta account 40012345678
+Residence card number MT1234567
+Single permit No. 123456
+Date of birth: 12 March 1990
+
+## mt-keep
+7912 3456
++356 7912 3456
+79123456
+2123 4567
+Tel: 2123 4567 / Mob: 9912 3456
+Bank of Valletta, teller, 2016-2019
+Bank of Valletta, 2123 4567
+HMR 1428
+38 Triq it-Tempji Neolitici, Hamrun HMR 1428
+PE teacher, St Aloysius College, 2015-2019
+PE lessons for 120 pupils
+NI (Northern Ireland) sales, 2012-2016
+PMP, ID No. 1234567
+VAT No. MT12345678 returns filed
+Warrant No. 1234 (Engineer)
+Handled 1234567M impressions
+Grew revenue to 25M in 2020
+Boeing 737 type rating, licence MT.FCL.12345
+EUR 1,234,567 budget
+MQF Level 6, 2014
+Joined in 1990M division

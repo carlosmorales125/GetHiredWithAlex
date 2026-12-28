@@ -1,7 +1,7 @@
 ---
 title: 'Alex now works for job applications in Malta'
 description: 'Alex now fills Maltese job forms, with your locality, postcode and pay. Your identity card number, nationality and police conduct stay with you.'
-date: 2026-12-28
+date: 2026-12-29
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-malta'
@@ -62,7 +62,7 @@ That is why Your details shows a note when Malta is your home country, with a **
 
 ## What's next
 
-This release also adds [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone) and [The Gambia](/blog/alex-in-the-gambia). Alex already works in [Ireland](/blog/alex-in-ireland), [the United Kingdom](/blog/alex-in-the-uk) and [Spain](/blog/alex-in-spain), and more English-speaking countries are planned.
+This release also adds [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone) and [The Gambia](/blog/alex-in-the-gambia). Alex already works in [Ireland](/blog/alex-in-ireland), [the United Kingdom](/blog/alex-in-the-uk) and [Spain](/blog/alex-in-spain), and more English-speaking countries are planned.
 
 ## In short
 

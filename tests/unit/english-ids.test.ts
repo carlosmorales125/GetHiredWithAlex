@@ -7,7 +7,7 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
  * Lines people write in the United Kingdom, Ireland, Australia and New Zealand ("## gb-catch",
  * "## gb-keep"; "\n" is a new line). Every number is made up or a source's own example.
  */
-const SETS = ['english', 'african-philippine']
+const SETS = ['english', 'african-philippine', 'african-maltese']
   .map((name) => readFileSync(`tests/fixtures/${name}-id-lines.txt`, 'utf8'))
   .join('\n')
   .split(/^## /m)
@@ -228,6 +228,144 @@ const PHONES: [CountryCode, string[]][] = [
       '+255 22 ### ####',
     ],
   ],
+  [
+    'ZM',
+    [
+      '0977######',
+      '0977 ######',
+      '+26097#######',
+      '+260 97# ### ###',
+      '26097#######',
+      '0026097#######',
+      '0211 ######',
+      '+260 211 ######',
+    ],
+  ],
+  [
+    'ZW',
+    [
+      '077#######',
+      '0772 ### ###',
+      '+26377#######',
+      '+263 77 ### ####',
+      '26377#######',
+      '0026377#######',
+      '+263 (0)77 ### ####',
+      '+263 242 ######',
+    ],
+  ],
+  [
+    'MW',
+    [
+      '099#######',
+      '0991 ## ## ##',
+      '+26588#######',
+      '+265 99# ### ###',
+      '26599#######',
+      '0026599#######',
+      '01 ### ###',
+      '+265 21# ### ###',
+    ],
+  ],
+  [
+    'MU',
+    [
+      '5#######',
+      '5### ####',
+      '+2305#######',
+      '+230 5### ####',
+      '2305#######',
+      '002305#######',
+      '2## ####',
+      '+230 2## ####',
+    ],
+  ],
+  [
+    'LS',
+    [
+      '5#######',
+      '5### ####',
+      '+2665#######',
+      '+266 6### ####',
+      '2665#######',
+      '002665#######',
+      '+266 22## ####',
+    ],
+  ],
+  [
+    'SZ',
+    [
+      '7#######',
+      '7### ####',
+      '+2687#######',
+      '+268 7### ####',
+      '2687#######',
+      '002687#######',
+      '+268 24## ####',
+    ],
+  ],
+  [
+    'SS',
+    [
+      '092#######',
+      '092# ### ###',
+      '+21192#######',
+      '+211 92# ### ###',
+      '21192#######',
+      '0021192#######',
+      '+211 1## ### ###',
+    ],
+  ],
+  [
+    'SD',
+    [
+      '09########',
+      '091 ### ####',
+      '+2499########',
+      '+249 9# ### ####',
+      '2499########',
+      '002499########',
+      '+249 183 ### ###',
+    ],
+  ],
+  [
+    'LR',
+    [
+      '077#######',
+      '0886 ### ###',
+      '+23177#######',
+      '+231 77 ### ####',
+      '23177#######',
+      '0023188#######',
+      '0555######',
+      '+2312#######',
+    ],
+  ],
+  [
+    'SL',
+    [
+      '076######',
+      '076 ######',
+      '+23276######',
+      '+232 76 ######',
+      '23276######',
+      '0023276######',
+      '+232 22 ######',
+    ],
+  ],
+  ['GM', ['301####', '301 ####', '+220301####', '+220 701 ####', '220301####', '00220301####']],
+  [
+    'MT',
+    [
+      '79######',
+      '7912 ####',
+      '+35679######',
+      '+356 79## ####',
+      '35679######',
+      '0035679######',
+      '+356 21## ####',
+    ],
+  ],
 ];
 describe.each(PHONES)('phones in %s', (country, forms) => {
   it.each(forms)('%s is never refused in a phone field', (form) => {
@@ -278,9 +416,32 @@ describe('the scan', () => {
       ).toBe(true);
   });
 
+  it('refuses names that count only on the country’s own forms, and keeps them on a resume', () => {
+    for (const [country, text] of [
+      ['MT', 'PE number: 123456'],
+      ['SS', 'Personal number: 1234567890'],
+    ] as const) {
+      expect(isNeverKept('Anything', text, { countries: [country] }), text).toBe(true);
+      expect(isNeverKept('Anything', text, { countries: ['US'] }), text).toBe(false);
+    }
+    expect(removeForbidden('Jo\nPE No. 123456\nSales')).toContain('PE No. 123456');
+  });
+
   it('keeps ordinary lines that hold such names or forms', () => {
     for (const line of [
       'Part number A012345678Z',
+      'JANE TAN\n81234567',
+      'Mr TAN: 81234567',
+      'Part 12-345678-A-01, wing spar',
+      'P/N 65-1234567-B-12',
+      'PE License No. 123456',
+      'National No: 18005551234',
+      'EC 3.4.21.4 trypsin assays',
+      'Asset ID 12345M',
+      '8801312345678',
+      'Orange Money, 2016-2019, agent',
+      'NRC license 123456, reactor operator',
+      'NIC teaming on 1200 hosts',
       'PMP (ID #1234567890)',
       'Scopus Author ID: 57200123456',
       'ORCID 0000-0002-1825-0097 | Scopus ID: 57200123456',
@@ -347,6 +508,12 @@ describe('the scan', () => {
       '900515 5042 ',
       'GHA-',
       'UBA ',
+      'NRC 1234',
+      'TAN 1',
+      'national id A1',
+      '63-123456 ',
+      'R140394',
+      'bank of Malta account ',
       'national ',
       '- ',
       '1 ',

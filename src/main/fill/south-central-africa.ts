@@ -64,7 +64,7 @@ export const MALAWIAN_MONEY: Money = [
 ];
 /**
  * Zimbabwe pays in US dollars and in ZiG (Zimbabwe Gold, ZWG since 2024), the Zimbabwean dollar's
- * successor. So a label that names neither, or only "$", is asked (`moneyIsNamed`).
+ * successor. So a label that names neither, or only "$", is asked (`paidInTwo`).
  */
 export const ZIMBABWEAN_MONEY: Money = [
   [money('zwg|zig|zimbabwe(?:an)? gold'), 'ZWG'],

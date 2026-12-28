@@ -55,7 +55,7 @@ That is why Your details shows a note when South Sudan is your home country, wit
 
 ## What's next
 
-This release also adds [Sudan](/blog/alex-in-sudan), [Lesotho](/blog/alex-in-lesotho) and [Eswatini](/blog/alex-in-eswatini). Alex already works in [Uganda](/blog/alex-in-uganda), [Kenya](/blog/alex-in-kenya) and [the Central African Republic](/blog/alex-in-central-african-republic), and more countries are planned.
+This release also adds [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [The Gambia](/blog/alex-in-the-gambia) and [Malta](/blog/alex-in-malta). Alex already works in [Uganda](/blog/alex-in-uganda), [Kenya](/blog/alex-in-kenya) and [the Central African Republic](/blog/alex-in-central-african-republic), and more English-speaking countries are planned.
 
 ## In short
 

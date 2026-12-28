@@ -1,7 +1,7 @@
 ---
 title: 'Alex now works for job applications in Zimbabwe'
 description: 'Alex now fills Zimbabwean job forms and never guesses whether pay is in US dollars or ZiG. Your national ID and other personal answers stay with you.'
-date: 2026-12-28
+date: 2026-12-29
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-zimbabwe'
@@ -61,7 +61,7 @@ That is why Your details shows a note when Zimbabwe is your home country, with a
 
 ## What's next
 
-This release also adds [Zambia](/blog/alex-in-zambia), [Malawi](/blog/alex-in-malawi) and [Mauritius](/blog/alex-in-mauritius). Alex already works in [Botswana](/blog/alex-in-botswana), [South Africa](/blog/alex-in-south-africa) and [Tanzania](/blog/alex-in-tanzania), and more English-speaking countries are planned.
+This release also adds [Zambia](/blog/alex-in-zambia), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [The Gambia](/blog/alex-in-the-gambia) and [Malta](/blog/alex-in-malta). Alex already works in [Botswana](/blog/alex-in-botswana), [South Africa](/blog/alex-in-south-africa) and [Tanzania](/blog/alex-in-tanzania), and more English-speaking countries are planned.
 
 ## In short
 

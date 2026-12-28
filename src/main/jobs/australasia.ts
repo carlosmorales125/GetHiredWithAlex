@@ -180,9 +180,13 @@ export function fromAustralasia(
   countryOf: (place: string) => CountryCode | null,
   named: (text: string) => CountryCode | null,
   isCity: (text: string) => boolean,
+  isState: (text: string) => boolean,
 ): 'AU' | 'NZ' | null | undefined {
   // Long texts are no place names.
   if (location.length > 400) return undefined;
+  // "Sydney - Ohio": the town of that state, unlike "Sydney / Ohio".
+  const [, state] = /^[^;|/+\n]*\s[-–—]\s([^-–—;|/+\n]+)$/u.exec(location) ?? [];
+  if (state && isState(state.trim()) && !/^(?:WA|SA|NT)$/u.test(state.trim())) return undefined;
   const places = location.split(NEXT).filter((place) => whole(place) !== '');
   // "Adelaide or remote" names one place.
   const text = (places.length === 1 ? places[0]! : location).trim();

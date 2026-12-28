@@ -1536,3 +1536,24 @@ describe('jobCountryOf, French names in North America', () => {
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
   });
 });
+
+describe('names the four English-speaking countries share', () => {
+  it.each([
+    ['Liverpool, NSW', 'AU'],
+    ['Swansea, TAS', 'AU'],
+    ['Mandeville, Manchester', 'JM'],
+    ['Edinburgh IN', null],
+    ['Wellington - Ohio', 'US'],
+    ['Sydney - Ohio', 'US'],
+    ['Perth - WA', 'AU'],
+    ['London, Manchester, Birmingham', 'GB'],
+    ['Sydney - London', null],
+  ])('%s: %s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: '', home: null })).toBe(country);
+  });
+
+  it('reads Manchester on a Jamaican site as the parish', () => {
+    const url = 'https://jobs.example.com.jm/1';
+    expect(jobCountryOf({ location: 'Manchester', url, formLanguage: '', home: null })).toBe('JM');
+  });
+});

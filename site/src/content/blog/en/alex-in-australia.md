@@ -21,7 +21,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Suburb, state and postcode, each in its place.** Australia Post wants [the suburb, state and postcode on the last line of an address](https://auspost.com.au/sending/guidelines/addressing-guidelines), and forms follow it. "Suburb" gets the suburb you saved. If you saved a big city such as Sydney with a postcode outside its center, Alex asks for the suburb instead of guessing. "State" gets "NSW" or "New South Wales", whichever the form's list offers.
 
-**The pay you want, not the pay you have.** "Salary expectations" gets the pay you want from Your details, when the form asks for it in the currency and period you saved. "Current salary" is always asked. A day rate, an hourly rate, and any amount "including super" or "plus super" are asked too, because the figure you saved doesn't say which one it is.
+**The pay you want, not the pay you have.** "Salary expectations" gets the pay you want from Your details, when the form asks for it in the currency and period you saved. "Current salary" is always asked. A day rate and any amount "including super" or "plus super" are asked too, because the figure you saved doesn't say which one it is. An hourly rate is filled only if you saved one.
 
 **Permission to work.** A plain question such as "Are you legally entitled to work in Australia?" is answered only from a permission you saved for Australia. One saved for New Zealand doesn't count. Lists of citizenship, residency and visa types ("Which best describes your working rights?") are asked, so you choose the answer.
 

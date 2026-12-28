@@ -6,70 +6,94 @@ import type { IdNaming } from './spanish-ids';
  * number may stand below (`ENGLISH_ID_NAMES`). Many names are employers or everyday words ("NHS", "IRD",
  * "Medicare", "PPS"), so on one line only a number of the right form, right after the name, counts.
  */
-const MARK = '(?:[Nn]umbers?|NUMBER|[Nn][Oo]s?\\.?|[Nn]um\\.?|#)';
+/** A name in any mix of small and capital letters; the numbers after it keep their capitals. */
+const any = (name: string) =>
+  name.replace(/\\.|\p{Ll}/gu, (part) =>
+    part.startsWith('\\') ? part : `[${part.toUpperCase()}${part}]`,
+  );
+const MARK = any('(?:numbers?|nos?\\.?|num\\.?|#)');
+/** "WWCC (VIC): …", "PPS Number (Ireland): …". */
+const ASIDE = '(?: ?\\([^()\\d|\\n]{1,30}\\))?';
 /** Between a name and its number: a number word, "is", a colon or a dash. */
-const GAP = `(?: ?${MARK})?(?: is)? ?[:.–-]? ?`;
+const GAP = `${ASIDE}(?: ?${MARK})?${ASIDE}(?: is)? ?[:.–-]? ?`;
+const NAMED_SAID = `${ASIDE} ?${MARK}${ASIDE}(?: is)? ?[:.–-]? ?`;
 /** The same with the number word or a colon, for names that mean much else. */
-const SAID = `(?: ?${MARK}(?: is)? ?[:.–-]? ?| ?: ?)`;
-const NAMED_SAID = ` ?${MARK}(?: is)? ?[:.–-]? ?`;
+const SAID = `(?:${NAMED_SAID}|${ASIDE} ?: ?)`;
 const END = '(?![\\p{L}\\d]|[ .,/-]\\d)';
 const groups = (...lengths: number[]) => lengths.map((n) => `\\d{${n}}`).join('[ .-]?');
-/** A code of five digits or more, with letters at its ends, and no range of years, date or round figure. */
+/**
+ * A code of five digits or more, with letters at its ends, and no range of years, date, month or round
+ * figure. `GAP` may leave its last space here, so these are looked for after one too.
+ */
 const CODE =
-  '(?!(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[./-]\\d\\d?[./-](?:19|20)\\d\\d|\\d{1,3}(?:[ .,]\\d{3})*[ .,]000(?!\\d))' +
-  `[A-Z]{0,4} ?\\d(?:[ ./-]?\\d){4,18}(?: ?[A-Z]{1,2})?${END}(?! ?(?:\\p{Ll}{3}|%))`;
+  '(?! ?[A-Z]{0,4} ?(?:(?:19|20)\\d\\d ?[/–-] ?(?:19|20)?\\d\\d(?!\\d)|\\d\\d?[ ./-]\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|\\d\\d?[ ./-](?:19|20)\\d\\d(?!\\d)|\\d{1,3}(?:[ .,]\\d{3})*[ .,]000(?!\\d)))' +
+  `[A-Z]{0,4} ?\\d(?:[ ./-]?\\d){4,18}(?: ?[A-Z]{1,2}(?:-\\d\\d)?)?${END}` +
+  // "DBS 12345 checks" is a count; "001234567890 issued 2023" isn't.
+  '(?! ?(?:(?!(?:issued|dated|valid|exp|renew|from|on)\\p{Ll}*)\\p{Ll}{3}|%))';
 /** Letters and digits together, two of them digits at least ("1234AB", "MORGA657054SM9IJ"). */
 const MIXED = `(?=[A-Z]*\\d[A-Z]*\\d)[A-Z\\d]{5,16}${END}`;
 
-const NI = '(?:[Nn]ational [Ii]ns(?:urance|\\.)?|NATIONAL INSURANCE|N\\.?I\\.?|NINO)';
+const NI = any('(?:national ins(?:urance|\\.)?|n\\.?i\\.?|nino)');
 const NINO_START = '(?!BG|GB|KN|NK|NT|TN|ZZ)[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z]';
 const NINO_DIGITS = '[ -]?\\d{2}[ -]?\\d{2}[ -]?\\d{2}';
-const PPS =
-  '(?:P\\.?P\\.?S\\.?(?:N\\.?)?|[Pp]ersonal [Pp]ublic [Ss]ervice|PERSONAL PUBLIC SERVICE|RSI)';
-const LICENCE = "[Dd]riv(?:er['’]?s?['’]?|ing) [Ll]icen[cs]e";
+const PPS = any('(?:p\\.?p\\.?s\\.?(?:n\\.?)?|personal public service|rsi)');
+const LICENCE = any("driv(?:er(?:'|’)?s?(?:'|’)?|ing) licen(?:c|s)e");
 /** An account in the United Kingdom, Ireland and Australia: six to ten digits. */
 const ACCOUNT = `\\d(?:[ -]?\\d){5,9}${END}`;
+/** Between a branch's code and the account: "Account number:", or only a stroke. */
+const THEN_ACCOUNT = `[^\\p{L}\\d]{1,4}(?:(?:${any('acc(?:oun)?t?\\.?')}|${any('a/c')})${GAP})?${ACCOUNT}`;
 
 const NAMED = new RegExp(
   '(?<![\\p{L}\\p{N}])(?:' +
     [
       // The United Kingdom.
       `${NI}${GAP}[A-Za-z]{2}${NINO_DIGITS}(?:[ -]?[A-Da-d])?${END}`,
-      `(?:UTR|[Uu]nique [Tt]axpayer(?:['’]s)? [Rr]eference|[Tt]ax(?:payer)? [Rr]ef(?:erence)?\\.?)${GAP}(?:${groups(5, 5)}|${groups(3, 3, 4)}|\\d{3}\\/\\d{7}|${groups(3, 7)}) ?K?${END}`,
-      `(?:NHS|H ?& ?C|[Hh]ealth (?:and|&) [Cc]are|CHI|[Cc]ommunity [Hh]ealth [Ii]ndex)${SAID}(?:${groups(3, 3, 4)}|${groups(6, 4)})${END}`,
-      `[Ss]hare [Cc]ode${GAP}(?=[A-Z ]*\\d)[A-Z\\d]{3}[ -]?[A-Z\\d]{3}[ -]?[A-Z\\d]{3}${END}`,
-      `(?:BRP|[Bb]iometric [Rr]esidence (?:[Pp]ermit|[Cc]ard))${GAP}[A-Z]{1,2} ?[A-Z\\d]?\\d{6,7}${END}`,
-      `(?:DBS|CRB|[Dd]isclosure|PVG|AccessNI)(?: [Ss]cheme)?(?: (?:[Cc]ertificate|[Mm]embership|[Cc]heck|[Uu]pdate [Ss]ervice))?(?: ID)?${GAP}${CODE}`,
+      `${any("(?:utr|unique taxpayer(?:['’]s)? reference|tax(?:payer)? ref(?:erence)?\\.?)")}${GAP}(?:${groups(5, 5)}|${groups(3, 3, 4)}|\\d{3}\\/\\d{7}|${groups(3, 7)}) ?K?${END}`,
+      `${any('(?:nhs|h ?& ?c|health (?:and|&) care|chi|community health index)')}${SAID}(?:${groups(3, 3, 4)}|${groups(6, 4)})${END}`,
+      `${any('share code')}${GAP}(?:(?=[A-Z ]*\\d)[A-Z\\d]{3}[ -]?[A-Z\\d]{3}[ -]?[A-Z\\d]{3}|[wrs]\\d[a-z\\d][ -]?[a-z\\d]{3}[ -]?[a-z\\d]{3})${END}`,
+      `${any('(?:brp|biometric residence (?:permit|card))')}${GAP}[A-Z]{1,2} ?[A-Z\\d]?\\d{6,7}${END}`,
+      `${any('(?:dbs|crb|disclosure|pvg|accessni)(?: scheme)?(?: (?:certificate|membership|check|update service))?(?: id)?')}${GAP}${CODE}`,
       // Ireland.
       `${PPS}${GAP}\\d{7} ?[A-Wa-w][A-Ia-iWwTtXx]?${END}`,
-      `(?:IRP|GNIB)(?: [Cc]ard)?${GAP}${CODE}`,
-      `[Ee]mployment [Pp]ermit${NAMED_SAID}${CODE}`,
-      `(?:[Mm]edical|GP [Vv]isit|[Pp]assport) [Cc]ard${GAP}${CODE}`,
-      `GMS${NAMED_SAID}${CODE}`,
+      `${any('(?:irp|gnib)(?: card)?')}${GAP}${CODE}`,
+      `${any('employment permit')}${NAMED_SAID}${CODE}`,
+      `${any('(?:medical|gp visit|passport) card')}${GAP}${CODE}`,
+      `${any('gms')}${NAMED_SAID}${CODE}`,
       // Australia. The Medicare card's last digit is the person's place on it.
-      `(?:TFN|[Tt]ax [Ff]ile)${GAP}${groups(3, 3)}[ .-]?\\d{2,3}${END}`,
-      `[Mm]edicare(?: [Cc]ard)?${GAP}[2-6]\\d{3}[ -]?\\d{5}[ -]?\\d(?: ?[/-]? ?\\d)?${END}`,
-      `(?:CRN|[Cc]entrelink(?: (?:[Cc]ustomer )?[Rr]eference| CRN)?|[Cc]ustomer [Rr]eference)${GAP}${groups(3, 3, 3)} ?[A-Z]${END}`,
-      `(?:WWCC?|WWVP|[Ww]orking [Ww]ith (?:[Cc]hildren|[Vv]ulnerable [Pp]eople)(?: [Cc]heck| [Cc]ard)?|[Bb]lue [Cc]ard|[Oo]chre [Cc]ard)${GAP}${CODE}`,
-      // "Superannuation: AustralianSuper, member no. 101234567".
-      `(?:[Ss]uper(?:annuation)?|SMSF|[Kk]iwi[Ss]aver)(?!\\p{L})[^\\d|\\n]{0,60}?(?:[Mm]ember(?:ship)?|[Aa]ccount)${NAMED_SAID}${CODE}`,
-      `BSB${GAP}\\d{3}[ -]?\\d{3}[^\\p{L}\\d]{1,4}(?:[Aa]cc(?:oun)?t?\\.?|A\\/C|ACC)${GAP}${ACCOUNT}`,
-      `(?:[Ss]ort [Cc]ode|S\\/C)${GAP}\\d\\d[ -]?\\d\\d[ -]?\\d\\d[^\\p{L}\\d]{1,4}(?:[Aa]cc(?:oun)?t?\\.?|A\\/C|ACC)${GAP}${ACCOUNT}`,
-      // New Zealand.
-      `(?:IRD|[Ii]nland [Rr]evenue|[Tt]ax)${SAID}(?:\\d{8,9}|\\d{2,3}([ .-])\\d{3}\\1\\d{3})${END}`,
+      `${any('(?:tfn|tax file)')}${GAP}${groups(3, 3)}[ .-]?\\d{2,3}${END}`,
+      `${any('medicare(?: card)?')}${GAP}[2-6]\\d{3}[ -]?\\d{5}[ -]?\\d(?: ?[/-]? ?\\d)?${END}`,
+      `${any('(?:crn|centrelink(?: (?:customer )?reference| crn)?|customer reference)')}${GAP}${groups(3, 3, 3)} ?[A-Z]${END}`,
+      `${any('(?:wwcc?|wwvp|working with (?:children|vulnerable people)(?: check| card)?|blue card|ochre card)')}${GAP}${CODE}`,
+      // "Superannuation: AustralianSuper, member no. 101234567", "KiwiSaver number: 49-098-576".
+      `(?:\\p{L}{0,20}${any('super(?:annuation)?')}|${any('(?:smsf|kiwisaver)')})(?!\\p{L})[^\\d|\\n]{0,60}?${any('(?:member(?:ship)?|account)')}${NAMED_SAID}${CODE}`,
+      `${any('kiwisaver')}${NAMED_SAID}${CODE}`,
+      // The fund and the number alone; "AustralianSuper 1300 300 273" is its phone.
+      `\\p{Lu}\\p{L}{2,20}Super ?[:,–-]? ?(?! ?(?:1[38]00|0[2-478]))${CODE}`,
+      `BSB${GAP}\\d{3}[ -]?\\d{3}${THEN_ACCOUNT}`,
+      `BSB${GAP}\\d{3}-\\d{3}${END}`,
+      `${any('(?:sort code|s/c)')}${GAP}\\d\\d[ -]?\\d\\d[ -]?\\d\\d${THEN_ACCOUNT}`,
+      // New Zealand. "VAT / Tax No: 12345678" is a company's.
+      `${any('(?:ird|inland revenue)')}${SAID}(?:\\d{8,9}|\\d{2,3}([ .-])\\d{3}\\1\\d{3})${END}`,
+      `(?<!${any('vat')} ?[/&] ?)${any('tax')}${NAMED_SAID}(?:\\d{8,9}|\\d{2,3}-\\d{3}-\\d{3})${END}`,
       `IRD ?\\d{2,3}-\\d{3}-\\d{3}${END}`,
-      `(?:NHI|[Nn]ational [Hh]ealth [Ii]ndex)${GAP}[A-HJ-NP-Z]{3} ?(?:\\d{4}|\\d{2}[A-HJ-NP-Z]{2})${END}`,
-      `(?:[Aa]ccount|[Aa]\\/[Cc]|[Aa]cct?\\.?)${GAP}\\d{2}[ -]\\d{4}[ -]\\d{7}[ -]\\d{2,3}${END}`,
+      `${any('(?:nhi|national health index)')}${GAP}[A-HJ-NP-Z]{3} ?(?:\\d{4}|\\d{2}[A-HJ-NP-Z]{2})${END}`,
+      `${any('(?:account|a/c|acct?\\.?)')}${GAP}\\d{2}[ -]\\d{4}[ -]\\d{7}[ -]\\d{2,3}${END}`,
       // All four: the driving licence, always with its number word, since classes follow the bare name.
-      `(?:${LICENCE}|[Dd]river)${NAMED_SAID}(?:${CODE}|${MIXED})`,
+      `(?:${LICENCE}|${any('driver')})${NAMED_SAID}(?:${CODE}|${MIXED})`,
     ].join('|') +
     ')',
   'u',
 );
 
-/** The United Kingdom's National Insurance number, whole and with its last letter: nothing else is written so. */
+/**
+ * The United Kingdom's National Insurance number, whole and with its last letter, unless it is said to be
+ * a thing's ("Part number AB123456C").
+ */
+const OF_A_THING = any(
+  '(?:part|certificate|serial|model|order|invoice|batch|product|patent|item|drawing|sku)',
+);
 const NINO = new RegExp(
-  `(?<![\\p{L}\\p{N}+-])${NINO_START}(?:\\d{6}| \\d{2} \\d{2} \\d{2} |-\\d{2}-\\d{2}-\\d{2}-|\\d{6} )[A-D](?![\\p{L}\\p{N}]|-)`,
+  `(?<!${OF_A_THING}(?: ?${MARK})? ?:? ?)(?<![\\p{L}\\p{N}+-])${NINO_START}(?:\\d{6}| \\d{2} \\d{2} \\d{2} |-\\d{2}-\\d{2}-\\d{2}-|\\d{6} )[A-D](?![\\p{L}\\p{N}]|-)`,
   'u',
 );
 /** Great Britain's driving licence: the surname, the birth date with its digits moved, initials and check. */
@@ -113,7 +137,7 @@ export const holdsEnglishIdBelow = (above: string, line: string) =>
   !/\d/.test(above) &&
   above.length < 80 &&
   /^[\s(]*[A-Z\d]/u.test(line) &&
-  NAMED.test(`${above.trim()} ${line.trim()}`) &&
+  [`${above.trim()} ${line.trim()}`].some((both) => NAMED.test(both) || holdsAbn(both)) &&
   !NAMED.test(line);
 
 /** Names a number may stand further below, or in a table's column. */

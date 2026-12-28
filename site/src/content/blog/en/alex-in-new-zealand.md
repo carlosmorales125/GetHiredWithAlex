@@ -23,7 +23,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Labels in Māori and English.** Some forms write their labels in te reo Māori and in English, such as "Īmēra / Email". Alex reads the English half when the other half is made only of words Alex knows to be Māori form words. Any other label with both is asked. Alex doesn't read forms written only in te reo Māori.
 
-**The pay you want, not the pay you have.** "Salary expectations" gets the pay you want from Your details, when the form asks for it in the currency and period you saved. "Current salary" is always asked, and so is an hourly rate if you saved a yearly amount.
+**The pay you want, not the pay you have.** "Salary expectations" gets the pay you want from Your details, when the form asks for it in the currency and period you saved. "Current salary" is always asked. An hourly rate is filled only if you saved one.
 
 **Permission to work.** A plain question such as "Are you legally entitled to work in New Zealand?" is answered only from a permission you saved for New Zealand. One saved for Australia doesn't count. Alex asks you about residency or a visa, and leaves your citizenship to you.
 

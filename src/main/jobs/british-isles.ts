@@ -171,6 +171,9 @@ const POSTCODE_AREAS: Readonly<Record<string, CountryCode>> = { JE: 'JE', GY: 'G
 const EIRCODE =
   /(?<![\p{L}\p{N}])[AC-FHKNPRTV-Y]\d[\dW] (?=\d*[A-Z])[\dAC-FHKNPRTV-Y]{4}(?![\p{L}\p{N}])/u;
 
+/** The states whose codes are Australia's alone, with a postcode or not. */
+const AUSTRALIAN_STATE = /^(?:NSW|VIC|QLD|TAS)(?: \d{4})?$/u;
+
 /** Names with an "and" or a stroke of their own, so that they aren't read as two places. */
 const JOINED_NAMES =
   /(tyne|brighton|perth|dumfries|bath|great britain|england|hammersmith|kensington) (?:and|&) (wear|hove|kinross|galloway|wells|northern ireland|wales|fulham|chelsea)(?!\p{L})/giu;
@@ -233,6 +236,8 @@ const nationOf = (text: string): 'GB' | 'IE' | null => {
 export function fromBritishIsles(location: string, read: Reading): CountryCode | null | undefined {
   // Long texts are no place names.
   if (location.length > 400) return undefined;
+  // Manchester is a parish of Jamaica, whose sites mean their own.
+  if (read.host === 'JM') return undefined;
   const text = location
     .normalize('NFKC')
     .replace(JOINED_NAMES, '$1-and-$2')
@@ -263,6 +268,10 @@ export function fromBritishIsles(location: string, read: Reading): CountryCode |
     .map((part) => part.trim())
     // "IN" is a code here, not the word.
     .filter((part) => bare(part) !== '' || /^[A-Z]{2}$/u.test(part));
+  // "Liverpool, NSW", "Swansea, TAS", "Mandeville, Manchester", "Edinburgh IN": read elsewhere.
+  if (parts.length > 1 && AUSTRALIAN_STATE.test(parts.at(-1)!)) return undefined;
+  if (parts.length > 1 && /^mandeville$/iu.test(parts[0]!)) return undefined;
+  if (/\p{Ll} IN$/u.test(only)) return undefined;
   // "Birmingham, AL", "Dublin, OH 43017", "London, Ontario", "Kent, WA".
   if (/(?<!\d)\d{5}(?!\d)/u.test(only)) return undefined;
   if (parts.slice(1).some(read.isState) || (parts.length > 1 && read.isState(parts[0]!)))
@@ -317,6 +326,8 @@ export function fromBritishIsles(location: string, read: Reading): CountryCode |
       EIRCODE.test(only) ||
       nations.some((code) => code !== null) ||
       own.at(-1) != null ||
+      // "London, Manchester, Birmingham": a town others have too, after two of this country.
+      (says.has('GB') && TOWNS.GB.has(bare(last)) && !read.isCanadianTown(bare(last))) ||
       (says.has('GB') && LONDON_DISTRICTS.has(bare(last))) ||
       (says.has('IE') && IRISH_PROVINCES.has(bare(last))) ||
       /northern ireland/iu.test(only);

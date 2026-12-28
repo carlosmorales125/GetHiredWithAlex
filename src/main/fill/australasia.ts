@@ -75,11 +75,14 @@ export function withUnitFirst(
   jobCountry: CountryCode | null,
   unitApart: boolean,
 ): string {
-  const here = (code: CountryCode | null) => code === 'AU' || code === 'NZ';
+  const here = (code: CountryCode | null) =>
+    code === 'AU' || code === 'NZ' || code === 'GB' || code === 'IE';
   if (!here(jobCountry) || !here(countryCodeOf(country)) || unitApart || !unit.trim())
     return street;
-  // "4/18 King Street", as both posts write a bare number.
-  const bare = /^\d{1,5}\p{L}?$/u.test(unit.trim()) && /^\d/.test(street.trim());
+  // "4/18 King Street", as the posts of Australia and New Zealand write a bare number. In the United
+  // Kingdom and Ireland "4" alone may be a flat or a floor: the person's own words stand before a comma.
+  const strokes = jobCountry === 'AU' || jobCountry === 'NZ';
+  const bare = strokes && /^\d{1,5}\p{L}?$/u.test(unit.trim()) && /^\d/.test(street.trim());
   return `${unit.trim()}${bare ? '/' : ', '}${street.trim()}`;
 }
 

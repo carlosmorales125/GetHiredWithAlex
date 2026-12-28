@@ -27,7 +27,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Permission to work.** A plain question such as "Do you have the right to work in the UK?" is answered only from a permission you saved for the United Kingdom. One saved for Ireland doesn't count. Questions about settled status, a visa, sponsorship or the Common Travel Area are asked, so you choose the answer.
 
-**Your CV.** Exported CVs for a job in the UK use [A4 paper](https://en.wikipedia.org/wiki/ISO_216), unless you chose a paper size in Settings. The National Careers Service says to leave out [your age, date of birth, marital status and nationality](https://nationalcareers.service.gov.uk/careers-advice/cv-sections). Alex adds none of them.
+**Your CV.** Exported CVs for a job in the UK use [A4 paper](https://en.wikipedia.org/wiki/ISO_216), unless you chose a paper size in Settings. England's National Careers Service says to leave out [your age, date of birth, marital status and nationality](https://nationalcareers.service.gov.uk/careers-advice/cv-sections). Alex adds none of them.
 
 ## What Alex leaves to you, and why
 

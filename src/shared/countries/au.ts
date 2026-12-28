@@ -26,6 +26,7 @@ const AUSTRALIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
           'First Nations',
           'being Aboriginal',
           'being of Aboriginal',
+          'ATSI',
         ]),
         ...['and/or', 'and', 'or', '/'].flatMap((and) =>
           ['origin', 'descent', 'heritage', 'status', 'identity'].map(
@@ -163,6 +164,14 @@ const AUSTRALIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'HECS-HELP debt',
         'Study and training support loan',
         'Undischarged bankrupt',
+        'Are you bankrupt',
+        'I am bankrupt',
+        ...[
+          'Do you have any',
+          'Do you have any outstanding',
+          'Do you have any unpaid',
+          'I have',
+        ].map((ask) => `${ask} debts`),
         'Been bankrupt',
         'Declared bankrupt',
         'Resident for tax purposes',

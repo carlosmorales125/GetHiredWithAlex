@@ -189,8 +189,8 @@ describe('the submit blocker', () => {
       'Quick apply',
       '1-click apply',
       'One-click apply',
-      'Lodge',
       'Lodge application',
+      'Lodge your application',
     ]) {
       expect(link(name, false), name).toBe('submit');
       expect(button(name, false), name).toBe('submit');

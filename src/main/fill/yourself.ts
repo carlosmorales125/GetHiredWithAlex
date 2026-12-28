@@ -188,7 +188,7 @@ function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
 const COMMUNITIES_OF_OTHERS = new Set(['english-communities']);
 /** "Supporting…", "you supported…", "your work with…", up to the end of the clause. */
 const WORK_WITH_OTHERS =
-  /(?<!\p{L})(?:(?:support|help|assist|teach|mentor|coach|serv|advis|represent|visit)(?:e|ed|ing)?|taught|(?:work|working|worked|engage|engaged|engaging|engagement|partner|partnered|partnering|liais(?:e|ed|ing)|volunteer|volunteered|volunteering|consult|consulted|consulting) (?:with|for|in|alongside)|(?:experience|expertise|knowledge|training|understanding|awareness) (?:with|in|of|about))(?! (?:from|you|your|for|needs?|required)(?!\p{L}))(?!\p{L})[^.,;:?!()\n]*(?:, [^.,;:?!()\n]*(?:roma|gypsy|gypsies|travellers?)[^.;:?!()\n]*)?/giu;
+  /(?<!\p{L})(?:(?:support|help|assist|teach|mentor|coach|serv|advis|represent|visit)(?:e|ed|ing)?|taught|meet(?:ing)? the needs of|know about|(?:work|working|worked|engage|engaged|engaging|engagement|partner|partnered|partnering|liais(?:e|ed|ing)|volunteer|volunteered|volunteering|consult|consulted|consulting) (?:with|for|in|alongside)|(?:experience|expertise|knowledge|training|understanding|awareness) (?:with|in|of|about))(?! (?:from|you|your|for|needs?|required)(?!\p{L}))(?!\p{L})[^.,;:?!()\n]*(?:, [^.,;:?!()\n]*(?:roma|gypsy|gypsies|travellers?)[^.;:?!()\n]*)?/giu;
 /** What makes a clause ask about the person after all: "your work with us as a Traveller". */
 const AS_ONESELF =
   /(?<!\p{L})(?:as|being|yourself|myself|self|(?:are|were) you|you(?:'re| are)|i(?:'m| am)|identif\p{L}*|belong\p{L}*|your own|liv(?:e|ed|ing)|grew up|grow\p{L}* up|raised|born|family)(?!\p{L})/iu;

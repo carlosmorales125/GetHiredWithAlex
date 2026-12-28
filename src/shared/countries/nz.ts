@@ -124,6 +124,8 @@ const NEW_ZEALAND_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Discharged without conviction',
         'Charges pending',
         'Pending charges',
+        'Active charges',
+        'Charges against you',
         'Awaiting sentencing',
         'Awaiting sentence',
         'Been charged with',
@@ -141,6 +143,14 @@ const NEW_ZEALAND_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     labels: {
       en: [
         'Undischarged bankrupt',
+        'Are you bankrupt',
+        'I am bankrupt',
+        ...[
+          'Do you have any',
+          'Do you have any outstanding',
+          'Do you have any unpaid',
+          'I have',
+        ].map((ask) => `${ask} debts`),
         'Been bankrupt',
         'Declared bankrupt',
         'Do you have a student loan',

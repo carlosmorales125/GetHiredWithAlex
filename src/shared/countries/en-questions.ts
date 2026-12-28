@@ -267,6 +267,9 @@ const MONITORING: Questions = [
       'Member of an ethnic group',
       'Belong to an ethnic',
       'Ethnic group do you',
+      'Ethnic groups do you',
+      'Ethnic group you belong',
+      'Ethnic groups you belong',
     ],
     {
       traits: ['Ethnic minority', 'Person of colour'],
@@ -340,7 +343,10 @@ const MONITORING: Questions = [
       'Member of the LGBTI',
     ],
     {
-      traits: ['LGBT', 'LGBTQ', 'LGBTQIA', 'LGBTI', 'LGB', 'gay', 'lesbian', 'bisexual'],
+      traits: [
+        ...['LGBT', 'LGBTQ', 'LGBTQIA', 'LGBTI', 'LGB', 'gay', 'lesbian', 'bisexual'],
+        ...['straight', 'heterosexual', 'queer'],
+      ],
       nouns: ['Sexuality', 'Sexual identity'],
       plain: ['Orientation'],
     },
@@ -380,7 +386,7 @@ const MONITORING: Questions = [
       'Are you on parental leave',
     ],
     {
-      traits: ['Carer', 'Primary carer', 'Parent', 'Single parent', 'Lone parent'],
+      traits: ['Carer', 'Unpaid carer', 'Primary carer', 'Parent', 'Single parent', 'Lone parent'],
       nouns: [
         'Caring responsibilities',
         'Caregiving responsibilities',
@@ -403,6 +409,11 @@ const MONITORING: Questions = [
       'Physical or mental impairment',
       'Physical impairment',
       'Sensory impairment',
+      ...['do you have', 'i have', 'diagnosed with'].flatMap((ask) =>
+        ['dyslexia', 'dyspraxia', 'dyscalculia', 'ADHD', 'ADD', 'autism', 'epilepsy'].map(
+          (condition) => `${ask} ${condition}`,
+        ),
+      ),
     ],
     {
       traits: [
@@ -432,6 +443,9 @@ const MONITORING: Questions = [
       'Physical or mental health conditions',
       'Long-standing illness',
       'How is your health',
+      // Never the bare words: "your experience managing sickness absence" is about work.
+      'Your sickness absence',
+      'Your sickness absences',
     ],
     {
       nouns: [
@@ -464,7 +478,6 @@ const MONITORING: Questions = [
         ['how many', 'sick leave'],
         ['how many', 'sick days'],
         ['days', 'sickness absence'],
-        ['your', 'sickness absence'],
         ['do you have', 'pre-existing'],
         ['do you suffer', 'condition'],
         ['do you suffer', 'illness'],
@@ -670,6 +683,8 @@ const MORE_OF_THE_ISLANDS: Questions = [
       'Conditional cautions',
       'Police caution',
       'Do you have any cautions',
+      'Been cautioned',
+      'Received a caution',
       'Have you any cautions',
       'Criminal record',
       'Criminal history',

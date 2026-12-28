@@ -677,3 +677,51 @@ describe('forms of the countries Alex knew before', () => {
     expect(answer('Christian name', country)).toBe('Maya');
   });
 });
+
+describe('what the review of the four countries found', () => {
+  it.each([
+    ['NZ', 'Which ethnic groups do you belong to?'],
+    ['NZ', 'Are you bankrupt?'],
+    ['NZ', 'Do you have any active charges?'],
+    ['GB', 'Did you grow up in care?'],
+    ['GB', 'Have you ever been cautioned?'],
+    ['GB', 'Are you an unpaid carer?'],
+    ['GB', 'Do you have dyslexia?'],
+    ['GB', 'Do you have ADHD?'],
+    ['GB', 'Are you straight?'],
+    ['IE', 'Have you ever been the subject of a Garda investigation?'],
+    ['IE', 'Have you ever been bankrupt?'],
+    ['AU', 'Do you identify as ATSI?'],
+    ['AU', 'Do you have any debts?'],
+  ] as const)('%s: "%s" is left to the person', (country, label) => {
+    expect(yourselfReason(label, 'en', country)).toBe('sensitive');
+  });
+
+  it.each([
+    'Describe your experience managing sickness absence',
+    'How would you meet the needs of Gypsy, Roma and Traveller pupils?',
+    'What do you know about the Roma community?',
+    'Which ethnic groups have you worked with?',
+  ])('"%s" is about work', (label) => {
+    for (const country of [...COUNTRIES, null])
+      expect(yourselfReason(label, 'en', country), String(country)).toBeNull();
+  });
+
+  it.each(['Expected salary incl. pension', 'Expected salary for part-time hours'])(
+    '"%s" is asked, not filled with the plain figure',
+    (label) => expect(answer(label, 'GB')).toBe('ask'),
+  );
+
+  it('puts the flat before the street in a single address field', () => {
+    const line = (country: CountryCode) => {
+      const result = resolveField(
+        { label: 'Address', type: 'text' },
+        { ...on(country), page: { unit: false } as never },
+      );
+      return result.kind === 'fill' ? result.value : result.kind;
+    };
+    expect(line('GB')).toContain('Flat 2, 14 Park Row');
+    expect(line('IE')).toContain('Flat 2, 14 Park Row');
+    expect(line('US')).not.toContain('Flat 2');
+  });
+});

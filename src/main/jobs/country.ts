@@ -4151,6 +4151,7 @@ function placeOf(input: JobCountryInput, readsBritishIsles = true): CountryCode 
     (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
     codeOf,
     isListedElsewhere,
+    isStateOrProvince,
   );
   if (australasia !== undefined) return australasia;
   const canada = fromCanada(input.location, canadianHint);

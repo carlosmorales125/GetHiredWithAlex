@@ -258,7 +258,7 @@ const PAY_WANTED =
  * pay, part time worked out as full time, a range or a lowest figure.
  */
 const PAY_OTHERWISE = words(
-  'super|superannuation|sgc|kiwisaver|package|total|ote|on-target|on target|earnings|bonus(?:es)?|commission|benefits?|allowances?|net|take-home|take home|after tax|fte|pro-rata|pro rata|full-time equivalent|range|from|band|grade|scale|minimum|min|lowest|maximum|max|sacrifice|final|leaving|negotiable|increase|review',
+  'incl|including|inclusive|pension|part-time|part time|super|superannuation|sgc|kiwisaver|package|total|ote|on-target|on target|earnings|bonus(?:es)?|commission|benefits?|allowances?|net|take-home|take home|after tax|fte|pro-rata|pro rata|full-time equivalent|range|from|band|grade|scale|minimum|min|lowest|maximum|max|sacrifice|final|leaving|negotiable|increase|review',
 );
 
 /** Labels of a degree that ask for its class, date, subject or place. */

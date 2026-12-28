@@ -16,7 +16,7 @@ import {
   PORTUGUESE_FALSE_FRIENDS,
   YES_NO,
 } from './field-labels';
-import { asksOnlyAboutWork } from './nauru-marshall-micronesia-palau';
+import { asksOnlyAboutWork, questionsIn } from './nauru-marshall-micronesia-palau';
 import type { FormField } from './resolve';
 import { scriptOf } from '../harness/guards/script';
 
@@ -121,6 +121,12 @@ const SOUTH_CENTRAL_AFRICAN_NAMES = [
   'village-and-chief-names',
   'malawian-village',
 ];
+/** Nauru's, the Marshall Islands', Micronesia's and Palau's whole personal questions (`en-nr-mh-fm-pw.ts`). */
+const NORTH_PACIFIC_PERSONAL = [
+  ...['north-pacific-origin', 'north-pacific-life', 'north-pacific-nationals'],
+  ...['nauruan-citizenship', 'marshallese-citizenship', 'micronesian-citizenship'],
+  'palauan-citizenship',
+];
 /**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
@@ -218,16 +224,7 @@ const PERSONAL_THERE = [
   'dominica-citizenship',
   'kittitian-citizenship',
   'saint-lucian-citizenship',
-  // Nauru's, the Marshall Islands', Micronesia's and Palau's (`en-nr-mh-fm-pw.ts`).
-  'north-pacific-origin',
-
-  'north-pacific-life',
-
-  'north-pacific-nationals',
-  'nauruan-citizenship',
-  'marshallese-citizenship',
-  'micronesian-citizenship',
-  'palauan-citizenship',
+  ...NORTH_PACIFIC_PERSONAL,
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -780,6 +777,20 @@ export function isSensitiveLabel(
   );
 }
 
+/** Countries whose forms are also read question by question (`questionsIn`). */
+const NORTH_PACIFIC = new Set<CountryCode>(['NR', 'MH', 'FM', 'PW']);
+/** Their personal questions, which no form drafts, also with words after them ("If yes, please explain"). */
+const holdsNorthPacificQuestion = (label: string): boolean => {
+  const questions = questionsIn(label);
+  if (questions.length === 0) return false;
+  return [...NORTH_PACIFIC].some((code) => {
+    const fields = COUNTRY_PACKS[code]!.sensitiveQuestions.filter(({ id }) =>
+      NORTH_PACIFIC_PERSONAL.includes(id),
+    );
+    return questions.some((question) => names(question, fields));
+  });
+};
+
 /**
  * Whether a question is never drafted, nor its saved answer read by a model: any sensitive question
  * of any country, with no exception for words that are ordinary elsewhere, a citizenship, residency
@@ -788,6 +799,7 @@ export function isSensitiveLabel(
  */
 export const isNeverDrafted = (question: string): boolean =>
   isSensitiveLabel(question, undefined, 'draft') ||
+  holdsNorthPacificQuestion(question) ||
   asksPermitStatus(question) ||
   isPrivateTopic(question);
 
@@ -1645,6 +1657,13 @@ export function yourselfReason(
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
   if (pack && asksOne(label, pack.sensitiveQuestions)) return 'sensitive';
+  // "Citizen? If yes, please explain": each question by itself, on the forms of Nauru to Palau.
+  if (pack && NORTH_PACIFIC.has(pack.code))
+    for (const question of questionsIn(label)) {
+      if (asksOne(question, pack.sensitiveQuestions)) return 'sensitive';
+      if (!yesNo && names(question, pack.idFields) && !asksCardAddress(label, language))
+        return 'id';
+    }
   // Convictions and arrests, in any words, where an answer to them is never used again.
   if (
     (jobCountry === null || pack?.sensitiveQuestions.some(({ id }) => RECORD_IDS.has(id))) &&

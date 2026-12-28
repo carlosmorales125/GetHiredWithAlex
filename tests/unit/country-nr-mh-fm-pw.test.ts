@@ -1259,6 +1259,52 @@ describe('the mock forms', () => {
       for (const one of bare.labels.en!) expect(one).not.toMatch(/^(?:are|do|did|have|were) /i);
     }, 120_000);
 
+    it('is found whatever follows it', () => {
+      const AFTER = [
+        ...[
+          '? If yes, please explain.',
+          '? If yes, give details',
+          '? (Yes/No)',
+          ' - please specify',
+        ],
+        ...['? Yes/No', ' (if any)', ', if so when?'],
+      ];
+      // The illness stems, an unclear one ("Do you have diabetes education experience?") among them.
+      for (const stem of [
+        ...['Have you ever had', 'Did you ever have', 'Have you been treated for', 'Have you had'],
+        ...['Do you have', 'Did you have', 'Have you been diagnosed with'],
+      ])
+        for (const after of AFTER) {
+          const label = `${stem} tuberculosis${after}`;
+          for (const country of CODES)
+            expect(answerOn(label, country), `${country} ${label}`).toBe('yourself');
+          expect(isNeverDrafted(label), label).toBe(true);
+          for (const country of ['US', 'GB', null])
+            expect(answerOn(label, country), `${country} ${label}`).not.toBe('draft');
+          // `mayKeep` knows no country: elsewhere an answer may be saved, as before these four. On theirs
+          // the person fills the field in, so there is nothing to save.
+          expect(mayKeep(label, 'No'), label).toBe(true);
+        }
+      // Every whole-label wording of the four, the shared ones too.
+      for (const code of ['NR', 'FM'] as const) {
+        const pack = COUNTRY_PACKS[code]!;
+        for (const { id, exact } of [...pack.sensitiveQuestions, ...pack.idFields]) {
+          const all = exact?.en ?? [];
+          for (const one of all.length > 100 ? all.filter((_, i) => i % 20 === 0) : all)
+            for (const after of AFTER.slice(0, 4))
+              expect(
+                yourselfReason(one + after, 'en', code),
+                `${id}: ${one}${after}`,
+              ).not.toBeNull();
+        }
+        for (const { id, exact } of pack.sensitiveQuestions)
+          if (id.startsWith('north-pacific-') || id.endsWith('-citizenship'))
+            for (const one of exact?.en ?? [])
+              for (const after of AFTER.slice(0, 2))
+                expect(isNeverDrafted(one + after), `${id}: ${one}${after}`).toBe(true);
+      }
+    }, 240_000);
+
     it('is kept from every model on any form where the shared list knows it', () => {
       for (const label of [
         ...['Have you ever been deported?', 'Have you ever been refused a visa or deported?'],

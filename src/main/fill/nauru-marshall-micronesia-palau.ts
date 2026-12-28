@@ -123,3 +123,19 @@ export function asksOnlyAboutWork(label: string): boolean {
   if (what === undefined || TURNS_ON_THE_PERSON.test(what)) return false;
   return OTHERS_AT_THE_END.test(what) || (plainly !== undefined && FIELD_AT_THE_END.test(what));
 }
+
+/**
+ * The questions a label holds, each without what follows it: "Do you have TB? If yes, please explain (Yes/No)" is
+ * "Do you have TB". A wording that counts only as a whole label is looked for in each of them too.
+ */
+export function questionsIn(label: string): string[] {
+  if (label.length > 2_000) return [];
+  const parts = label
+    .normalize('NFKC')
+    .split(
+      /[.?!:;,()[\]\n\r]+|\s[-\u2013\u2014]+\s|(?<!\p{L})(?:if (?:yes|so|any|applicable)|please|yes ?\/ ?no)(?!\p{L})/iu,
+    )
+    .map((part) => part.trim())
+    .filter((part) => part !== '' && part !== label.trim());
+  return [...new Set(parts)].slice(0, 40);
+}

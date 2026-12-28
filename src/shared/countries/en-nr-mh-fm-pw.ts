@@ -224,6 +224,14 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
           (what) => ASKS.map((ask) => `${ask} ${what} ${illness}`),
         ),
       ),
+      ...ILLNESSES.flatMap((illness) =>
+        [
+          'Have you ever had',
+          'Did you ever have',
+          'you been treated for',
+          'you ever been treated for',
+        ].flatMap((ask) => ['', ' a', ' any'].map((article) => `${ask}${article} ${illness}`)),
+      ),
       ...['Your pastor', 'Do you attend church', 'Do you go to church', 'Are you a church member'],
       ...['Are you a member of a church', 'Are you a member of any church'],
       ...['Are you a member of the church', 'Have you been baptized', 'Have you been baptised'],
@@ -256,11 +264,11 @@ const NORTH_PACIFIC_QUESTIONS: Questions = [
     ],
     {
       exact: [
+        // "Do you have diabetes education experience?" asks about work.
         ...ILLNESSES.flatMap((illness) =>
-          [
-            ...['Have you ever had', 'Have you had', 'Do you have', 'Did you have'],
-            ...['Did you ever have', 'Have you been treated for', 'Have you ever been treated for'],
-          ].flatMap((ask) => ['', ' a', ' any'].map((article) => `${ask}${article} ${illness}`)),
+          ['Have you had', 'Do you have', 'Did you have'].flatMap((ask) =>
+            ['', ' a', ' any'].map((article) => `${ask}${article} ${illness}`),
+          ),
         ),
         ...CHURCHES.flatMap((church) =>
           ['Are you', 'Are you a', 'Are you an', 'I am a', 'Do you identify as'].map(

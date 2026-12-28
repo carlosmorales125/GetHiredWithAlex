@@ -54,11 +54,18 @@ const CARIBBEAN_QUESTIONS: Questions = [
   monitoring('caribbean-ethnicity', [], {
     traits: [
       ...['Afro-Trinidadian', 'Afro-Caribbean', 'African-Caribbean', 'Afro-Trinbagonian'],
-      ...['Indo-Trinidadian', 'Indo-Caribbean', 'East Indian', 'Dougla', 'Garifuna'],
-      ...['Kalinago', 'Black Carib', 'Rastafarian', 'Rastafari', 'Hindu', 'Muslim', 'Christian'],
+      ...['Indo-Trinidadian', 'Indo-Caribbean', 'Dougla'],
+      ...['Kalinago', 'Black Carib', 'Rastafarian', 'Rastafari'],
       ...['of African descent', 'of East Indian descent', 'of mixed descent'],
     ],
-    exact: ['African descent', 'East Indian descent', 'Mixed descent', 'Creed'],
+    // Whole labels only: "Are you a Christian counsellor?" is about work.
+    exact: [
+      ...['African descent', 'East Indian descent', 'Mixed descent', 'Creed'],
+      ...['Hindu', 'Muslim', 'Christian', 'East Indian', 'Garifuna'].flatMap((one) => [
+        one,
+        ...['', 'a ', 'a practicing ', 'a practising '].map((how) => `Are you ${how}${one}`),
+      ]),
+    ],
   }),
   monitoring(
     'caribbean-household',
@@ -98,10 +105,13 @@ const CARIBBEAN_QUESTIONS: Questions = [
       'Recipient of public assistance',
     ],
     {
-      traits: ['Separated', 'Divorced', 'Widowed', 'Legally separated'],
+      // Never "Are you separated from your last employer?".
+      traits: ['Divorced', 'Widowed', 'Legally separated'],
       exact: [
         ...[
           'Single',
+          'Separated',
+          'Are you separated?',
           'Sons',
           'Daughters',
           'Sons and daughters',
@@ -147,15 +157,23 @@ const CARIBBEAN_QUESTIONS: Questions = [
       ...['Summonses pending', 'Summons pending', 'Pending summons', 'Pending summonses'],
       ...['Judgement against you', 'Judgements against you', 'Judgement(s) against you'],
       ...['Judgment against you', 'Judgments against you', 'Judgment(s) against you'],
-      ...['Are you a party to any', 'Are you party to any', 'Been a party to any litigation'],
+      // Never "a party to any non-compete agreement".
+      ...['litigation', 'lawsuit', 'legal proceedings', 'legal action', 'court case'].flatMap(
+        (what) => [`Are you a party to any ${what}`, `Are you party to any ${what}`],
+      ),
+      'Been a party to any litigation',
       ...['Been party to any litigation', 'Party to any litigation', 'Party to litigation'],
       ...['Charged or convicted', 'Warrants outstanding against you', 'Bound over to keep'],
     ],
     { exact: ['Outstanding warrants'] },
   ),
   // The shared entry for the photo knows "Passport photo".
-  there('caribbean-photo', ['Affix photograph', 'Attach a photograph', 'Attach photograph'], {
-    exact: ['Passport picture', 'Passport-size picture'],
+  there('caribbean-photo', ['Photograph of yourself'], {
+    exact: [
+      ...['Affix photograph', 'Attach a photograph', 'Attach photograph'],
+      'Passport picture',
+      'Passport-size picture',
+    ],
   }),
 ];
 

@@ -214,6 +214,19 @@ describe('other countries’ forms', () => {
       }
   });
 
+  it('may have a text drafted for a question about work that holds such a word', () => {
+    for (const label of [
+      'Are you a Christian counsellor?',
+      'Are you a Garifuna language teacher?',
+      'Are you an East Indian chef?',
+      'Are you separated from your last employer?',
+      'Attach a photograph of your work',
+      'Are you a party to any non-compete agreement?',
+      'Are you a single point of contact for vendors?',
+    ])
+      expect(draftRefusal(label), label).toBeNull();
+  });
+
   it('may have a text drafted for a word that is only work there', () => {
     for (const label of ['Litigation', 'Commonwealth', 'National registration', 'BIR'])
       expect(draftRefusal(label), label).toBeNull();

@@ -75,6 +75,7 @@ export const KE_PACK: CountryPack = {
       labels: {},
       exact: {
         en: [
+          ...['Bank', 'Bank name', 'Name of bank', 'Account name'],
           ...['ID', 'PIN', 'KRA', 'NSSF', 'NHIF', 'SHIF', 'SHA', 'UPI', 'Passport', 'M-Pesa'],
           ...['Mobile money', 'Maisha card', 'Huduma card', 'Kitambulisho'],
         ],

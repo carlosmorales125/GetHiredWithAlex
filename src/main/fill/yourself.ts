@@ -73,7 +73,14 @@ const SOUTHERN_AFRICAN_PERSONAL = [
  * The same on Kenyan, Ugandan and Tanzanian forms: funds that are employers too, a PIN, a TIN, a passport.
  * Entries that name the number (`kenyan-funds`, `mobile-money`, `bare-names`) are never here.
  */
-const EAST_AFRICAN_NAMES = ['kenyan-names', 'ugandan-names', 'tanzanian-names'];
+const EAST_AFRICAN_NAMES = [
+  ...['kenyan-names', 'ugandan-names', 'tanzanian-names'],
+  // "Community", "Relationship", "Loans" alone.
+  'east-african-bare-words',
+];
+/**
+/** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
+const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
 /**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
@@ -98,6 +105,17 @@ const PERSONAL_THERE = [
   'living-with-disability',
   'clearances-and-loans',
   'swahili-questions',
+  // Nigeria's, Ghana's and the Philippines' (`en-ng-gh-ph.ts` and their packs).
+  'body-and-blood',
+  'family-details',
+  'place-of-origin',
+  'tribe-and-tongue',
+  'secret-society',
+  'nigerian-citizenship',
+  'ghanaian-citizenship',
+  'philippine-citizenship',
+  'protected-groups',
+  'administrative-record',
 ];
 /**
  * On its own country's forms a pack's words count in any longer label. Of the words that count only
@@ -153,6 +171,7 @@ const ORDINARY_ELSEWHERE = new Set([
   'irish-citizenship',
   ...BRITISH_AND_IRISH_NAMES,
   ...EAST_AFRICAN_NAMES,
+  ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...PERSONAL_THERE,
   // South Africa's, Namibia's and Botswana's.
   'southern-home-language',
@@ -168,6 +187,7 @@ const ONLY_THERE = new Set([
   ...BRITISH_AND_IRISH_NAMES,
   ...SOUTHERN_AFRICAN_NAMES,
   ...EAST_AFRICAN_NAMES,
+  ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
 ]);
 /**
  * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ

@@ -5,6 +5,7 @@ import { asksUnkeptInEastAfrica, PAY_IN_PARTS } from './east-africa';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
+import { ghanaianKey, nigerianKey, PAY_THERE, philippineKey } from './nigeria-ghana-philippines';
 
 /**
  * How forms are read for a job in the countries whose forms are in English (`ENGLISH_FORMS`). US forms
@@ -31,29 +32,18 @@ interface EnglishForms {
    * be asked, or undefined for any other label. Read before everything else here.
    */
   own?: (text: string) => FieldKey | null | undefined;
-  /**
-   * Pay there is spoken of by the month, and by gross and basic: a label that names no period, or one of
-   * these, is asked. Elsewhere no period means a year.
-   */
-  payByMonth?: boolean;
   /** A normalized label as it is read, without what this country's forms write in another language. */
   clean?: (text: string) => string;
-  /** How this country's forms ask for pay, where it isn't as in the others. */
-  pay?: {
-    /** Money the shared list (`CURRENCIES`) doesn't hold. */
-    currencies: readonly (readonly [pattern: RegExp, code: string])[];
-    /** More words that make a figure another one than the pay saved (`PAY_OTHERWISE`). */
-    otherwise: RegExp;
-    /** Jobs there are advertised by the month and by the year, so a label with no period is asked. */
-    periodNamed: true;
-  };
+  /** Money the shared list (`CURRENCIES`) doesn't hold. */
+  currencies?: readonly (readonly [pattern: RegExp, code: string])[];
+  /**
+   * Where pay is spoken of by the month: a label that names no period is asked, and so is one with these
+   * words, besides those of `PAY_OTHERWISE`.
+   */
+  payOtherwise?: RegExp;
 }
 
-const SOUTHERN_PAY: EnglishForms['pay'] = {
-  currencies: SOUTHERN_CURRENCIES,
-  otherwise: SOUTHERN_PAY_OTHERWISE,
-  periodNamed: true,
-};
+const SOUTHERN_PAY = { currencies: SOUTHERN_CURRENCIES, payOtherwise: SOUTHERN_PAY_OTHERWISE };
 /** A row of Kenya, Uganda or Tanzania, which have no states or provinces now. */
 const eastAfrican = (money: string, places: Readonly<Record<string, Place>>): EnglishForms => ({
   money,
@@ -65,7 +55,7 @@ const eastAfrican = (money: string, places: Readonly<Record<string, Place>>): En
       : asksUnkeptInEastAfrica(text)
         ? null
         : undefined,
-  payByMonth: true,
+  payOtherwise: PAY_IN_PARTS,
 });
 
 /**
@@ -85,15 +75,30 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   AU: { money: 'AUD', places: { suburb: 'city', region: 'asked' } },
   NZ: { money: 'NZD', places: { region: 'asked' }, clean: withoutMaori },
   // "Region" on a South African form is where a job is, or a district; the province is kept.
-  ZA: { money: 'ZAR', places: { region: 'asked' }, own: southernKey, pay: SOUTHERN_PAY },
-  NA: { money: 'NAD', places: { province: 'asked' }, own: southernKey, pay: SOUTHERN_PAY },
+  ZA: { money: 'ZAR', places: { region: 'asked' }, own: southernKey, ...SOUTHERN_PAY },
+  NA: { money: 'NAD', places: { province: 'asked' }, own: southernKey, ...SOUTHERN_PAY },
   // Botswana's address keeps no region.
-  BW: { money: 'BWP', own: southernKey, pay: SOUTHERN_PAY },
+  BW: { money: 'BWP', own: southernKey, ...SOUTHERN_PAY },
   // Your details keep the county of a Kenyan address, the district of a Ugandan one and the region of a
   // Tanzanian one. Uganda's counties and regions, and Tanzania's districts, are other places.
   KE: eastAfrican('KES', { county: 'region', region: 'asked' }),
   UG: eastAfrican('UGX', { district: 'region', county: 'asked', region: 'asked' }),
   TZ: eastAfrican('TZS', { region: 'region', county: 'asked' }),
+  // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
+  // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
+  NG: {
+    money: 'NGN',
+    places: { region: 'asked' },
+    own: nigerianKey,
+    payOtherwise: PAY_THERE,
+  },
+  GH: { money: 'GHS', own: ghanaianKey, payOtherwise: PAY_THERE },
+  PH: {
+    money: 'PHP',
+    places: { region: 'asked', municipality: 'city', barangay: 'area', brgy: 'area', bgy: 'area' },
+    own: philippineKey,
+    payOtherwise: PAY_THERE,
+  },
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -196,7 +201,12 @@ const PLACES: Readonly<Record<string, Place>> = {
   townland: 'asked',
   municipality: 'asked',
   estate: 'asked',
+  barangay: 'asked',
+  brgy: 'asked',
+  bgy: 'asked',
 };
+/** Place words only the Philippines have. */
+const BARANGAY = ['barangay', 'brgy', 'bgy'];
 const PLACE_WORD = words(
   Object.keys(PLACES)
     .sort((a, b) => b.length - a.length)
@@ -223,6 +233,9 @@ function placeOf(text: string, forms: EnglishForms): FieldKey | 'asked' | null {
   if (named.length === 0) return null;
   if (LATER_LINE.test(text) || FROM.test(text)) return 'asked';
   if (!holdsOnly(text.replace(PLACE_WORD, ' '), HOME_WORDS)) return 'asked';
+  // "Barangay, City" outside the Philippines: no part of an address there.
+  if (named.some((word) => BARANGAY.includes(word) && !Object.hasOwn(forms.places ?? {}, word)))
+    return 'asked';
   // "Country/Region" is a list of countries.
   if (/^(?:country ?(?:\/|or) ?region|region ?(?:\/|or) ?country)$/u.test(text)) return 'country';
   const kinds = new Set(
@@ -262,6 +275,15 @@ const GIVEN_NAMES =
 /** Whether a label on a form in one of these countries asks for them all. */
 export const asksEveryGivenName = (label: string, jobCountry: CountryCode | null): boolean =>
   readsEnglishForms(jobCountry) && GIVEN_NAMES.test(read(label, formsOf(jobCountry)));
+
+/** "Full name (surname first)", "Full name: Last, First, Middle": the family name before the others. */
+const SURNAME_FIRST =
+  /(?<!\p{L})full name(?!\p{L}).{0,40}(?<!\p{L})(?:surname|(?:last|family)(?: name)?)(?!\p{L}).{0,20}(?<!\p{L})(?:first|given|forenames?|other names?)(?!\p{L})/u;
+/** Whether a label on a form in one of these countries asks for the whole name in that order. */
+export const asksSurnameFirst = (label: string, jobCountry: CountryCode | null): boolean =>
+  readsEnglishForms(jobCountry) &&
+  label.length <= LONGEST &&
+  SURNAME_FIRST.test(normalizeLabel(label));
 
 /** "Known as", "Preferred name / known as", "Name you would like to be known by". */
 const KNOWN_AS =
@@ -401,6 +423,13 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   [/(?<!\p{L})(?:kes|k\.? ?shs?|kenyan? shillings?)(?!\p{L})/u, 'KES'],
   [/(?<!\p{L})(?:ugx|u\.? ?shs?|ugandan? shillings?)(?!\p{L})/u, 'UGX'],
   [/(?<!\p{L})(?:tzs|t\.? ?shs?|tanzanian? shillings?)(?!\p{L})/u, 'TZS'],
+  [/₦|(?<!\p{L})(?:ngn|nairas?)(?!\p{L})/u, 'NGN'],
+  [/₵|¢|(?<!\p{L})(?:ghs|ghc|gh cedis?|cedis?)(?!\p{L})/u, 'GHS'],
+  // Never a developer's PHP.
+  [
+    /₱|(?<!\p{L})(?:php(?! (?:developer|engineer|programmer|role|job|position|lead))|(?:philippine )?pesos?)(?!\p{L})/u,
+    'PHP',
+  ],
   // "C$", "S$", "HK$".
   [/(?<!\p{L})(?!(?:us|au?|nz) ?\$)\p{L}{1,3}\$/u, 'other'],
 ];
@@ -410,7 +439,7 @@ const SHILLINGS = /(?<!\p{L})(?:shs?|shillings?)(?!\p{L})/u;
 const SHILLING_CODES: ReadonlySet<string> = new Set(['KES', 'UGX', 'TZS']);
 /** "£k", "$'000", "e.g. 35k", "in thousands". */
 const THOUSANDS =
-  /[£€$] ?k(?!\p{L})|(?<!\p{L})k ?[£€$]|\d ?k(?!\p{L})|(?<!\p{L})ks?(?= ?\)|$)|(?<!\p{L})thousands?(?!\p{L})|(?<!\d)['’‘` ]?000(?:s|'s)?(?!\d)/iu;
+  /[£€$₦₵₱] ?k(?!\p{L})|(?<!\p{L})k ?[£€$₦₵₱]|\d ?k(?!\p{L})|(?<!\p{L})ks?(?= ?\)|$)|(?<!\p{L})thousands?(?!\p{L})|(?<!\d)['’‘` ]?000(?:s|'s)?(?!\d)/iu;
 
 const PERIODS = [
   [
@@ -435,8 +464,8 @@ const PERIODS = [
 /**
  * The saved pay a label there asks for, as a number, or null when it must be asked: only the pay
  * wanted, in the saved currency and period, and the plain figure (`PAY_OTHERWISE`). A label with no
- * currency means the country's own, and one with no period a year, as jobs there are advertised, unless its
- * row says that the period must be named (`periodNamed`, `payByMonth`).
+ * currency means the country's own, and one with no period a year, as jobs there are advertised, except
+ * where a row says pay is spoken of by the month (`payOtherwise`).
  * Undefined for a job in any other country.
  */
 export function englishPay(
@@ -453,8 +482,9 @@ export function englishPay(
   const written = label.normalize('NFKC').toLowerCase();
   const text = read(label, forms);
   if (!PAY_WANTED.test(text) || PAY_OTHERWISE.test(text) || THOUSANDS.test(written)) return null;
-  if (forms.pay?.otherwise.test(written)) return null;
-  const own = (forms.pay?.currencies ?? [])
+  if (forms.payOtherwise && [text, written].some((line) => forms.payOtherwise!.test(line)))
+    return null;
+  const own = (forms.currencies ?? [])
     .filter(([pattern]) => pattern.test(written))
     .map(([, code]) => code);
   // "N$" is no unknown dollar where the row knows it.
@@ -475,8 +505,7 @@ export function englishPay(
   const [currency = forms.money] = named;
   if (named.size > 1 || pay.salaryCurrency.trim().toUpperCase() !== currency) return null;
   const periods = PERIODS.filter(([, pattern]) => pattern.test(written)).map(([period]) => period);
-  if (periods.length > 1 || (periods.length === 0 && forms.pay?.periodNamed)) return null;
-  if (forms.payByMonth && (periods.length === 0 || PAY_IN_PARTS.test(text))) return null;
+  if (periods.length > 1 || (periods.length === 0 && forms.payOtherwise)) return null;
   const [period = 'year'] = periods;
   if (period === 'hour') return pay.hourlyRate;
   return pay.salaryPeriod === period ? pay.salaryAmount : null;

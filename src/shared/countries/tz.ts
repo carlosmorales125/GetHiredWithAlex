@@ -87,6 +87,7 @@ export const TZ_PACK: CountryPack = {
       labels: {},
       exact: {
         en: [
+          ...['Bank', 'Bank name', 'Name of bank', 'Account name'],
           ...['ID', 'NIDA', 'NIN', 'TIN', 'NSSF', 'PSSSF', 'ZSSF', 'NHIF', 'ZanID', 'Zan ID'],
           ...['Passport', 'Pasipoti', 'Kitambulisho', 'M-Pesa', 'Mobile money'],
         ],

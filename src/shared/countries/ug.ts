@@ -62,6 +62,7 @@ export const UG_PACK: CountryPack = {
       labels: {},
       exact: {
         en: [
+          ...['Bank', 'Bank name', 'Name of bank', 'Account name'],
           ...['ID', 'NIN', 'TIN', 'NSSF', 'URA', 'NIRA', 'Passport', 'Mobile money'],
           ...['Ndaga Muntu', 'Endagamuntu'],
         ],

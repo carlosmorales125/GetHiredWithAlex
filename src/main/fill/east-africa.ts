@@ -50,3 +50,11 @@ export const EAST_AFRICAN_ZONE =
 export const PAY_IN_PARTS = word(
   'gross|ctc|cost[- ]to[- ]company|basic|consolidated|before tax|taxable|house allowance',
 );
+
+/** "Constituency", "Ward", "Sub-county": public forms ask them of the county a person comes from. */
+export const asksKenyanOriginPart = (text: string): boolean =>
+  /(?<!\p{L})(?:constituency|ward|sub-? ?county)(?!\p{L})/u.test(text);
+
+/** "County of residence", "County where you live": where the person lives, whatever stands beside it. */
+export const asksWhereTheyLive = (text: string): boolean =>
+  /(?<!\p{L})(?:residen(?:ce|tial)|current|present|live|living)(?!\p{L})/u.test(text);

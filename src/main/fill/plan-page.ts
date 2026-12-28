@@ -6,6 +6,7 @@ import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { asksArabicSurname } from './arabic';
 import { asksSuburbAlone } from './australasia';
+import { asksKenyanOriginPart } from './east-africa';
 import { countryKey, namesDistrito } from './country-keys';
 import {
   asksOneSurname,
@@ -274,6 +275,7 @@ export function planPage(input: {
       lastName: keys.has('lastName'),
       secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
       distrito: labels.some(namesDistrito),
+      originParts: labels.some((label) => asksKenyanOriginPart(normalizeLabel(label))),
       suburb: labels.some((label) => asksSuburbAlone(normalizeLabel(label))),
       arabicSurname: labels.some((label) => asksArabicSurname(label, jobCountry)),
       // "Tipo de documento", then a bare "Número": the document's, unless the page asks for that

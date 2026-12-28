@@ -77,7 +77,7 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     exact: {
       en: [
         ...['Tribe', 'Sub-tribe', 'Clan', 'Totem', 'Ethnic community', 'Ethnicity/Tribe'],
-        ...['Tribe/Ethnicity', 'Community', 'Mother tongue', 'Vernacular', 'Domicile', 'Origin'],
+        ...['Tribe/Ethnicity', 'Mother tongue', 'Vernacular'],
         ...['First language', 'Minority group', 'Marginalised group', 'Marginalized group'],
         ...['Marginalised community', 'Marginalized community', 'Minority community'],
         // Swahili, on Tanzanian and Kenyan forms; not checked by a speaker.
@@ -240,7 +240,7 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     exact: {
       en: [
         ...['HELB', 'HESLB', 'CRB', 'Tax compliance certificate', 'Tax compliance'],
-        ...['Student loan', 'Loans', 'Bankruptcy', 'Chapter Six clearance'],
+        ...['Student loan', 'Bankruptcy', 'Chapter Six clearance'],
       ],
     },
   },
@@ -295,12 +295,20 @@ export const EAST_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       en: [
         'Alternative contact person',
         'Alternate contact person',
-        'Contact person',
         'Relationship with applicant',
         'Relationship to next of kin',
       ],
     },
-    exact: { en: ['Relationship', 'NOK', 'Kin'] },
+    exact: { en: ['NOK', 'Kin'] },
+  },
+  {
+    // Bare words that ask about the person only on these countries' forms: elsewhere a box labelled "Community"
+    // is an essay, kept and drafted as before (`yourself.ts`).
+    id: 'east-african-bare-words',
+    onlyOn: 'country',
+    formOnly: true,
+    labels: { en: ['Contact person'] },
+    exact: { en: ['Community', 'Domicile', 'Origin', 'Loans', 'Relationship'] },
   },
   {
     id: 'honorific',
@@ -401,7 +409,7 @@ export const EAST_AFRICAN_ID_FIELDS: Labels = [
         'Branch code',
       ],
     },
-    exact: { en: ['Bank account', 'Account name', 'Name of bank', 'Bank name', 'Bank', 'A/C No'] },
+    exact: { en: ['Bank account', 'A/C No'] },
   },
   {
     // The account goes by the phone: "Telephone contact" is asked as a phone, an account never.

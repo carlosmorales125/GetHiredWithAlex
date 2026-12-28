@@ -20,8 +20,15 @@ import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
-import { EAST_AFRICAN_ZONE } from './east-africa';
-import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
+import { asksWhereTheyLive, EAST_AFRICAN_ZONE } from './east-africa';
+import { asksDigitalAddress, isDigitalAddress, namesBarangay } from './nigeria-ghana-philippines';
+import {
+  asksEircode,
+  asksSurnameFirst,
+  asksEveryGivenName,
+  englishPay,
+  readsEnglishForms,
+} from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
 import { givenNameBesideSurname, southernRegionOption } from './southern-africa';
@@ -163,6 +170,8 @@ export interface PageParts {
    * municipios, not the town. A page without the field reads it as false.
    */
   distrito?: boolean;
+  /** A constituency or ward: "County" beside it in Kenya is likely the home county, a person's origin. */
+  originParts?: boolean;
   /** The suburb in a field of its own: "City" beside it in Australia is the big city. */
   suburb?: boolean;
   /**
@@ -539,7 +548,9 @@ function lookUp(
               ? givenNames(person?.data)
               : first,
             last,
-            parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
+            parts
+              ? parts.indexOf('family') < parts.indexOf('given')
+              : namesFamilyFirst() || asksSurnameFirst(label, profile.jobCountry ?? null),
             language,
             parts ? '' : middle,
           ),
@@ -608,6 +619,8 @@ function lookUp(
           ...district,
           option: (options) => regionOption('SC', district.value, options) ?? null,
         };
+      // "Barangay": another country's area is none.
+      if (namesBarangay(label) && countryCodeOf(address?.data.country ?? '') !== 'PH') return null;
       // A Chilean address keeps its comuna as the area: it fills only "Comuna", never "Barrio",
       // and "Comuna" takes no other country's area.
       return (countryCodeOf(address?.data.country ?? '') === 'CL') === asksComuna(label) &&
@@ -629,6 +642,8 @@ function lookUp(
       if (!address) return null;
       const country = countryCodeOf(address.data.country) ?? '';
       // "Island" there: a region of another country is none of its islands.
+      if (profile.jobCountry === 'KE' && profile.page?.originParts && !asksWhereTheyLive(label))
+        return null;
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
       const found = text(regionIn(country, address.data.region, language), address);
       if (found?.kind === 'text' && (profile.jobCountry === 'ZA' || profile.jobCountry === 'NA')) {
@@ -654,6 +669,13 @@ function lookUp(
         address &&
         countryCodeOf(address.data.country) !== 'IE' &&
         asksEircode(label, profile.jobCountry ?? null)
+      )
+        return null;
+      // "Digital address" in Ghana: a postcode alone (GA-183) isn't one, nor is another country's.
+      if (
+        address &&
+        asksDigitalAddress(label, profile.jobCountry ?? null) &&
+        (countryCodeOf(address.data.country) !== 'GH' || !isDigitalAddress(address.data.postalCode))
       )
         return null;
       return text(address?.data.postalCode, address);

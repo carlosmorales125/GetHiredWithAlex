@@ -36,6 +36,8 @@ const GENERIC = '%A%n%C, %S %Z';
  */
 const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   DJ: '%A%n%D%n%Z %C',
+  // Ghana: no bundled format; the postcode or digital address after the town, the region last (UPU).
+  GH: '%A%n%D%n%C %Z%n%S',
   GN: '%A%n%D%n%Z %C',
   // Uganda: no bundled format; the postcode of 2026 goes before the town (UPU: "10000 KAMPALA").
   UG: '%A%n%Z %C',
@@ -73,6 +75,9 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'CG',
   // UPU: "1 AVENUE DE L HERMITAGE".
   'MC',
+  // UPU: "34 Alayande Cl" and "No. 7 Asafoatse Nettey Road".
+  'NG',
+  'GH',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);

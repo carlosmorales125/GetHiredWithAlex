@@ -31,6 +31,7 @@ import { EG_PACK } from './eg';
 import { ES_PACK } from './es';
 import { FR_PACK } from './fr';
 import { GA_PACK } from './ga';
+import { GH_PACK } from './gh';
 import { GN_PACK } from './gn';
 import { GB_PACK } from './gb';
 import { GQ_PACK } from './gq';
@@ -52,12 +53,14 @@ import { ML_PACK } from './ml';
 import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
 import { NE_PACK } from './ne';
+import { NG_PACK } from './ng';
 import { NI_PACK } from './ni';
 import { NZ_PACK } from './nz';
 import { PA_PACK } from './pa';
 import { PE_PACK } from './pe';
 import { CA_PACK } from './ca';
 import { HT_PACK } from './ht';
+import { PH_PACK } from './ph';
 import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
 import { PY_PACK } from './py';
@@ -118,6 +121,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ES: countryPackSchema.parse(ES_PACK),
   FR: countryPackSchema.parse(FR_PACK),
   GA: countryPackSchema.parse(GA_PACK),
+  GH: countryPackSchema.parse(GH_PACK),
   GN: countryPackSchema.parse(GN_PACK),
   GB: countryPackSchema.parse(GB_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
@@ -139,12 +143,14 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
   NE: countryPackSchema.parse(NE_PACK),
+  NG: countryPackSchema.parse(NG_PACK),
   NI: countryPackSchema.parse(NI_PACK),
   NZ: countryPackSchema.parse(NZ_PACK),
   PA: countryPackSchema.parse(PA_PACK),
   PE: countryPackSchema.parse(PE_PACK),
   CA: countryPackSchema.parse(CA_PACK),
   HT: countryPackSchema.parse(HT_PACK),
+  PH: countryPackSchema.parse(PH_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   PT: countryPackSchema.parse(PT_PACK),
   PY: countryPackSchema.parse(PY_PACK),

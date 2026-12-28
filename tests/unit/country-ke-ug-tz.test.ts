@@ -810,3 +810,60 @@ describe('the mock forms', () => {
     ]);
   });
 });
+
+describe('what the joining of the groups changed', () => {
+  it('drafts a bare "Community" or "Relationship" box as before on other countries’ forms', () => {
+    for (const label of ['Community', 'Relationship', 'Contact person']) {
+      expect(isNeverDrafted(label), label).toBe(false);
+      for (const country of ['US', 'GB', 'IN', null])
+        expect(yourselfReason(label, 'en', country), `${label} ${country}`).toBeNull();
+      expect(yourselfReason(label, 'en', 'KE'), label).toBe('sensitive');
+    }
+  });
+
+  it('asks a "County" that stands beside a constituency or ward, unless it says where the person lives', () => {
+    const { items } = profileOf('KE');
+    const plan = (labels: string[]) =>
+      planPage({
+        page: {
+          url: 'https://jobs.example.co.ke/apply',
+          title: 'Application',
+          outline: [],
+          fields: labels.map((label, index) => ({
+            ref: `e${index}`,
+            label,
+            type: 'text',
+            kind: 'value',
+            filled: false,
+            required: false,
+          })) as never,
+          buttons: [],
+        },
+        setup: {
+          company: 'Acme',
+          language: 'en',
+          jobCountry: 'KE',
+          files: {} as never,
+          items: [...items],
+          answers: [],
+          resume: null,
+          limits: DEFAULT_AGENT_LIMITS,
+        },
+        given: {},
+        drafted: {},
+        tries: {},
+        uploaded: [],
+      });
+    const filled = (labels: string[]) => {
+      const result = plan(labels);
+      return (
+        result.next === 'act' &&
+        result.plan.some(({ action }) => (action as { ref: string }).ref === 'e0')
+      );
+    };
+    expect(filled(['County'])).toBe(true);
+    for (const part of ['Constituency', 'Ward', 'Sub-county'])
+      expect(filled(['County', part]), part).toBe(false);
+    expect(filled(['County of residence', 'Ward'])).toBe(true);
+  });
+});

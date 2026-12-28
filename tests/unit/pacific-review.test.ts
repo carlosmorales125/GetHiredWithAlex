@@ -3,6 +3,7 @@ import { labelKey } from '../../src/main/fill/field-labels';
 import { PACIFIC } from '../../src/main/fill/pacific-questions';
 import { isNeverDrafted, yourselfReason } from '../../src/main/fill/yourself';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { draftDetails } from '../../src/main/personal/draft';
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 
@@ -294,5 +295,44 @@ describe('the rest of the review', () => {
     ['Lae, PNG', 'PG'],
   ])('%s is in %s', (location, country) => {
     expect(jobCountryOf({ location, url: '', formLanguage: 'en', home: null })).toBe(country);
+  });
+});
+
+describe('questions on the person that name a workplace', () => {
+  const PERSONAL = [
+    'Have you been injured at your workplace?',
+    'Have you had surgery that affects work on site?',
+    'Have you had back problems at your workplace?',
+    'Have you received prescribed medication from a clinic?',
+    'Have you been taken to court by clients?',
+    'Can you work on site with an injury?',
+    'How did you get injured at the workplace?',
+    'Describe a time you sustained an injury at a site',
+    'Have you ever owed student loans to a clinic?',
+    'Have you a heart condition that affects site work?',
+  ];
+  it.each(PERSONAL)('"%s" is never drafted on the forms of the eleven', (label) => {
+    expect([...PACIFIC].filter((code) => !isNeverDrafted(label, code))).toEqual([]);
+  });
+
+  it.each(PERSONAL)('the saved answer to "%s" goes into no other draft', (question) => {
+    const answer = 'It happened in 2019 and I was away for many months, then came back.';
+    const items = [{ id: '1', kind: 'answer', data: { question, answer } }] as never;
+    expect(draftDetails(items)).toEqual([]);
+  });
+
+  it.each(PERSONAL.filter((label) => /injur|surgery/u.test(label)))(
+    '"%s" is not drafted with no known country either',
+    (label) => expect(isNeverDrafted(label)).toBe(true),
+  );
+
+  it('leaves questions about others a draft', () => {
+    const lost = [
+      'How do you handle injuries on your team?',
+      'How would you support injured workers?',
+    ];
+    expect(
+      lost.filter((label) => [null, 'FJ', 'TO', 'PW'].some((code) => isNeverDrafted(label, code))),
+    ).toEqual([]);
   });
 });

@@ -3,6 +3,7 @@ import type { ResumeForRun } from '@shared/application';
 import type { CountryCode } from '@shared/countries/schema';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import { FORM_LANGUAGE_CODES } from '@shared/languages';
+import { asksPacificLife } from '../fill/pacific-questions';
 import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels';
 import {
   isFormOfAddress,
@@ -69,6 +70,8 @@ function detailOf(item: PersonalItem): string | null {
     if (
       knownField(question) ||
       isNeverDrafted(question) ||
+      // Kept from a form of the Pacific, where it is the person's own: no other form's draft reads it.
+      asksPacificLife(question) ||
       // Told in answer to another question.
       isPrivateTopic(answer) ||
       isNeverKept(question, answer) ||

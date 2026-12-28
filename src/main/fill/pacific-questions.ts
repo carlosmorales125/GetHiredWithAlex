@@ -46,15 +46,18 @@ const OWN_LIFE = new RegExp(
   ].join('|')})(?!\\p{L})`,
   'iu',
 );
-/** "How do you handle illness on your team?", "Describe a time you testified in court": one clause, of a job. */
+/**
+ * "How do you handle illness on your team?", "Describe a time you testified in court": one clause, of a job. Never
+ * "Have you…" or "Can you…", which ask what happened to the person: "Have you been injured at your workplace?".
+ */
 const HOW_YOU_WORK =
-  /^(?:please )?(?:how (?:would|do|did|can) you|(?:can|have) you|what is your experience|describe (?:your (?:research|work|approach)|how you)|(?:tell us about|describe) a time you)(?!\p{L})[^?.!;:,\n]*[?.!]?$/iu;
+  /^(?:please )?(?:how (?:would|do|did|can) you|what is your experience|describe (?:your (?:research|work|approach)|how you)|(?:tell us about|describe) a time you)(?!\p{L})[^?.!;:,\n]*[?.!]?$/iu;
 /** A word that only a job gives such a question. */
 const OF_A_JOB =
   /(?<!\p{L})(?:team|staff|crew|workers?|workplace|patients?|clients?|customers?|students?|pupils|cases?|screening|research|clinics?|wards?|campaigns?|data|databases?|storage|testified|reports?|sites?)(?!\p{L})/iu;
 /** What makes it about the person after all: "How do you manage your diabetes?", "a time you had TB". */
 const OF_THEIR_OWN =
-  /(?<!\p{L})(?:my|own|yourself|while|when|during|despite|after|you (?:had|have|suffer\p{L}*|were|are|got|caught)|your (?!team|staff|crew|work(?!\p{L})|workplace|research|approach|experience|patients|clients|students|site|company|organi[sz]ation))/iu;
+  /(?<!\p{L})(?:my|own|yourself|while|when|during|despite|after|you (?:ever |previously |recently |personally |already |also |yourself )?(?:had|have|suffer\p{L}*|were|are|been|get|got|caught|contracted|sustained|received?|needed|took|taken|underwent|undergone|injured?|hurt|become|became|developed?|survived?|recover\p{L}*|owed?|claimed)(?!\p{L})|your (?!team|staff|crew|work(?!\p{L})|workplace|research|approach|experience|patients|clients|students|site|company|organi[sz]ation))/iu;
 const asksHowTheyWork = (text: string): boolean =>
   HOW_YOU_WORK.test(text.trim()) && OF_A_JOB.test(text) && !OF_THEIR_OWN.test(text);
 /** What each of the eleven leaves to the person, whichever of the three word lists its pack has. */
@@ -66,11 +69,16 @@ export const asksPacificLife = (label: string): boolean => {
 /** A question put to the person of themselves, as a form with no known country may ask it. */
 const OF_YOU =
   /^tell us about your |(?:^|[.?!:;\n] *)(?:are|do|did|have|has|were|was|is|which|what|who|where) (?:\p{L}+ ){0,2}(?:you|your)(?!\p{L})/iu;
+/** An injury or an operation of the person's own, however the question starts. */
+const OWN_INJURY =
+  /(?<!\p{L})(?:you (?:ever |previously |recently |personally |already |also |yourself )?(?:(?:been|get|got|were|are) (?:\p{L}+ )?injured|injured?|hurt)|you (?:ever |previously |recently |personally |already |also |yourself )?(?:had|have|sustained|suffered|received) (?:an? |any )?(?:[\p{L}-]+ )?(?:injur(?:y|ies)|surger(?:y|ies))|can you [^?.!]*with an? (?:[\p{L}-]+ )?injury)(?!\p{L})/iu;
 /** Whether a question with no known country may ask about the person's own health, or their own life outright. */
 export const mayAskOwnHealth = (label: string): boolean => {
   const text = plain(label);
   if (asksOnlyAboutWork(label) || asksHowTheyWork(text)) return false;
-  return OWN_HEALTH.test(text) || (OF_YOU.test(text) && OUTRIGHT.test(text));
+  return (
+    OWN_HEALTH.test(text) || OWN_INJURY.test(text) || (OF_YOU.test(text) && OUTRIGHT.test(text))
+  );
 };
 /** The few of them that are never about work in a question put to the person. */
 const OUTRIGHT =

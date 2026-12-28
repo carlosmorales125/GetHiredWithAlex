@@ -63,8 +63,10 @@ const BARE_DOLLAR =
   /(?<!(?<!\p{L})(?:(?:u\.?s\.?|a\.?u\.?|nz|usd|aud|nzd|fjd|sbd) ?|\p{L}{1,3}))\$(?! ?\(?(?:u\.?s|usd|aud|nzd|fjd?|sbd)(?!\p{L}))|(?<!(?:u\.? ?s\.?|american|australian|zealand|fiji|fijian|solomon|islands?) )(?<!\p{L})dollars?(?!\p{L})/u;
 /** Wages by the fortnight, the usual pay day there: Your details keep none. */
 const FORTNIGHT = /(?<!\p{L})(?:fortnight(?:s|ly)?|f\/n|p\.?f\.?|bi-?weekly)(?!\p{L})/u;
+/** Money of the neighbors that the shared list doesn't know, small coins, and an amount in the label ("K 5000"). */
+const OTHER_MONEY = /(?<!\p{L})(?:vt|vatu|tala|cfp|toea|k ?\d[\d,. ]*)(?!\p{L})/u;
 export const MELANESIAN_PAY = new RegExp(
-  `${PAY_THERE.source}|${BARE_DOLLAR.source}|${FORTNIGHT.source}`,
+  `${PAY_THERE.source}|${OTHER_MONEY.source}|${BARE_DOLLAR.source}|${FORTNIGHT.source}`,
   'u',
 );
 

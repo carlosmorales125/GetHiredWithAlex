@@ -697,6 +697,8 @@ describe('names, phones and pay', () => {
         ...['Expected monthly salary (K)', "Expected monthly salary (K'000)"],
         ...['Expected monthly salary (US$)', 'Expected monthly salary (AUD)'],
         ...['Expected monthly salary (A$)', 'Expected monthly salary (NZ$)'],
+        ...['Expected monthly salary (tala)', 'Expected monthly salary (VT)'],
+        ...['Expected monthly salary (CFP)', 'Expected monthly salary (K 5000)'],
         ...[`Expected gross monthly salary (${own})`, `Expected net monthly salary (${own})`],
         ...[`Expected monthly salary package (${own})`, `Expected monthly CTC (${own})`],
       ])

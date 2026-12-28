@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-the-uk'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in the United Kingdom, but the application form itself was still up to you. British forms ask for "Forename(s)" and "Post Code", then for a National Insurance number, and often end with a page of questions about your background. An assistant that treats them like American forms gets some of that wrong.

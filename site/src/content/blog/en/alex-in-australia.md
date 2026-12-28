@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-australia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Australia, but the application form itself was still up to you. Australian forms look a little like American ones, and that is the trap. "Suburb" isn't the same as "City", "WA" isn't Washington, and "What are your working rights?" needs more than a yes or no.

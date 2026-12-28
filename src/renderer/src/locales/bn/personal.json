@@ -182,7 +182,7 @@
       "area": {
         "neighborhood": "এলাকা",
         "district": "জেলা",
-        "suburb": "শহরতলি",
+        "suburb": "এলাকা",
         "village_township": "গ্রাম বা টাউনশিপ",
         "commune": "কমিউন (comuna)",
         "locality": "স্থানীয় এলাকা"

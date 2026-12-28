@@ -182,7 +182,7 @@
       "area": {
         "neighborhood": "Bairro",
         "district": "Distrito",
-        "suburb": "Subúrbio",
+        "suburb": "Bairro",
         "village_township": "Vila ou município",
         "commune": "Comuna",
         "locality": "Localidade"

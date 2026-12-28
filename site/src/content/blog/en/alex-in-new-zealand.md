@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-new-zealand'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in New Zealand, but the application form was still up to you. The forms there can be long. [One college's form](https://nelson.school.nz/wp-content/uploads/2022/05/Application-for-Employment-.pdf) asks for your title, any other names, your citizenship, your convictions, your health and three referees before it gets to your work history.

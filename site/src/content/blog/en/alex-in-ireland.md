@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-ireland'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter for a job in Ireland, but the application form itself was still up to you. Irish forms ask for an Eircode, a county that may be written "Dublin", "Co. Dublin" or "County Dublin", your PPS number, and sometimes which immigration stamp you hold. An assistant that treats them like American or British forms gets some of that wrong.

@@ -41,6 +41,8 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   GN: '%A%n%D%n%Z %C',
   // Uganda: no bundled format; the postcode of 2026 goes before the town (UPU: "10000 KAMPALA").
   UG: '%A%n%Z %C',
+  // South Sudan: no bundled format and no postcode (UPU).
+  SS: '%A%n%D%n%C',
 };
 
 /** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
@@ -71,6 +73,9 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'KE',
   'TZ',
   'UG',
+  // Their streets are named in English as South Africa's; UPU gives boxes only.
+  'LS',
+  'SZ',
   // UPU: "12, rue Kakamoueka".
   'CG',
   // UPU: "1 AVENUE DE L HERMITAGE".

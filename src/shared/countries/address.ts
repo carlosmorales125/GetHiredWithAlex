@@ -1,5 +1,11 @@
 import type { CountryCode } from './schema';
 import snapshot from './address-data.json';
+import {
+  ESWATINI_REGIONS,
+  LESOTHO_DISTRICTS,
+  SOUTH_SUDANESE_STATES,
+  SUDANESE_STATES,
+} from './lesotho-eswatini-sudans-places';
 
 export type AddressField = 'street' | 'area' | 'city' | 'region' | 'postalCode';
 
@@ -523,6 +529,10 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   TZ: TANZANIAN_REGIONS,
   // Uganda's districts are free text, and new ones are made: each is matched whole, as saved.
   UG: [],
+  LS: LESOTHO_DISTRICTS,
+  SZ: ESWATINI_REGIONS,
+  SS: SOUTH_SUDANESE_STATES,
+  SD: SUDANESE_STATES,
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
@@ -564,9 +574,14 @@ const foldRegion = (text: string) =>
 const EAST_AFRICAN_WORDS: Readonly<Record<string, RegExp>> = {
   KE: /^county (?:government )?of |(?: city)? county$/,
   UG: /^district of | district$/,
+  LS: /^district of | district$/,
+  SS: /^state of | state$/,
+  SD: /^state of | state$/,
 };
+/** Countries whose lists may number the names, or write such a word beside them. */
+const NUMBERED_NAMES: ReadonlySet<string> = new Set(['KE', 'UG', 'TZ', 'LS', 'SS', 'SD']);
 const foldName = (country: string, text: string): string => {
-  if (country !== 'KE' && country !== 'UG' && country !== 'TZ') return foldRegion(text);
+  if (!NUMBERED_NAMES.has(country)) return foldRegion(text);
   const name = foldRegion(text.replace(/^\s*\d{1,3}(?:\s*[-–.:]\s*|\s+)/u, ''));
   return Object.hasOwn(EAST_AFRICAN_WORDS, country)
     ? name.replace(EAST_AFRICAN_WORDS[country]!, '')
@@ -695,6 +710,33 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     f: '%N%n%O%n%A%n%Z %C%n%S',
     s: 'region',
     k: TANZANIAN_REGIONS.map((names) => [...names]),
+  },
+  // Lesotho: the bundled street, town and three-digit code, and one of the ten districts.
+  LS: {
+    f: '%N%n%O%n%A%n%C %Z%n%S',
+    s: 'district',
+    k: LESOTHO_DISTRICTS.map((names) => [...names]),
+  },
+  // Eswatini: the same, with one of the four regions.
+  SZ: {
+    f: '%N%n%O%n%A%n%C%n%Z%n%S',
+    s: 'region',
+    k: ESWATINI_REGIONS.map((names) => [...names]),
+  },
+  // South Sudan: no bundled layout and no postcode (UPU); the residential area and the state.
+  SS: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'state',
+    r: 'AC',
+    k: SOUTH_SUDANESE_STATES.map((names) => [...names]),
+  },
+  // Sudan: the neighborhood (الحي), five digits above the town (UPU), and the state (الولاية).
+  SD: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'state',
+    k: SUDANESE_STATES.map((names) => [...names]),
   },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
@@ -1408,7 +1450,7 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
  * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and the
- * Arabic name of a Chadian province, a Djiboutian région or a Comorian island on an Arabic form;
+ * Arabic name of a Chadian province, a Djiboutian région, a Comorian island or a Sudanese state on an Arabic form;
  * otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
@@ -1427,7 +1469,7 @@ export function regionIn(country: string, region: string, language: string): str
     if (!names) return region;
     return language === 'en' ? names[0]! : language === 'fr' ? names[1]! : region;
   }
-  if (country === 'TD' || country === 'DJ' || country === 'KM') {
+  if (country === 'TD' || country === 'DJ' || country === 'KM' || country === 'SD') {
     const names = centralAfricanRegion(country, region);
     if (!names) return region;
     return language === 'ar' ? names[1]! : names[0]!;

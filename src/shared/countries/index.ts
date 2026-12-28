@@ -46,6 +46,7 @@ import { KE_PACK } from './ke';
 import { KG_PACK } from './kg';
 import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
+import { LS_PACK } from './ls';
 import { LU_PACK } from './lu';
 import { MC_PACK } from './mc';
 import { MG_PACK } from './mg';
@@ -67,10 +68,13 @@ import { PY_PACK } from './py';
 import { RU_PACK } from './ru';
 import { RW_PACK } from './rw';
 import { SC_PACK } from './sc';
+import { SD_PACK } from './sd';
 import { SG_PACK } from './sg';
 import { SN_PACK } from './sn';
+import { SS_PACK } from './ss';
 import { ST_PACK } from './st';
 import { SV_PACK } from './sv';
+import { SZ_PACK } from './sz';
 import { TG_PACK } from './tg';
 import { DJ_PACK } from './dj';
 import { KM_PACK } from './km';
@@ -176,6 +180,10 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ZA: countryPackSchema.parse(ZA_PACK),
   NA: countryPackSchema.parse(NA_PACK),
   BW: countryPackSchema.parse(BW_PACK),
+  LS: countryPackSchema.parse(LS_PACK),
+  SZ: countryPackSchema.parse(SZ_PACK),
+  SS: countryPackSchema.parse(SS_PACK),
+  SD: countryPackSchema.parse(SD_PACK),
 });
 
 export function packFor(code: CountryCode): CountryPack | null {

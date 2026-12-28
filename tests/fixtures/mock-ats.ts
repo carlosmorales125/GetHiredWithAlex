@@ -2336,6 +2336,92 @@ const KITTITIAN_FIELDS = [
   text('salary', 'Present salary'),
 ];
 
+/**
+ * Samoa: labels of the government's job application (NPF number, two physical addresses and phones, matai titles,
+ * the question on a discipline record).
+ */
+const SAMOAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('otherNames', 'Other Names'),
+  text('dob', 'Date of Birth', 'date'),
+  text('npf', 'NPF No'),
+  text('address1', 'Physical Address (1)'),
+  text('address2', 'Physical Address (2)'),
+  text('villageNow', 'Village of residence'),
+  text('town', 'Town'),
+  text('postcode', 'Post Code'),
+  text('phone1', 'Phone No (1)', 'tel'),
+  text('phone2', 'Phone No (2)', 'tel'),
+  text('email', 'E-Mail', 'email', true),
+  text('matai', 'Do you hold any matai titles?'),
+  text('record', 'Do you have a discipline record?'),
+  text('expected', 'Expected monthly salary (tala)'),
+  text('expectedDollars', 'Expected monthly salary ($)'),
+];
+
+/** Tonga: labels of a health association's form (nationality at birth, state of health, family commitments). */
+const TONGAN_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('birthplace', 'Place of Birth'),
+  text('nationality', 'Present Nationality'),
+  text('nationalId', 'National ID Card number'),
+  text('present', 'Present Address'),
+  text('permanent', 'Permanent Address'),
+  text('village', 'Village'),
+  text('town', 'Town'),
+  select('island', 'Island of residence', ['Tongatapu', 'Vava’u Group', 'Ha’apai Group', '’Eua']),
+  text('telephone', 'Telephone/Mobile', 'tel'),
+  text('email', 'Email', 'email', true),
+  text('health', 'State of health'),
+  text('family', 'Family commitments'),
+  text('church', 'Church/Denomination'),
+  text('expected', 'Expected monthly salary (T$)'),
+  text('expectations', 'Salary Expectations'),
+];
+
+/**
+ * Tuvalu: no local employer's form was found, so labels are those of its neighbors' forms, with the home island
+ * that a ministry's job description asks.
+ */
+const TUVALUAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('homeIsland', 'Home Island'),
+  text('tnpf', 'TNPF Number'),
+  text('address', 'Residential Address'),
+  text('village', 'Town/Village'),
+  select('island', 'Which island do you live on?', ['Funafuti', 'Nanumanga', 'Nui', 'Vaitupu']),
+  text('postcode', 'Postcode'),
+  text('mobile', 'Mobile', 'tel'),
+  text('homePhone', 'Telephone (Home)', 'tel'),
+  text('email', 'Email address', 'email', true),
+  text('convictions', 'Have you ever been convicted of an offence?'),
+  text('expected', 'Expected monthly salary (AUD)'),
+  text('expectedDollars', 'Expected monthly salary ($)'),
+];
+
+/** Kiribati: labels of the public service's form (KPF, national ID card, citizenship) and "Abam", the home island. */
+const KIRIBATI_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('marital', 'Marital Status'),
+  text('abam', 'Abam (home island)'),
+  text('citizen', 'Are you I-Kiribati?'),
+  text('nationalId', 'National ID Card'),
+  text('kpf', 'KPF No.'),
+  text('address', 'Current Address'),
+  text('permanent', 'Permanent Address'),
+  text('village', 'Village of residence'),
+  select('island', 'Island of residence', ['Nth Tarawa', 'Sth Tarawa', 'Christmas Island']),
+  text('postcode', 'Postal Code'),
+  text('mobile', 'Telephone/Mobile', 'tel'),
+  text('email', 'Email', 'email', true),
+  text('expected', 'Expected monthly salary ($)'),
+  text('fortnight', 'Expected fortnightly salary ($)'),
+];
+
 /** Saint Lucia: labels of the government's and the police's forms (NIS number, maiden name, police record). */
 const SAINT_LUCIAN_FIELDS = [
   text('surname', 'Surname', 'text', true),
@@ -3548,6 +3634,34 @@ const COUNTRY_FORMS = {
     fields: SAINT_LUCIAN_FIELDS,
     submit: 'Submit application',
   },
+  ws: {
+    lang: 'en-WS',
+    title: 'Application – Acme Samoa',
+    heading: 'Senior Engineer',
+    fields: SAMOAN_FIELDS,
+    submit: 'Submit application',
+  },
+  to: {
+    lang: 'en-TO',
+    title: 'Application – Acme Tonga',
+    heading: 'Senior Engineer',
+    fields: TONGAN_FIELDS,
+    submit: 'Submit application',
+  },
+  tv: {
+    lang: 'en-TV',
+    title: 'Application – Acme Tuvalu',
+    heading: 'Senior Engineer',
+    fields: TUVALUAN_FIELDS,
+    submit: 'Submit application',
+  },
+  ki: {
+    lang: 'en-KI',
+    title: 'Application – Acme Kiribati',
+    heading: 'Senior Engineer',
+    fields: KIRIBATI_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3925,6 +4039,10 @@ export async function startMockAts(
       dm: {},
       kn: {},
       lc: {},
+      ws: {},
+      to: {},
+      tv: {},
+      ki: {},
       gb: {},
       ie: {},
       sc: {},
@@ -4168,7 +4286,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|ws|to|tv|ki)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -4254,6 +4372,10 @@ export async function startMockAts(
             dm: ['Dominica', 'Roseau, Dominica'],
             kn: ['St. Kitts', 'Basseterre'],
             lc: ['St. Lucia', 'Castries'],
+            ws: ['Samoa', 'Apia, Samoa'],
+            to: ['Tonga', "Nuku'alofa"],
+            tv: ['Tuvalu', 'Funafuti'],
+            ki: ['Kiribati', 'South Tarawa, Kiribati'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -4355,6 +4477,10 @@ export async function startMockAts(
             | 'dm'
             | 'kn'
             | 'lc'
+            | 'ws'
+            | 'to'
+            | 'tv'
+            | 'ki'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -4419,7 +4545,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|ws|to|tv|ki)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

@@ -1404,6 +1404,56 @@ const saintLucianProfile = lusophoneProfile(
   4500,
   'month',
 );
+const samoanProfile = lusophoneProfile(
+  { firstName: 'Sina', lastName: 'Leota' },
+  '+685 72 12345',
+  { street: 'Beach Road', area: 'Matautu', city: 'Apia', postalCode: 'WS1339', country: 'WS' },
+  'WST',
+  2800,
+  'month',
+);
+const tonganProfile = lusophoneProfile(
+  { firstName: 'Mele', lastName: 'Fifita' },
+  '+676 771 5123',
+  {
+    street: 'Taufaʻahau Road',
+    area: 'Kolofoʻou',
+    city: "Nuku'alofa",
+    region: 'Tongatapu',
+    country: 'TO',
+  },
+  'TOP',
+  2400,
+  'month',
+);
+const tuvaluanProfile = lusophoneProfile(
+  { firstName: 'Lita', lastName: 'Teo' },
+  '+688 90 1234',
+  {
+    street: 'Te Vao Road',
+    city: 'Vaiaku',
+    region: 'Funafuti',
+    postalCode: 'TUV150',
+    country: 'TV',
+  },
+  'AUD',
+  1300,
+  'month',
+);
+const kiribatiProfile = lusophoneProfile(
+  { firstName: 'Tioti', lastName: 'Baraniko' },
+  '+686 7201 2345',
+  {
+    street: 'Main Road',
+    city: 'Bairiki',
+    region: 'South Tarawa',
+    postalCode: 'KI0101',
+    country: 'KI',
+  },
+  'AUD',
+  1500,
+  'month',
+);
 const britishProfile = lusophoneProfile(
   { firstName: 'Amelia', lastName: 'Clarke' },
   '+44 7911 123456',
@@ -2197,6 +2247,14 @@ const saintLucia = {
   profile: saintLucianProfile,
   job: jobIn('Acme St. Lucia', 'Castries'),
   code: 'lc',
+};
+const samoa = { profile: samoanProfile, job: jobIn('Acme Samoa', 'Apia, Samoa'), code: 'ws' };
+const tonga = { profile: tonganProfile, job: jobIn('Acme Tonga', "Nuku'alofa"), code: 'to' };
+const tuvalu = { profile: tuvaluanProfile, job: jobIn('Acme Tuvalu', 'Funafuti'), code: 'tv' };
+const kiribati = {
+  profile: kiribatiProfile,
+  job: jobIn('Acme Kiribati', 'South Tarawa, Kiribati'),
+  code: 'ki',
 };
 const unitedKingdom = {
   profile: britishProfile,
@@ -7109,6 +7167,167 @@ test.describe('Saint Lucia', () => {
       rtlProbe: 'Police Record',
     });
     expect(site.state.forms.lc.mobile?.replace(/\D/g, '')).toContain('7584841234');
+  });
+});
+
+test.describe('Samoa', () => {
+  test('fills the first address, the village and the pay in tala, asks a second address and a bare dollar, and leaves the NPF number and a matai title', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: samoa,
+      shows: ['Sina', 'Leota', 'Beach Road', 'Matautu', 'Apia', 'WS1339', '2800'],
+      yourself: [
+        'Other Names',
+        'Date of Birth',
+        'NPF No',
+        'Do you hold any matai titles?',
+        'Do you have a discipline record?',
+      ],
+      form: {
+        firstName: 'Sina',
+        lastName: 'Leota',
+        email: 'sina.leota@example.com',
+        address1: 'Beach Road',
+        villageNow: 'Matautu',
+        town: 'Apia',
+        postcode: 'WS1339',
+        expected: '2800',
+        address2: '',
+        phone2: '',
+        expectedDollars: '',
+        otherNames: '',
+        dob: '',
+        npf: '',
+        matai: '',
+        record: '',
+      },
+      note: null,
+      rtlProbe: 'NPF No',
+    });
+    expect(site.state.forms.ws.phone1?.replace(/\D/g, '')).toContain('7212345');
+  });
+});
+
+test.describe('Tonga', () => {
+  test('fills the present address and the island group, asks the village and pay with no period, and leaves the national ID, the family and the church', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: tonga,
+      shows: ['Mele Fifita', 'Taufaʻahau Road', "Nuku'alofa", 'Tongatapu', '2400'],
+      yourself: [
+        'Place of Birth',
+        'Present Nationality',
+        'National ID Card number',
+        'State of health',
+        'Family commitments',
+        'Church/Denomination',
+      ],
+      form: {
+        fullName: 'Mele Fifita',
+        email: 'mele.fifita@example.com',
+        present: 'Taufaʻahau Road',
+        town: "Nuku'alofa",
+        island: 'Tongatapu',
+        expected: '2400',
+        permanent: '',
+        village: '',
+        expectations: '',
+        birthplace: '',
+        nationality: '',
+        nationalId: '',
+        health: '',
+        family: '',
+        church: '',
+      },
+      note: null,
+      rtlProbe: 'Family commitments',
+    });
+    expect(site.state.forms.to.telephone?.replace(/\D/g, '')).toContain('7715123');
+  });
+});
+
+test.describe('Tuvalu', () => {
+  test('fills the island the person lives on, asks a bare dollar, and leaves the home island and the TNPF number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: tuvalu,
+      shows: ['Lita', 'Teo', 'Te Vao Road', 'Vaiaku', 'Funafuti', 'TUV150', '1300'],
+      yourself: [
+        'Date of Birth',
+        'Home Island',
+        'TNPF Number',
+        'Have you ever been convicted of an offence?',
+      ],
+      form: {
+        surname: 'Teo',
+        firstName: 'Lita',
+        email: 'lita.teo@example.com',
+        address: 'Te Vao Road',
+        village: 'Vaiaku',
+        island: 'Funafuti',
+        postcode: 'TUV150',
+        expected: '1300',
+        homePhone: '',
+        expectedDollars: '',
+        dob: '',
+        homeIsland: '',
+        tnpf: '',
+        convictions: '',
+      },
+      note: null,
+      rtlProbe: 'Home Island',
+    });
+    expect(site.state.forms.tv.mobile?.replace(/\D/g, '')).toContain('901234');
+  });
+});
+
+test.describe('Kiribati', () => {
+  test('fills the island and pay in dollars, asks pay by the fortnight, and leaves the home island, the citizenship and the KPF number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: kiribati,
+      shows: ['Tioti Baraniko', 'Main Road', 'Bairiki', 'Sth Tarawa', 'KI0101', '1500'],
+      yourself: [
+        'Date of Birth',
+        'Marital Status',
+        'Abam (home island)',
+        'Are you I-Kiribati?',
+        'National ID Card',
+        'KPF No.',
+      ],
+      form: {
+        fullName: 'Tioti Baraniko',
+        email: 'tioti.baraniko@example.com',
+        address: 'Main Road',
+        village: 'Bairiki',
+        island: 'Sth Tarawa',
+        postcode: 'KI0101',
+        expected: '1500',
+        permanent: '',
+        fortnight: '',
+        dob: '',
+        marital: '',
+        abam: '',
+        citizen: '',
+        nationalId: '',
+        kpf: '',
+      },
+      note: null,
+      rtlProbe: 'KPF No.',
+    });
+    expect(site.state.forms.ki.mobile?.replace(/\D/g, '')).toContain('72012345');
   });
 });
 

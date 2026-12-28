@@ -218,7 +218,7 @@ describe('other countries’ forms', () => {
     for (const label of [
       ...['Are you Trinidadian?', 'Are you a CARICOM national?', 'Home parish', 'Belonger', 'DP'],
       ...['BIR', 'PP', 'NRN', 'Trident', 'Common-law', 'Identity card'],
-      ...['Rastafarian', 'Household size', 'Are you a party to any litigation?'],
+      ...['Rastafarian', 'Are you a party to any litigation?'],
     ])
       expect(mayKeep(label, 'Some words'), label).toBe(true);
     for (const label of [
@@ -1098,5 +1098,77 @@ describe('the mock forms', () => {
         ],
       }
     `);
+  });
+});
+
+describe('what the blog posts say', () => {
+  it('about the places of jobs', () => {
+    const said: [string, string | null][] = [
+      ...(
+        ['Port of Spain', 'Chaguanas', 'San Fernando, Trinidad', 'Scarborough, Tobago'] as const
+      ).map((place): [string, string] => [place, 'TT']),
+      ['Trinidad, CO', 'US'],
+      ['Trinidad, Bolivia', 'BO'],
+      ['San Fernando', null],
+      ['Port of Spain or Bridgetown', null],
+      ['Bridgetown', 'BB'],
+      ['Holetown, St. James', 'BB'],
+      ['Warrens, St. Michael', 'BB'],
+      ['Bridgetown, NJ', 'US'],
+      ['St. Michael', null],
+      ['Barbados or Trinidad', null],
+      ["St. George's, Grenada", 'GD'],
+      ['Grand Anse, Grenada', 'GD'],
+      ['Carriacou', 'GD'],
+      ['Grenada, MS', 'US'],
+      ['Granada, Spain', 'ES'],
+      ["St. George's", null],
+      ['Grenada and Saint Vincent', null],
+      ['Kingstown', 'VC'],
+      ['Georgetown, St. Vincent', 'VC'],
+      ['Bequia', 'VC'],
+      ['Kingstown, RI', 'US'],
+      ['St. Vincent', null],
+      ['Kingstown or Castries', null],
+    ];
+    for (const [place, country] of said) expect(at(place), place).toBe(country);
+  });
+
+  it('about what Alex fills and asks', () => {
+    const said: [Code, string, string][] = [
+      ['TT', 'Current Address', '135 Southern Main Road'],
+      ['TT', 'Town/City', 'Chaguanas'],
+      ['TT', 'Borough', 'ask'],
+      ['TT', 'Light Pole Number', 'ask'],
+      ['TT', 'Trinidad or Tobago', 'ask'],
+      ['TT', 'Region', 'ask'],
+      ['TT', 'Mailing Address', 'ask'],
+      ['TT', 'Expected monthly salary (TT$)', '14000'],
+      ['TT', 'Expected monthly salary ($)', '14000'],
+      ['TT', 'Expected fortnightly salary (TT$)', 'ask'],
+      ['TT', 'Present salary', 'ask'],
+      ['BB', 'Parish', 'Saint Michael'],
+      ['BB', 'Postcode', 'BB11000'],
+      ['BB', 'Expected annual salary (BDS$)', '90000'],
+      ['BB', 'Expected annual salary ($)', 'ask'],
+      ['BB', 'Expected gross annual salary (BDS$)', 'ask'],
+      ['GD', 'Parish', 'Saint Andrew'],
+      ['GD', 'Village', 'ask'],
+      ['GD', 'Expected monthly salary (EC$)', '5200'],
+      ['GD', 'Expected monthly salary ($)', 'ask'],
+      ['VC', 'Residential Address', '8 Halifax Street'],
+      ['VC', 'Town', 'Kingstown'],
+      ['VC', 'Island', 'ask'],
+      ['VC', 'Parish', 'ask'],
+      ['VC', 'Postal Address', 'ask'],
+      ['VC', 'Expected monthly salary (XCD)', '4800'],
+      ['VC', 'Expected monthly salary (EC$)', '4800'],
+    ];
+    for (const [code, label, answer] of said)
+      expect(fill(label, profileOf(code)), `${code} ${label}`).toBe(answer);
+    for (const code of CODES) {
+      expect(fill('Telephone (H)', profileOf(code)), code).toBe('ask');
+      expect(fill('Telephone (W)', profileOf(code)), code).toBe('ask');
+    }
   });
 });

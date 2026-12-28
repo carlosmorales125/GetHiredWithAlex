@@ -2152,6 +2152,131 @@ const CHADIAN_FIELDS = [
 ];
 
 /**
+ * Lesotho: labels of the revenue service's job application form (surname and full names, passport, address,
+ * cell, disabilities, convictions), with the district and the pay added.
+ */
+const LESOTHO_FIELDS = [
+  text('title', 'Title'),
+  text('surname', 'Surname', 'text', true),
+  text('fullNames', 'Full Names', 'text', true),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  text('passport', 'Passport No'),
+  text('idNo', 'National Identity Number'),
+  text('address', 'Physical Address'),
+  text('postal', 'Postal Address'),
+  text('village', 'Village'),
+  text('chief', 'Name of Chief'),
+  text('town', 'Town'),
+  select('district', 'District', ['Berea', 'Leribe', 'Maseru District', 'Quthing']),
+  text('cell', 'Cell', 'tel'),
+  text('altCell', 'Alt Cell', 'tel'),
+  text('email', 'Email', 'email', true),
+  text('disabled', 'Are you living with any disabilities?'),
+  text('convicted', 'Have you ever been convicted of any crime?'),
+  text('current', 'Current Salary'),
+  text('expected', 'Expected monthly salary (M)'),
+  text('emergency', 'Emergency Contact Details'),
+];
+
+/**
+ * Eswatini: no employer's form was found. The numbers are the revenue service's words, the inkhundla and the
+ * chiefdom the country's own, and the rest as neighboring countries' forms ask it.
+ */
+const ESWATINI_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name(s)', 'text', true),
+  text('pin', 'Personal Identity Number (PIN)'),
+  text('gradedTax', 'Graded Tax Number'),
+  text('dob', 'Date of Birth', 'date'),
+  select('sex', 'Sex', ['Male', 'Female']),
+  text('marital', 'Marital Status'),
+  text('inkhundla', 'Inkhundla'),
+  text('chiefdom', 'Chiefdom'),
+  text('address', 'Physical Address'),
+  text('box', 'P.O. Box'),
+  text('town', 'Town'),
+  select('region', 'Region', ['Hhohho', 'Lubombo', 'Manzini', 'Shiselweni']),
+  text('postcode', 'Postal Code'),
+  text('cell', 'Cellphone Number', 'tel'),
+  text('email', 'Email Address', 'email', true),
+  text('expected', 'Expected monthly salary (E)'),
+  text('kin', 'Next of Kin'),
+];
+
+/**
+ * South Sudan: no employer's form was found. The state, county, payam and boma are the country's own parts,
+ * and the personal questions those its Labour Act names.
+ */
+const SOUTH_SUDANESE_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  select('sex', 'Sex', ['Male', 'Female']),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationalId', 'Nationality ID Number'),
+  text('tribe', 'Tribe'),
+  text('stateOfOrigin', 'State of Origin'),
+  text('county', 'County'),
+  text('payam', 'Payam'),
+  text('boma', 'Boma'),
+  text('address', 'Current Address'),
+  text('area', 'Residential Area'),
+  text('town', 'Town'),
+  select('state', 'State of Residence', ['Central Equatoria State', 'Jonglei', 'Unity']),
+  text('phone', 'Phone Number', 'tel'),
+  text('email', 'Email', 'email', true),
+  select('authorized', 'Are you authorized to work in South Sudan?', ['Yes', 'No']),
+  text('expectedUsd', 'Expected monthly salary (USD)'),
+  text('expected', 'Expected monthly salary (SSP)'),
+  text('referee', 'Name of Referee'),
+];
+
+/** Sudan, in English: names, nationality and record as an embassy's traineeship form asks them, the rest ordinary. */
+const SUDANESE_FIELDS = [
+  text('firstName', 'First name', 'text', true),
+  text('lastName', 'Last name', 'text', true),
+  text('grandfather', "Grandfather's Name"),
+  text('dob', 'Date of birth', 'date'),
+  text('nationality', 'Nationality'),
+  text('nationalNumber', 'National Number'),
+  text('service', 'National Service'),
+  text('tribe', 'Tribe'),
+  text('email', 'E-mail', 'email', true),
+  text('mobile', 'Mobile', 'tel'),
+  text('address', 'Address'),
+  text('neighborhood', 'Neighborhood'),
+  text('block', 'Block'),
+  text('locality', 'Locality'),
+  text('city', 'City'),
+  select('state', 'State', ['Al Jazirah', 'Khartoum State', 'River Nile', 'White Nile']),
+  text('pounds', 'Expected monthly salary (pounds)'),
+  text('expected', 'Expected monthly salary (SDG)'),
+];
+
+/**
+ * Sudan, in Arabic (right to left), some labels in English too. No real one was found: ولاية is the state and
+ * محلية the locality, the rest ordinary Modern Standard Arabic.
+ */
+const SUDANESE_ARABIC_FIELDS = [
+  text('fullName', 'Full name / الاسم الكامل', 'text', true),
+  text('nationalNumber', 'الرقم الوطني'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('nationality', 'الجنسية / Nationality'),
+  select('marital', 'الحالة الاجتماعية', ['أعزب', 'متزوج', 'أرمل']),
+  text('service', 'الخدمة الوطنية'),
+  text('tribe', 'القبيلة'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('address', 'العنوان'),
+  text('area', 'الحي'),
+  text('locality', 'المحلية'),
+  text('city', 'المدينة'),
+  select('state', 'الولاية', ['الخرطوم', 'نهر النيل', 'النيل الأبيض', 'النيل الأزرق']),
+  text('currentPay', 'الراتب الحالي'),
+  text('payNoPeriod', 'الراتب المتوقع'),
+  text('pay', 'الراتب الشهري المتوقع بالجنيه السوداني'),
+];
+
+/**
  * Chad, in Arabic (right to left), some labels in French too. No real one was found: the places are the
  * factfile's words (ولاية the province, محافظة the département, بلدية the commune), the rest ordinary
  * Modern Standard Arabic.
@@ -2832,6 +2957,42 @@ const COUNTRY_FORMS = {
     fields: TANZANIAN_FIELDS,
     submit: 'Submit application',
   },
+  ls: {
+    lang: 'en-LS',
+    title: 'Application – Acme Maseru',
+    heading: 'Senior Engineer',
+    fields: LESOTHO_FIELDS,
+    submit: 'Submit application',
+  },
+  sz: {
+    lang: 'en-SZ',
+    title: 'Application – Acme Mbabane',
+    heading: 'Senior Engineer',
+    fields: ESWATINI_FIELDS,
+    submit: 'Submit application',
+  },
+  ss: {
+    lang: 'en-SS',
+    title: 'Application – Acme Juba',
+    heading: 'Senior Engineer',
+    fields: SOUTH_SUDANESE_FIELDS,
+    submit: 'Submit application',
+  },
+  sd: {
+    lang: 'en-SD',
+    title: 'Application – Acme Khartoum',
+    heading: 'Senior Engineer',
+    fields: SUDANESE_FIELDS,
+    submit: 'Submit application',
+  },
+  sdar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Khartoum',
+    heading: 'مهندس أول',
+    fields: SUDANESE_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -3045,7 +3206,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -3113,6 +3274,11 @@ export async function startMockAts(
       ke: {},
       ug: {},
       tz: {},
+      ls: {},
+      sz: {},
+      ss: {},
+      sd: {},
+      sdar: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3356,7 +3522,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|ls|sz|ss|sd|sdar|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3417,6 +3583,11 @@ export async function startMockAts(
             ke: ['Kenya', 'Westlands, Nairobi'],
             ug: ['Uganda', 'Kampala'],
             tz: ['Tanzania', 'Dar es Salaam'],
+            ls: ['Maseru', 'Maseru'],
+            sz: ['Mbabane', 'Mbabane, Eswatini'],
+            ss: ['Juba', 'Juba, South Sudan'],
+            sd: ['Khartoum', 'Port Sudan'],
+            sdar: ['Khartoum', 'Khartoum, Sudan'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3493,6 +3664,11 @@ export async function startMockAts(
             | 'ke'
             | 'ug'
             | 'tz'
+            | 'ls'
+            | 'sz'
+            | 'ss'
+            | 'sd'
+            | 'sdar'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -3557,7 +3733,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|ls|sz|ss|sd|sdar|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

@@ -20,6 +20,7 @@ import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormHalf, arabicPayFits, hasArabicForms, isBareArabicName } from './arabic';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
+import { asksDigitalAddress, isDigitalAddress, namesBarangay } from './nigeria-ghana-philippines';
 import { asksEircode, asksEveryGivenName, englishPay, readsEnglishForms } from './english';
 import { asksGivenNames, asksIslandPayOtherwise, seychelloisPart } from './islands';
 import { namedPlaces } from './named-countries';
@@ -597,6 +598,8 @@ function lookUp(
           ...district,
           option: (options) => regionOption('SC', district.value, options) ?? null,
         };
+      // "Barangay": another country's area is none.
+      if (namesBarangay(label) && countryCodeOf(address?.data.country ?? '') !== 'PH') return null;
       // A Chilean address keeps its comuna as the area: it fills only "Comuna", never "Barrio",
       // and "Comuna" takes no other country's area.
       return (countryCodeOf(address?.data.country ?? '') === 'CL') === asksComuna(label) &&
@@ -636,6 +639,13 @@ function lookUp(
         address &&
         countryCodeOf(address.data.country) !== 'IE' &&
         asksEircode(label, profile.jobCountry ?? null)
+      )
+        return null;
+      // "Digital address" in Ghana: a postcode alone (GA-183) isn't one, nor is another country's.
+      if (
+        address &&
+        asksDigitalAddress(label, profile.jobCountry ?? null) &&
+        (countryCodeOf(address.data.country) !== 'GH' || !isDigitalAddress(address.data.postalCode))
       )
         return null;
       return text(address?.data.postalCode, address);

@@ -3,6 +3,7 @@ import type { PersonalData } from '@shared/personal';
 import { withoutMaori } from './australasia';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
+import { ghanaianKey, nigerianKey, PAY_THERE, philippineKey } from './nigeria-ghana-philippines';
 
 /**
  * How forms are read for a job in the countries whose forms are in English (`ENGLISH_FORMS`). US forms
@@ -31,6 +32,11 @@ interface EnglishForms {
   own?: (text: string) => FieldKey | null | undefined;
   /** A normalized label as it is read, without what this country's forms write in another language. */
   clean?: (text: string) => string;
+  /**
+   * Where pay is spoken of by the month: a label that names no period is asked, and so is one with these
+   * words, besides those of `PAY_OTHERWISE`.
+   */
+  payOtherwise?: RegExp;
 }
 
 /**
@@ -49,6 +55,21 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   // An Australian address has the suburb where others have the town.
   AU: { money: 'AUD', places: { suburb: 'city', region: 'asked' } },
   NZ: { money: 'NZD', places: { region: 'asked' }, clean: withoutMaori },
+  // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
+  // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
+  NG: {
+    money: 'NGN',
+    places: { region: 'asked' },
+    own: nigerianKey,
+    payOtherwise: PAY_THERE,
+  },
+  GH: { money: 'GHS', own: ghanaianKey, payOtherwise: PAY_THERE },
+  PH: {
+    money: 'PHP',
+    places: { region: 'asked', municipality: 'city', barangay: 'area', brgy: 'area', bgy: 'area' },
+    own: philippineKey,
+    payOtherwise: PAY_THERE,
+  },
 };
 
 /** "Eircode" alone: an Irish postcode, which another country's isn't. */
@@ -151,6 +172,10 @@ const PLACES: Readonly<Record<string, Place>> = {
   townland: 'asked',
   municipality: 'asked',
   estate: 'asked',
+  // The Philippines'.
+  barangay: 'asked',
+  brgy: 'asked',
+  bgy: 'asked',
 };
 const PLACE_WORD = words(
   Object.keys(PLACES)
@@ -353,13 +378,20 @@ const CURRENCIES: readonly (readonly [pattern: RegExp, code: string])[] = [
   [/(?<!\p{L})au?\$|(?<!\p{L})(?:aud|australian dollars?)(?!\p{L})/u, 'AUD'],
   [/(?<!\p{L})nz ?\$|(?<!\p{L})(?:nzd|new zealand dollars?)(?!\p{L})/u, 'NZD'],
   [/(?<!\p{L})us ?\$|(?<!\p{L})(?:usd|us dollars?|american dollars?)(?!\p{L})/u, 'USD'],
+  [/₦|(?<!\p{L})(?:ngn|nairas?)(?!\p{L})/u, 'NGN'],
+  [/₵|¢|(?<!\p{L})(?:ghs|ghc|gh cedis?|cedis?)(?!\p{L})/u, 'GHS'],
+  // Never a developer's PHP.
+  [
+    /₱|(?<!\p{L})(?:php(?! (?:developer|engineer|programmer|role|job|position|lead))|(?:philippine )?pesos?)(?!\p{L})/u,
+    'PHP',
+  ],
   // "C$", "S$", "HK$".
   [/(?<!\p{L})(?!(?:us|au?|nz) ?\$)\p{L}{1,3}\$/u, 'other'],
 ];
 const DOLLARS = /(?<!\p{L})\$|(?<!(?:australian|zealand|us|american) )(?<!\p{L})dollars?(?!\p{L})/u;
 /** "£k", "$'000", "e.g. 35k", "in thousands". */
 const THOUSANDS =
-  /[£€$] ?k(?!\p{L})|(?<!\p{L})k ?[£€$]|\d ?k(?!\p{L})|(?<!\p{L})ks?(?= ?\)|$)|(?<!\p{L})thousands?(?!\p{L})|(?<!\d)['’‘` ]?000(?:s|'s)?(?!\d)/iu;
+  /[£€$₦₵₱] ?k(?!\p{L})|(?<!\p{L})k ?[£€$₦₵₱]|\d ?k(?!\p{L})|(?<!\p{L})ks?(?= ?\)|$)|(?<!\p{L})thousands?(?!\p{L})|(?<!\d)['’‘` ]?000(?:s|'s)?(?!\d)/iu;
 
 const PERIODS = [
   [
@@ -384,7 +416,8 @@ const PERIODS = [
 /**
  * The saved pay a label there asks for, as a number, or null when it must be asked: only the pay
  * wanted, in the saved currency and period, and the plain figure (`PAY_OTHERWISE`). A label with no
- * currency means the country's own, and one with no period a year, as jobs there are advertised.
+ * currency means the country's own, and one with no period a year, as jobs there are advertised, except
+ * where a row says pay is spoken of by the month (`payOtherwise`).
  * Undefined for a job in any other country.
  */
 export function englishPay(
@@ -401,6 +434,7 @@ export function englishPay(
   const written = label.normalize('NFKC').toLowerCase();
   const text = read(label, forms);
   if (!PAY_WANTED.test(text) || PAY_OTHERWISE.test(text) || THOUSANDS.test(written)) return null;
+  if (forms.payOtherwise?.test(text)) return null;
   const named = new Set(
     CURRENCIES.filter(([pattern]) => pattern.test(written)).map(([, code]) => code),
   );
@@ -409,7 +443,7 @@ export function englishPay(
   const [currency = forms.money] = named;
   if (named.size > 1 || pay.salaryCurrency.trim().toUpperCase() !== currency) return null;
   const periods = PERIODS.filter(([, pattern]) => pattern.test(written)).map(([period]) => period);
-  if (periods.length > 1) return null;
+  if (periods.length > 1 || (periods.length === 0 && forms.payOtherwise)) return null;
   const [period = 'year'] = periods;
   if (period === 'hour') return pay.hourlyRate;
   return pay.salaryPeriod === period ? pay.salaryAmount : null;

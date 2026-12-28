@@ -135,7 +135,7 @@ const EVERYWHERE: Questions = [
 ];
 
 /** A question only on the forms of the countries whose packs hold it. */
-const there = (
+export const there = (
   id: string,
   labels: readonly string[],
   more: { exact?: readonly string[]; words?: readonly (readonly string[])[] } = {},
@@ -149,7 +149,7 @@ const there = (
 });
 
 /** Each word with each of the others: a label that holds both counts. */
-const each = (first: readonly string[], second: readonly string[]) =>
+export const each = (first: readonly string[], second: readonly string[]) =>
   first.flatMap((one) => second.map((other) => [one, other]));
 /**
  * How a form asks what the person is, never what they worked on or whom they helped: "Are you deaf?",
@@ -191,7 +191,7 @@ const askedOfNouns = (nouns: readonly string[], frames: readonly string[]) =>
  * essays use too), which count as the whole label and wherever the form asks them of the person; and
  * whole labels only (`exact`).
  */
-const monitoring = (
+export const monitoring = (
   id: string,
   labels: readonly string[],
   more: {

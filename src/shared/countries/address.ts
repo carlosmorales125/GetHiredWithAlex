@@ -262,11 +262,144 @@ const COMORIAN_ISLANDS: readonly (readonly [string, string, ...string[]])[] = [
   ['Anjouan', 'أنجوان', 'Ndzuwani', 'Nzwani', 'Ndzwani', 'Ndzouani'],
   ['Mohéli', 'موهيلي', 'Mwali', 'Moheli'],
 ];
+/**
+ * Ghana's sixteen regions since 2019 (en.wikipedia "Regions of Ghana", read 2026-12-27). "Western" is never
+ * "Western North", nor "Bono" "Bono East" or the old "Brong-Ahafo".
+ */
+const GHANAIAN_REGIONS: readonly (readonly string[])[] = [
+  ['Ahafo'],
+  ['Ashanti'],
+  ['Bono'],
+  ['Bono East'],
+  ['Central'],
+  ['Eastern'],
+  ['Greater Accra'],
+  ['North East'],
+  ['Northern'],
+  ['Oti'],
+  ['Savannah'],
+  ['Upper East'],
+  ['Upper West'],
+  ['Volta'],
+  ['Western'],
+  ['Western North'],
+];
+/**
+ * The Philippines' provinces and Metro Manila: the bundled ones, with Davao de Oro (Compostela Valley until
+ * 2019) and Maguindanao's two halves (en.wikipedia "Provinces of the Philippines", read 2026-12-27).
+ */
+const PHILIPPINE_PROVINCES: readonly (readonly string[])[] = [
+  ['Abra'],
+  ['Agusan del Norte'],
+  ['Agusan del Sur'],
+  ['Aklan'],
+  ['Albay'],
+  ['Antique'],
+  ['Apayao'],
+  ['Aurora'],
+  ['Basilan'],
+  ['Bataan'],
+  ['Batanes'],
+  ['Batangas'],
+  ['Benguet'],
+  ['Biliran'],
+  ['Bohol'],
+  ['Bukidnon'],
+  ['Bulacan'],
+  ['Cagayan'],
+  ['Camarines Norte'],
+  ['Camarines Sur'],
+  ['Camiguin'],
+  ['Capiz'],
+  ['Catanduanes'],
+  ['Cavite'],
+  ['Cebu'],
+  ['Cotabato', 'North Cotabato'],
+  ['Davao Occidental'],
+  ['Davao Oriental'],
+  ['Davao de Oro', 'Compostela Valley'],
+  ['Davao del Norte'],
+  ['Davao del Sur'],
+  ['Dinagat Islands'],
+  ['Eastern Samar'],
+  ['Guimaras'],
+  ['Ifugao'],
+  ['Ilocos Norte'],
+  ['Ilocos Sur'],
+  ['Iloilo'],
+  ['Isabela'],
+  ['Kalinga'],
+  ['La Union'],
+  ['Laguna'],
+  ['Lanao del Norte'],
+  ['Lanao del Sur'],
+  ['Leyte'],
+  ['Maguindanao del Norte'],
+  ['Maguindanao del Sur'],
+  ['Marinduque'],
+  ['Masbate'],
+  ['Metro Manila'],
+  ['Misamis Occidental'],
+  ['Misamis Oriental'],
+  ['Mountain Province'],
+  ['Negros Occidental'],
+  ['Negros Oriental'],
+  ['Northern Samar'],
+  ['Nueva Ecija'],
+  ['Nueva Vizcaya'],
+  ['Occidental Mindoro', 'Mindoro Occidental'],
+  ['Oriental Mindoro', 'Mindoro Oriental'],
+  ['Palawan'],
+  ['Pampanga'],
+  ['Pangasinan'],
+  ['Quezon Province', 'Quezon'],
+  ['Quirino'],
+  ['Rizal'],
+  ['Romblon'],
+  ['Samar'],
+  ['Sarangani'],
+  ['Siquijor'],
+  ['Sorsogon'],
+  ['South Cotabato'],
+  ['Southern Leyte'],
+  ['Sultan Kudarat'],
+  ['Sulu'],
+  ['Surigao del Norte'],
+  ['Surigao del Sur'],
+  ['Tarlac'],
+  ['Tawi-Tawi'],
+  ['Zambales'],
+  ['Zamboanga Sibuguey'],
+  ['Zamboanga del Norte'],
+  ['Zamboanga del Sur'],
+];
+/**
+ * Nigeria's states by the bundled names, each with and without "State", and the capital's territory by the
+ * names lists give it. "Niger" is the state there, never the country.
+ */
+const NIGERIAN_STATES: readonly (readonly string[])[] = [
+  ...(DATA.NG?.k ?? [])
+    .map(([name = '']) => name.replace(/ State$/u, ''))
+    .filter((name) => name !== 'Federal Capital Territory')
+    .map((name) => [name, `${name} State`]),
+  [
+    ...['Federal Capital Territory', 'FCT', 'Abuja', 'FCT Abuja', 'Abuja FCT'],
+    ...['Federal Capital Territory Abuja', 'Abuja Federal Capital Territory'],
+  ],
+];
 /** The names, and each after the words a list may put before it ("Île d'Anjouan", "إقليم عرتا"). */
 const withWords = (names: readonly (readonly string[])[], words: readonly string[]) =>
   names.map((all) => [...all, ...all.flatMap((name) => words.map((word) => `${word}${name}`))]);
 const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   BI: BURUNDIAN_PROVINCES,
+  GH: GHANAIAN_REGIONS,
+  NG: NIGERIAN_STATES,
+  // "NCR" and "National Capital Region" are Delhi's too, so only a list in the Philippines means them so.
+  PH: PHILIPPINE_PROVINCES.map((names) =>
+    names[0] === 'Metro Manila'
+      ? [...names, 'NCR', 'National Capital Region', 'Metropolitan Manila']
+      : names,
+  ),
   RW: RWANDAN_PROVINCES,
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
@@ -379,6 +512,20 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // United Kingdom: the county, which the bundled layout leaves out since the post doesn't need it, but
   // forms still ask ("County"). Optional: nobody must have one.
   GB: { f: '%N%n%O%n%A%n%C%n%S%n%Z', s: 'county' },
+  // Nigeria: the area (Garki, Ikeja) under a name people use there.
+  NG: { a: 'neighborhood' },
+  // Ghana: no bundled layout. The postcode is GA-183, and with four digits more the digital address
+  // (GhanaPostGPS), kept either way; few people know theirs, so nobody must give one.
+  GH: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    z: '[A-Z][A-Z\\d][- ]?\\d{3,4}(?:[- ]?\\d{4})?',
+    r: 'AC',
+    k: GHANAIAN_REGIONS.map((names) => [...names]),
+  },
+  // The Philippines: the area is the barangay; the provinces as they are now.
+  PH: { a: 'neighborhood', k: PHILIPPINE_PROVINCES.map((names) => [...names]) },
   // Niger: forms ask the quartier and the région, which the bundled layout leaves out (PCGN: seven
   // régions and the urban community of Niamey).
   NE: {

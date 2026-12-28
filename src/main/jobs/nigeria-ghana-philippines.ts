@@ -262,9 +262,15 @@ export function fromNigeriaGhanaPhilippines(
   // "Manila, Jakarta": a large city of one country beside a listed one of another.
   if (all.some(largeCity)) {
     const others = all.filter((part) => !largeCity(part) && isCity(part.trim()));
-    const own = [...countries].find(isOne);
+    const own = [...countries].find(isOne) ?? null;
     if (all.some(isElsewhere)) return null;
-    if (others.some((part) => ![null, own].includes(countryOf(part.trim())))) return null;
+    if (
+      others.some((part) => {
+        const code = countryOf(part.trim());
+        return code !== null && code !== own;
+      })
+    )
+      return null;
   }
   return undefined;
 }

@@ -1,4 +1,9 @@
-import { bareStatuses, WAYS_TO_BE_A_CITIZEN, WEST_AFRICAN_QUESTIONS } from './en-lr-sl-gm-mt';
+import {
+  bareStatuses,
+  PARENTS_AND_CASES,
+  WAYS_TO_BE_A_CITIZEN,
+  WEST_AFRICAN_QUESTIONS,
+} from './en-lr-sl-gm-mt';
 import {
   bareNames,
   BODY_FAMILY_AND_RECORD,
@@ -19,7 +24,13 @@ const SIERRA_LEONEAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     [
       ...['Sierra Leonean', 'Sierra Leonean citizen', 'Sierra Leonean national'],
       ...['citizen of Sierra Leone', 'Sierra Leonean by birth', 'non-Sierra Leonean'],
-      ...['ECOWAS citizen', 'ECOWAS national'],
+      ...[
+        'ECOWAS citizen',
+        'ECOWAS national',
+        'citizen of an ECOWAS',
+        'national of an ECOWAS',
+        'citizen of ECOWAS',
+      ],
     ],
     ['Sierra Leonean citizenship', ...WAYS_TO_BE_A_CITIZEN],
   ),
@@ -98,6 +109,7 @@ export const SL_PACK: CountryPack = {
     BODY_FAMILY_AND_RECORD,
     PLACE_OF_ORIGIN,
     TRIBE_AND_TONGUE,
+    PARENTS_AND_CASES,
     WEST_AFRICAN_QUESTIONS,
     SIERRA_LEONEAN_FORM_QUESTIONS,
   ),

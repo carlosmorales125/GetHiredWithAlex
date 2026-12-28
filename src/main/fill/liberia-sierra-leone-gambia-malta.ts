@@ -26,14 +26,19 @@ const ORIGIN = words(
   '(?:home|native|ancestral) (?:county|district|region)|(?:of|or) (?:origin|birth)',
 );
 
-const westAfrican: Own = (text) =>
-  /^(?:(?:your|applicant's) )?(?:full names|names in full)$/u.test(text)
+/** "Tel", as a Gambian ministry writes it, and "Cell". */
+const TEL = /^(?:tel|cell)(?: ?(?:no|number))?(?: ?1)?$/u;
+
+const westAfrican: Own = (text) => {
+  if (TEL.test(text)) return 'phone';
+  return /^(?:(?:your|applicant's) )?(?:full names|names in full)$/u.test(text)
     ? 'fullName'
     : [OTHERS, LETTERS, PERMANENT, SMALLER_PLACE, TWO_PLACES, OTHER_LINE, ORIGIN].some((one) =>
           one.test(text),
         )
       ? null
       : undefined;
+};
 export const liberianKey: Own = westAfrican;
 export const sierraLeoneanKey: Own = westAfrican;
 export const gambianKey: Own = westAfrican;

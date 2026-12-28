@@ -35,10 +35,20 @@ export const WEST_AFRICAN_QUESTIONS: Questions = [
       'Name of town chief',
       'Paramount chief of',
       'Your ruling house',
+      'Where are you from',
+      'Your dialect',
     ],
     {
       nouns: ['Chiefdom', 'Paramount chief', 'Town chief', 'Section chief', 'Alkalo'],
-      exact: ['Clan', 'Home chiefdom', 'Chiefdom/district', 'District/chiefdom'],
+      exact: [
+        'Clan',
+        'Dialect',
+        'Dialects',
+        'Tribe/dialect',
+        'Home chiefdom',
+        'Chiefdom/district',
+        'District/chiefdom',
+      ],
     },
   ),
   monitoring(
@@ -81,6 +91,32 @@ export const WEST_AFRICAN_QUESTIONS: Questions = [
       ],
     },
   ),
+];
+
+/**
+ * Names of the parents and cases in court, in words the lists of `en-ng-gh-ph.ts` leave out. Merged with
+ * theirs by the id. "How many pending court cases do you handle?" is a lawyer's work.
+ */
+export const PARENTS_AND_CASES: Questions = [
+  there('family-details', [
+    ...['Father', 'Mother', 'Guardian', 'Husband', 'Wife', 'Spouse', 'Parent'].flatMap((who) => [
+      `${who}'s name`,
+      `${who}'s full name`,
+      `Name of ${who}`,
+      `Name of your ${who}`,
+    ]),
+    "Parents' names",
+    'Names of parents',
+    'Names of children',
+  ]),
+  there('court-outcomes', [
+    ...['court', 'criminal', 'police'].flatMap((kind) => [
+      `Do you have any pending ${kind}`,
+      `Do you have a pending ${kind}`,
+      `Any pending ${kind} case`,
+      `Have any ${kind} case`,
+    ]),
+  ]),
 ];
 
 /** How a citizenship of one of the four is asked, beside `citizenship` (`en-ng-gh-ph.ts`). */

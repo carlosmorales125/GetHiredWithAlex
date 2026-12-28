@@ -666,6 +666,8 @@ export function regionOption(
     return null;
   const wanted = new Set((known ?? [region]).map((name) => foldName(country, name)));
   const found = options.filter((option) => {
+    // "Western Area (Urban)" is one name, which the parts below would cut in two.
+    if (country === 'SL' && wanted.has(foldName(country, option))) return true;
     const names = option
       .split(/[/(),;|]/)
       // "Nairobi (047)": a county's code.

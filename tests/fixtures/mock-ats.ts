@@ -1871,6 +1871,105 @@ const KENYAN_FIELDS = [
 ];
 
 /**
+ * Liberia: labels of an official's declaration form (surname and other names, place of birth with its county, NIN)
+ * and of an application form for work in Monrovia, with the county and the pay in two currencies.
+ */
+const LIBERIAN_FIELDS = [
+  text('surname', 'Surname', 'text', true),
+  text('firstName', 'First Name', 'text', true),
+  text('gender', 'Gender'),
+  text('dob', 'Date of Birth', 'date'),
+  text('origin', 'County of Origin'),
+  text('tribe', 'Tribe'),
+  text('citizenship', 'Citizenship'),
+  text('nin', 'National Identification Number (NIN)'),
+  text('nasscorp', 'NASSCORP Number'),
+  text('email', 'Email', 'email', true),
+  text('cell', 'Cell Phone Number', 'tel'),
+  text('momo', 'Mobile Money Number'),
+  text('address', 'Home Address'),
+  text('community', 'Community'),
+  text('city', 'City/Town'),
+  select('county', 'County of Residence', ['Bong County', 'Montserrado County', 'Nimba County']),
+  text('mailing', 'Mailing Address'),
+  text('expected', 'Expected monthly salary (USD)'),
+  text('either', 'Expected monthly salary'),
+];
+
+/**
+ * Sierra Leone: no full form was read. Labels of a public body's recruitment survey (gender, age group), and the
+ * district, chiefdom and numbers the country's offices use.
+ */
+const SIERRA_LEONEAN_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('gender', 'Gender'),
+  text('ageGroup', 'Age Group'),
+  text('birthDistrict', 'District of Birth'),
+  text('chiefdom', 'Home Chiefdom'),
+  text('nin', 'NIN'),
+  text('nassit', 'NASSIT Number'),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('second', 'Alternative Number', 'tel'),
+  text('address', 'Residential Address'),
+  text('town', 'Town'),
+  select('district', 'District of Residence', ['Bo', 'Western Area Rural', 'Western Area Urban']),
+  text('province', 'Province'),
+  text('expected', 'Expected monthly salary (Le)'),
+  text('old', 'Expected monthly salary (old leones)'),
+];
+
+/**
+ * The Gambia: labels of a ministry's training application form (region, district, settlement, date of birth), with
+ * the numbers the country's offices use.
+ */
+const GAMBIAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('sex', 'Sex'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  text('ethnicity', 'Ethnic Group'),
+  text('nin', 'National Identification Number'),
+  text('tin', 'TIN'),
+  text('email', 'Email', 'email', true),
+  text('tel', 'Tel', 'tel'),
+  text('tel2', 'Tel 2', 'tel'),
+  text('address', 'Address'),
+  text('digital', 'Digital Address'),
+  text('settlement', 'Settlement'),
+  text('district', 'District'),
+  select('region', 'Region', ['BCC', 'KMC', 'WCR', 'NBR', 'LRR', 'CRR', 'URR']),
+  text('expected', 'Expected monthly salary (GMD)'),
+  text('current', 'Current salary'),
+];
+
+/**
+ * Malta: labels of a bank's application form, the state employment agency's form for new employees and a café's
+ * application form.
+ */
+const MALTESE_FIELDS = [
+  text('name', 'Name', 'text', true),
+  text('surname', 'Surname', 'text', true),
+  text('idCard', 'Identity Card Number'),
+  text('ni', 'Social Security (N.I.) Number'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality(s)'),
+  select('status', 'Maltese / EU / Non-EU', ['Maltese', 'EU', 'Non-EU']),
+  text('house', 'Name of Residence'),
+  text('street', 'Street'),
+  text('locality', 'Locality'),
+  text('postcode', 'Postcode'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Telephone Number', 'tel'),
+  text('home', 'Home Telephone', 'tel'),
+  select('permit', 'Do you require a work permit to legally work in Malta?', ['Yes', 'No']),
+  text('conduct', 'Police Conduct Certificate'),
+  text('expected', 'Expected annual salary (€)'),
+  text('gross', 'Expected gross annual salary'),
+];
+
+/**
  * Uganda: labels of the Electoral Commission's and a public project's forms (home district, current
  * residence, NIN, voter number, parents), with the district the person lives in.
  */
@@ -2825,6 +2924,34 @@ const COUNTRY_FORMS = {
     fields: UGANDAN_FIELDS,
     submit: 'Submit application',
   },
+  lr: {
+    lang: 'en-LR',
+    title: 'Application – Acme Liberia',
+    heading: 'Senior Engineer',
+    fields: LIBERIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  sl: {
+    lang: 'en-SL',
+    title: 'Application – Acme Sierra Leone',
+    heading: 'Senior Engineer',
+    fields: SIERRA_LEONEAN_FIELDS,
+    submit: 'Submit application',
+  },
+  gm: {
+    lang: 'en-GM',
+    title: 'Application – Acme Gambia',
+    heading: 'Senior Engineer',
+    fields: GAMBIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  mt: {
+    lang: 'en-MT',
+    title: 'Application – Acme Malta',
+    heading: 'Senior Engineer',
+    fields: MALTESE_FIELDS,
+    submit: 'Submit application',
+  },
   tz: {
     lang: 'en-TZ',
     title: 'Application – Acme Tanzania',
@@ -3113,6 +3240,10 @@ export async function startMockAts(
       ke: {},
       ug: {},
       tz: {},
+      lr: {},
+      sl: {},
+      gm: {},
+      mt: {},
       gb: {},
       ie: {},
       sc: {},
@@ -3356,7 +3487,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|lr|sl|gm|mt|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -3417,6 +3548,10 @@ export async function startMockAts(
             ke: ['Kenya', 'Westlands, Nairobi'],
             ug: ['Uganda', 'Kampala'],
             tz: ['Tanzania', 'Dar es Salaam'],
+            lr: ['Liberia', 'Monrovia, Liberia'],
+            sl: ['Sierra Leone', 'Freetown'],
+            gm: ['Gambia', 'Banjul'],
+            mt: ['Malta', 'Sliema, Malta'],
             gb: ['UK', 'Manchester, England'],
             ie: ['Ireland', 'Dublin 4'],
             sc: ['Seychelles', 'Victoria, Mahé'],
@@ -3493,6 +3628,10 @@ export async function startMockAts(
             | 'ke'
             | 'ug'
             | 'tz'
+            | 'lr'
+            | 'sl'
+            | 'gm'
+            | 'mt'
             | 'gb'
             | 'ie'
             | 'sc'
@@ -3557,7 +3696,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|lr|sl|gm|mt|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

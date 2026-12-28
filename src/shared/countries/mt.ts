@@ -1,4 +1,4 @@
-import { WAYS_TO_BE_A_CITIZEN } from './en-lr-sl-gm-mt';
+import { PARENTS_AND_CASES, WAYS_TO_BE_A_CITIZEN } from './en-lr-sl-gm-mt';
 import {
   bareNames,
   BODY_FAMILY_AND_RECORD,
@@ -33,7 +33,14 @@ const MALTESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   there('maltese-statuses', [], {
     exact: [
       ...['Maltese', 'Dual', 'EU', 'Non-EU', 'EU/Non-EU', 'EU citizen', 'EU national', 'TCN'],
-      ...['Third country national', 'Maltese/EU/Non-EU', 'Non-EU national', 'Citizen'],
+      ...[
+        'Third country national',
+        'Maltese/EU/Non-EU',
+        'Maltese / EU / Non-EU',
+        'EU / Non-EU',
+        'Non-EU national',
+        'Citizen',
+      ],
       ...['Refugee', 'Asylum seeker'],
     ],
   }),
@@ -101,7 +108,6 @@ export const MT_PACK: CountryPack = {
         ...numbersOf('Residence card', 'Residence permit', 'Residence document', 'Work permit'),
         ...numbersOf('Single permit', 'Employment licence', 'Employment license', 'Visa'),
         ...numbersOf('Birth certificate', 'Skills pass', 'Skills card'),
-        'Identity card',
         'IBAN',
         'Revolut account',
         'Copy of ID',
@@ -122,12 +128,24 @@ export const MT_PACK: CountryPack = {
     ...bareNames(
       'maltese-names',
       [],
-      ['ID', 'I.D.', 'eID', 'e-ID', 'NI', 'N.I.', 'National Insurance', 'Social Security', 'PE'],
+      [
+        'ID',
+        'Identity card',
+        'I.D.',
+        'eID',
+        'e-ID',
+        'NI',
+        'N.I.',
+        'National Insurance',
+        'Social Security',
+        'PE',
+      ],
     ),
   ],
   sensitiveQuestions: joinLabels(
     ENGLISH_FORM_QUESTIONS,
     BODY_FAMILY_AND_RECORD,
+    PARENTS_AND_CASES,
     MALTESE_FORM_QUESTIONS,
   ),
   familyFirstLanguages: [],

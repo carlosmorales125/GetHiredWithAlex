@@ -1,4 +1,9 @@
-import { bareStatuses, WAYS_TO_BE_A_CITIZEN, WEST_AFRICAN_QUESTIONS } from './en-lr-sl-gm-mt';
+import {
+  bareStatuses,
+  PARENTS_AND_CASES,
+  WAYS_TO_BE_A_CITIZEN,
+  WEST_AFRICAN_QUESTIONS,
+} from './en-lr-sl-gm-mt';
 import {
   bareNames,
   BODY_FAMILY_AND_RECORD,
@@ -19,7 +24,13 @@ const GAMBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     [
       ...['Gambian', 'Gambian citizen', 'Gambian national', 'citizen of The Gambia'],
       ...['citizen of Gambia', 'Gambian by birth', 'non-Gambian'],
-      ...['ECOWAS citizen', 'ECOWAS national'],
+      ...[
+        'ECOWAS citizen',
+        'ECOWAS national',
+        'citizen of an ECOWAS',
+        'national of an ECOWAS',
+        'citizen of ECOWAS',
+      ],
     ],
     ['Gambian citizenship', 'Proof of citizenship', ...WAYS_TO_BE_A_CITIZEN],
   ),
@@ -89,6 +100,7 @@ export const GM_PACK: CountryPack = {
     BODY_FAMILY_AND_RECORD,
     PLACE_OF_ORIGIN,
     TRIBE_AND_TONGUE,
+    PARENTS_AND_CASES,
     WEST_AFRICAN_QUESTIONS,
     GAMBIAN_FORM_QUESTIONS,
   ),

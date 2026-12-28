@@ -120,7 +120,9 @@ const NEXT = /[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu;
  * as any other.
  *
  * `countryOf` reads one place of a list, `named` a country's name or code, `cityOf` the country that
- * lists a city, and `isState` a state of the US or a province of Canada ("Nairobi, TX").
+ * lists a city, and `isState` a state of the US or a province of Canada ("Nairobi, TX"). `among` are the
+ * countries it answers for, when not these three, `inList` the names that count only in a list, and
+ * `namesakes` the towns another country has too.
  */
 export function besideEastAfrica(
   location: string,
@@ -128,16 +130,25 @@ export function besideEastAfrica(
   named: (text: string) => CountryCode | null,
   cityOf: (text: string) => CountryCode | null,
   isState: (text: string) => boolean,
+  among: ReadonlySet<CountryCode> = EAST_AFRICAN,
+  inList: Readonly<Record<string, CountryCode>> = {},
+  namesakes: Readonly<Record<string, readonly CountryCode[]>> = NAMESAKES,
 ): null | undefined {
   // Long texts are no place names.
   if (location.length > 400) return undefined;
   const severalWith = (found: (CountryCode | null)[]) => {
     const countries = new Set(found.filter((code) => code !== null));
-    return countries.size > 1 && [...countries].some((code) => EAST_AFRICAN.has(code));
+    return countries.size > 1 && [...countries].some((code) => among.has(code));
   };
+  const all = location
+    .split(/[,()]|[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu)
+    .map((part) => part.trim())
+    .filter((part) => part !== '');
+  const hasState = all.some(isState);
   const places = location.split(NEXT).filter((place) => place.trim() !== '');
   const placeCountry = (place: string) => {
     const name = key(place);
+    if (!hasState && Object.hasOwn(inList, name)) return inList[name]!;
     return (Object.hasOwn(CITIES_ELSEWHERE, name) && CITIES_ELSEWHERE[name]) || null;
   };
   if (
@@ -145,17 +156,13 @@ export function besideEastAfrica(
     severalWith(places.map((place) => placeCountry(place) ?? countryOf(place)))
   )
     return null;
-  const all = location
-    .split(/[,()]|[;|/+\n]|\s(?:or|and|&|[-–—])\s/iu)
-    .map((part) => part.trim())
-    .filter((part) => part !== '');
-  if (all.length < 2 || all.some(isState)) return undefined;
+  if (all.length < 2 || hasState) return undefined;
   const countries = all.map(named);
   const isNamesake = (part: string) => {
     const name = key(part);
     return (
-      Object.hasOwn(NAMESAKES, name) &&
-      countries.some((code) => code && NAMESAKES[name]!.includes(code))
+      Object.hasOwn(namesakes, name) &&
+      countries.some((code) => code && namesakes[name]!.includes(code))
     );
   };
   const found = all.map((part, at) =>

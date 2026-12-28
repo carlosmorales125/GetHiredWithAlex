@@ -149,6 +149,9 @@ const ELSEWHERE = namesOf(
     'Helsinki|Warsaw|Prague|Budapest|Athens|Istanbul|Hong Kong|Tokyo|Bangkok|Kuala Lumpur|Manila',
 );
 
+/** Short names of countries that aren't read alone. */
+const ALLIES = /^(?:us|usa|u s|u s a|uk|u k|eu|europe|emea|africa|asia|apac)$/u;
+
 const WORK_MODE =
   /(?<![\p{L}\p{N}])(?:remote|hybrid|on site|onsite|in office|work from home|wfh|office|hq|cbd)(?![\p{L}\p{N}])/gu;
 const whole = (text: string) =>
@@ -170,6 +173,22 @@ export function fromSouthernAfrica(
 ): 'ZA' | 'NA' | 'BW' | null | undefined {
   // Long texts are no place names.
   if (location.length > 400) return undefined;
+  // "Cape Town or New York", "US / South Africa": a choice of places, each read alone.
+  const choices = location.split(/[;|/\n]|\s(?:or|and|&)\s/iu).filter((one) => whole(one) !== '');
+  if (choices.length > 1) {
+    const read = choices.map(
+      (one) =>
+        fromSouthernAfrica(one, countryOf, isOtherState) ??
+        countryOf(one) ??
+        (isOtherState(one) || ELSEWHERE.has(whole(one)) || ALLIES.test(whole(one)) ? 'US' : null),
+    );
+    const named = new Set(read.filter((code) => code !== null));
+    if (
+      named.size > 1 &&
+      [...named].some((code) => code === 'ZA' || code === 'NA' || code === 'BW')
+    )
+      return null;
+  }
   const all = location
     .split(/[,;|/+()\n]|\s(?:or|and|&|[-–—])\s/iu)
     .map((part) => part.trim())
@@ -204,6 +223,8 @@ export function fromSouthernAfrica(
   const [first] = here;
   if (first === undefined) return undefined;
   if (new Set(here).size > 1) return null;
+  // A big city elsewhere, not a street or suburb right before our town.
+  if (all.some((part, index) => ELSEWHERE.has(whole(part)) && signs[index] === null)) return null;
   // A state's name or code that is none of ours: "Pretoria, GA", "Cape Town / Austin, TX".
   const states = all.filter((part, index) => signs[index] === null && isOtherState(part));
   if (states.length > 0) return undefined;

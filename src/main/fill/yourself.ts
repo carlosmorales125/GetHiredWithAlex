@@ -56,6 +56,8 @@ const SOUTHERN_AFRICAN_NAMES = ['south-african-names', 'namibian-names', 'botswa
  * `affirmative-action-group`), HIV and the home village, ward and clan aren't here: an answer to them is never kept.
  */
 const SOUTHERN_AFRICAN_PERSONAL = [
+  'sex-and-status',
+  'dependent-children',
   'dismissals',
   'pending-cases',
   'medical-discharge',
@@ -162,6 +164,7 @@ const OF_OTHERS_TOO = new Set([
   ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
   'employment-equity',
   'employment-equity-group',
+  'race-group',
   'affirmative-action-group',
   'hiv',
   'equity-ethnicity',

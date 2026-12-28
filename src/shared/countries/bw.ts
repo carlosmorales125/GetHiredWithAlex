@@ -34,9 +34,8 @@ const BOTSWANAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       'Name of your chief',
       'Name of kgosi',
       'Your totem',
-      'Your tribe',
     ],
-    { exact: ['Ward', 'Chief', 'Kgosi', 'Totem', 'Tribe', 'Kgotla'] },
+    { exact: ['Ward', 'Chief', 'Kgosi', 'Totem', 'Totems', 'Kgotla'] },
   ),
   only(
     'botswana-citizenship',
@@ -49,7 +48,15 @@ const BOTSWANAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       'Dual citizenship',
     ],
     {
-      exact: ['Motswana', 'Botswana citizen', 'Citizen', 'Citizen/Non-citizen', 'Non-citizen'],
+      exact: [
+        'Motswana',
+        'Botswana citizen',
+        'Citizen',
+        'Citizen of',
+        'Are you a citizen',
+        'Citizen/Non-citizen',
+        'Non-citizen',
+      ],
       except: orAnotherStatus([...CITIZEN, 'Botswana citizenship']),
     },
   ),

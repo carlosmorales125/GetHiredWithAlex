@@ -120,7 +120,11 @@ const SOUTH_AFRICAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       'What citizenships',
     ],
     {
-      exact: ['SA citizen', 'South African citizen', 'RSA citizen', 'Citizen'],
+      exact: [
+        ...['SA citizen', 'South African citizen', 'RSA citizen', 'Citizen', 'Citizen of'],
+        ...['South African', 'Are you a citizen', 'Are you South African', 'I am South African'],
+        ...['Are you a South African', 'I am a South African', 'Are you a South African by birth'],
+      ],
       except: orAnotherStatus([...CITIZEN, 'South African citizenship', 'SA citizenship']),
     },
   ),
@@ -188,7 +192,7 @@ export const ZA_PACK: CountryPack = {
     ...SOUTHERN_DOCUMENT_FIELDS,
     ...SOUTHERN_BANK_FIELDS,
     only('south-african-names', SOUTHERN_BARE_NAMES.labels, {
-      exact: [...SOUTHERN_BARE_NAMES.exact, 'SA ID', 'RSA ID', 'South African ID', 'UIF', 'SARS'],
+      exact: [...SOUTHERN_BARE_NAMES.exact, 'UIF', 'SARS'],
     }),
   ],
   sensitiveQuestions: joinLabels(

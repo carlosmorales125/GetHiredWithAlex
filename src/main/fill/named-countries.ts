@@ -80,6 +80,8 @@ const ELSEWHERE = word(
     'am[ée]rique|cemac|cedeao|ecowas|uemoa|waemu|comesa|sadc|(?:zone |(?:in|within) (?:the |an? )?|dans (?:la |le |l.)?)(?:de la )?(?:eac|coi|ioc)|oc[ée]an indien|indian ocean|pacific islands?|pacific region|(?:in|across) the pacific(?! (?:north|time|coast))|(?:r[ée]gion|dans le) pacifique|melanesia\\p{L}*|m[ée]lan[ée]si\\p{L}*|zone franc|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
     '(?:any|an)?other|autres?|any country|tout pays',
 );
+/** The one country whose name holds a continent's. */
+const SOUTH_AFRICA = /(?<![\p{L}\p{N}])south africa(?![\p{L}\p{N}])/gu;
 /** "The US", never the pronoun in "tell us". In capitals ("in the US") it is found in the raw label. */
 const LOWERCASE_US = /(?<![\p{L}\p{N}])((?:in|the|aux) )us(?![\p{L}\p{N}])/gu;
 const CAPITAL_US = /(?<![\p{L}\p{N}])US(?![\p{L}\p{N}])/gu;
@@ -133,12 +135,13 @@ export function namedPlaces(label: string): NamedPlaces {
   const plainOf = (all: readonly string[]) =>
     all.join(' ').replace(IN_NAMED, '').replace(IN_GENERAL, '').replace(/\s+/g, ' ').trim();
   const plain = plainOf(out);
+  const beyond = ELSEWHERE.test(text.replace(SOUTH_AFRICA, '§'));
   const besides = plainOf(out.map((one) => (CONGO.test(one) ? '§' : one)));
   return {
     countries,
-    elsewhere: eitherCongo || ELSEWHERE.test(text) || WORK_IN.test(plain),
+    elsewhere: eitherCongo || beyond || WORK_IN.test(plain),
     eitherCongo,
-    besidesCongo: ELSEWHERE.test(text) || WORK_IN.test(besides),
+    besidesCongo: beyond || WORK_IN.test(besides),
     plain,
   };
 }

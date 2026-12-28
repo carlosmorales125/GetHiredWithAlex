@@ -278,6 +278,11 @@ describe('the job’s country', () => {
     // Several countries are none.
     ['Cape Town or London', null],
     ['Cape Town, London', null],
+    ['Cape Town or New York', null],
+    ['Cape Town, New York', null],
+    ['US or South Africa', null],
+    ['Remote: UK / South Africa', null],
+    ['Cape Town / Austin, TX', null],
     ['Cape Town, Nairobi, Lagos', null],
     ['Johannesburg / Nairobi', null],
     ['Johannesburg, South Africa or Gaborone, Botswana', null],
@@ -385,10 +390,7 @@ describe('the address', () => {
         saved,
       ).toBe('!Karas');
     expect(
-      fill(
-        list('Region', ['Kavango', 'Kavango West']),
-        living('NA', { region: 'Kavango East' }),
-      ),
+      fill(list('Region', ['Kavango', 'Kavango West']), living('NA', { region: 'Kavango East' })),
     ).toBe('ask');
   });
 
@@ -450,11 +452,37 @@ describe('names, contact details, pay and leave to work', () => {
       expect(fill(label, za), label).toBe('1 month');
   });
 
+  it('fills the day one can start, and asks the class of a licence', () => {
+    for (const code of CODES) {
+      const starting = {
+        ...on[code],
+        items: [
+          ...others,
+          item('availability', { startDate: '2027-02', noticePeriod: '1 month' }),
+        ],
+      };
+      for (const label of ['When can you assume duty?', 'Date available to assume duty'])
+        expect(fill(label, starting), label).toBe(fill('When can you start?', starting));
+      for (const label of [
+        'Driver’s licence code',
+        "Driver's license code (e.g. EB)",
+        'Tel. (W)',
+      ]) {
+        expect(fill(label, on[code]), label).toBe('ask');
+        expect(mayPlace(label, 'en', code), label).toBe(false);
+      }
+    }
+  });
+
   it('gives the given names beside a surname', () => {
     for (const code of CODES) {
       const page = { streetNumber: false, unit: false, lastName: true };
       const beside = { ...on[code], page };
-      const [first, middle] = { ZA: ['Thandi', 'Grace'], NA: ['Ndapewa', 'Selma'], BW: ['Kagiso', 'Tiro'] }[code];
+      const [first, middle] = {
+        ZA: ['Thandi', 'Grace'],
+        NA: ['Ndapewa', 'Selma'],
+        BW: ['Kagiso', 'Tiro'],
+      }[code];
       expect(fill('Name', beside)).toBe(first);
       for (const label of ['Full names', 'Full Names', 'Names', 'Name(s)', 'Name/s'])
         expect(fill(label, beside), label).toBe(`${first} ${middle}`);
@@ -478,6 +506,8 @@ describe('names, contact details, pay and leave to work', () => {
         'Tel. (H)',
         'Tel. (W)',
         'Landline',
+        'Business telephone number',
+        'Office number',
         'Name of referee',
         'Referee cellphone number',
         'Reference 1 cell number',
@@ -536,7 +566,8 @@ describe('names, contact details, pay and leave to work', () => {
       expect(fill(label, za), `ZA ${label}`).toBe('ask');
       expect(fill(label, bw), `BW ${label}`).toBe('ask');
       // A bare "$" is Namibia's own dollar.
-      if (label !== 'Expected annual salary ($)') expect(fill(label, na), `NA ${label}`).toBe('ask');
+      if (label !== 'Expected annual salary ($)')
+        expect(fill(label, na), `NA ${label}`).toBe('ask');
     }
     // Rand is legal tender in Namibia, but it isn't the saved currency.
     expect(fill('Expected annual salary (ZAR)', na)).toBe('ask');
@@ -571,6 +602,9 @@ describe('names, contact details, pay and leave to work', () => {
         'Do you hold a valid South African work permit?',
         'Do you have the right to work in the SADC region?',
         'Are you entitled to work in the SADC?',
+        'Do you have the right to work in Southern Africa?',
+        'Are you entitled to work in Africa?',
+        'Are you entitled to work anywhere outside South Africa?',
         'Are you a citizen of a SADC country?',
         'Are you a South African citizen or permanent resident?',
         'Are you a Namibian citizen or permanent resident?',
@@ -586,6 +620,17 @@ describe('names, contact details, pay and leave to work', () => {
         'Are you related to any employee of the municipality?',
       ])
         expect(fill(yesNo(label), on[code]), `${code} ${label}`).toMatch(/^(?:ask|yourself)$/);
+  });
+});
+
+describe('a permission for South Africa on other countries’ forms', () => {
+  it('answers a question that names South Africa, as one that names Namibia', () => {
+    for (const country of ['GB', 'CA', 'AU']) {
+      const there = profileOf('ZA', country);
+      expect(fill(yesNo('Are you legally entitled to work in South Africa?'), there)).toBe('Yes');
+      expect(fill(yesNo('Are you legally entitled to work in this country?'), there)).toBe('ask');
+      expect(fill(yesNo('Are you legally entitled to work in Africa?'), there)).toBe('ask');
+    }
   });
 });
 
@@ -670,6 +715,9 @@ describe('what is left to the person', () => {
     'Gender',
     'Sex',
     'Race',
+    'Your clan',
+    'Clan',
+    'Children dependent on you',
     'Nationality',
     'Citizenship',
     'Ethnicity',
@@ -824,7 +872,11 @@ describe('what is left to the person', () => {
         'Equity expectations',
       ],
       NA: [...shared, 'Describe your experience writing an affirmative action report', 'Region'],
-      BW: [...shared, 'Describe your work with village development committees', 'Chief Officer role'],
+      BW: [
+        ...shared,
+        'Describe your work with village development committees',
+        'Chief Officer role',
+      ],
     };
     for (const code of CODES)
       for (const label of ordinary[code])
@@ -855,6 +907,8 @@ describe('what is left to the person', () => {
       'What is your HIV status?',
       'Home village',
       'Name of chief',
+      'Tribe',
+      'Your clan',
     ])
       expect(mayKeep(label, 'none'), label).toBe(false);
   });
@@ -1126,6 +1180,8 @@ describe('the mock forms', () => {
       town: 'Windhoek',
       region: 'Khomas',
       expected: '420000',
+      // As "When can you start?": the notice period where no start date is saved.
+      duty: '1 month',
     });
     expect(yourself).toEqual([
       'Maiden name',

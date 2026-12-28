@@ -32,6 +32,9 @@ export const orAnotherStatus = (statuses: readonly string[]): string[] =>
     [' or', '/', ' /', ' permanent', ' with'].map((next) => `${status}${next}`),
   );
 
+/** Race as forms there have it, in the words of the forms and of the laws. */
+const RACE_TRAITS = ['African', 'Black African', 'Black', 'Coloured', 'Indian', 'White', 'Asian'];
+
 /**
  * What forms in South Africa, Namibia and Botswana ask of a person beyond the shared English questions
  * (`ENGLISH_FORM_QUESTIONS`), in the words of the forms read (each pack lists them). They count only on
@@ -39,6 +42,47 @@ export const orAnotherStatus = (statuses: readonly string[]): string[] =>
  * person: "Describe your experience chairing disciplinary hearings" is a question about work.
  */
 export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
+  // The labour laws of all three name race; the words are the forms' own.
+  only(
+    'race-group',
+    [
+      'Race group',
+      'Racial group',
+      'Population group',
+      'Population groups',
+      'Ethnic group',
+      'Your race',
+      'My race',
+      ...askedOfTraits(RACE_TRAITS),
+      ...askedOfTraits(RACE_TRAITS.map((trait) => `of ${trait} descent`)),
+    ],
+    { exact: RACE_TRAITS },
+  ),
+  // A box to tick by its own word, and the questions with those words.
+  only(
+    'sex-and-status',
+    [
+      ...askedOfTraits([
+        'woman',
+        'man',
+        'female',
+        'male',
+        'differently abled',
+        'differently-abled',
+      ]),
+      ...askedOfTraits(['smoker']),
+    ],
+    {
+      exact: [
+        ...['Male', 'Female', 'Woman', 'Man', 'Single', 'Married', 'Divorced', 'Widowed'],
+        ...['Are you single', 'Are you divorced', 'Are you widowed', 'Church affiliation'],
+        ...['General health', 'Allergies', 'Any allergies', 'Do you have any allergies'],
+        ...['Any medical conditions', 'Any medical condition', 'Any illnesses', 'Any illness'],
+        ...['Recent photo', 'Recent photograph', 'Attach a recent photo'],
+        ...['Attach a recent photograph', 'Attach photograph', 'Attach photo'],
+      ],
+    },
+  ),
   // Dismissals and disciplinary cases: the Z83, municipalities and Namibia's Form 156043 ask them. No law
   // read forbids the question; leaving it to the person is Alex's own call.
   only(
@@ -54,10 +98,22 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
           'accused of an alleged misconduct',
           'found guilty',
           'disciplined',
+          'fired',
         ],
       ),
+      'I was dismissed',
+      'I was fired',
+      'Your employment ever been terminated',
+      'Your employment been terminated',
+      'Left a job under disciplinary',
+      'Left employment under disciplinary',
       'Did you resign from your job on or after',
       'Resigned pending',
+      'Did you resign pending',
+      'Resigned while',
+      'Disciplinary proceedings against you',
+      'Disciplinary action against you',
+      'Disciplinary hearing against you',
       'Have you resigned from a recent job pending',
       'Have you ever resigned pending',
       'Disciplinary case against you',
@@ -98,6 +154,15 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
       'Criminal cases against you',
       'Criminal or any other case',
       'Criminal case pending',
+      'Criminal cases pending',
+      ...askedOfTraits([
+        'under investigation',
+        'under criminal investigation',
+        'being investigated',
+        'under police investigation',
+      ]),
+      'Are you currently under investigation',
+      'Are you currently being investigated',
       'Criminal charges pending',
       'Charges against you',
       'Charges pending',
@@ -125,6 +190,7 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
       'Boarded on medical grounds',
       'Boarded for medical reasons',
       'Medically boarded',
+      'Declared medically unfit',
       'Medical boarding',
       'Retired on medical grounds',
       'Discharged on medical grounds',
@@ -160,9 +226,10 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
     'hiv',
     [
       ...['HIV status', 'HIV/AIDS status', 'Your HIV', 'Been tested for HIV', 'Taken an HIV test'],
+      ...['You have HIV', 'You have AIDS', 'I have HIV', 'Positive for HIV', 'AIDS status'],
       ...askedOfTraits(['HIV positive', 'HIV-positive', 'living with HIV']),
     ],
-    { exact: ['HIV', 'HIV/AIDS'] },
+    { exact: ['HIV', 'HIV/AIDS', 'AIDS'] },
   ),
   // The labour laws of all three countries name marriage; the kind of marriage tells more than it.
   only(
@@ -170,11 +237,22 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
     ['Customary marriage', 'Community of property', 'Matrimonial regime', 'Marital regime'],
     { exact: ['Type of marriage', 'Married name', 'Lobola'] },
   ),
+  only(
+    'dependent-children',
+    ['Dependent children', 'Dependant children', 'Children dependent on you'],
+    { exact: ['Ages of children', 'Ages of your children', 'Children', 'How many children'] },
+  ),
   only('refugee', [
     'Refugee status',
     'Asylum seeker status',
     ...askedOfTraits(['refugee', 'asylum seeker', 'recognised refugee']),
   ]),
+  // One of the grounds of Botswana's Employment Act, and ethnic origin in the other two.
+  only(
+    'tribe-and-clan',
+    ['Your tribe', 'Your clan', 'Which tribe', 'What tribe', 'Tribal affiliation', 'Clan name'],
+    { exact: ['Tribe', 'Tribes', 'Clan', 'Tribal group', 'Clan/Tribe', 'Tribe/Clan'] },
+  ),
   // Credit checks are common for jobs with money. Whether to agree to one is asked as any question.
   only(
     'credit-record',
@@ -189,6 +267,14 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
       'Judgments against you',
       'Judgements against you',
       'Judgment against you',
+      'Judgments against your name',
+      'Judgements against your name',
+      'Under debt counselling',
+      'Default judgment',
+      'Default judgments',
+      'Credit judgment',
+      'Credit judgments',
+      'Clear ITC',
       'Administration order',
       'Under sequestration',
       'Been sequestrated',
@@ -214,6 +300,11 @@ export const SOUTHERN_AFRICAN_QUESTIONS: Questions = [
         'Blacklisted',
         'Debt review',
         'Insolvency',
+        'Insolvencies',
+        'Insolvent',
+        'Bankruptcy',
+        'Bankrupt',
+        'ITC clear',
       ],
     },
   ),
@@ -250,6 +341,7 @@ export const HOME_LANGUAGE: Questions = [
         'Home language',
         'Home languages',
         'Home language(s)',
+        'Home language/s',
         'Mother tongue',
         'First language',
         'Vernacular',
@@ -315,7 +407,16 @@ export const SOUTHERN_BARE_NAMES = {
     'Bank account',
     'Permit number',
     'Driver’s licence',
+    'Drivers licence',
+    'Driver’s license',
+    'Driving licence',
+    'Banking institution',
     'Medical aid',
+    'Medical aid name',
+    'Name of medical aid',
+    'Name of your medical aid',
+    'Passport expiry date',
+    'Permit expiry date',
     'Medical aid fund',
     'Medical scheme',
     'Pension fund',
@@ -335,6 +436,32 @@ export const SOUTHERN_DOCUMENT_FIELDS: CountryPack['idFields'] = [
       ),
     },
   },
+  // The identity number by its shorter names. "ID number" alone counts on every form already.
+  only(
+    'southern-identity',
+    [
+      'Your ID number',
+      'Your ID no',
+      'ID number of applicant',
+      "Applicant's ID number",
+      'Applicant ID number',
+      'Enter ID number',
+      'Smart ID number',
+      'ID book number',
+      'ID card number',
+    ],
+    {
+      exact: [
+        ...['ID No', 'ID Nr', 'I.D. No', 'I.D. Nr', 'I.D. number', 'Identity No', 'Identity Nr'],
+        ...['National ID No', 'National ID number', 'Nat. ID', 'Nat. ID No', 'SA ID', 'RSA ID'],
+        ...['SA Identity No', 'South African ID', 'Namibian ID', 'Namibian Identity No'],
+        ...['Botswana ID', 'Tax No', 'Tax Nr', 'Tax Ref No', 'Tax reference', 'Income Tax No'],
+        ...['SARS No', 'SARS number', 'SARS reference', 'UIF Ref', 'UIF reference', 'SSC No'],
+        ...['GIPF number', 'GIPF No', 'PSEMAS number', 'PSEMAS No', 'PERSAL number', 'PERSAL No'],
+        ...['PrDP number', 'PDP number', 'Permit No', 'BPOMAS number', 'BPOPF number'],
+      ],
+    },
+  ),
   only('southern-permits', [
     'Work permit number',
     'Work permit no',

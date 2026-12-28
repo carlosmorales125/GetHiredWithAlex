@@ -22,22 +22,35 @@ const CELLPHONE =
  */
 const POST_BOX =
   /(?<!\p{L})(?:(?:postal|mailing|correspondence|post) address|p ?\.? ?o ?\.? ?box|private bag|p ?\/ ?bag|post ?box)(?!\p{L})/u;
+/** "Tel. (H)", "Tel (W)", "Work No.", "Alternative number", "Telephone during office hours": another phone. */
+const OTHER_PHONE =
+  /^tel(?:ephone)?\.?(?: (?:no|number))?\.? ?\(?(?:h|w|home|work|office|bus|business)\)?$|^(?:work|home|office|business|alternative|alternate|other) (?:contact )?(?:no|nr|number|numbers|cell|cellphone)$|(?<!\p{L})(?:office|business|working) hours(?!\p{L})/u;
+/** "Driver's licence code": a class ("Code B"), which Your details don't keep. */
+const LICENCE_CODE = /(?<!\p{L})licen[cs]e codes?(?!\p{L})/u;
+/** "When can you assume duty?", as the public service and towns ask it. */
+const ASSUME_DUTY =
+  /^(?:(?:if appointed )?when (?:can|could|will|would) you (?:be able to )?|(?:earliest )?date (?:available|you can|on which you can)(?: to)? )assume (?:duty|duties)$/u;
 /** "Notice service period", as municipalities ask it. */
 const NOTICE = /^(?:notice service period|period of notice|notice period required)$/u;
 /** "Plot/House number": Your details keep no house number apart there. */
 const PLOT = /(?<!\p{L})(?:plot|stand|erf|lot|farm)(?!\p{L})/u;
 /** "Full names", "Names": the whole name, or the given names where the page asks the surname apart. */
-const FULL_NAMES = /^(?:your )?(?:full |first )?names?(?: s)?(?: \(?in full\)?)?$/u;
+const FULL_NAMES = /^(?:your )?(?:full |first )?names?(?: ?\/? ?s)?(?: \(?in full\)?)?$/u;
 const PLURAL = /(?<!\p{L})names(?!\p{L})|name ?(?:s$|\/s|\(s\))/u;
 
 /** Labels only these forms have, for `ENGLISH_FORMS`: the field, null when asked, undefined for any other. */
 export function southernKey(text: string): FieldKey | null | undefined {
   if (CELLPHONE.test(text)) return 'phone';
   if (NOTICE.test(text)) return 'noticePeriod';
-  if (POST_BOX.test(text) || PLOT.test(text)) return null;
+  if (ASSUME_DUTY.test(text)) return 'startDate';
+  if (text === 'names') return 'fullName';
+  if ([POST_BOX, PLOT, OTHER_PHONE, LICENCE_CODE].some((pattern) => pattern.test(text)))
+    return null;
   // "Surname and full names", "Full names (as per ID)": the order and the middle names are the person's to say.
   if (/^full names?(?: s)?$/u.test(text) && PLURAL.test(text)) return 'fullName';
-  if (/(?<!\p{L})(?:surname|names)(?!\p{L}).*(?<!\p{L})(?:full names?|surname)(?!\p{L})/u.test(text))
+  if (
+    /(?<!\p{L})(?:surname|names)(?!\p{L}).*(?<!\p{L})(?:full names?|surname)(?!\p{L})/u.test(text)
+  )
     return null;
   return undefined;
 }

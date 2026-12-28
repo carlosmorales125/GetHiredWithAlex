@@ -61,7 +61,6 @@ const NAMIBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       ],
       words: [
         ['affirmative action', 'identify'],
-        ['affirmative action', 'your'],
         ['affirmative action', 'classification'],
       ],
     },
@@ -73,13 +72,12 @@ const NAMIBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       'Region of origin',
       'Village of origin',
       'Place of origin',
-      'Your clan',
       'Headman',
       'Headwoman',
       'Period of residence in Namibia',
       'Period of residence Namibia',
     ],
-    { exact: ['Clan', 'Home region', 'Home district'] },
+    { exact: ['Home region', 'Home district'] },
   ),
   only(
     'namibian-citizenship',
@@ -91,7 +89,11 @@ const NAMIBIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
       'Dual citizenship',
     ],
     {
-      exact: ['Namibian citizen', 'Namibian', 'Citizen'],
+      exact: [
+        ...['Namibian citizen', 'Namibian', 'Citizen', 'Citizen of', 'Are you a citizen'],
+        ...['Are you Namibian', 'Are you a Namibian', 'I am Namibian', 'I am a Namibian'],
+        ...['Are you a Namibian by birth', 'Namibian by birth'],
+      ],
       except: orAnotherStatus([...CITIZEN, 'Namibian citizenship']),
     },
   ),
@@ -127,7 +129,10 @@ export const NA_PACK: CountryPack = {
       id: 'namibian-id',
       labels: {
         en: [
-          ...joined(['Namibian'], ['ID number', 'ID no', 'identity number', 'identity card number']),
+          ...joined(
+            ['Namibian'],
+            ['ID number', 'ID no', 'identity number', 'identity card number'],
+          ),
           'Identity number',
         ],
       },
@@ -135,7 +140,11 @@ export const NA_PACK: CountryPack = {
     {
       id: 'social-security-commission',
       labels: {
-        en: ['Social Security Commission number', 'Social security number', 'SSC membership number'],
+        en: [
+          'Social Security Commission number',
+          'Social security number',
+          'SSC membership number',
+        ],
       },
     },
     {
@@ -145,15 +154,7 @@ export const NA_PACK: CountryPack = {
     ...SOUTHERN_DOCUMENT_FIELDS,
     ...SOUTHERN_BANK_FIELDS,
     only('namibian-names', [...SOUTHERN_BARE_NAMES.labels, 'SSC number'], {
-      exact: [
-        ...SOUTHERN_BARE_NAMES.exact,
-        'Namibian ID',
-        'NamRA',
-        'SSC',
-        'GIPF',
-        'PSEMAS',
-        'Social security',
-      ],
+      exact: [...SOUTHERN_BARE_NAMES.exact, 'NamRA', 'SSC', 'GIPF', 'PSEMAS', 'Social security'],
     }),
   ],
   sensitiveQuestions: joinLabels(
@@ -191,7 +192,8 @@ export const NA_PACK: CountryPack = {
     {
       url: 'https://www.windhoekcc.org.na/wp-content/uploads/2026/01/Application-for-Internship.pdf',
       read: '2026-12-27',
-      covers: "The City of Windhoek's form for interns: next of kin, postal and residential address",
+      covers:
+        "The City of Windhoek's form for interns: next of kin, postal and residential address",
     },
     {
       url: 'https://www.lac.org.na/laws/annoSTAT/Labour%20Act%2011%20of%202007.pdf',
@@ -213,7 +215,8 @@ export const NA_PACK: CountryPack = {
     {
       url: 'https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/namEn.pdf',
       read: '2026-12-27',
-      covers: 'The address, the five-digit postcode and the fourteen regions, which mail leaves out',
+      covers:
+        'The address, the five-digit postcode and the fourteen regions, which mail leaves out',
     },
     {
       url: 'https://en.wikipedia.org/wiki/ISO_3166-2:NA',

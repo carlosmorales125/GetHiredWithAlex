@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { namedPlaces } from '../../src/main/fill/named-countries';
 import { isNeverDrafted, yourselfReason } from '../../src/main/fill/yourself';
-import { removeForbidden } from '../../src/main/harness/guards/private-details';
+import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { isPrivateTopic } from '../../src/main/personal/private-topics';
@@ -180,4 +180,27 @@ describe('questions about the person', () => {
 
   it('keeps a British teacher’s reference number', () =>
     expect(mayKeep('Teacher Reference Number (TRN)', '1234567')).toBe(true));
+});
+
+/** Seven figures, three and four, are also a phone at home: after a number word they are the ID. */
+describe('an ID written like a phone', () => {
+  it.each([
+    'DP No. 1234567',
+    'DP No. 123-4567',
+    'D.P. number: 1234567',
+    'Social Security No. 1234567',
+    'Social Security number: 123-4567',
+    'ID card No. 1234567',
+    'ID card number 123-4567',
+    'NIS No. 1234567',
+    'Medical Benefits No. 1234567',
+  ])('"%s" is neither left on a resume nor kept as an answer', (line) => {
+    expect(kept(line)).toBe(false);
+    expect(isNeverKept('Other details', line)).toBe(true);
+  });
+
+  it.each(['Social Security Administration 1-800-772-1213', 'Social Security office tel 465-2838'])(
+    'a phone stays: "%s"',
+    (line) => expect(kept(line)).toBe(true),
+  );
 });

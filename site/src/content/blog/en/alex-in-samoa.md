@@ -21,7 +21,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your address, the Samoan way.** "Physical Address (1)" gets your street and "Village of residence" your village. "Post Code" gets [a code such as "WS1190"](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/wsmEn.pdf). A bare "Village" is asked, because it may mean the village your family is from. A second address, your island, your district and a P.O. box aren't in Your details, so Alex asks you.
 
-**The pay you want, not the pay you have.** "Expected monthly salary (tala)" gets the pay you want from Your details, when you saved it by the month and in tala. A bare "$" is asked, because we found no source that says which dollar it means. So is a field that doesn't say whether it means a month or a year, and pay by the fortnight. Gross and net pay are asked, and so is your current salary.
+**The pay you want, not the pay you have.** "Expected monthly salary (tala)" gets the pay you want from Your details, when you saved it by the month and in tala. A bare "$" is asked, because the government writes it for tala, but employers from abroad may mean another dollar. So is a field that doesn't say whether it means a month or a year, and pay by the fortnight. Gross and net pay are asked, and so is your current salary.
 
 **Permission to work.** A plain question such as "Do you have the right to work in Samoa?" is answered only from a permission you saved for Samoa. One saved for American Samoa, New Zealand or Australia doesn't count. Questions about Pacific Island countries or a trade agreement such as PACER Plus are never answered for you.
 

@@ -24,12 +24,26 @@ import {
   arabicPayFits,
   arabicPayInEnglish,
   hasArabicForms,
+  holdsArabic,
   isBareArabicName,
   latinFormLanguage,
 } from './arabic';
 import { namesCaribbeanZone } from './jm-bs-bz-gy';
 import { namesPacificZone as namesNorthPacificZone } from './nauru-marshall-micronesia-palau';
+import {
+  asksArabicName,
+  asksEnglishName,
+  emirateOption,
+  namesGulfZone as namesLowerGulfZone,
+} from './ae-qa';
 import { namesZoneThere } from './lesotho-eswatini-sudans';
+import {
+  asksNameOnPaper,
+  inSaudiArabiaOrYemen,
+  isInScript,
+  namesGulfZone as namesSaudiGulfZone,
+  nameScript,
+} from './sa-ye';
 import { namesPacificZone } from './ws-to-tv-ki';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
@@ -90,6 +104,13 @@ import {
   namesDistrito,
 } from './country-keys';
 import {
+  asksBahrainiBlock,
+  inKuwaitBahrainOman,
+  nameInScript,
+  namesGulfZone,
+  payOption,
+} from './kw-bh-om';
+import {
   holdsOtherSensitive,
   isIdLabel,
   isNeverDrafted,
@@ -103,14 +124,20 @@ import {
 /** Countries whose forms take a region only from an address there: Zambia to Malta, Kenya, the Caribbean's and the Pacific's. */
 const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['ZM', 'ZW', 'MW', 'MU', 'LS', 'SZ', 'SS', 'SD', 'LR', 'SL', 'GM', 'MT', 'KE'],
+  ...['AE', 'QA'],
   ...['JM', 'BS', 'BZ', 'GY'],
+  // Saudi Arabia's regions and Yemen's governorates.
+  ...['SA', 'YE'],
   ...['TT', 'BB', 'GD', 'VC'],
   ...['AG', 'DM', 'KN', 'LC'],
   ...['FJ', 'PG', 'SB'],
   // Tonga's, Tuvalu's and Kiribati's islands.
   ...['WS', 'TO', 'TV', 'KI'],
   ...['NR', 'FM', 'PW'],
+  ...['KW', 'BH', 'OM'],
 ]);
+/** Regions saved by the Latin letters' name and written in Arabic only on their own country's forms. */
+const ARABIC_AT_HOME: ReadonlySet<string> = new Set(['SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM']);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL', 'PG', 'SB']);
 
@@ -338,11 +365,14 @@ function authorizationFor(
   const all = ofKind(items, 'authorization');
   if (
     namesZoneThere(written, jobCountry) ||
+    namesLowerGulfZone(written, jobCountry) ||
+    namesSaudiGulfZone(written, jobCountry) ||
     namesPacificZone(written, jobCountry) ||
     namesCaribbeanZone(written, jobCountry) ||
     namesEasternCaribbeanZone(written, jobCountry) ||
     namesMelanesianZone(written, jobCountry) ||
-    namesNorthPacificZone(written, jobCountry)
+    namesNorthPacificZone(written, jobCountry) ||
+    namesGulfZone(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
@@ -411,7 +441,11 @@ function authorizationFor(
  * or "Quartier", and "District" on a Rwandan form takes no other country's area.
  */
 const districtFits = (home: CountryCode | null, label: string, jobCountry: CountryCode | null) =>
-  home === 'RW' ? namesDistrict(label) : jobCountry !== 'RW' || !namesDistrict(label);
+  home === 'RW'
+    ? namesDistrict(label)
+    : jobCountry === 'SA'
+      ? home === 'SA' || !namesDistrict(label)
+      : jobCountry !== 'RW' || !namesDistrict(label);
 
 /**
  * "Years of experience with Kubernetes", "in Malta", "as a nurse": the years with one thing, which only a saved
@@ -569,8 +603,17 @@ function lookUp(
   const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
   // A field for the name in Latin letters (姓名拼音, 英文名, "English name") takes only a name
   // written so in Your details; a name in Han characters is never spelled out by Alex.
+  // So on Saudi and Yemeni forms, for the name in Arabic too.
+  const script = nameScript(written, profile.jobCountry ?? null);
   const nameIn = (name: string | undefined) =>
-    asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
+    name &&
+    (((asksLatinName(label) || asksEnglishName(written, profile.jobCountry)) &&
+      !LATIN_NAME.test(name)) ||
+      (asksArabicName(written, profile.jobCountry) && !holdsArabic(name)) ||
+      !isInScript(name, script) ||
+      asksNameOnPaper(written, profile.jobCountry ?? null))
+      ? ''
+      : nameInScript(name, written, profile.jobCountry ?? null);
   const besideSurname = givenNameBesideSurname(written, profile.jobCountry ?? null, profile.page);
   switch (key) {
     case 'firstName':
@@ -671,6 +714,12 @@ function lookUp(
         : null;
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
+      // The building number of the Saudi national address, never another country's house number.
+      if (
+        inSaudiArabiaOrYemen(profile.jobCountry) &&
+        countryCodeOf(address?.data.country ?? '') !== profile.jobCountry
+      )
+        return null;
       // With the building, unless the page asks for it in a field of its own: "12, корп. 3".
       return text(
         profile.page?.building
@@ -747,9 +796,10 @@ function lookUp(
       if (profile.jobCountry === 'NG' && profile.page?.homeTown && !asksWhereTheyLive(label))
         return null;
       if (country !== 'SC' && seychelloisPart(label, profile.jobCountry ?? null)) return null;
-      // A Sudanese state by its name in the form's language on Sudanese forms only, elsewhere as saved.
+      // A Sudanese state, a Saudi region, an emirate or a Kuwaiti governorate by its name in the form's language on its own country's forms
+      // only, elsewhere as saved.
       const region =
-        country === 'SD' && profile.jobCountry !== 'SD'
+        ARABIC_AT_HOME.has(country) && profile.jobCountry !== country
           ? address.data.region
           : regionIn(country, address.data.region, language);
       const found = text(region, address);
@@ -760,6 +810,8 @@ function lookUp(
           option: (options) => southernRegionOption(address.data, jobCountry, options),
         };
       }
+      if (found?.kind === 'text' && profile.jobCountry === 'AE')
+        return { ...found, option: (options) => emirateOption(address.data, options) };
       if (found?.kind === 'text' && profile.jobCountry === 'AU')
         return { ...found, option: (options) => australianStateOption(address.data, options) };
       // "Extrême-Nord" is never the option "Nord".
@@ -772,6 +824,13 @@ function lookUp(
       return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
     }
     case 'postalCode':
+      // "Block" in Bahrain is the postcode of an address there, and nobody else's.
+      if (
+        address &&
+        countryCodeOf(address.data.country) !== 'BH' &&
+        asksBahrainiBlock(written, profile.jobCountry ?? null)
+      )
+        return null;
       if (
         address &&
         countryCodeOf(address.data.country) !== 'IE' &&
@@ -861,7 +920,13 @@ function lookUp(
           availability.data,
           profile.jobCountry,
         );
-        if (pay !== undefined) return pay === null ? null : text(String(pay), availability);
+        if (pay !== undefined) {
+          const found = pay === null ? null : text(String(pay), availability);
+          // "1.250 KD" in a list is one and a quarter, never 1250.
+          return pay !== null && found?.kind === 'text' && inKuwaitBahrainOman(profile.jobCountry)
+            ? { ...found, option: (options) => payOption(pay, options) }
+            : found;
+        }
       }
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
       if (
@@ -1561,7 +1626,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.page,
     profile.jobCountry,
   );
-  // Chad, Djibouti, the Comoros and Sudan.
+  // Chad, Djibouti, the Comoros, Sudan, the United Arab Emirates and Qatar.
   const both = hasArabicForms(profile.jobCountry) ? profile.jobCountry! : null;
   if (key && !(both && profile.page?.arabicSurname && isBareArabicName(field.label, both))) {
     // A label in French or English and Arabic is answered as its first half asks.

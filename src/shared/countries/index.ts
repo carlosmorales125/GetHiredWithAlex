@@ -1,6 +1,7 @@
 import type { LanguageCode } from '../languages';
 import { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 import { LANGUAGE_COUNTRIES } from './targets';
+import { AE_PACK } from './ae';
 import { AO_PACK } from './ao';
 import { BB_PACK } from './bb';
 import { GD_PACK } from './gd';
@@ -92,10 +93,17 @@ import { PH_PACK } from './ph';
 import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
 import { PY_PACK } from './py';
+import { QA_PACK } from './qa';
 import { RU_PACK } from './ru';
 import { RW_PACK } from './rw';
 import { SC_PACK } from './sc';
+import { KW_PACK } from './kw';
+import { BH_PACK } from './bh';
+import { OM_PACK } from './om';
+import { withGulfNumbers } from './gulf-all';
+import { SA_PACK } from './sa';
 import { SD_PACK } from './sd';
+import { YE_PACK } from './ye';
 import { SG_PACK } from './sg';
 import { SN_PACK } from './sn';
 import { SS_PACK } from './ss';
@@ -125,7 +133,9 @@ import { BW_PACK } from './bw';
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 export { LANGUAGE_COUNTRIES } from './targets';
 
+const GULF_PACKS = [SA_PACK, YE_PACK, AE_PACK, QA_PACK, KW_PACK, BH_PACK, OM_PACK];
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
+  AE: countryPackSchema.parse(withGulfNumbers(AE_PACK, GULF_PACKS)),
   AO: countryPackSchema.parse(AO_PACK),
   AR: countryPackSchema.parse(AR_PACK),
   AT: countryPackSchema.parse(AT_PACK),
@@ -216,6 +226,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   PK: countryPackSchema.parse(PK_PACK),
   PT: countryPackSchema.parse(PT_PACK),
   PY: countryPackSchema.parse(PY_PACK),
+  QA: countryPackSchema.parse(withGulfNumbers(QA_PACK, GULF_PACKS)),
   RU: countryPackSchema.parse(RU_PACK),
   RW: countryPackSchema.parse(RW_PACK),
   SC: countryPackSchema.parse(SC_PACK),
@@ -246,6 +257,11 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   SZ: countryPackSchema.parse(SZ_PACK),
   SS: countryPackSchema.parse(SS_PACK),
   SD: countryPackSchema.parse(SD_PACK),
+  KW: countryPackSchema.parse(withGulfNumbers(KW_PACK, GULF_PACKS)),
+  BH: countryPackSchema.parse(withGulfNumbers(BH_PACK, GULF_PACKS)),
+  OM: countryPackSchema.parse(withGulfNumbers(OM_PACK, GULF_PACKS)),
+  SA: countryPackSchema.parse(withGulfNumbers(SA_PACK, GULF_PACKS)),
+  YE: countryPackSchema.parse(withGulfNumbers(YE_PACK, GULF_PACKS)),
 });
 
 export function packFor(code: CountryCode): CountryPack | null {

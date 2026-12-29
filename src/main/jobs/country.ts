@@ -37,12 +37,31 @@ import {
   SOUTH_CENTRAL_AFRICAN_SHARED_NAMES,
 } from './south-central-africa';
 import {
+  CITIES_BESIDE_EMIRATES_AND_QATAR,
+  cityAndCountry,
+  EMIRATES_AND_QATAR,
+  EMIRATES_AND_QATAR_CITIES,
+  EMIRATES_AND_QATAR_SHARED_NAMES,
+  EMIRATES_AND_QATAR_TOWNS,
+  IN_A_GULF_LIST,
+  NAMED_AFTER_EMIRATES_AND_QATAR,
+} from './ae-qa';
+import {
   besideLesothoEswatiniSudans,
   LESOTHO_ESWATINI_SUDANS_CITIES,
   LESOTHO_ESWATINI_SUDANS_SHARED_NAMES,
   LESOTHO_ESWATINI_SUDANS_TOWNS,
   NAMED_AFTER_LESOTHO_ESWATINI_SUDANS,
 } from './lesotho-eswatini-sudans';
+import {
+  besideKuwaitBahrainOman,
+  fromOmanOrAmman,
+  gulfLocation,
+  KUWAIT_BAHRAIN_OMAN_SHARED_NAMES,
+  KUWAITI_BAHRAINI_OMANI_CITIES,
+  KUWAITI_BAHRAINI_OMANI_TOWNS,
+  NAMED_AFTER_KUWAIT_BAHRAIN_OMAN,
+} from './kw-bh-om';
 import {
   CITIES_BESIDE_THE_THREE,
   FIJI_TO_SOLOMONS,
@@ -101,6 +120,14 @@ import {
   NAMED_AFTER_ANTIGUA_TO_LUCIA,
 } from './antigua-dominica-kitts-lucia';
 import {
+  CITIES_BESIDE_SAUDI_ARABIA,
+  NAMED_AFTER_SAUDI_ARABIA_OR_YEMEN,
+  SAUDI_AND_YEMENI_CITIES,
+  SAUDI_AND_YEMENI_SHARED_NAMES,
+  SAUDI_AND_YEMENI_TOWNS,
+  SAUDI_ARABIA_AND_YEMEN,
+} from './sa-ye';
+import {
   CITIES_BESIDE_NAURU_TO_PALAU,
   fromNorthPacificHost,
   IN_A_NORTH_PACIFIC_LIST,
@@ -154,6 +181,12 @@ const CITIES: Record<CountryCode, string[]> = {
   ...SOUTH_CENTRAL_AFRICAN_CITIES,
   // Lesotho's, Eswatini's, South Sudan's and Sudan's (`lesotho-eswatini-sudans.ts`).
   ...LESOTHO_ESWATINI_SUDANS_CITIES,
+  // Kuwait's, Bahrain's and Oman's (`kw-bh-om.ts`).
+  ...KUWAITI_BAHRAINI_OMANI_CITIES,
+  // The United Arab Emirates' and Qatar's (`ae-qa.ts`).
+  ...EMIRATES_AND_QATAR_CITIES,
+  // Saudi Arabia's and Yemen's (`sa-ye.ts`).
+  ...SAUDI_AND_YEMENI_CITIES,
   // Liberia's, Sierra Leone's, The Gambia's and Malta's (`liberia-sierra-leone-gambia-malta.ts`).
   ...LIBERIAN_TO_MALTESE_CITIES,
   ...JAMAICAN_TO_GUYANESE_CITIES,
@@ -2723,6 +2756,9 @@ const CENTRAL_AFRICAN_TOWNS = [
  */
 const PLACES: Record<CountryCode, string[]> = {
   ...LESOTHO_ESWATINI_SUDANS_TOWNS,
+  ...KUWAITI_BAHRAINI_OMANI_TOWNS,
+  ...EMIRATES_AND_QATAR_TOWNS,
+  ...SAUDI_AND_YEMENI_TOWNS,
   ...LIBERIAN_TO_MALTESE_TOWNS,
   ...JAMAICAN_TO_GUYANESE_TOWNS,
   ...SOUTHERN_CARIBBEAN_TOWNS,
@@ -3109,7 +3145,14 @@ function fromTownAndRegion(location: string): CountryCode | null {
 // "TO" is a word, Turin, Tocantins and Toronto, "TV" television and Treviso, "WS" Warsaw's plates and a
 // workshop, and "KI" Kiel's plates and artificial intelligence in German.
 // "MH" is Maharashtra, "FM" Fermo, facilities management and the radio, "NR" "not rated" and "PW" Powys.
+// "BH" is Belo Horizonte, and "OM" an operations manager.
+// "AE" is the American soldiers' mail in Europe ("APO, AE 09012"), and "QA" quality assurance ("Remote - QA").
 const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
+  'BH',
+  'OM',
+  ...EMIRATES_AND_QATAR,
+  // South Australia, San Antonio and "S.A." companies; YE has no other use known, and is read alike.
+  ...SAUDI_ARABIA_AND_YEMEN,
   ...SAMOA_TO_KIRIBATI,
   // A Bachelor of Science, Bolzano's code and Guernsey's postcodes.
   'BS',
@@ -3167,6 +3210,12 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
  * code (`PLACES`), or by the lists of `east-africa.ts`.
  */
 const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
+  // "Capital", "Northern", العاصمة, الداخلية: `kw-bh-om.ts` lists what counts.
+  'KW',
+  'BH',
+  'OM',
+  // Saudi Arabia's "Eastern Province" and "Medina", and Yemen's "Amran" and "Al Bayda".
+  ...SAUDI_ARABIA_AND_YEMEN,
   // Tonga's "Eua", Tuvalu's "Nui", and Kiribati's "Canton" and "Christmas Island", also Australia's.
   'TO',
   'TV',
@@ -3326,6 +3375,11 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...SOUTH_CENTRAL_AFRICAN_SHARED_NAMES,
   // Lesotho's, Eswatini's, South Sudan's and Sudan's.
   ...LESOTHO_ESWATINI_SUDANS_SHARED_NAMES,
+  // Kuwait's, Bahrain's and Oman's.
+  ...KUWAIT_BAHRAIN_OMAN_SHARED_NAMES,
+  // The United Arab Emirates' and Qatar's.
+  ...EMIRATES_AND_QATAR_SHARED_NAMES,
+  ...SAUDI_AND_YEMENI_SHARED_NAMES,
   // Liberia's, Sierra Leone's, The Gambia's and Malta's.
   ...LIBERIA_TO_MALTA_SHARED_NAMES,
   // The English-speaking Caribbean's.
@@ -3442,6 +3496,8 @@ const WHOLE_LOCATION_ONLY = new Set([
   ...['hcm', 'bsd', 'solo', 'beira', 'nice', 'tours', 'pau', 'jinja'],
   // A dish, and "topic" in Spanish.
   ...['tamale', 'tema'],
+  // A person's name, the weather, and part of companies' names ("Saudi German Hospital, Cairo").
+  ...['aden', 'hail', 'saudi'],
 ]);
 
 /**
@@ -3990,6 +4046,8 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_EAST_AFRICA, ' ')
     .replace(NAMED_AFTER_SOUTH_CENTRAL_AFRICA, ' ')
     .replace(NAMED_AFTER_LESOTHO_ESWATINI_SUDANS, ' ')
+    .replace(NAMED_AFTER_KUWAIT_BAHRAIN_OMAN, ' ')
+    .replace(NAMED_AFTER_EMIRATES_AND_QATAR, ' ')
     .replace(NAMED_AFTER_LIBERIA_TO_MALTA, ' ')
     .replace(NAMED_AFTER_JAMAICA_TO_GUYANA, ' ')
     .replace(NAMED_AFTER_SOUTHERN_CARIBBEAN, ' ')
@@ -3997,6 +4055,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_FIJI_TO_SOLOMONS, ' ')
     .replace(NAMED_AFTER_SAMOA_TO_KIRIBATI, ' ')
     .replace(NAMED_AFTER_NAURU_TO_PALAU, ' ')
+    .replace(NAMED_AFTER_SAUDI_ARABIA_OR_YEMEN, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4072,7 +4131,12 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
   // "Nice (06)", "Tours - 37": the number of a French département is no other place.
   const lone = all.filter(({ text }) => !/^\d{1,5}[AB]?$/.test(text)).length === 1;
   for (const { text } of all.toReversed()) {
-    const part = text.replace(NAMED_AFTER, ' ').replace(NAMED_AFTER_LESOTHO_ESWATINI_SUDANS, ' ');
+    const part = text
+      .replace(NAMED_AFTER, ' ')
+      .replace(NAMED_AFTER_LESOTHO_ESWATINI_SUDANS, ' ')
+      .replace(NAMED_AFTER_KUWAIT_BAHRAIN_OMAN, ' ')
+      .replace(NAMED_AFTER_EMIRATES_AND_QATAR, ' ')
+      .replace(NAMED_AFTER_SAUDI_ARABIA_OR_YEMEN, ' ');
     const words = normalize(part).split(' ');
     if (PORTO_RICO.test(normalize(part))) return 'US';
     for (const phrase of phrases(part)) {
@@ -4230,6 +4294,27 @@ function besideGuinea(input: JobCountryInput, found: CountryCode | null): Countr
     : 'GN';
 }
 
+/** Words that hold a Gulf town's name and are none: a police record, a birthplace, a quarter of Rabat. */
+const NO_GULF_PLACE =
+  /السوابق العدلية|مسقط (?:ال)?ر[أا]س\p{L}*|حي الرياض|(?:sohar|bahla),? punjab/giu;
+/** Towns and quarters elsewhere that share a Gulf town's name, read by the place after them. */
+const GULF_NAMESAKES: readonly (readonly [RegExp, CountryCode])[] = [
+  [/^الرياض ?[,،] ?(?:الرباط ?[,،] ?)?المغرب$/u, 'MA'],
+  [/^العلا ?[,،] ?تونس$/u, 'TN'],
+  [/^shaqra ?, ?lebanon$/iu, 'LB'],
+  [/^shaqra ?, ?syria$/iu, 'SY'],
+  [/^dhofar ?, ?yemen$/iu, 'YE'],
+  [/^doha ?, ?kuwait$/iu, 'KW'],
+  [/^(?:bahla|sohar) ?,(?: ?punjab ?,)? ?pakistan$/iu, 'PK'],
+  [/^(?:adliya ?, ?mumbai|riffa ?, ?mangalore)(?: ?, ?india)?$/iu, 'IN'],
+  [/^(?:manama ?, ?oita|sakaka ?, ?nara)(?: ?, ?japan)?$/iu, 'JP'],
+];
+const gulfNamesake = (location: string): CountryCode | null => {
+  const written = location.normalize('NFKC').trim();
+  if (written.length > 60) return null;
+  return GULF_NAMESAKES.find(([pattern]) => pattern.test(written))?.[1] ?? null;
+};
+
 /**
  * The country a job is in, from the most to the least certain sign: its location (a region or
  * well-known city, a US state code after a comma, a country name or code). A location that names a
@@ -4238,6 +4323,8 @@ function besideGuinea(input: JobCountryInput, found: CountryCode | null): Countr
  * form, and last the user's own country.
  */
 export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
+  const namesake = gulfNamesake(posting.location);
+  if (namesake !== null) return namesake;
   // "Remote - CI/CD": continuous integration and delivery, neither Ivory Coast nor the Congo.
   const input = {
     ...posting,
@@ -4251,6 +4338,7 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
       .replace(/shefa[-' ’]+amr/giu, 'basin')
       .replace(/mah[eé](?=[ ,(]+(?:pondicherry|puducherry|kerala))/giu, 'basin')
       .replace(NIGER_AND_CHAD_WATERS, 'basin')
+      .replace(NO_GULF_PLACE, 'basin')
       .replace(N_DJAMENA, "N'Djamena"),
   };
   const text = normalize(input.location);
@@ -4464,7 +4552,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
       inMelanesianNames(
         inCaribbeanNames(
           withoutCaribbeanNamesakes(
-            withoutNamesakes(tidySouthernCaribbean(inPacificNames(asked.location))),
+            withoutNamesakes(tidySouthernCaribbean(inPacificNames(gulfLocation(asked.location)))),
           ),
           english,
         ),
@@ -4499,7 +4587,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   if (vanity && shared?.includes(vanity)) return vanity;
   // "Kingston" in a posting tagged `en-JM`, "Georgetown" in one tagged `en-GY`.
   const tag =
-    /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW)$/i.exec(
+    /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW|KW|BH|OM)$/i.exec(
       input.formLanguage,
     )?.[1];
   if (tag && shared?.includes(tag.toUpperCase())) return tag.toUpperCase();
@@ -4536,6 +4624,22 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     isStateOrProvince,
   );
   if (southCentral !== undefined) return southCentral;
+  const omanOrAmman = fromOmanOrAmman(
+    input.location,
+    { host, formLanguage: input.formLanguage },
+    (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+  );
+  if (omanOrAmman !== undefined) return omanOrAmman;
+  if (
+    besideKuwaitBahrainOman(
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      codeOf,
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
   if (
     besideLesothoEswatiniSudans(
       input.location,
@@ -4624,6 +4728,38 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
         namesakes: NAMESAKES_OF_NAURU_TO_PALAU,
       },
       input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      codeOf,
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
+  if (
+    besideNeighbors(
+      {
+        here: EMIRATES_AND_QATAR,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE_EMIRATES_AND_QATAR },
+        inList: IN_A_GULF_LIST,
+        namesakes: {},
+      },
+      input.location,
+      (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
+      (text) => codeOf(text) ?? cityAndCountry(text, codeOf),
+      listedCityOf,
+      isStateOrProvince,
+    ) === null
+  )
+    return null;
+  // "Riyadh or Dubai", "Saudi Arabia / Bahrain".
+  if (
+    besideNeighbors(
+      {
+        here: SAUDI_ARABIA_AND_YEMEN,
+        cities: { ...CITIES_ELSEWHERE, ...CITIES_BESIDE_SAUDI_ARABIA },
+        namesakes: {},
+      },
+      input.location.replace(/\sأو\s/gu, ' or '),
       (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
       codeOf,
       listedCityOf,
@@ -4725,9 +4861,10 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
   const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
-  // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia.
+  // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia. Not `ar-SA`,
+  // which sites everywhere use for any Arabic.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW)|af[-_](ZA|NA)|ar[-_](SD|SS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW|SA|YE|AE|QA|KW|BH|OM)|af[-_](ZA|NA)|ar[-_](SD|SS|YE|AE|QA|KW|BH|OM))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

@@ -782,7 +782,6 @@ describe('the country of a job', () => {
       'Nyanza',
       'Muhanga',
       'Eastern Province',
-      'Dammam, Eastern Province',
       'Ngoma',
       'Kigali / Bujumbura',
       'Kigali - Bujumbura',

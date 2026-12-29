@@ -150,14 +150,27 @@ export function besideNeighbors(
     inList?: Readonly<Record<string, CountryCode>>;
     namesakes: Readonly<Record<string, readonly CountryCode[]>>;
   },
-  location: string,
+  written: string,
   countryOf: (place: string) => CountryCode | null,
   named: (text: string) => CountryCode | null,
   cityOf: (text: string) => CountryCode | null,
   isState: (text: string) => boolean,
 ): null | undefined {
   // Long texts are no place names.
-  if (location.length > 400) return undefined;
+  if (written.length > 400) return undefined;
+  // The Arabic comma parts places too: "السعودية، الإمارات".
+  const names = (place: string) => {
+    const name = place.trim();
+    return name !== '' && (countryOf(name) ?? named(name) ?? cityOf(name)) !== null;
+  };
+  const location = written
+    .replaceAll('،', ',')
+    .replace(/(?<=\p{Script=Arabic}\s*)\sأو\s/gu, ', ')
+    // "و" (and) is written on to the next word: "الرياض ودبي". Only where that word is a place without it.
+    .replace(
+      /(?<=\p{Script=Arabic}\s*)\sو\s*(?=(\p{Script=Arabic}[^,;|/]*))/gu,
+      (and, next: string) => (names(next) ? ', ' : and),
+    );
   const severalWith = (found: (CountryCode | null)[]) => {
     const countries = new Set(found.filter((code) => code !== null));
     return countries.size > 1 && [...countries].some((code) => here.has(code));

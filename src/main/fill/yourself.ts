@@ -87,10 +87,32 @@ const EAST_AFRICAN_NAMES = [
   // "Community", "Relationship", "Loans" alone.
   'east-african-bare-words',
 ];
-/**
 /** The same on Lesotho's, Eswatini's, South Sudan's and Sudan's forms: "SRA" is also a regulator of lawyers. */
 const LESOTHO_ESWATINI_SUDANS_NAMES = [
   ...['lesotho-names', 'eswatini-names', 'south-sudan-names', 'sudan-names'],
+];
+/**
+ * The same on Kuwaiti, Bahraini and Omani forms: "CPR" is also first aid, "SPF" sun protection and "LMRA" an employer.
+ * Entries that name the number (`kuwaiti-number-names`) are never here.
+ */
+const KUWAITI_TO_OMANI_NAMES = [
+  ...['kuwaiti-names', 'bahraini-names', 'omani-names'],
+  ...['kuwaiti-names-arabic', 'bahraini-names-arabic', 'omani-names-arabic'],
+];
+/**
+ * The same on Emirati and Qatari forms: "File No", "Health card", and words such as "Port of entry" and "Court case",
+ * which are work elsewhere. Entries that name the number (`emirati-number-names`) are never here.
+ */
+const EMIRATI_QATARI_NAMES = [
+  ...['emirati-names', 'qatari-names', 'ae-qa-traits', 'ae-qa-words', 'ae-qa-words-arabic'],
+];
+/** The same on Saudi and Yemeni forms: a bank, a passport, an identity card, a spouse, and a visa, also a company. */
+const SAUDI_AND_YEMENI_NAMES = [
+  'saudi-names',
+  'yemeni-names',
+  'saudi-yemeni-permits',
+  'saudi-yemeni-relatives',
+  'gulf-asked-there',
 ];
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
@@ -153,11 +175,43 @@ const NORTH_PACIFIC_PERSONAL = [
   'palauan-citizenship',
 ];
 /**
+ * Questions of the Gulf's forms on the person's own life: statelessness, the sect, the tribe, the sponsor, the nationality
+ * and the family. An answer to one is never kept, used again or drafted, on any country's form, so they are never in
+ * `PERSONAL_THERE` or `ORDINARY_ELSEWHERE`; a question about work with others stays ordinary (`OF_OTHERS_TOO`).
+ */
+const NEVER_KEPT_PERSONAL = [
+  ...['gulf-sponsor', 'gulf-nationals', 'gulf-family'],
+  ...['gulf-bidoon', 'gulf-sect', 'gulf-tribe', 'gulf-own-life', 'gulf-own-faith-and-family'],
+  ...['ae-qa-stay', 'ae-qa-no-objection', 'ae-qa-family', 'ae-qa-disability'],
+  ...['emirati-citizenship', 'qatari-citizenship'],
+  ...['saudi-yemeni-family', 'saudi-yemeni-origin', 'saudi-citizenship', 'yemeni-citizenship'],
+  ...['yemeni-war', 'saudi-yemeni-traits'],
+];
+/**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
  * "charges pending", bankruptcy, a veteran's own question on a US form). No question of theirs goes to a
  * model, in any country, unless it clearly speaks only of others or of work.
  */
 const PERSONAL_THERE = [
+  // The Gulf's and Yemen's (`shared/countries/gulf.ts`): a visa, which forms elsewhere ask too.
+  'gulf-residence-status',
+  // Kuwait's, Bahrain's and Oman's own (`ar-kw-bh-om.ts` and their packs), in both languages.
+  'kw-bh-om-residence',
+  'kw-bh-om-nationality',
+  'kw-bh-om-name-parts',
+  'kw-bh-om-life-words',
+  'kuwaiti-residency',
+  'kuwaiti-military-service',
+  'kuwaiti-citizenship',
+  'bahraini-residency',
+  'bahraini-citizenship',
+  'omani-residency',
+  'omani-citizenship',
+  // The United Arab Emirates' and Qatar's that forms elsewhere ask too: a visa, a spouse, a police record, service.
+  ...['ae-qa-visa', 'ae-qa-spouse', 'ae-qa-record', 'ae-qa-national-service'],
+  // Saudi Arabia's and Yemen's own words (`shared/countries/ar-sa-ye.ts`): "Visa sponsorship" is a US form's too.
+  'saudi-yemeni-residence',
+  'saudi-yemeni-sponsor',
   'injuries',
   'court-outcomes',
   'debts',
@@ -327,6 +381,9 @@ const ORDINARY_ELSEWHERE = new Set([
   ...BRITISH_AND_IRISH_NAMES,
   ...EAST_AFRICAN_NAMES,
   ...LESOTHO_ESWATINI_SUDANS_NAMES,
+  ...KUWAITI_TO_OMANI_NAMES,
+  ...EMIRATI_QATARI_NAMES,
+  ...SAUDI_AND_YEMENI_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
@@ -353,6 +410,9 @@ const ONLY_THERE = new Set([
   ...SOUTHERN_AFRICAN_NAMES,
   ...EAST_AFRICAN_NAMES,
   ...LESOTHO_ESWATINI_SUDANS_NAMES,
+  ...KUWAITI_TO_OMANI_NAMES,
+  ...EMIRATI_QATARI_NAMES,
+  ...SAUDI_AND_YEMENI_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
@@ -373,6 +433,8 @@ const ONLY_THERE = new Set([
 const OF_OTHERS_TOO = new Set([
   // "Barred from working with children" holds such words itself, so it always counts.
   ...PERSONAL_THERE.filter((id) => id !== 'barred-lists'),
+  // "Describe your work with stateless communities".
+  ...NEVER_KEPT_PERSONAL,
   'employment-equity',
   'employment-equity-group',
   'race-group',
@@ -424,7 +486,11 @@ const ASKS_WHAT_HAPPENED =
 /** Whether an entry's words in a label clearly speak only of others, or of work. */
 function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
   const text = label.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
-  if (PERSONAL_THERE.includes(field.id) && ASKS_WHAT_HAPPENED.test(text)) return false;
+  if (
+    (PERSONAL_THERE.includes(field.id) || NEVER_KEPT_PERSONAL.includes(field.id)) &&
+    ASKS_WHAT_HAPPENED.test(text)
+  )
+    return false;
   const rest = text.replace(TARGET_GROUP, ' ').replace(OF_OTHERS, ' ');
   return rest !== text && !OF_SELF.test(text) && !names(rest, [field]);
 }
@@ -434,7 +500,10 @@ function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
  * and where the country is unknown too: "Describe your experience supporting members of the Traveller
  * community" is a question about work.
  */
-const COMMUNITIES_OF_OTHERS = new Set(['english-communities']);
+const COMMUNITIES_OF_OTHERS = new Set([
+  ...['english-communities', 'ae-qa-traits', 'ae-qa-words', 'ae-qa-disability'],
+  ...['gulf-bidoon', 'gulf-sect', 'gulf-tribe', 'saudi-yemeni-traits'],
+]);
 /** "Supporting…", "you supported…", "your work with…", up to the end of the clause. */
 const WORK_WITH_OTHERS =
   /(?<!\p{L})(?:(?:support|help|assist|teach|mentor|coach|serv|advis|represent|visit)(?:e|ed|ing)?|taught|meet(?:ing)? the needs of|know about|(?:work|working|worked|engage|engaged|engaging|engagement|partner|partnered|partnering|liais(?:e|ed|ing)|volunteer|volunteered|volunteering|consult|consulted|consulting) (?:with|for|in|alongside)|(?:experience|expertise|knowledge|training|understanding|awareness) (?:with|in|of|about))(?! (?:from|you|your|for|needs?|required)(?!\p{L}))(?!\p{L})[^.,;:?!()\n]*(?:, [^.,;:?!()\n]*(?:roma|gypsy|gypsies|travellers?)[^.;:?!()\n]*)?/giu;
@@ -463,6 +532,91 @@ const asksOne = (label: string, fields: Labelled): boolean => {
   );
 };
 
+/** The entries of the seven Gulf countries' lists, but for the names of numbers. */
+const GULF_ENTRY =
+  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni)-|^(?:saudi|yemeni|emirati|qatari|kuwaiti|bahraini|omani)-(?!num)/;
+/** What a person has or is, after "your": "Describe your sponsor". */
+const OWN_THING =
+  '(?:visa|resid|iqama|sponsor(?! (?:outreach|relations|strategy|pitch|bank))|kafeel|permit|immigra|national|citizen|passport|relig|faith|belie|sect|trib|clan|origin(?! story)|descent|famil|spouse|husband|wife|child|guardian|marital|marri|health|disab|illness|pregnan|hijab|legal|police|criminal|convic|loan|debt|status|father|mother|parent|hair|pray|deport|ban(?!k|d)|fast(?!er)|background|kids?(?!\\p{L})|sons?(?!\\p{L})|daughter|birth|age(?!n)|body|height|weight|race|racial|ethnic|colou?r|skin|(?:mother |native )?tongue|politic|relative|sexual|veil|accent)';
+/** An essay question about work, wherever its words are also a person's: "How would you market a product during Ramadan?". */
+const WORK_ESSAY =
+  /^\s*(?:please )?(?:(?:describe|summari[sz]e|outline|share|tell us about)|explain how you|how (?:do|did|would|will|can|have) you(?! (?:pray(?! for)|fast|worship|practi[sc]e|feel|cope|live|identify|observe|spend|celebrate|balance|dress)(?!\p{L}))|give (?:us )?an example|walk us through|what do you know about|what (?:single|would you))(?!\p{L})/iu;
+const ABOUT_ONESELF = new RegExp(
+  `(?<!\\p{L})(?:(?:your|my|any|own)(?: (?!experience|work|role|approach|research|process)[\\p{L}-]+){0,2} ${OWN_THING}|being|yourself|myself|while (?:fasting|praying|pregnant)(?!\\p{L})|(?:are|were) you|you(?:'re| are| were)|i am|belong|born|raised|against you|on you(?!\\p{L}))`,
+  'iu',
+);
+const ARABIC_WORK_ESSAY =
+  /^\s*(?:صف|كيف|اشرح كيف|حدثنا عن|اذكر مثال|أعط مثال|ما (?:هي )?خبرتك|هل عملت مع|هل لديك خبرة)(?!\p{L}| (?:تصلي|تصوم|تتعبد))/u;
+/**
+ * "Your" is written on to the word ("قبيلتك", "أطفالكم"): any such word is about the person, but for these, which are
+ * work ("خبرتك") or only end in the same letter ("بنك", "ذلك").
+ */
+const ARABIC_ABOUT_ONESELF = new RegExp(
+  `(?<!\\p{L})(?![وفبل]{0,2}(?:${[
+    ...['خبرتك', 'خبراتك', 'عملك', 'أعمالك', 'فريقك', 'دورك', 'أسلوبك', 'اسلوبك', 'نهجك', 'طريقتك'],
+    ...['مشروعك', 'مشاريعك', 'مهاراتك', 'منصبك', 'وظيفتك', 'إنجازك', 'إنجازاتك', 'شركتك'],
+    ...[
+      'خبرتكم',
+      'عملكم',
+      'فريقكم',
+      '(?:ال)?شريك',
+      '(?:ال)?بنك',
+      '(?:ال)?بنوك',
+      'ذلك',
+      'تلك',
+      'هناك',
+    ],
+    ...[
+      '(?:ال)?اشتراك',
+      '(?:ال)?مشترك',
+      '(?:ال)?إدراك',
+      '(?:ال)?تحكم',
+      '(?:ال)?حكم',
+      '(?:ال)?استهلاك',
+    ],
+  ].join('|')})(?!\\p{L}))\\p{L}{2,}كم?(?!\\p{L})`,
+  'u',
+);
+/** The company, a doctor's training, a newspaper: words of a permit or a relative that name neither. */
+const NO_PERMIT =
+  /(?<!\p{L})(?:(?:draws|attracts|attracted) you to|(?:work|working|worked|role|job|career) (?:at|for)|join|joining|why) visa(?=[?.!]?$)|(?<!\p{L})visa(?='s| direct| as a company)|(?<!\p{L})(?:medical|clinical|surgical|p(?:a)?ediatric|dental|pharmacy|hospital|\p{L}+ology|psychiatry) residency|(?<!\p{L})residency (?:in (?:\p{L}+ )?(?:medicine|surgery|p(?:a)?ediatrics|psychiatry|an(?:a)?esthesia|\p{L}+ology)|rotation|you (?:completed|did|finished))|(?<=(?:complete|completed|finish|finished) (?:your|a) )residency|guardian ad litem|squads? (?:and|or) tribes?/giu;
+const isWorkEssay = (written: string): boolean => {
+  const label = written.replace(/[’`´]/gu, "'").replace(NO_PERMIT, ' ');
+  // Vowel marks and stretched letters don't hide a word.
+  const arabic = label.replace(/[\u064B-\u0652\u0670\u0640]/gu, '');
+  return (
+    (WORK_ESSAY.test(label) && !ABOUT_ONESELF.test(label)) ||
+    (ARABIC_WORK_ESSAY.test(arabic) && !ARABIC_ABOUT_ONESELF.test(arabic))
+  );
+};
+/** Where one question of a label ends: also at "and what", "and are you", "وما", "وهل". */
+const NEXT_QUESTION =
+  /[.?!:;,()[\]\n\r؟،؛]+|\s[-\u2013\u2014]+\s|\s(?:and|or|also|then|plus)\s(?=(?:also |then )?(?:state|say|list|tell|give|include|mention|specify|what|which|who|whose|when|where|whether|if|is|are|do|does|did|have|has|will|would|can)(?!\p{L}))|\s(?=[وأ]?(?:هل|ما|ماهي|متى|أين|كم|اذكر|حدد)\s|ومن\s)/iu;
+/** The questions of a label, or null when it is too long or holds too many to be sure of them. */
+const eachQuestion = (label: string): string[] | null => {
+  if (label.length > 2_000) return null;
+  const questions = label
+    .split(NEXT_QUESTION)
+    .flatMap((part) => (part?.trim() ? [part.trim()] : []));
+  return questions.length > 40 ? null : questions;
+};
+/**
+ * Whether these entries' words are only about work in a label: every question of it that holds one is a work essay by
+ * itself. "Describe your release process. What is your tribe?" isn't; in doubt it asks about the person.
+ */
+const holdsOnlyWork = (label: string, fields: Labelled): boolean => {
+  // The whole label too, so a heading before the prompt ("Personal details: describe …") leaves it to the person.
+  if (!isWorkEssay(label)) return false;
+  const holding = eachQuestion(label)?.filter((question) => names(question, fields));
+  return holding !== undefined && holding.length > 0 && holding.every(isWorkEssay);
+};
+/** Whether a word of the Gulf's lists is about work in a question that names none of the seven countries' forms. */
+const isGulfWordAtWork = (label: string, field: Labelled[number]): boolean => {
+  if (holdsOnlyWork(label, [field])) return true;
+  const rest = label.replace(/[’`´]/gu, "'").replace(NO_PERMIT, ' ');
+  return rest !== label && !names(rest, [field]);
+};
+
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
 const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
   use === 'fill' || use === 'place'
@@ -472,7 +626,8 @@ const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
           !field.onlyOn ||
           ((use === 'draft' ? !ONLY_THERE.has(field.id) : !ORDINARY_ELSEWHERE.has(field.id)) &&
             !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field)) &&
-            !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field))),
+            !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
+            !(GULF_ENTRY.test(field.id) && isGulfWordAtWork(label, field))),
       );
 
 /** The entries on convictions of the countries whose forms leave them to the person. */
@@ -710,8 +865,10 @@ const withoutFrenchHome = (text: string): string =>
 const RECENT = 32;
 const LONGEST_RECENT = 200;
 const recent = new Map<string, readonly string[]>();
+/** The last long label, which every pack asks about in a row. */
+let lastLong: { label: string; texts: readonly string[] } | undefined;
 function readingsOf(label: string): readonly string[] {
-  const known = recent.get(label);
+  const known = lastLong?.label === label ? lastLong.texts : recent.get(label);
   if (known) return known;
   const texts = [
     ...new Set(
@@ -727,7 +884,7 @@ function readingsOf(label: string): readonly string[] {
   if (label.length <= LONGEST_RECENT) {
     if (recent.size >= RECENT) recent.delete(recent.keys().next().value!);
     recent.set(label, texts);
-  }
+  } else lastLong = { label, texts };
   return texts;
 }
 
@@ -742,15 +899,43 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
   return fields.some((field) => namesOne(texts, field, exact));
 }
 
+/** A list's phrases by their first word, each with its place in the list: they are taken out in that order. */
+const phraseCache = new WeakMap<readonly string[], Map<string, { at: number; phrase: string }[]>>();
+function phrasesByFirstWord(list: readonly string[]) {
+  let known = phraseCache.get(list);
+  if (!known) {
+    known = new Map();
+    let at = 0;
+    for (const phrase of foldedList(list)) {
+      const [first = ''] = phrase.split(' ', 1);
+      known.set(first, [...(known.get(first) ?? []), { at: at++, phrase }]);
+    }
+    phraseCache.set(list, known);
+  }
+  return known;
+}
+/** What a text holds once a list's phrases are out. Only phrases whose first word it holds are looked for. */
+function withoutPhrases(text: string, list: readonly string[]): string {
+  const byWord = phrasesByFirstWord(list);
+  const found = [...new Set(text.split(' '))].flatMap((word) => byWord.get(word) ?? []);
+  let left = text;
+  for (const { phrase } of found.sort((one, other) => one.at - other.at))
+    if (left.includes(phrase)) left = withoutPhrase(left, phrase);
+  return left;
+}
+
 /** The same for one entry, over a label's readings. */
 function namesOne(
   readings: readonly string[],
   { id, labels, exact: whole, words, stems, except }: Labelled[number],
   exact: ExactRule,
 ): boolean {
-  const cut = Object.values(except ?? {}).flatMap((list) => (list ?? []).flatMap(foldedLabel));
-  const texts = cut.length
-    ? readings.map((text) => cut.reduce((left, one) => withoutPhrase(left, one), text))
+  const texts = except
+    ? readings.map((text) => {
+        let left = text;
+        for (const list of Object.values(except)) if (list) left = withoutPhrases(left, list);
+        return left;
+      })
     : readings;
   const holdsAny = (list: readonly string[]) => {
     for (const synonym of foldedList(list))
@@ -892,6 +1077,40 @@ const asksPacificPerson = (written: string, fields: Labelled): boolean => {
   );
 };
 
+/** Papers, relatives and what the Gulf's forms ask as bare words, which are the person's own unless a phrase says they are about work. */
+const BARE_PAPERS = new Set([
+  ...['saudi-yemeni-permits', 'saudi-yemeni-relatives', 'gulf-asked-there'],
+]);
+/** Whether it may ask about a permit or a relative, where no job's country says which forms' words count. */
+const mayAskOwnPapers = (question: string): boolean => {
+  const papers = COUNTRY_PACKS.SA!.sensitiveQuestions.filter(({ id }) => BARE_PAPERS.has(id));
+  const rest = question.trim().replace(/[’`´]/gu, "'").replace(NO_PERMIT, ' ');
+  return names(rest, papers) && !holdsOnlyWork(rest, papers);
+};
+
+/** The countries whose own lists already tell their work questions apart (`gulf-all.ts`). */
+const GULF: ReadonlySet<CountryCode> = new Set(['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM']);
+/**
+ * Whether the job country's own forms leave the question to the person ("Explain any visa refusals" in Saudi
+ * Arabia, "Do you need any reasonable adjustments?" in the United Kingdom). A question about work with others is
+ * still drafted. The Pacific countries have a rule of their own (`asksPacificPerson`).
+ */
+const leavesToPersonThere = (question: string, jobCountry: CountryCode | null): boolean => {
+  const pack = jobCountry === null ? undefined : COUNTRY_PACKS[jobCountry];
+  if (!pack || jobCountry === null || PACIFIC.has(jobCountry)) return false;
+  const fields = [...pack.sensitiveQuestions, ...pack.idFields];
+  if (!names(question, fields)) return false;
+  if (asksOnlyAboutWork(question) && !GULF.has(jobCountry)) return false;
+  return fields.some(
+    (field) =>
+      names(question, [field]) &&
+      !(
+        (!GULF.has(jobCountry) || COMMUNITIES_OF_OTHERS.has(field.id)) &&
+        isWorkWithOthers(question, field)
+      ),
+  );
+};
+
 /**
  * Whether a question is never drafted, nor its saved answer read by a model: any sensitive question
  * of any country, with no exception for words that are ordinary elsewhere, a citizenship, residency
@@ -901,7 +1120,8 @@ const asksPacificPerson = (written: string, fields: Labelled): boolean => {
 export const isNeverDrafted = (question: string, jobCountry: CountryCode | null = null): boolean =>
   isSensitiveLabel(question, undefined, 'draft') ||
   holdsPacificQuestion(question) ||
-  (jobCountry === null && mayAskOwnHealth(question)) ||
+  (jobCountry === null && (mayAskOwnHealth(question) || mayAskOwnPapers(question))) ||
+  leavesToPersonThere(question, jobCountry) ||
   (jobCountry !== null &&
     PACIFIC.has(jobCountry) &&
     asksPacificPerson(question, COUNTRY_PACKS[jobCountry]!.sensitiveQuestions)) ||

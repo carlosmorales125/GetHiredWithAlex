@@ -1,7 +1,9 @@
 import type { CountryCode } from '@shared/countries';
 import type { PersonalData } from '@shared/personal';
+import { EMIRATI_MONEY, EMIRATI_QATARI_PAY, emiratiKey, QATARI_MONEY, qatariKey } from './ae-qa';
 import { withoutMaori } from './australasia';
 import { asksUnkeptInEastAfrica, PAY_IN_PARTS } from './east-africa';
+import { bahrainiKey, GULF_PAY, gulfMoney, kuwaitiKey, omaniKey, withoutScript } from './kw-bh-om';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import {
   BAHAMIAN_DOLLARS,
@@ -51,6 +53,15 @@ import {
   CARIBBEAN_PAY_OTHERWISE,
   southernCaribbeanKey,
 } from './southern-caribbean';
+import {
+  SAUDI_AND_YEMENI_PAY,
+  SAUDI_CURRENCIES,
+  saudiKey,
+  withKingdomNamed,
+  withoutNameScript,
+  YEMENI_CURRENCIES,
+  yemeniKey,
+} from './sa-ye';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
 import {
   MALAWIAN_MONEY,
@@ -85,9 +96,9 @@ interface EnglishForms {
   places?: Readonly<Record<string, Place>>;
   /**
    * Labels only this country's forms have, normalized (`normalizeLabel`): the field, null when it must
-   * be asked, or undefined for any other label. Read before everything else here.
+   * be asked, or undefined for any other label. Read before everything else here, with the label as written.
    */
-  own?: (text: string) => FieldKey | null | undefined;
+  own?: (text: string, label: string) => FieldKey | null | undefined;
   /** A normalized label as it is read, without what this country's forms write in another language. */
   clean?: (text: string) => string;
   /** A question about leave to work, with the letters the country goes by written out ("the FSM"). */
@@ -211,6 +222,18 @@ const northPacific = (money: string, places: Readonly<Record<string, Place>>): E
   payOtherwise: NORTH_PACIFIC_PAY,
 });
 
+const gulf = (
+  money: 'KWD' | 'BHD' | 'OMR',
+  own: NonNullable<EnglishForms['own']>,
+): EnglishForms => ({
+  money,
+  places: { area: 'area', region: 'asked', state: 'asked', province: 'asked', county: 'asked' },
+  own,
+  clean: withoutScript,
+  currencies: gulfMoney(money),
+  payOtherwise: GULF_PAY,
+});
+
 /**
  * The countries whose forms are read here. A new one needs a row, and a pack with
  * `ENGLISH_FORM_QUESTIONS`.
@@ -281,6 +304,50 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
     own: sudansKey,
     currencies: SUDANS_CURRENCIES,
     payOtherwise: SUDANS_PAY,
+  },
+  // The governorate is the region Your details keep; the block, avenue, way and wilayat are asked, and Bahrain's block is
+  // its postcode (`kw-bh-om.ts`). Pay is spoken of by the month.
+  KW: gulf('KWD', kuwaitiKey),
+  BH: gulf('BHD', bahrainiKey),
+  OM: gulf('OMR', omaniKey),
+  // Your details keep the emirate, which some forms call the state, and no region of a Qatari address (`ae-qa.ts`).
+  AE: {
+    money: 'AED',
+    places: { county: 'asked', region: 'asked', territory: 'asked' },
+    own: emiratiKey,
+    currencies: EMIRATI_MONEY,
+    payOtherwise: EMIRATI_QATARI_PAY,
+  },
+  QA: {
+    money: 'QAR',
+    places: {
+      county: 'asked',
+      region: 'asked',
+      state: 'asked',
+      province: 'asked',
+      territory: 'asked',
+    },
+    own: qatariKey,
+    currencies: QATARI_MONEY,
+    payOtherwise: EMIRATI_QATARI_PAY,
+  },
+  // Saudi Arabia and Yemen (`sa-ye.ts`): a district is the part of town in the first; which part each keeps.
+  SA: {
+    money: 'SAR',
+    places: { county: 'asked', state: 'asked', territory: 'asked', district: 'area' },
+    own: saudiKey,
+    clean: withoutNameScript,
+    names: withKingdomNamed,
+    currencies: SAUDI_CURRENCIES,
+    payOtherwise: SAUDI_AND_YEMENI_PAY,
+  },
+  YE: {
+    money: 'YER',
+    places: { county: 'asked', state: 'asked', territory: 'asked', region: 'asked' },
+    own: yemeniKey,
+    clean: withoutNameScript,
+    currencies: YEMENI_CURRENCIES,
+    payOtherwise: SAUDI_AND_YEMENI_PAY,
   },
   // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
   // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
@@ -689,7 +756,7 @@ export function englishKey(
   if (label.length > LONGEST) return null;
   if (key !== null && labelKey(label, 'en') === null) return undefined;
   const text = read(label, forms);
-  const own = forms.own?.(text);
+  const own = forms.own?.(text, label);
   if (own !== undefined) return own;
 
   if (RIGHT_TO_WORK.test(namedPlaces(forms.names?.(label) ?? label).plain)) return 'authorized';
@@ -741,7 +808,7 @@ export function asksUnkeptInEnglish(label: string, jobCountry: CountryCode | nul
   if (!forms) return false;
   if (label.length > LONGEST) return true;
   const text = read(label, forms);
-  const own = forms.own?.(text);
+  const own = forms.own?.(text, label);
   if (own !== undefined) return own === null;
   return (
     asksOtherPhone(text) ||

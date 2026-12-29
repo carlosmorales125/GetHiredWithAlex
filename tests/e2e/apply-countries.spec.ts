@@ -1235,6 +1235,130 @@ const sudaneseProfile = lusophoneProfile(
   600000,
   'month',
 );
+const kuwaitiProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Noor', lastName: 'Haddad' },
+    '+965 5123 4567',
+    {
+      street: 'Block 4, Street 12, House 9',
+      area: 'Salmiya',
+      city: 'Salmiya',
+      region: 'Hawalli',
+      postalCode: '22010',
+      country: 'KW',
+    },
+    'KWD',
+    1250,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'KW', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const bahrainiProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Noor', lastName: 'Haddad' },
+    '+973 3612 3456',
+    {
+      street: 'House 888, Road 1702',
+      area: 'Adliya',
+      city: 'Manama',
+      region: 'Capital',
+      postalCode: '317',
+      country: 'BH',
+    },
+    'BHD',
+    1250,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'BH', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const omaniProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Noor', lastName: 'Haddad' },
+    '+968 9212 3456',
+    {
+      street: 'Way 3015, Building 12',
+      area: 'Al Khuwair',
+      city: 'Muscat',
+      region: 'Muscat',
+      postalCode: '133',
+      country: 'OM',
+    },
+    'OMR',
+    1250,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'OM', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const emiratiProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Priya', lastName: 'Menon' },
+    '+971 50 123 4567',
+    {
+      street: '12 Al Wasl Road',
+      area: 'Jumeirah',
+      city: 'Dubai',
+      region: 'Dubai',
+      postalCode: '',
+      country: 'AE',
+    },
+    'AED',
+    15000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'AE', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const qatariProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Omar', lastName: 'Haddad' },
+    '+974 5512 3456',
+    {
+      street: 'Al Sadd Street',
+      area: 'Al Sadd',
+      city: 'Doha',
+      region: '',
+      postalCode: '',
+      country: 'QA',
+    },
+    'QAR',
+    15000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'QA', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const saudiProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Noura', lastName: 'Alharbi' },
+    '+966 50 123 4567',
+    {
+      street: 'Prince Sultan Street',
+      number: '8118',
+      area: 'Al Arid',
+      city: 'Riyadh',
+      region: 'Riyadh',
+      postalCode: '13337',
+      country: 'SA',
+    },
+    'SAR',
+    12000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'SA', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const yemeniProfile = lusophoneProfile(
+  { firstName: 'Amal', lastName: 'Alsabri' },
+  '+967 712 345 678',
+  {
+    street: 'Hadda Street',
+    area: 'Al Safiya',
+    city: "Sana'a",
+    region: 'Amanat Al Asimah',
+    postalCode: '',
+    country: 'YE',
+  },
+  'YER',
+  400000,
+  'month',
+);
 const liberianProfile = lusophoneProfile(
   { firstName: 'Hawa', lastName: 'Kollie' },
   '+231 770 554 538',
@@ -2259,6 +2383,45 @@ const arabicSudan = {
   profile: sudaneseProfile,
   job: jobIn('Acme Khartoum', 'Khartoum, Sudan'),
   code: 'sdar',
+};
+const kuwait = {
+  profile: kuwaitiProfile,
+  job: jobIn('Acme Kuwait', 'Salmiya, Kuwait'),
+  code: 'kw',
+};
+const bahrain = { profile: bahrainiProfile, job: jobIn('Acme Manama', 'Manama'), code: 'bh' };
+const oman = { profile: omaniProfile, job: jobIn('Acme Muscat', 'Muscat, Oman'), code: 'om' };
+const arabicOman = {
+  profile: omaniProfile,
+  job: jobIn('Acme Muscat', 'مسقط، عمان'),
+  code: 'omar',
+};
+const unitedArabEmirates = {
+  profile: emiratiProfile,
+  job: jobIn('Acme Dubai', 'Dubai, United Arab Emirates'),
+  code: 'ae',
+};
+const arabicEmirates = {
+  profile: emiratiProfile,
+  job: jobIn('Acme Dubai', 'Dubai, UAE'),
+  code: 'aear',
+};
+const qatar = { profile: qatariProfile, job: jobIn('Acme Doha', 'Doha, Qatar'), code: 'qa' };
+const saudiArabia = {
+  profile: saudiProfile,
+  job: jobIn('Acme Riyadh', 'Riyadh, Saudi Arabia'),
+  code: 'sa',
+};
+const arabicSaudiArabia = {
+  profile: saudiProfile,
+  job: jobIn('Acme Riyadh', 'Al Khobar'),
+  code: 'saar',
+};
+const yemen = { profile: yemeniProfile, job: jobIn('Acme Yemen', "Sana'a, Yemen"), code: 'ye' };
+const arabicYemen = {
+  profile: yemeniProfile,
+  job: jobIn('Acme Aden', 'Aden, Yemen'),
+  code: 'year',
 };
 const liberia = {
   profile: liberianProfile,
@@ -6605,6 +6768,475 @@ test.describe('Sudan', () => {
       rtlProbe: 'الرقم الوطني',
     });
     expect(site.state.forms.sdar.phone?.replace(/\D/g, '')).toContain('912345678');
+  });
+});
+
+test.describe('Kuwait', () => {
+  test('fills the governorate, the area and 1250 dinars, never 1.250, asks the name on the passport, the block, avenue and house and pay with no period, and leaves the Civil ID, the nationality, the sect and the residency', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: kuwait,
+      shows: ['Noor Haddad', 'Salmiya', 'Hawally', '1,250.000'],
+      yourself: [
+        'Civil ID No.',
+        'Nationality',
+        'Kuwaiti / Non-Kuwaiti',
+        'Religion / Sect',
+        'Residency type',
+        'Is your residency transferable?',
+      ],
+      form: {
+        nameEnglish: 'Noor Haddad',
+        email: 'noor.haddad@example.com',
+        governorate: 'Hawally',
+        area: 'Salmiya',
+        expected: '1250',
+        expectedList: '1,250.000',
+        block: '',
+        street: '',
+        avenue: '',
+        house: '',
+        paci: '',
+        currentPay: '',
+        payNoPeriod: '',
+        gcc: '',
+        civilId: '',
+        nationality: '',
+        citizen: '',
+        religion: '',
+        article: '',
+        transferable: '',
+      },
+      note: null,
+      rtlProbe: 'Residency type',
+    });
+    expect(site.state.forms.kw.mobile?.replace(/\D/g, '')).toContain('51234567');
+  });
+});
+
+test.describe('Bahrain', () => {
+  test('fills labels in English and Arabic, the block from the postcode and leave to work, asks the name in Arabic, the building, the road and basic pay, and leaves the CPR, the sponsor and the visa', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: bahrain,
+      shows: ['Noor', 'Haddad', '317', 'Adliya', 'Capital Governorate', '1250'],
+      yourself: [
+        'CPR No. / الرقم الشخصي',
+        'Nationality / الجنسية',
+        'Date of Birth / تاريخ الميلاد',
+        'Marital Status / الحالة الاجتماعية',
+        'Current Sponsor',
+        'Visa Status',
+      ],
+      form: {
+        firstName: 'Noor',
+        lastName: 'Haddad',
+        email: 'noor.haddad@example.com',
+        block: '317',
+        area: 'Adliya',
+        governorate: 'Capital Governorate',
+        authorized: 'Yes',
+        expected: '1250',
+        nameArabic: '',
+        building: '',
+        road: '',
+        basic: '',
+        cpr: '',
+        nationality: '',
+        dob: '',
+        marital: '',
+        sponsor: '',
+        visa: '',
+      },
+      note: null,
+      rtlProbe: 'Current Sponsor',
+    });
+    expect(site.state.forms.bh.mobile?.replace(/\D/g, '')).toContain('36123456');
+  });
+});
+
+test.describe('Oman', () => {
+  test('fills the governorate, the country and the pay in rials by the month, asks the way, the wilayat, the PO box and pay with no period, and leaves the tribe, the civil number and the NOC', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: oman,
+      shows: ['Noor Haddad', 'Way 3015, Building 12', 'Muscat', '133', '1250'],
+      yourself: [
+        'Tribe',
+        'Civil Number',
+        'Resident Card Number',
+        'Omani / Non-Omani',
+        'Can you provide an NOC?',
+      ],
+      form: {
+        fullName: 'Noor Haddad',
+        email: 'noor.haddad@example.com',
+        address: 'Way 3015, Building 12',
+        governorate: 'Muscat',
+        postalCode: '133',
+        country: 'Oman',
+        expected: '1250',
+        way: '',
+        wilayat: '',
+        poBox: '',
+        rials: '',
+        tribe: '',
+        civilNumber: '',
+        residentCard: '',
+        citizen: '',
+        noc: '',
+      },
+      note: null,
+      rtlProbe: 'Resident Card Number',
+    });
+    expect(site.state.forms.om.mobile?.replace(/\D/g, '')).toContain('92123456');
+  });
+
+  test('fills an Arabic form, عمان in its list of countries as Oman, asks the wilayat, and leaves the tribe, the nationality and the sponsor however they are written', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicOman,
+      shows: ['Noor Haddad', 'Way 3015, Building 12', 'مسقط', '1250'],
+      yourself: [
+        'الاسم الثلاثي والقبيلة',
+        'الرقم المدني',
+        'تاريخ الميلاد',
+        'ما هي جنسيتك؟',
+        'اسم كفيلك الحالي',
+      ],
+      form: {
+        fullName: 'Noor Haddad',
+        email: 'noor.haddad@example.com',
+        address: 'Way 3015, Building 12',
+        governorate: 'مسقط',
+        country: 'عمان',
+        pay: '1250',
+        wilayat: '',
+        currentPay: '',
+        payNoPeriod: '',
+        nameAndTribe: '',
+        civilNumber: '',
+        dob: '',
+        nationality: '',
+        sponsor: '',
+      },
+      note: null,
+      rtlProbe: 'الرقم المدني',
+    });
+    expect(site.state.forms.omar.mobile?.replace(/\D/g, '')).toContain('92123456');
+  });
+});
+
+test.describe('The United Arab Emirates', () => {
+  test('fills the emirate in a list and the plain pay in dirhams, asks the villa, the P.O. box, the GCC and a package, and leaves the Emirates ID, the visa, the NOC and the family book', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: unitedArabEmirates,
+      shows: ['Priya', 'Menon', '12 Al Wasl Road', 'Jumeirah', 'Dubai', '15000'],
+      yourself: [
+        'Nationality',
+        'Date of Birth',
+        'Marital Status',
+        'Emirates ID Number',
+        'Current Visa Status',
+        'Can you provide an NOC from your current employer?',
+        'Are you a UAE National with a valid family book?',
+      ],
+      form: {
+        firstName: 'Priya',
+        lastName: 'Menon',
+        email: 'priya.menon@example.com',
+        street: '12 Al Wasl Road',
+        area: 'Jumeirah',
+        city: 'Dubai',
+        emirate: 'Dubai',
+        authorized: 'Yes',
+        expected: '15000',
+        passportName: '',
+        homePhone: '',
+        villa: '',
+        poBox: '',
+        gcc: '',
+        gccYears: '',
+        current: '',
+        packageWanted: '',
+        nationality: '',
+        dob: '',
+        marital: '',
+        emiratesId: '',
+        visaStatus: '',
+        noc: '',
+        familyBook: '',
+      },
+      note: GERMAN_NOTE('United Arab Emirates'),
+      rtlProbe: 'Emirates ID Number',
+    });
+    expect(site.state.forms.ae.mobile?.replace(/\D/g, '')).toContain('501234567');
+  });
+
+  test('fills an Arabic form, some of its labels in English too, with the emirate in Arabic, and leaves the ID, the residence and the four-part name', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicEmirates,
+      shows: ['Priya Menon', '12 Al Wasl Road', 'Jumeirah', 'دبي', '15000'],
+      yourself: [
+        'الاسم الرباعي',
+        'الجنسية / Nationality',
+        'رقم الهوية الإماراتية',
+        'نوع الاقامة',
+        'الخدمة الوطنية',
+      ],
+      form: {
+        fullName: 'Priya Menon',
+        email: 'priya.menon@example.com',
+        address: '12 Al Wasl Road',
+        area: 'Jumeirah',
+        city: 'Dubai',
+        emirate: 'دبي',
+        pay: '15000',
+        zone: '',
+        poBox: '',
+        currentPay: '',
+        fourNames: '',
+        nationality: '',
+        idNumber: '',
+        residence: '',
+        service: '',
+      },
+      note: GERMAN_NOTE('United Arab Emirates'),
+      rtlProbe: 'رقم الهوية الإماراتية',
+    });
+    expect(site.state.forms.aear.phone?.replace(/\D/g, '')).toContain('501234567');
+  });
+});
+
+test.describe('Qatar', () => {
+  test('fills the name in English, the street and the pay in riyals, asks the zone, the building and pay with no period, and leaves the QID, the sponsor and the letter of no objection', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: qatar,
+      shows: ['Omar Haddad', 'Al Sadd Street', 'Doha', '15000'],
+      yourself: [
+        'QID No.',
+        'Nationality',
+        'Date of Birth',
+        'Religion',
+        'Name of current Sponsor',
+        'Can you provide a No Objection Letter from your current sponsor?',
+        'Will your spouse accompany you?',
+      ],
+      form: {
+        fullName: 'Omar Haddad',
+        email: 'omar.haddad@example.com',
+        street: 'Al Sadd Street',
+        city: 'Doha',
+        country: 'Qatar',
+        authorized: 'Yes',
+        expected: '15000',
+        arabicName: '',
+        mobile2: '',
+        building: '',
+        zone: '',
+        expectedAny: '',
+        qid: '',
+        nationality: '',
+        dob: '',
+        religion: '',
+        sponsor: '',
+        noObjection: '',
+        spouse: '',
+      },
+      note: GERMAN_NOTE('Qatar'),
+      rtlProbe: 'QID No.',
+    });
+    expect(site.state.forms.qa.mobile?.replace(/\D/g, '')).toContain('55123456');
+  });
+});
+
+test.describe('Saudi Arabia', () => {
+  test('fills the national address, the region and the pay in riyals, asks the name in Arabic, the additional number, the short address and Gulf experience, and leaves the iqama, the sponsor, the nationality and the Hijri date of birth', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: saudiArabia,
+      shows: ['Noura Alharbi', '8118', 'Prince Sultan Street', 'Al Arid', 'Riyadh Region', '12000'],
+      yourself: [
+        'Saudi ID No. / Iqama No',
+        'Nationality',
+        'Are you a Saudi national?',
+        'Is your iqama transferable?',
+        'Sponsor Name',
+        'Date of Birth (Hijri)',
+        'Gender',
+        'Religion',
+      ],
+      form: {
+        fullName: 'Noura Alharbi',
+        email: 'noura.alharbi@example.com',
+        building: '8118',
+        street: 'Prince Sultan Street',
+        district: 'Al Arid',
+        city: 'Riyadh',
+        postalCode: '13337',
+        region: 'Riyadh Region',
+        authorized: 'Yes',
+        expected: '12000',
+        fullNameArabic: '',
+        additional: '',
+        shortAddress: '',
+        gcc: '',
+        current: '',
+        idNumber: '',
+        nationality: '',
+        saudi: '',
+        iqama: '',
+        sponsor: '',
+        dobHijri: '',
+        gender: '',
+        religion: '',
+      },
+      note: null,
+      rtlProbe: 'Sponsor Name',
+    });
+    expect(site.state.forms.sa.mobile?.replace(/\D/g, '')).toContain('501234567');
+  });
+
+  test('fills an Arabic form with the building number and the region in Arabic, asks the governorate and the name in Arabic, and leaves the iqama, the transfer of sponsorship and the nationality', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicSaudiArabia,
+      shows: ['Noura Alharbi', '8118', 'Al Arid', 'الرياض', '12000'],
+      yourself: [
+        'رقم الهوية / الإقامة',
+        'الجنسية',
+        'هل أنت سعودي الجنسية؟',
+        'هل يمكنك نقل كفالتك؟',
+        'تاريخ الميلاد (هجري)',
+        'الحالة الاجتماعية',
+      ],
+      form: {
+        fullName: 'Noura Alharbi',
+        email: 'noura.alharbi@example.com',
+        building: '8118',
+        street: 'Prince Sultan Street',
+        area: 'Al Arid',
+        city: 'Riyadh',
+        postalCode: '13337',
+        region: 'الرياض',
+        pay: '12000',
+        nameArabic: '',
+        governorate: '',
+        nationalAddress: '',
+        currentPay: '',
+        idNumber: '',
+        nationality: '',
+        saudi: '',
+        transfer: '',
+        dob: '',
+        marital: '',
+      },
+      note: null,
+      rtlProbe: 'هل يمكنك نقل كفالتك؟',
+    });
+    expect(site.state.forms.saar.phone?.replace(/\D/g, '')).toContain('501234567');
+  });
+});
+
+test.describe('Yemen', () => {
+  test('fills the governorate and the pay in Yemeni rials, asks the district and pay in dollars, and leaves the grandfather’s name, the governorate of origin and whether the person is displaced', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: yemen,
+      shows: ['Amal', 'Alsabri', 'Al Safiya', 'Amanat Al Asimah', '400000'],
+      yourself: [
+        "Grandfather's Name",
+        'Nationality',
+        'National ID Number',
+        'Gender',
+        'Governorate of Origin',
+        'Are you an internally displaced person?',
+      ],
+      form: {
+        firstName: 'Amal',
+        lastName: 'Alsabri',
+        email: 'amal.alsabri@example.com',
+        street: 'Hadda Street',
+        neighborhood: 'Al Safiya',
+        city: "Sana'a",
+        governorate: 'Amanat Al Asimah',
+        pay: '400000',
+        district: '',
+        payUsd: '',
+        grandfather: '',
+        nationality: '',
+        idNumber: '',
+        gender: '',
+        origin: '',
+        displaced: '',
+      },
+      note: null,
+      rtlProbe: 'Governorate of Origin',
+    });
+    expect(site.state.forms.ye.mobile?.replace(/\D/g, '')).toContain('712345678');
+  });
+
+  test('fills an Arabic form with the governorate in Arabic, asks the district, and leaves the ID card and where the person was born', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicYemen,
+      shows: ['Amal Alsabri', 'Hadda Street', 'أمانة العاصمة', '400000'],
+      yourself: ['الجنسية', 'رقم البطاقة', 'جهة الإصدار', 'تاريخ الميلاد', 'محافظة الميلاد'],
+      form: {
+        fullName: 'Amal Alsabri',
+        email: 'amal.alsabri@example.com',
+        street: 'Hadda Street',
+        area: 'Al Safiya',
+        city: "Sana'a",
+        governorate: 'أمانة العاصمة',
+        pay: '400000',
+        district: '',
+        nationality: '',
+        idNumber: '',
+        issuer: '',
+        dob: '',
+        birthplace: '',
+      },
+      note: null,
+      rtlProbe: 'الجنسية',
+    });
+    expect(site.state.forms.year.phone?.replace(/\D/g, '')).toContain('712345678');
   });
 });
 

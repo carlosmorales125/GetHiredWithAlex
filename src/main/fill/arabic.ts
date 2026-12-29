@@ -2,13 +2,14 @@ import type { CountryCode } from '@shared/countries';
 import type { FormLanguage } from '@shared/languages';
 import type { PersonalData } from '@shared/personal';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
+import { inKuwaitBahrainOman, withoutArabicScript } from './kw-bh-om';
 
 /**
  * Forms in Arabic, or in French and Arabic in one label ("Nom / اللقب"), in Chad, Djibouti and the
- * Comoros, and in English and Arabic in Sudan. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
+ * Comoros, and in English and Arabic in Sudan, Saudi Arabia, Yemen, the United Arab Emirates, Qatar, Kuwait, Bahrain and Oman. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
  * label is read only when every word of it is known, so "العنوان البريدي" (a PO box), "هاتف العمل" or
- * "اسم الكفيل" is asked. No form in Arabic of any of the four was found, so the words are ordinary
- * Modern Standard ones.
+ * "اسم الكفيل" is asked. Hardly any form in Arabic of these countries was found, so the words are
+ * ordinary Modern Standard ones.
  */
 
 const ARABIC = /\p{Script=Arabic}/u;
@@ -115,6 +116,21 @@ const leaveToWork = (countries: readonly string[]): ReadonlySet<string> => {
   );
 };
 
+/** "هل أنت مصرح لك قانونيًا بالعمل في السعودية؟", as a Saudi recruiter's template asks it, beside the ones above. */
+const leaveToWorkInTheGulf = (countries: readonly string[]): ReadonlySet<string> =>
+  new Set([
+    ...leaveToWork(countries),
+    ...[
+      'هل أنت مصرح لك قانونيا بالعمل',
+      'هل أنت مخول قانونيا بالعمل',
+      'هل لديك الحق في العمل',
+    ].flatMap((asked) =>
+      ['', ...countries.map((name) => ` في ${name}`)].map((place) =>
+        normalizeLabel(`${asked}${place}`),
+      ),
+    ),
+  ]);
+
 const words = (list: string) => new Set(normalizeLabel(list).split(' '));
 /** Pay: every word is known, and one says it is the pay wanted. */
 const PAY = words('الراتب الأجر المرتب');
@@ -130,6 +146,8 @@ interface ArabicForms {
   /** Words for it that are too wide alone, read only beside the French ("Province / المقاطعة"). */
   besideRegion: ReadonlySet<string>;
   leaveToWork: ReadonlySet<string>;
+  /** Whole labels that ask for a field only there. */
+  own?: ReadonlyMap<string, FieldKey>;
   /** Its money in Arabic, and the codes of that money. */
   money: ReadonlySet<string>;
   currencies: readonly string[];
@@ -138,6 +156,36 @@ interface ArabicForms {
   /** Its money in Latin letters, a note beside a label ("Prétentions salariales (FCFA)"). */
   latinMoney: string;
 }
+
+/** "الاسم (بالعربية)", "الاسم الأول باللغة الإنجليزية": `nameScript` keeps a name in its own letters. */
+const IN_A_SCRIPT = [
+  ...['بالعربية', 'بالعربي', 'باللغة العربية', 'عربي', 'العربية', 'بالأحرف العربية'],
+  ...['بالإنجليزية', 'بالإنجليزي', 'باللغة الإنجليزية', 'إنجليزي', 'الإنجليزية', 'بالانكليزية'],
+];
+const withScript = (labels: readonly string[]) =>
+  labels.flatMap((label) => IN_A_SCRIPT.map((script) => `${label} ${script}`));
+/** Whole labels Saudi Arabia's and Yemen's forms ask with, beyond `WHOLE`, some from the templates read. */
+const SAUDI_YEMENI_LABELS = table({
+  fullName: [
+    ...['الاسم بالكامل', 'اسم المتقدم', 'اسم مقدم الطلب', 'اسمك الكامل', 'اسم المتقدم للوظيفة'],
+    ...withScript(['الاسم', 'الاسم الكامل', 'الاسم بالكامل']),
+  ],
+  firstName: withScript(['الاسم الأول']),
+  middleName: withScript(['الاسم الأوسط']),
+  lastName: withScript(['اسم العائلة', 'الاسم الأخير']),
+  phone: [
+    ...['رقم جوالك', 'رقم هاتفك', 'رقم الهاتف السيار', 'الهاتف السيار', 'رقم الجوال الشخصي'],
+    'رقم جوال المتقدم',
+  ],
+  email: ['البريد الالكتروني الشخصي', 'إيميلك', 'الايميل الشخصي'],
+  street: ['اسم الشارع', 'عنوانك', 'عنوان سكنك'],
+  area: ['اسم الحي', 'حي'],
+  city: ['مدينتك', 'مدينة إقامتك', 'مدينة سكنك'],
+  country: ['بلد إقامتك', 'دولة إقامتك', 'بلد إقامتك الحالي', 'بلد الإقامة الحالية'],
+  currentTitle: ['الوظيفة الحالية', 'المسمى الوظيفي الحالي'],
+  degree: ['المؤهل العلمي', 'المؤهل الدراسي'],
+  startDate: ['تاريخ المباشرة', 'تاريخ الالتحاق المتوقع', 'متى يمكنك البدء', 'متى يمكنك المباشرة'],
+});
 
 /** "الولاية", "ولاية الإقامة", "الولاية التي تقيم فيها": a feminine word for the region as the home's. */
 const feminineRegion = (word: string) => [
@@ -157,6 +205,18 @@ const masculineRegion = (word: string) => [
   `ال${word} الذي تسكن فيه`,
 ];
 
+/** The area of a town in Kuwait and Bahrain. */
+const GULF_AREA = [
+  ...['المنطقة', 'المنطقة السكنية', 'منطقة السكن', 'منطقة الإقامة', 'المنطقة التي تقيم فيها'],
+  ...['المنطقة التي تسكن فيها'],
+];
+
+/** The Emirates' and Qatar's own words: "الهاتف المتحرك" is a mobile phone. */
+const EMIRATI_QATARI_LABELS = table({
+  phone: ['المتحرك', 'هاتف متحرك', 'الهاتف المتحرك', 'رقم الهاتف المتحرك', 'رقم المتحرك'],
+  area: ['المنطقة السكنية'],
+});
+
 /**
  * The countries whose Arabic labels are read whole. A word for a part of the country that isn't its
  * region is asked:
@@ -164,6 +224,10 @@ const masculineRegion = (word: string) => [
  * - Djibouti: the région is إقليم (the names of its régions in Arabic, in Wikipedia); المنطقة is any area.
  * - The Comoros: the island, جزيرة.
  * - Sudan: the state, ولاية; المحلية (the locality) under it is asked.
+ * - Kuwait, Bahrain and Oman: the governorate, محافظة. المنطقة is the area in the first two, as the forms read in
+ *   Bahrain use it; in Oman, where it was the word for a governorate until 2011, and الولاية (the wilayat) are
+ *   asked. Bahrain's مجمع (block) is its postcode. عمان in a question on a form for a job in Oman is Oman.
+ * - The United Arab Emirates: the emirate, إمارة. Qatar has none: المنطقة (the zone, or any area) and البلدية are asked.
  */
 const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
   TD: {
@@ -201,6 +265,86 @@ const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
     currencies: ['SDG'],
     latin: 'en',
     latinMoney: 'sdg',
+  },
+  KW: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWork(['الكويت', 'دولة الكويت']),
+    own: table({ area: GULF_AREA }),
+    money: words('دينار بالدينار كويتي الكويتي د ك'),
+    currencies: ['KWD'],
+    latin: 'en',
+    latinMoney: 'kwd|kd',
+  },
+  BH: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWork(['البحرين', 'مملكة البحرين']),
+    own: table({ area: GULF_AREA, postalCode: ['مجمع', 'المجمع', 'رقم المجمع'] }),
+    money: words('دينار بالدينار بحريني البحريني د ب'),
+    currencies: ['BHD'],
+    latin: 'en',
+    latinMoney: 'bhd|bd',
+  },
+  OM: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWork(['عمان', 'سلطنة عمان']),
+    money: words('ريال بالريال عماني العماني ر ع'),
+    currencies: ['OMR'],
+    latin: 'en',
+    latinMoney: 'omr|ro',
+  },
+  AE: {
+    region: new Set(folded(feminineRegion('إمارة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWork([
+      ...['الإمارات', 'دولة الإمارات', 'الإمارات العربية المتحدة'],
+      'دولة الإمارات العربية المتحدة',
+    ]),
+    money: words('درهم بالدرهم دراهم إماراتي الإماراتي'),
+    currencies: ['AED'],
+    latin: 'en',
+    latinMoney: 'aed|dhs',
+    own: EMIRATI_QATARI_LABELS,
+  },
+  QA: {
+    region: new Set(),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWork(['قطر', 'دولة قطر']),
+    money: words('ريال بالريال قطري القطري'),
+    currencies: ['QAR'],
+    latin: 'en',
+    latinMoney: 'qar|qr',
+    own: EMIRATI_QATARI_LABELS,
+  },
+  // "المنطقة" is one of the thirteen regions; a governorate (المحافظة) is a part of one, so it is asked.
+  SA: {
+    region: new Set(folded([...feminineRegion('منطقة'), 'المنطقة الإدارية'])),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['السعودية', 'المملكة العربية السعودية', 'المملكة']),
+    money: words('ريال بالريال سعودي السعودي'),
+    currencies: ['SAR'],
+    latin: 'en',
+    latinMoney: 'sar|sr',
+    own: new Map([
+      ...SAUDI_YEMENI_LABELS,
+      // The national address: the building's number stands before the street. Not "رقم المنزل", also the phone at home.
+      ...table({
+        streetNumber: ['رقم المبنى', 'رقم البناية'],
+        unit: ['رقم الوحدة', 'رقم الشقة'],
+      }),
+    ]),
+  },
+  YE: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['اليمن', 'الجمهورية اليمنية']),
+    money: words('ريال بالريال يمني اليمني'),
+    currencies: ['YER'],
+    latin: 'en',
+    latinMoney: 'yer',
+    own: SAUDI_YEMENI_LABELS,
   },
 };
 
@@ -305,8 +449,9 @@ function halves(
   };
 }
 
-function wholeKey(arabic: string, country: CountryCode): FieldKey | null {
-  const key = WHOLE.get(arabic);
+function wholeKey(written: string, country: CountryCode): FieldKey | null {
+  const arabic = inKuwaitBahrainOman(country) ? withoutArabicScript(written) : written;
+  const key = WHOLE.get(arabic) ?? FORMS[country]!.own?.get(arabic);
   if (key) return key;
   const forms = FORMS[country]!;
   if (forms.region.has(arabic)) return 'region';

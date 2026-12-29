@@ -555,6 +555,8 @@ describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon l
   });
 
   it('takes out every pack label with invisible gaps or a circled first letter and a glued ™', () => {
+    // Countries share many labels; each line is read once.
+    const seen = new Set<string>();
     for (const pack of Object.values(COUNTRY_PACKS))
       // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
@@ -570,8 +572,10 @@ describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon l
             const lines: string[] = [];
             if (label.includes(' ')) lines.push(`${label.replaceAll(' ', '\u200B')}: X`);
             if (/^[A-Za-z]/.test(label)) lines.push(`${circled(label[0]!)}${label.slice(1)}™: X`);
-            for (const line of lines)
+            for (const line of lines.filter((one) => !seen.has(one))) {
+              seen.add(line);
               expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+            }
           }
   }, 30_000);
 

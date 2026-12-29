@@ -1,0 +1,481 @@
+# How people in the Gulf and Yemen write their numbers: "country drop|keep line". \n is a line break. Every number is made up. "resume": kept on a resume, though refused as an answer to a question that asks no phone. A company's registration (CR) number is no ID of a person.
+SA drop National ID: 1012345672
+SA drop National ID No. 1012345672
+SA drop Saudi ID: 1098765432
+SA drop ID No: 1012345672
+SA drop ID Number 101 234 5672
+SA drop Iqama: 2100000005
+SA drop Iqama No. 2100000005
+SA drop Iqama number: 2 100 000 005
+SA drop Iqama\n2100000005
+SA drop National ID / Iqama: 2345678901
+SA drop Iqama ID #2345678901
+SA drop رقم الهوية: 1012345672
+SA drop رقم الهوية الوطنية ١٠١٢٣٤٥٦٧٢
+SA drop رقم الإقامة: 2100000005
+SA drop رقم الاقامة 2100000005
+SA drop السجل المدني: 1012345672
+SA drop Civil record no. 1012345672
+SA drop Border number: 3012345678
+SA drop رقم الحدود: 4012345678
+SA drop GOSI number: 123456789
+SA drop رقم المشترك في التأمينات: 123456789
+SA drop Visa number: 6012345678
+SA drop Passport No: A12345678
+SA drop جواز السفر رقم A12345678
+SA drop IBAN: SA4420000001234567891234
+SA drop SA44 2000 0001 2345 6789 1234
+SA drop رقم الآيبان SA4420000001234567891234
+SA drop Al Rajhi Bank account: 123608010123456
+SA drop Unified number 7001234567
+SA drop Date of birth: 14 March 1994
+SA drop تاريخ الميلاد: 1415/09/12 هـ
+SA keep Mobile: 0501234567
+SA keep +966 50 123 4567
+SA keep 00966501234567
+SA keep Tel: 011 234 5678
+SA keep Toll free 8001234567
+SA keep Customer care 920001234
+SA keep 8118 Prince Sultan Street, Al Arid, Riyadh 13337
+SA keep RAGI2929
+SA keep GOSI, payroll specialist, 2016-2019
+SA keep Processed 1,200 iqama renewals a month
+SA keep Renewed 2,100 iqamas in 2023
+SA keep Reported GOSI contributions for 1,450 staff
+SA keep Built the Absher integration for 24 million users
+SA keep Commercial registration work for 1,010 companies
+SA keep CR No. 1010123456, Acme Trading Co.
+SA keep SCE membership: 123456
+SA keep SCFHS classification, Registrar, 2021
+SA keep PMP, ID No. 1234567
+SA keep Budget of SAR 1,012,345,672
+SA keep Raised Saudization from 12% to 35%
+SA keep Managed 2,100,000,005 riyals in assets
+SA keep Al Rajhi Bank, teller, 2012-2015
+SA keep NEOM, 2021-2024, planner
+SA keep Vision 2030 program office
+SA keep Border security systems for 1,200 km
+SA keep National ID program, analyst, 2015
+SA keep تجديد 2100 إقامة سنويا
+SA keep جوال: 0501234567
+YE drop National number: 01010012345
+YE drop National No. 01010012345
+YE drop National ID: 01010012345
+YE drop الرقم الوطني: 01010012345
+YE drop الرقم الوطني ٠١٠١٠٠١٢٣٤٥
+YE drop رقم البطاقة: 01010012345
+YE drop رقم البطاقة الشخصية 01010012345
+YE drop البطاقة الشخصية\n01010012345
+YE drop ID card number 010 100 12345
+YE drop Yemeni ID 03010098765
+YE drop Personal ID No. 12345678
+YE drop Passport No: 01234567
+YE drop رقم جواز السفر: 01234567
+YE drop IBAN: YE20ALMF0000000000001234560101
+YE drop YE20 ALMF 0000 0000 0000 1234 5601 01
+YE drop Al Kuraimi account: 123456789
+YE drop حساب الكريمي: 3012345678
+YE drop Mobile wallet: 771234567
+YE drop Tax number: 123456
+YE drop Date of birth: 14/03/1994
+YE keep Mobile: 771234567
+YE keep +967 712 345 678
+YE resume 00967771234567
+YE keep Tel: 01 234567
+YE keep +967 1 234 567
+YE keep P.O. Box 1234, Sana'a
+YE keep Hadda Street, Al Safiya, Sana'a
+YE keep Distributed cash to 12,345 families
+YE keep Reached 1,010,012 people in Marib
+YE keep Kuraimi Bank, teller, 2014-2018
+YE keep Integrated Jawali payments for 27,000 users
+YE keep Paid YER 101,001,234 in cash grants
+YE keep Registered 1,234 displaced families
+YE keep Civil Status Authority, clerk, 2012-2016
+YE keep Issued 3,000 national ID cards in Aden
+YE keep PMP, ID No. 1234567
+YE keep 22 governorates, 333 districts
+YE keep Sana'a University, 2008-2012
+YE keep هاتف: 771234567
+AE drop Emirates ID: 784-1990-1234567-1
+AE drop Emirates ID No. 784199012345671
+AE drop EID: 784-1990-1234567-1
+AE drop EID 784 1990 1234567 1
+AE drop 784-1990-1234567-1
+AE drop 784199012345671
+AE drop ID number: 784-1988-7654321-0
+AE drop Emirates ID\n784-1990-1234567-1
+AE drop رقم الهوية: 784-1990-1234567-1
+AE drop رقم الهوية الإماراتية ٧٨٤١٩٩٠١٢٣٤٥٦٧١
+AE drop الهوية: 784199012345671
+AE drop UID: 123456789
+AE drop UID No. 201234567890123
+AE drop Unified number: 123456789
+AE drop الرقم الموحد: 123456789
+AE drop Visa file number: 201/2023/1234567
+AE drop Residence visa: 101/2022/70123456
+AE drop File No: 301/2021/1234567
+AE drop Entry permit no. 201/2024/1234567
+AE drop Labour card number: 12345678
+AE drop Labor card no. 1234567890
+AE drop MOHRE person code: 12345678901234
+AE drop رقم بطاقة العمل: 12345678
+AE drop Passport No: A1234567
+AE drop Passport number: P12345678
+AE drop جواز السفر رقم: P1234567
+AE drop IBAN: AE07 0331 2345 6789 0123 456
+AE drop AE070331234567890123456
+AE drop Bank account: 1012345678901, Emirates NBD
+AE drop UAE driving license no. 1234567
+AE drop Family book number: 12345678
+AE drop Date of birth: 14 March 1990
+AE keep Mobile: 050 123 4567
+AE keep Mobile: +971 50 123 4567
+AE keep +971 50 123 4567
+AE keep Tel: +971 4 123 4567
+AE keep WhatsApp: 00971501234567
+AE keep الجوال: 0501234567
+AE keep P.O. Box 12345, Dubai
+AE keep Villa 12, Street 4, Jumeirah 1, Dubai
+AE keep Makani 30032 95320
+AE keep Emirates NBD: 04 316 0316
+AE keep Emirates NBD, relationship manager, 2015-2020
+AE keep Emirates Identity Authority, clerk, 2012-2016
+AE keep Emirates, cabin crew, 2018-2022
+AE keep Processed 1,234 Emirates ID applications
+AE keep Processed 12,500 visa files a year
+AE keep Built UID 1000 mapping in Docker
+AE keep EID 2023 campaign, reach 1,234,567
+AE keep Managed AED 784,199,012 in assets
+AE keep Raised AED 12,345,678 in funding
+AE keep PMP (ID #1234567)
+AE keep NEBOSH IGC, certificate 00123456/1234567
+AE keep UAE driving license, light vehicle, valid until 2027
+AE keep Valid UAE driving license
+AE keep Residence visa valid until 2027
+AE keep Trained 120 staff on Emirates ID readers
+AE keep DHA eligibility, 2021
+AE keep Trade License No. 123456 renewals
+AE keep MOHRE compliance, 1,200 employees
+AE keep Expo 2020 Dubai, 24,000,000 visits
+AE keep ISO 9001:2015, 45001:2018
+QA drop QID: 28535612345
+QA drop QID No. 28535612345
+QA drop QID Number 285 356 12345
+QA drop Qatar ID: 28535612345
+QA drop Qatari ID No: 30163412345
+QA drop RP number: 28535612345
+QA drop Residence permit No. 28535612345
+QA drop ID number: 28535612345
+QA drop QID\n28535612345
+QA keep 28535612345
+QA drop الرقم الشخصي: 28535612345
+QA drop رقم البطاقة الشخصية: ٢٨٥٣٥٦١٢٣٤٥
+QA drop رقم البطاقة القطرية 28535612345
+QA drop Visa number: 382012345678
+QA drop Visa No. 1234567890
+QA drop Passport No: A1234567
+QA drop Passport number: P12345678
+QA drop رقم جواز السفر: P1234567
+QA drop Health card number: HC01234567
+QA drop Health card no. 01234567
+QA drop رقم البطاقة الصحية: 01234567
+QA drop IBAN: QA58 DOHB 0000 1234 5678 90AB CDEF G
+QA drop QA58DOHB00001234567890ABCDEFG
+QA drop Bank account: 0012345678901, QNB
+QA drop Tax number: 5001234567
+QA drop TIN: 5001234567
+QA drop Qatar driving license no. 28535612345
+QA drop Date of birth: 14 March 1985
+QA keep Mobile: 5512 3456
+QA keep Mobile: +974 5512 3456
+QA keep +974 5512 3456
+QA keep Tel: 4412 3456
+QA resume WhatsApp: 0097455123456
+QA keep الجوال: 55123456
+QA keep P.O. Box 1234, Doha
+QA keep Zone 38, Street 904, Building 12, Doha
+QA keep QNB: 4440 7777
+QA keep QNB, teller, 2015-2019
+QA keep QA lead, 12 projects, 2016-2021
+QA keep QA/QC Engineer, 2018-2022
+QA keep QA: 1,234 test cases automated
+QA keep Managed QAR 285,356,123 in contracts
+QA keep Raised QR 12,345,678
+QA keep Issued 1,200 QIDs at a service center
+QA keep PMP (ID #1234567)
+QA keep RP 2350 microcontroller firmware
+QA keep Qatar driving license, valid until 2027
+QA keep FIFA World Cup 2022, 64 matches
+QA keep Qatar Foundation, 2014-2019
+QA keep Hamad Medical Corporation, nurse, 2012-2017
+QA keep Health card system for 2,800,000 people
+QA keep NOC engineer, 24/7 shifts
+QA keep NOC tickets: 12,345 closed
+QA keep ISO 9001:2015 auditor
+QA keep Kahramaa, 1,234,567 meters
+KW drop Civil ID: 290010112346
+KW drop Civil ID No. 288031512071
+KW drop Civil ID No.\n290010112346
+KW drop Civil ID# 301052004563
+KW drop CIVIL ID NUMBER : 2900 1011 2346
+KW drop CID: 290010112346
+KW drop Kuwaiti ID 295112307809
+KW drop PACI card No: 290010112346
+KW drop الرقم المدني: 290010112346
+KW drop الرقم المدني ٢٩٠٠١٠١١٢٣٤٦
+KW drop رقم البطاقة المدنية: 288031512071
+KW drop البطاقة المدنية\n288031512071
+KW drop Civil ID / الرقم المدني: 290010112346
+KW drop Residency No: 123456789
+KW drop Article 18 residency No. 12345678
+KW drop Unified No. 123456789
+KW drop الرقم الموحد: 123456789
+KW drop MOI reference: 12345678
+KW drop PIFSS No. 1234567
+KW drop Passport No: P01234567
+KW drop رقم جواز السفر: P01234567
+KW drop Driving licence No: 290010112346
+KW drop IBAN: KW81CBKU0000000000001234560101
+KW drop IBAN KW81 CBKU 0000 0000 0000 1234 5601 01
+KW drop رقم الآيبان: KW81CBKU0000000000001234560101
+KW drop Account No: 0123456789012, NBK
+KW drop 290010112346
+KW drop Date of birth: 1 January 1990
+KW drop تاريخ الميلاد: 1990/01/01
+KW keep Mobile: 5123 4567
+KW keep +965 5123 4567
+KW keep 00965 51234567
+KW keep 965 51234567
+KW keep Tel: 2245 6789
+KW keep هاتف: 51234567
+KW keep Block 4, Street 12, House 9, Salmiya, 22010 Kuwait
+KW keep PACI No. 12345678
+KW keep Kuwait Finance House, Tel. 1803 333
+KW keep NBK: 1801 801, call center agent
+KW keep PMP, ID No. 1234567
+KW keep CCNA, Cisco ID CSCO12345678
+KW keep PACI, data clerk, 2014-2018
+KW keep PIFSS, accountant, 2015-2020
+KW keep Processed 12,000 Civil ID renewals
+KW keep Managed KD 1,250,000 in projects
+KW keep Saved KD 1,250.500 a month
+KW keep Budget of KWD 290010
+KW keep Article 18 visa processing for 350 employees
+KW keep Law 6 of 2010, article 46
+KW keep Project No. 2900101 for Kuwait Oil Company
+KW keep ORCID 0000-0002-1825-0097
+KW keep Kuwait Society of Engineers member, 2012-2024
+KW resume SAP order 290010112340 closed
+KW keep Kuwait City, 2016 – 2024
+KW keep Supported 5,000 KNET terminals
+BH drop CPR: 900112345
+BH drop CPR No. 900112345
+BH drop CPR No.\n900112345
+BH drop CPR# 880312071
+BH drop C.P.R. No: 900112345
+BH drop CPR Number 9001 12345
+BH drop CPR/Passport: 900112345
+BH drop Personal No: 900112345
+BH drop Personal No. / الرقم الشخصي: 900112345
+BH drop الرقم الشخصي: 900112345
+BH drop الرقم الشخصي ٩٠٠١١٢٣٤٥
+BH drop الرقم السكاني 880312071
+BH drop رقم البطاقة السكانية: 880312071
+BH drop رقم البطاقة الذكية: 900112345
+BH drop Smart card No: 900112345
+BH drop ID No: 900112345
+BH drop SIO No. 1234567
+BH drop GOSI number: 1234567
+BH drop LMRA permit No: 1234567
+BH drop Residence permit No: 1234567
+BH drop Passport No: 2123456
+BH drop رقم الجواز: 2123456
+BH drop IBAN: BH67BMAG00001299123456
+BH drop IBAN BH67 BMAG 0000 1299 1234 56
+BH drop رقم الآيبان BH67BMAG00001299123456
+BH drop BenefitPay: 36123456
+BH drop Date of birth: 12 January 1990
+BH keep Mobile: 3612 3456
+BH keep +973 3612 3456
+BH resume 0097336123456
+BH keep 973 36123456
+BH keep Tel: 1712 3456
+BH keep هاتف: 36123456
+BH keep House 888, Road 1702, Block 317, Manama
+BH keep P.O. Box 5055, Manama
+BH keep CPR certified, 2022
+BH keep CPR and First Aid, American Heart Association, 2023
+BH keep CPR/AED card, expires 2025
+BH keep CPR card No. 225412345678, AHA eCard
+BH keep Trained 1,200 staff in CPR
+BH keep LMRA, inspector, 2015-2019
+BH keep SIO, analyst, 2014-2020
+BH keep GOSI contributions for 400 employees
+BH keep SPF 50 sunscreen product line
+BH keep CR 1234 fixed in release 4.2
+BH keep Raised 120 CRs (change requests)
+BH keep BHD 1,250,000 budget
+BH keep Saved BD 1,250.500 a month
+BH keep Bank of Bahrain and Kuwait: 1720 7777
+BH keep PMP, ID No. 1234567
+BH keep Benefit Company, engineer, 2016-2020
+BH keep Labour Law 36 of 2012
+BH keep ORCID 0000-0002-1825-0097
+BH keep University of Bahrain ID ceremony, 2012
+OM drop Civil Number: 12345678
+OM drop Civil No. 12345678
+OM drop Civil No.\n12345678
+OM drop Civil ID: 123456789
+OM drop Civil Number 1234 5678
+OM drop الرقم المدني: 12345678
+OM drop الرقم المدني ١٢٣٤٥٦٧٨
+OM drop رقم البطاقة الشخصية: 12345678
+OM drop البطاقة الشخصية\n12345678
+OM drop بطاقة المقيم رقم 87654321
+OM drop Resident card No: 87654321
+OM drop Resident Card Number: 87654321
+OM drop Omani ID: 12345678
+OM drop ID No: 12345678
+OM drop ID/Resident card: 12345678
+OM drop PASI No: 1234567
+OM drop Social Protection Fund No. 1234567
+OM drop Labour card No: 1234567
+OM drop Work permit No. 12345678
+OM drop VAT No: OM1234567890
+OM drop Tax card No. 1234567
+OM drop Passport No: AB1234567
+OM drop رقم جواز السفر: AB1234567
+OM drop IBAN: OM810180000001299123456
+OM drop IBAN OM81 0180 0000 0129 9123 456
+OM drop Account No: 0312345678901, Bank Muscat
+OM drop Date of birth: 12 January 1990
+OM keep GSM: 9212 3456
+OM keep Mobile: 92123456
+OM keep +968 9212 3456
+OM keep 0096892123456
+OM keep 968 92123456
+OM keep Tel: 2412 3456
+OM keep هاتف: 92123456
+OM keep P.O. Box 15, PC 133, Al Khuwair
+OM keep Way 3015, Building 12, Al Khuwair
+OM keep Bank Muscat: 2479 5555
+OM keep PMP, ID No. 1234567
+OM keep PASI, officer, 2014-2020
+OM keep SPF 50 sunscreen
+OM keep OMR 1,250,000 budget
+OM keep Saved RO 1,250.500 a month
+OM keep Civil engineer, 2015-2020
+OM keep Civil works worth OMR 12,345,678
+OM keep Resident engineer, contract 1234/2019
+OM keep Omantel, technician, 2011-2016
+OM keep Royal Decree 53/2023
+OM keep Issued 12,000 resident cards
+OM keep Drilled 1,200 wells in Block 6
+OM keep OQ refinery, unit 1234
+OM keep ORCID 0000-0002-1825-0097
+OM keep NEBOSH IGC, certificate 00123456/789012
+OM keep SQU, BSc, 2008-2012
+AE drop Emirates ID Number: 784-1990-1234567-1
+AE drop ID: 784 1990 1234567 1, Dubai
+AE drop Emirates ID / رقم الهوية: 784-1990-1234567-1
+SA drop Iqama No.: 2100000005 (transferable)
+SA drop Iqama Number\n2100000005
+SA drop Nationality: Indian | Iqama: 2100000005
+SA drop رقم الإقامة\n٢١٠٠٠٠٠٠٠٥
+QA drop QID: 28535612345, valid until 2027
+QA drop Qatar ID No.: 28535612345
+KW drop Civil ID (Kuwait): 290010112346
+BH drop CPR no: 900112345
+OM drop Civil ID No: 12345678
+YE drop الرقم الوطني\n01010012345
+SA keep Riyadh Metro, 176 km
+SA keep Aramco SAP No. 1234567, project controls
+AE keep EID 2023 to 2024 campaigns
+AE keep Unified 12 systems into one
+BH keep CPR 2022, First Aid 2023
+KW keep Civil works for 12 bridges
+QA keep Visa, analyst, 2015-2018
+SA keep Border patrol systems, 2015-2018
+SA keep Iqama and visa processing for 1,200 staff
+OM keep Civil supervisor, 24 projects
+YE drop National number: 010 100 12345
+YE drop National No. 01-01-0012345
+YE drop National number 0101 0012 345
+YE drop National number\n010 100 12345
+YE keep National number 020 7946 0958
+YE keep National No: 1-800-555-1234
+YE keep National No: 18005551234
+# Lines the review of these countries found.
+SA drop إقامة رقم 2345678901
+SA drop اقامة 2345678901
+SA drop إقامة: 2345678901
+SA drop رقم إقامتي 2345678901
+SA drop هوية رقم 1098765432
+SA drop هوية وطنية 1098765432
+SA drop رقم هويتي 1098765432
+SA drop الهوية الوطنية: 1098765432
+SA drop سجل مدني 1098765432
+SA drop جواز: A1234567
+SA drop حساب بنكي 608010167519
+SA drop حساب الراجحي 608010167519
+SA drop Resident ID 2345678901
+SA drop Iqama/Residence ID: 2345678901
+SA drop Iqamah 2345678901
+SA drop Eqama No 2345678901
+SA drop Hawiya number: 1098765432
+SA drop Absher ID 1098765432
+SA drop GOSI: 123456789
+SA drop Al Rajhi: 608010167519
+YE drop رقم وطني 01010123456
+YE drop بطاقة شخصية رقم 01010123456
+YE drop الجواز 07123456
+YE drop محفظة جوالي 771234567
+YE drop الكريمي: 123456789
+YE drop Yemeni ID card 01010123456
+AE drop 784.1985.1234567.1
+AE drop 784/1985/1234567/1
+AE drop UID No. 12345678
+AE drop Labour card: 12345678
+AE drop رقم موحد 123456789
+AE drop بطاقة العمل: 12345678
+AE drop Emirates NBD account 1015123456789
+QA drop RP ID 28535612345
+QA drop Qatar Resident Permit 28535612345
+QA drop Hamad health card HC01234567
+QA drop QNB account 0013123456789
+QA drop بطاقة مقيم 12345678
+KW drop رقم مدني 285010112345
+KW drop الرقم المدنى 285010112345
+KW drop بطاقة مدنية رقم 285010112345
+KW drop Kuwait ID 285010112345
+KW drop Civil-ID 285010112345
+KW drop Civil 285010112345
+KW drop PACI No 285010112345
+KW drop NBK account 2001234567
+BH drop Bahrain ID 850112345
+BH drop CPR ID: 850112345
+BH drop CPR/ID: 850112345
+BH drop BenefitPay 33123456
+OM drop Oman ID 12345678
+OM drop Resident Card No.\n12345678
+OM drop Bank Muscat account 0333012345670011
+SA keep Unified number 920012345 call center
+SA keep Unified No. 9200 12345
+SA keep الرقم الموحد: 920012345
+SA keep Al Rajhi account 25000000 SAR
+SA keep Border: 1200000000 riyal project
+SA keep السجل المدني 0112345678
+AE keep Invoice 201/2019/123456
+AE keep Tender No. 101/2018/123456
+AE keep Contract 501/2017/0001234
+AE keep Building permit 401/2019/123456
+AE keep Linux UID 100045678
+AE keep رقم القيد 12345
+KW keep CID: 123456789012
+KW keep Civil No. 21-1234567
+BH resume CPR: 123456789 AHA
+BH resume CPR card no. 123456789
+BH keep CPR No. 215401234
+BH keep Population number 331000000
+YE keep حساب الكريمي 1200000 عميل

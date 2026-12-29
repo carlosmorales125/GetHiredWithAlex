@@ -335,7 +335,9 @@ describe('what is never kept, sent or filled: every layer agrees', () => {
     }
 
     // Keeping, drafting and what a draft reads.
-    const refused = draftRefusal(row.label) === 'forbidden';
+    // With no country known a question on a spouse may be about the person's own life, so it isn't drafted either.
+    const asked = row.label === "Spouse's phone" ? row.jobCountry : null;
+    const refused = draftRefusal(row.label, asked) === 'forbidden';
     expect(refused).toBe(row.refused);
     if (refused) {
       expect(mayKeep(row.label, row.value)).toBe(false);

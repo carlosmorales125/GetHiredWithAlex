@@ -1,4 +1,5 @@
 import type { CountryCode } from '@shared/countries';
+import { countryCodeOf } from '@shared/countries/names';
 import { namedPlaces } from './named-countries';
 import { withNamesWrittenOut } from './nauru-marshall-micronesia-palau';
 
@@ -16,6 +17,10 @@ export const GUINEAS: ReadonlySet<CountryCode> = new Set(['GN', 'GW', 'GQ', 'PG'
 export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...GUINEAS,
   ...['CF', 'KM', 'IE', 'SD', 'SS', 'SZ'],
+  // "United Arab Emirates (the)", "UAE", "Emirates", "State of Qatar"; never a neighbor in the Gulf.
+  ...['AE', 'QA'],
+  // "KSA", "Kingdom of Saudi Arabia", "السعودية", "Republic of Yemen".
+  ...['SA', 'YE'],
   ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
   // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
   ...['AG', 'DM', 'KN', 'LC'],
@@ -25,7 +30,12 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['WS', 'AS', 'TO', 'TV', 'KI'],
   // "Micronesia (Federated States of)", "RMI", "Belau", "Naoero"; never Micronesia for one of the other three.
   ...['NR', 'MH', 'FM', 'PW'],
+  // "State of Kuwait", "Bahrain, Kingdom of", and Oman, whose Arabic name is also Amman's (`omaniOption`).
+  ...['KW', 'BH', 'OM'],
 ]);
+
+/** "عمان" alone, without the vowel mark that says which ("عُمان" is Oman). */
+const OMAN_OR_AMMAN = /^\s*(?:ال)?عمان\s*$/u;
 
 /** The country an option names, by its code or its name, or null when it names none or several. */
 function countryOf(option: string): CountryCode | null {
@@ -34,11 +44,19 @@ function countryOf(option: string): CountryCode | null {
   // "S. Sudan", "Sudan, South", "Sudan (South)", "Southern Sudan".
   if (/(?<!\p{L})(?:s\.?|south(?:ern)?) ?sudan|sudan ?[,(-]+ ?(?:s|south)(?!\p{L})/iu.test(option))
     return 'SS';
+  // Alone in a list of countries, never the airline.
+  if (/^\s*(?:the )?(?:u\.? ?a\.? ?e\.?|emirates)\s*$|^\s*الإ?[إا]?مارات\s*$/iu.test(option))
+    return 'AE';
   // "Samoa, American", "American Samoa (US)".
   if (/american samoa|samoa[ ,(]+(?:american|us)(?!\p{L})/iu.test(option)) return 'AS';
   if (/^\s*(?:saint|st\.?)[ -]vincent(?!\p{L}|['’])/iu.test(option)) return 'VC';
   // Alone in a list of countries, the letters are the country: "RMI", "FSM".
   if (/^\s*(?:the )?(?:RMI|FSM|ROP)\s*$/iu.test(option)) option = withNamesWrittenOut(option);
+  // "السعودية", "الجمهورية اليمنية": whole names in Arabic, which `namedPlaces` doesn't read.
+  const whole = countryCodeOf(option);
+  if (whole === 'SA' || whole === 'YE') return whole;
+  // Amman's name too: `omaniOption` decides.
+  if (OMAN_OR_AMMAN.test(option)) return null;
   const { countries } = namedPlaces(option);
   return countries.size === 1 ? [...countries][0]! : null;
 }
@@ -69,9 +87,25 @@ export function namedOption(
       code === country && (inSpanish || code !== 'GD' || !/granada/iu.test(option)),
   );
   if (own.length === 1) return own[0]![0];
+  if (country === 'OM' && own.length === 0) return omaniOption(options);
   // A list with both of Eswatini's names: the one it has now.
   const now = own.filter(([option]) => /eswatini/iu.test(option));
   return country === 'SZ' && now.length === 1 ? now[0]![0] : null;
+}
+
+/** Names of countries that are also cities, which say nothing of what a list holds. */
+const ALSO_CITIES: ReadonlySet<string> = new Set(['KW', 'DJ', 'SG', 'LU', 'MC', 'GT', 'MX', 'PA']);
+/**
+ * "عمان" in a list: Oman only among countries, two others at least that are no city's name too. In a list of
+ * cities it is Amman, and with vowel marks it says itself which ("عَمَّان").
+ */
+function omaniOption(options: readonly string[]): string | null {
+  const others = options
+    .map((option) => countryCodeOf(option.trim()))
+    .filter((code) => code !== null && !ALSO_CITIES.has(code));
+  if (others.length < 2) return null;
+  const own = options.filter((option) => OMAN_OR_AMMAN.test(option));
+  return own.length === 1 ? own[0]! : null;
 }
 
 /** Whether "Guinea" alone may be short for the job's own country. */

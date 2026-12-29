@@ -49,6 +49,14 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   UG: '%A%n%Z %C',
   // South Sudan: no bundled format and no postcode (UPU).
   SS: '%A%n%D%n%C',
+  // The United Arab Emirates and Qatar: no postcode; the neighborhood before the city, and the emirate last. What
+  // was kept under Qatar's older, general layout is still written.
+  AE: '%A%n%D%n%C, %S',
+  QA: '%A%n%D%n%C, %S %Z',
+  // Saudi Arabia: the district and the postcode above the town (UPU: "8118 Al Arid District / 13337 / RIYADH").
+  // Yemen: no bundled format and no postcode (UPU).
+  SA: '%A%n%D%n%Z %C',
+  YE: '%A%n%D%n%C',
   // Sierra Leone and The Gambia: no bundled format and no postcode (UPU: "7A Ross Road Cline", then the town).
   SL: '%A%n%D%n%C',
   GM: '%A%n%D%n%C',
@@ -145,6 +153,8 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'BB',
   'GD',
   'VC',
+  // UPU: the building number, "2929 Rayhanah Bint Zaid".
+  'SA',
   // UPU: "2 Fern Street" in Saint Kitts; the other three's sheets show no house number: taken to be the same.
   'AG',
   'DM',
@@ -272,8 +282,10 @@ export function addressLine(address: AddressParts, language?: string): string {
         ? clean(address[part]).replace(/^L-?(?=\d)/i, '')
         : part === 'postalCode' && country === 'HT'
           ? clean(address[part]).replace(/^HT[- ]?(?=\d)/i, '')
-          : // Honiara is a town and beside the provinces: written once.
-            part === 'region' && country === 'SB' && clean(address[part]) === clean(address.city)
+          : // Honiara is a town and beside the provinces, and Dubai a city and an emirate: written once.
+            part === 'region' &&
+              (country === 'SB' || country === 'AE') &&
+              clean(address[part]) === clean(address.city)
             ? ''
             : clean(address[part]);
 

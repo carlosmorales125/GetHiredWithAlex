@@ -9,6 +9,7 @@ import {
   holdsAfricanPhilippineId,
 } from './african-philippine-ids';
 import { CARIBBEAN_ID_NAMES, namesCaribbeanId } from './caribbean-ids';
+import { GULF_ID_NAMES, namesGulfId } from './gulf-ids';
 import { namesPacificId, PACIFIC_ID_NAMES } from './pacific-ids';
 import {
   any,
@@ -123,7 +124,7 @@ const holdsAbn = (line: string) =>
 
 /** Whether a line holds an ID number or account of the four countries, or of those in the two modules above. */
 export const holdsEnglishId = (line: string) =>
-  /\d/.test(line) &&
+  /\p{Nd}/u.test(line) &&
   (NAMED.test(line) ||
     NINO.test(line) ||
     GB_LICENCE.test(line) ||
@@ -132,13 +133,14 @@ export const holdsEnglishId = (line: string) =>
     holdsAfricanPhilippineId(line) ||
     holdsAfricanMalteseId(line) ||
     namesCaribbeanId(line) ||
-    namesPacificId(line));
+    namesPacificId(line) ||
+    namesGulfId(line));
 
 /** The name at the end of one line, its number at the start of the next. */
 export const holdsEnglishIdBelow = (above: string, line: string) =>
-  !/\d/.test(above) &&
+  !/\p{Nd}/u.test(above) &&
   above.length < 80 &&
-  /^[\s(]*[A-Z\d]/u.test(line) &&
+  /^[\s(]*[A-Z\p{Nd}]/u.test(line) &&
   [`${above.trim()} ${line.trim()}`].some(
     (both) =>
       NAMED.test(both) ||
@@ -146,7 +148,8 @@ export const holdsEnglishIdBelow = (above: string, line: string) =>
       AFRICAN_PHILIPPINE_NAMED.test(both) ||
       namesAfricanMalteseId(both) ||
       namesCaribbeanId(both) ||
-      namesPacificId(both),
+      namesPacificId(both) ||
+      namesGulfId(both),
   ) &&
   !NAMED.test(line);
 
@@ -166,4 +169,5 @@ export const ENGLISH_ID_NAMES: readonly IdNaming[] = [
   ...AFRICAN_MALTESE_ID_NAMES,
   ...CARIBBEAN_ID_NAMES,
   ...PACIFIC_ID_NAMES,
+  ...GULF_ID_NAMES,
 ];

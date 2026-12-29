@@ -1,5 +1,6 @@
 import type { CountryCode } from './schema';
 import snapshot from './address-data.json';
+import { EMIRATES, EMIRATES_IN_LISTS } from './emirates';
 import {
   BAHAMIAN_ISLANDS,
   BAHAMIAN_ISLANDS_IN_LISTS,
@@ -9,11 +10,17 @@ import {
   JAMAICAN_PARISHES,
 } from './jamaica-bahamas-belize-guyana-places';
 import {
+  BAHRAINI_GOVERNORATES,
+  KUWAITI_GOVERNORATES,
+  OMANI_GOVERNORATES,
+} from './kuwait-bahrain-oman-places';
+import {
   ESWATINI_REGIONS,
   LESOTHO_DISTRICTS,
   SOUTH_SUDANESE_STATES,
   SUDANESE_STATES,
 } from './lesotho-eswatini-sudans-places';
+import { SAUDI_REGIONS, YEMENI_GOVERNORATES } from './sa-ye-places';
 
 export type AddressField = 'street' | 'area' | 'city' | 'region' | 'postalCode';
 
@@ -818,6 +825,12 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   SZ: ESWATINI_REGIONS,
   SS: SOUTH_SUDANESE_STATES,
   SD: SUDANESE_STATES,
+  KW: KUWAITI_GOVERNORATES,
+  BH: BAHRAINI_GOVERNORATES,
+  OM: OMANI_GOVERNORATES,
+  AE: EMIRATES_IN_LISTS,
+  SA: SAUDI_REGIONS,
+  YE: YEMENI_GOVERNORATES,
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
@@ -855,6 +868,9 @@ const foldRegion = (text: string) =>
     .replace(/ة/g, 'ه')
     .replace(/^(?:ولايه|مدينه) /, '');
 
+/** "Muscat Governorate", "Governorate of Muscat", "محافظة مسقط", and a bare "Gov.". */
+const GOVERNORATE =
+  /^(?:governorate|governate) of (?:the )?|^محافظه | (?:governorate|governate|gov\.?)$/;
 /**
  * "047 - Nairobi City County", "County of Kisumu", "KAMPALA DISTRICT", and Liberia's "Nimba County", as
  * the name alone.
@@ -866,6 +882,13 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   LS: /^district of | district$/,
   SS: /^state of | state$/,
   SD: /^state of | state$/,
+  KW: GOVERNORATE,
+  BH: GOVERNORATE,
+  OM: GOVERNORATE,
+  // The second is "إمارة", as `foldRegion` writes it.
+  AE: /^emirate of | emirate$|^اماره /,
+  SA: /^(?:emirate|province|region) of | emirate$/,
+  YE: /^governorate of | governorate$/,
   LR: /^county of | county$/,
   SL: /^district of | district$/,
   JM: /^parish of | parish$/,
@@ -892,6 +915,12 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'LS',
   'SS',
   'SD',
+  'KW',
+  'BH',
+  'OM',
+  'AE',
+  'SA',
+  'YE',
   'LR',
   'SL',
   'JM',
@@ -1095,6 +1124,57 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     a: 'neighborhood',
     s: 'state',
     k: SUDANESE_STATES.map((names) => [...names]),
+  },
+  // Kuwait: the area ("Salmiya", UPU's district line) and one of the six governorates, which the bundled layout
+  // leaves out and forms ask. The block, avenue and house stand in the street line.
+  KW: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: KUWAITI_GOVERNORATES.map((names) => [...names]),
+  },
+  // Bahrain: the same, with four governorates. The postcode after the town is the block (UPU).
+  BH: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: BAHRAINI_GOVERNORATES.map((names) => [...names]),
+  },
+  // Oman: the same, with eleven governorates and the three-digit postcode above the town (UPU). The wilayat
+  // under the governorate is asked.
+  OM: {
+    f: '%N%n%O%n%A%n%D%n%Z%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    k: OMANI_GOVERNORATES.map((names) => [...names]),
+  },
+  // The United Arab Emirates: the bundled layout has no neighborhood and gives the emirates in Arabic first. No
+  // postcode (UPU).
+  AE: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'emirate',
+    r: 'AC',
+    k: EMIRATES.map((names) => [...names]),
+  },
+  // Qatar: no bundled layout; the neighborhood and the city, with no postcode (UPU) and no region: forms name none.
+  QA: { f: '%N%n%O%n%A%n%D%n%C', a: 'neighborhood', r: 'AC' },
+  // Saudi Arabia: the bundled layout with the district (الحي), which the national address has, and the region,
+  // which it leaves out but forms ask. The postcode above the town (UPU: "13337 / RIYADH").
+  SA: {
+    f: '%N%n%O%n%A%n%D%n%Z%n%C%n%S',
+    a: 'district',
+    s: 'region',
+    r: 'AC',
+    k: SAUDI_REGIONS.map((names) => [...names]),
+  },
+  // Yemen: no bundled layout and no postcode (UPU). The neighborhood, and the governorate (المحافظة), shown as "Region".
+  YE: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: YEMENI_GOVERNORATES.map((names) => [...names]),
   },
   // Liberia: the county, which the bundled layout leaves out, but forms and CV guides ask it. The
   // community ("Sinkor") goes under the street. Neither is needed.
@@ -1968,11 +2048,17 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
   },
 };
 
+/** Countries whose list gives the name in Latin letters first and in Arabic second. */
+const IN_TWO_SCRIPTS: ReadonlySet<string> = new Set([
+  ...['TD', 'DJ', 'KM', 'SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM'],
+]);
+
 /**
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
  * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and the
- * Arabic name of a Chadian province, a Djiboutian région, a Comorian island or a Sudanese state on an Arabic form;
+ * Arabic name of a Chadian province, a Djiboutian région, a Comorian island, a Sudanese state, a Saudi region, an
+ * emirate or a Yemeni, Kuwaiti, Bahraini or Omani governorate on an Arabic form;
  * otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
@@ -1991,7 +2077,7 @@ export function regionIn(country: string, region: string, language: string): str
     if (!names) return region;
     return language === 'en' ? names[0]! : language === 'fr' ? names[1]! : region;
   }
-  if (country === 'TD' || country === 'DJ' || country === 'KM' || country === 'SD') {
+  if (IN_TWO_SCRIPTS.has(country)) {
     const names = centralAfricanRegion(country, region);
     if (!names) return region;
     return language === 'ar' ? names[1]! : names[0]!;

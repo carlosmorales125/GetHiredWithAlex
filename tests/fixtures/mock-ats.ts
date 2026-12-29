@@ -3002,6 +3002,299 @@ const SUDANESE_ARABIC_FIELDS = [
 ];
 
 /**
+ * Kuwait: no employer's form was found. The Civil ID, the residency's article and its transfer are what guides and
+ * adverts there ask, and the block, avenue and house the parts of an address (UPU).
+ */
+const KUWAITI_FIELDS = [
+  // Not required: a required name the person must type stops the form at a question first.
+  text('fullName', 'Full Name (as per passport)'),
+  text('nameEnglish', 'Full Name in English'),
+  text('civilId', 'Civil ID No.'),
+  text('nationality', 'Nationality'),
+  select('citizen', 'Kuwaiti / Non-Kuwaiti', ['Kuwaiti', 'Non-Kuwaiti', 'Bidoon']),
+  text('religion', 'Religion / Sect'),
+  select('article', 'Residency type', ['Article 18', 'Article 20', 'Article 22']),
+  select('transferable', 'Is your residency transferable?', ['Yes', 'No']),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile No.', 'tel'),
+  select('governorate', 'Governorate', ['Al Asimah (Capital)', 'Hawally', 'Farwaniya', 'Ahmadi']),
+  text('area', 'Area'),
+  text('block', 'Block'),
+  text('street', 'Street'),
+  text('avenue', 'Avenue'),
+  text('house', 'House No.'),
+  text('paci', 'PACI No.'),
+  text('currentPay', 'Current salary (KD)'),
+  text('payNoPeriod', 'Expected salary (KD)'),
+  text('expected', 'Expected monthly salary (KD)'),
+  select('expectedList', 'Expected monthly salary in KD', ['1.250', '950.000', '1,250.000']),
+  text('gcc', 'Years of GCC experience'),
+];
+
+/** Bahrain: the parts a school's employment application there asks, labels in English and Arabic. */
+const BAHRAINI_FIELDS = [
+  text('firstName', 'First Name / الاسم الأول', 'text', true),
+  text('lastName', 'Family Name / اسم العائلة', 'text', true),
+  text('nameArabic', 'Full Name in Arabic'),
+  text('cpr', 'CPR No. / الرقم الشخصي'),
+  text('nationality', 'Nationality / الجنسية'),
+  text('dob', 'Date of Birth / تاريخ الميلاد', 'date'),
+  select('marital', 'Marital Status / الحالة الاجتماعية', ['Single', 'Married']),
+  text('sponsor', 'Current Sponsor'),
+  text('visa', 'Visa Status'),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile / الهاتف النقال', 'tel'),
+  text('building', 'Building / مبنى'),
+  text('road', 'Road / طريق'),
+  text('block', 'Block / مجمع'),
+  text('area', 'Area / المنطقة'),
+  select('governorate', 'Governorate', ['Muharraq', 'Capital Governorate', 'Northern', 'Southern']),
+  select('authorized', 'Are you authorized to work in Bahrain?', ['Yes', 'No']),
+  text('basic', 'Expected monthly basic salary (BD)'),
+  text('expected', 'Expected monthly salary (BD)'),
+];
+
+/** Oman, in English: no employer's form was found; the wilayat and the way are its own parts of an address. */
+const OMANI_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('tribe', 'Tribe'),
+  text('civilNumber', 'Civil Number'),
+  text('residentCard', 'Resident Card Number'),
+  select('citizen', 'Omani / Non-Omani', ['Omani', 'Non-Omani']),
+  select('noc', 'Can you provide an NOC?', ['Yes', 'No']),
+  text('email', 'E-mail', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('way', 'Way No.'),
+  text('address', 'Address'),
+  text('wilayat', 'Wilayat'),
+  select('governorate', 'Governorate', [
+    'Al Batinah South',
+    'Al Batinah North',
+    'Al Dakhiliya',
+    'Muscat',
+  ]),
+  text('poBox', 'P.O. Box'),
+  text('postalCode', 'Postal Code'),
+  select('country', 'Country of residence', ['Jordan', 'Oman', 'Yemen']),
+  text('rials', 'Expected salary (OMR)'),
+  text('expected', 'Expected monthly salary (OMR)'),
+];
+
+/**
+ * Oman, in Arabic (right to left): the name with the tribe, the civil number and the date of birth are labels of a
+ * form of an unknown issuer there; the rest is ordinary Modern Standard Arabic. عمان in the list is Oman.
+ */
+const OMANI_ARABIC_FIELDS = [
+  text('fullName', 'الاسم الكامل', 'text', true),
+  text('nameAndTribe', 'الاسم الثلاثي والقبيلة'),
+  text('civilNumber', 'الرقم المدني'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('nationality', 'ما هي جنسيتك؟'),
+  text('sponsor', 'اسم كفيلك الحالي'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('mobile', 'رقم الهاتف النقال', 'tel'),
+  text('address', 'العنوان'),
+  text('wilayat', 'الولاية'),
+  select('governorate', 'المحافظة', ['جنوب الباطنة', 'شمال الباطنة', 'الداخلية', 'مسقط']),
+  select('country', 'بلد الإقامة', ['السعودية', 'قطر', 'عمان', 'الأردن']),
+  text('currentPay', 'الراتب الحالي'),
+  text('payNoPeriod', 'الراتب المتوقع'),
+  text('pay', 'الراتب الشهري المتوقع بالريال العماني'),
+];
+
+/**
+ * The United Arab Emirates, in English: the emirate, the villa, the family book, the police clearance and the travel
+ * ban as a school group's, an e-commerce company's and two other forms ask them; the NOC, the Makani number and
+ * the religion are ordinary questions there.
+ */
+const EMIRATI_FIELDS = [
+  text('passportName', 'Full name as per passport'),
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('nationality', 'Nationality'),
+  text('dob', 'Date of Birth', 'date'),
+  select('marital', 'Marital Status', ['Single', 'Married']),
+  text('emiratesId', 'Emirates ID Number'),
+  select('visaStatus', 'Current Visa Status', ['Employment', 'Visit', 'Spouse', 'Cancelled']),
+  select('noc', 'Can you provide an NOC from your current employer?', ['Yes', 'No']),
+  select('familyBook', 'Are you a UAE National with a valid family book?', ['Yes', 'No']),
+  text('email', 'Email Address', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('homePhone', 'Home Country Phone Number', 'tel'),
+  text('villa', 'Villa / Building Name'),
+  text('street', 'Street Address'),
+  text('area', 'Residential Area'),
+  text('city', 'City'),
+  select('emirate', 'Emirate', [
+    'Abu Dhabi',
+    'Ajman',
+    'Dubai',
+    'Fujairah',
+    'RAK',
+    'Sharjah',
+    'UAQ',
+  ]),
+  text('poBox', 'P.O. Box'),
+  select('authorized', 'Are you authorized to work in the UAE?', ['Yes', 'No']),
+  select('gcc', 'Are you authorized to work in the GCC?', ['Yes', 'No']),
+  text('gccYears', 'Years of GCC experience'),
+  text('current', 'Current monthly salary (AED)'),
+  text('packageWanted', 'Expected total monthly package (AED)'),
+  text('expected', 'Expected monthly salary (AED)'),
+];
+
+/**
+ * The United Arab Emirates, in Arabic (right to left), some labels in English too. The kinds of residence and the
+ * emirate are a school jobs form's; the rest is ordinary Modern Standard Arabic.
+ */
+const EMIRATI_ARABIC_FIELDS = [
+  text('fullName', 'Full Name / الاسم الكامل', 'text', true),
+  text('fourNames', 'الاسم الرباعي'),
+  select('nationality', 'الجنسية / Nationality', ['الإمارات', 'مصر', 'الأردن', 'الهند']),
+  text('idNumber', 'رقم الهوية الإماراتية'),
+  select('residence', 'نوع الاقامة', ['زيارة', 'سياحية', 'علي كفالة رب الاسرة', 'اقامة عمل']),
+  text('service', 'الخدمة الوطنية'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('phone', 'رقم الهاتف المتحرك', 'tel'),
+  text('address', 'العنوان'),
+  text('area', 'المنطقة السكنية'),
+  text('zone', 'المنطقة'),
+  text('city', 'المدينة'),
+  select('emirate', 'الامارة', ['أبوظبي', 'دبي', 'الشارقة', 'عجمان', 'العين', 'رأس الخيمة']),
+  text('poBox', 'صندوق البريد'),
+  text('currentPay', 'الراتب الحالي'),
+  text('pay', 'الراتب الشهري المتوقع بالدرهم'),
+];
+
+/**
+ * Qatar, in English: the current sponsor, the letter of no objection and the spouse as a school foundation's form asks
+ * them, the QID and the second mobile as a fertilizer company's; the zone, street and building numbers are the plate on
+ * every house.
+ */
+const QATARI_FIELDS = [
+  text('fullName', 'Full Name (English)', 'text', true),
+  text('arabicName', 'Full Name (Arabic)'),
+  text('qid', 'QID No.'),
+  text('nationality', 'Nationality'),
+  text('dob', 'Date of Birth', 'date'),
+  text('religion', 'Religion'),
+  text('sponsor', 'Name of current Sponsor'),
+  select('noObjection', 'Can you provide a No Objection Letter from your current sponsor?', [
+    'Yes',
+    'No',
+  ]),
+  select('spouse', 'Will your spouse accompany you?', ['Yes', 'No']),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('mobile2', 'Alternate Mobile Number', 'tel'),
+  text('building', 'Building No.'),
+  text('zone', 'Zone'),
+  text('street', 'Street'),
+  text('city', 'City'),
+  text('country', 'Country of Residence'),
+  select('authorized', 'Are you legally authorized to work in Qatar?', ['Yes', 'No']),
+  text('expectedAny', 'Expected Salary'),
+  text('expected', 'Expected monthly salary (QAR)'),
+];
+
+/**
+ * Saudi Arabia, in English: the ID or iqama, the sponsor, religion and the names in English and Arabic as a university
+ * hospital's form asks them, the national address in its parts, and ordinary questions on the iqama and the pay.
+ */
+const SAUDI_FIELDS = [
+  text('fullName', 'Full Name (English)', 'text', true),
+  text('fullNameArabic', 'Full Name (Arabic)'),
+  text('idNumber', 'Saudi ID No. / Iqama No'),
+  text('nationality', 'Nationality'),
+  select('saudi', 'Are you a Saudi national?', ['Yes', 'No']),
+  select('iqama', 'Is your iqama transferable?', ['Yes', 'No']),
+  text('sponsor', 'Sponsor Name'),
+  text('dobHijri', 'Date of Birth (Hijri)'),
+  select('gender', 'Gender', ['Male', 'Female']),
+  text('religion', 'Religion'),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('email', 'Email Address', 'email', true),
+  text('building', 'Building Number'),
+  text('street', 'Street Name'),
+  text('additional', 'Additional Number'),
+  text('district', 'District'),
+  text('city', 'City'),
+  text('postalCode', 'Postal Code'),
+  select('region', 'Region', ['Eastern Province', 'Makkah Region', 'Riyadh Region']),
+  text('shortAddress', 'Short Address'),
+  select('authorized', 'Are you legally authorized to work in Saudi Arabia?', ['Yes', 'No']),
+  text('gcc', 'Years of GCC experience'),
+  text('current', 'Current monthly salary (SAR)'),
+  text('expected', 'Expected monthly salary (SAR)'),
+];
+
+/**
+ * Saudi Arabia, in Arabic (right to left), some labels in English too: the name, nationality and pay as recruiters'
+ * templates ask them, the rest ordinary Modern Standard Arabic.
+ */
+const SAUDI_ARABIC_FIELDS = [
+  text('fullName', 'الاسم الكامل / Full name', 'text', true),
+  text('nameArabic', 'الاسم الكامل باللغة العربية'),
+  text('idNumber', 'رقم الهوية / الإقامة'),
+  text('nationality', 'الجنسية'),
+  select('saudi', 'هل أنت سعودي الجنسية؟', ['نعم', 'لا']),
+  select('transfer', 'هل يمكنك نقل كفالتك؟', ['نعم', 'لا']),
+  text('dob', 'تاريخ الميلاد (هجري)'),
+  select('marital', 'الحالة الاجتماعية', ['أعزب', 'متزوج']),
+  text('phone', 'رقم الجوال', 'tel'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('building', 'رقم المبنى'),
+  text('street', 'اسم الشارع'),
+  text('area', 'الحي / District'),
+  text('city', 'المدينة'),
+  text('postalCode', 'الرمز البريدي'),
+  select('region', 'المنطقة', ['الرياض', 'مكة المكرمة', 'المنطقة الشرقية']),
+  text('governorate', 'المحافظة'),
+  text('nationalAddress', 'العنوان الوطني المختصر'),
+  text('currentPay', 'الراتب الحالي'),
+  text('pay', 'الراتب المتوقع (شهريًا)'),
+];
+
+/** Yemen, in English: no employer's whole form was found, so the labels are ordinary, with the country's own parts. */
+const YEMENI_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('grandfather', "Grandfather's Name"),
+  text('lastName', 'Family Name', 'text', true),
+  text('nationality', 'Nationality'),
+  text('idNumber', 'National ID Number'),
+  select('gender', 'Gender', ['Male', 'Female']),
+  text('origin', 'Governorate of Origin'),
+  select('displaced', 'Are you an internally displaced person?', ['Yes', 'No']),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('email', 'Email', 'email', true),
+  text('street', 'Street Address'),
+  text('neighborhood', 'Neighborhood'),
+  text('district', 'District'),
+  text('city', 'City'),
+  select('governorate', 'Governorate', ['Aden', 'Amanat Al Asimah', "Sana'a", 'Taiz']),
+  text('pay', 'Expected monthly salary (YER)'),
+  text('payUsd', 'Expected monthly salary (USD)'),
+];
+
+/** Yemen, in Arabic (right to left): the ID card's questions as a legal site's template asks them. */
+const YEMENI_ARABIC_FIELDS = [
+  text('fullName', 'الاسم الكامل', 'text', true),
+  text('nationality', 'الجنسية'),
+  text('idNumber', 'رقم البطاقة'),
+  text('issuer', 'جهة الإصدار'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('birthplace', 'محافظة الميلاد'),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('street', 'الشارع'),
+  text('area', 'الحي'),
+  text('district', 'المديرية'),
+  text('city', 'المدينة'),
+  select('governorate', 'المحافظة', ['أمانة العاصمة', 'صنعاء', 'عدن']),
+  text('pay', 'الراتب الشهري المتوقع بالريال اليمني'),
+];
+
+/**
  * Chad, in Arabic (right to left), some labels in French too. No real one was found: the places are the
  * factfile's words (ولاية the province, محافظة the département, بلدية the commune), the rest ordinary
  * Modern Standard Arabic.
@@ -3935,6 +4228,87 @@ const COUNTRY_FORMS = {
     fields: SUDANESE_ARABIC_FIELDS,
     submit: 'إرسال الطلب',
   },
+  kw: {
+    lang: 'en-KW',
+    title: 'Application – Acme Kuwait',
+    heading: 'Senior Engineer',
+    fields: KUWAITI_FIELDS,
+    submit: 'Submit application',
+  },
+  bh: {
+    lang: 'en-BH',
+    title: 'Application – Acme Manama',
+    heading: 'Senior Engineer',
+    fields: BAHRAINI_FIELDS,
+    submit: 'Submit application',
+  },
+  om: {
+    lang: 'en-OM',
+    title: 'Application – Acme Muscat',
+    heading: 'Senior Engineer',
+    fields: OMANI_FIELDS,
+    submit: 'Submit application',
+  },
+  omar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Muscat',
+    heading: 'مهندس أول',
+    fields: OMANI_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
+  ae: {
+    lang: 'en-AE',
+    title: 'Application – Acme Dubai',
+    heading: 'Senior Engineer',
+    fields: EMIRATI_FIELDS,
+    submit: 'Submit application',
+  },
+  aear: {
+    lang: 'ar-AE',
+    dir: 'rtl',
+    title: 'التقديم – Acme Dubai',
+    heading: 'مهندس أول',
+    fields: EMIRATI_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
+  qa: {
+    lang: 'en-QA',
+    title: 'Application – Acme Doha',
+    heading: 'Senior Engineer',
+    fields: QATARI_FIELDS,
+    submit: 'Submit application',
+  },
+  sa: {
+    lang: 'en-SA',
+    title: 'Application – Acme Riyadh',
+    heading: 'Senior Engineer',
+    fields: SAUDI_FIELDS,
+    submit: 'Submit CV',
+  },
+  saar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Riyadh',
+    heading: 'مهندس أول',
+    fields: SAUDI_ARABIC_FIELDS,
+    submit: 'تقديم',
+  },
+  ye: {
+    lang: 'en-YE',
+    title: 'Application – Acme Sana’a',
+    heading: 'Senior Engineer',
+    fields: YEMENI_FIELDS,
+    submit: 'Submit application',
+  },
+  year: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Aden',
+    heading: 'مهندس أول',
+    fields: YEMENI_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -4148,7 +4522,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `sa`, `saar`, `ye`, `year`, `ae`, `aear`, `qa`, `kw`, `bh`, `om`, `omar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -4225,6 +4599,17 @@ export async function startMockAts(
       ss: {},
       sd: {},
       sdar: {},
+      kw: {},
+      bh: {},
+      om: {},
+      omar: {},
+      ae: {},
+      aear: {},
+      qa: {},
+      sa: {},
+      saar: {},
+      ye: {},
+      year: {},
       lr: {},
       sl: {},
       gm: {},
@@ -4495,7 +4880,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|sa|saar|ye|year|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -4565,6 +4950,17 @@ export async function startMockAts(
             ss: ['Juba', 'Juba, South Sudan'],
             sd: ['Khartoum', 'Port Sudan'],
             sdar: ['Khartoum', 'Khartoum, Sudan'],
+            kw: ['Kuwait', 'Salmiya, Kuwait'],
+            bh: ['Manama', 'Manama'],
+            om: ['Muscat', 'Muscat, Oman'],
+            omar: ['Muscat', 'مسقط، عمان'],
+            ae: ['Dubai', 'Dubai, United Arab Emirates'],
+            aear: ['Dubai', 'Dubai, UAE'],
+            qa: ['Doha', 'Doha, Qatar'],
+            sa: ['Riyadh', 'Riyadh, Saudi Arabia'],
+            saar: ['Riyadh', 'Al Khobar'],
+            ye: ['Yemen', "Sana'a, Yemen"],
+            year: ['Aden', 'Aden, Yemen'],
             lr: ['Liberia', 'Monrovia, Liberia'],
             sl: ['Sierra Leone', 'Freetown'],
             gm: ['Gambia', 'Banjul'],
@@ -4677,6 +5073,17 @@ export async function startMockAts(
             | 'ss'
             | 'sd'
             | 'sdar'
+            | 'kw'
+            | 'bh'
+            | 'om'
+            | 'omar'
+            | 'ae'
+            | 'aear'
+            | 'qa'
+            | 'sa'
+            | 'saar'
+            | 'ye'
+            | 'year'
             | 'lr'
             | 'sl'
             | 'gm'
@@ -4768,7 +5175,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|sa|saar|ye|year|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

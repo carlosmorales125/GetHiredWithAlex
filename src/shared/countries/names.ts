@@ -16,6 +16,15 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   england: 'GB',
   uae: 'AE',
   'u a e': 'AE',
+  'the uae': 'AE',
+  'the united arab emirates': 'AE',
+  'united arab emirates (the)': 'AE',
+  'united arab emirates (uae)': 'AE',
+  'state of qatar': 'QA',
+  'دولة قطر': 'QA',
+  الإمارات: 'AE',
+  'دولة الإمارات': 'AE',
+  'دولة الإمارات العربية المتحدة': 'AE',
   'south korea': 'KR',
   'republic of korea': 'KR',
   russia: 'RU',
@@ -78,6 +87,47 @@ const SHORT_FORMS: Record<string, CountryCode | null> = {
   'the sudan': 'SD',
   'جمهورية السودان': 'SD',
   'جمهورية جنوب السودان': 'SS',
+  // Kuwait, Bahrain and Oman. "عمان" with no vowel marks is Amman, in Jordan, as often as Oman, so it names
+  // neither here: "سلطنة عمان" does, and "عُمان" is what the display names write.
+  'state of kuwait': 'KW',
+  'the state of kuwait': 'KW',
+  'kuwait state of': 'KW',
+  'kuwait (state of)': 'KW',
+  koweit: 'KW',
+  'دولة الكويت': 'KW',
+  'kingdom of bahrain': 'BH',
+  'the kingdom of bahrain': 'BH',
+  'bahrain kingdom of': 'BH',
+  'bahrain (kingdom of)': 'BH',
+  bahrein: 'BH',
+  'مملكة البحرين': 'BH',
+  'sultanate of oman': 'OM',
+  'the sultanate of oman': 'OM',
+  'oman sultanate of': 'OM',
+  'oman (sultanate of)': 'OM',
+  'سلطنة عمان': 'OM',
+  'سلطنة عُمان': 'OM',
+  // Saudi Arabia and Yemen, as English and Arabic lists write them.
+  ksa: 'SA',
+  'k s a': 'SA',
+  'saudi arabia (ksa)': 'SA',
+  'ksa (saudi arabia)': 'SA',
+  'kingdom of saudi arabia': 'SA',
+  'the kingdom of saudi arabia': 'SA',
+  'kingdom of saudi arabia (ksa)': 'SA',
+  'saudi arabia kingdom of': 'SA',
+  'saudi arabia (kingdom of)': 'SA',
+  'saudi-arabia': 'SA',
+  saudiarabia: 'SA',
+  السعودية: 'SA',
+  'العربية السعودية': 'SA',
+  'المملكة العربية السعودية': 'SA',
+  'republic of yemen': 'YE',
+  'the republic of yemen': 'YE',
+  'yemen republic of': 'YE',
+  'yemen (republic of)': 'YE',
+  'yemen arab republic': 'YE',
+  'الجمهورية اليمنية': 'YE',
   // "Côte d’Ivoire" in every name list has the curly apostrophe, and none has the English name.
   'ivory coast': 'CI',
   "côte d'ivoire": 'CI',
@@ -431,6 +481,8 @@ function allNames(): Map<string, CountryCode> {
 export function countryCodeOf(text: string): CountryCode | null {
   const key = simplify(text);
   if (key === '') return null;
+  // Written alike for Oman and for Amman: only "عُمان", with its vowel mark, says which.
+  if (key === 'عمان' && !/ع[ّ]?ُ/u.test(text.normalize('NFKC'))) return null;
   const upper = key.toUpperCase();
   if (/^[A-Z]{2}$/.test(upper) && ADDRESS_COUNTRIES.includes(upper)) return upper;
   // Page text can be "constructor" or "__proto__": only the table's own keys count.

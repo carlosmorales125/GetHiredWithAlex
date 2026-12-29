@@ -311,6 +311,8 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - Opening job links and the four job boards' data addresses is covered by "job sites the user opens" (rule 9), and must be in `legal/privacy.md`.
   - Anything a model reads out of a text is checked with `factsOf` (`guards/truth.ts`) before it is kept.
   - Screens with fields that save as the user types share `components/editing.tsx`.
+  - The window is a frame (`app.tsx`): the menu, the listening bar and "Support the developer" stay in place, and only `[data-scroller=content]` between them scrolls. Where large text in a small window leaves too little room, everything scrolls together (the `framed` variant in `styles/index.css`). Scroll with `lib/scrolling.ts`, never `window.scrollTo`.
+  - Settings is tabs (`routes/settings.tsx`), one section at a time; the others stay mounted but hidden. Open one with `navigate({ screen: 'settings', page: '<section>' })`; E2E tests use `openSettings(page, '<section>')`. A new section needs its entry in `SECTIONS` and in `SETTINGS_TABS` (`tests/e2e/sample.ts`).
   - Use the native `<dialog>` (`components/confirm-dialog.tsx`), not Radix dialogs, which inject styles the CSP blocks.
   - New color pairs go in `tests/unit/tokens.test.ts`. The theme follows `prefers-color-scheme`, which main sets through `nativeTheme`.
   - E2E tests skip the first setup (`ALEX_SKIP_ONBOARDING=1` in `tests/e2e/app.ts`). Use `violationsOn` and `showTheme` from `tests/e2e/layout.ts` for axe checks.

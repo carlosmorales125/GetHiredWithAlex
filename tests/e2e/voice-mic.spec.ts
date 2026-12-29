@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { startJobSite } from '../fixtures/job-site';
-import { expect, root, test, type Alex } from './app';
+import { type Alex, expect, openSettings, root, test } from './app';
 
 /**
  * Chromium's stand-in microphone plays this file. Not `--use-fake-ui-for-media-stream`: it grants
@@ -121,11 +121,7 @@ test('outside Voice mode only "Test microphone" opens it; other windows, the cam
   const alex = await launch({}, fakeMic);
   const { app, page } = alex;
   // Settings, with Voice mode off: no microphone until the test is asked for.
-  await page
-    .getByRole('navigation')
-    .getByRole('button', { name: /Settings/ })
-    .click();
-  await expect(page.getByRole('heading', { level: 1, name: /Settings/ })).toBeVisible();
+  await openSettings(page, 'voice');
   await page.waitForTimeout(500);
   expect(await liveTracks(page)).toBe(0);
   // The main window asking for the camera or the screen is refused.

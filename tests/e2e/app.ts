@@ -113,7 +113,9 @@ export const test = base.extend<{
         // Playwright pretends the system is light unless told not to.
         colorScheme: null,
       });
-      app.close = () => quit(app);
+      // Once: Playwright forgets the process of an app that has quit, before it says 'close'.
+      let quitting: Promise<void> | undefined;
+      app.close = () => (quitting ??= quit(app));
       running.add(app);
       app.once('close', () => running.delete(app));
       const page = await app.firstWindow();

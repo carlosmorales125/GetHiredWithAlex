@@ -37,14 +37,13 @@ test('Voice settings show for everyone', async ({ launch }) => {
   // Nothing asked OpenRouter for speech models before Settings opened.
   expect(openRouter.requests.filter((request) => request.includes('/models'))).toEqual([]);
   await openSettings(page, 'voice');
-  await expect(page.getByRole('link', { name: 'Voice', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Voice', exact: true })).toBeVisible();
   await expect(section(page)).toBeVisible();
 });
 
 test('each Voice setting saves', async ({ launch }) => {
   const { page, consoleErrors } = await launch(openRouterEnv());
   await openSettings(page, 'voice');
-  await page.getByRole('link', { name: 'Voice', exact: true }).click();
   const voice = section(page);
   await expect(voice).toBeVisible();
 

@@ -5,6 +5,7 @@ import { EmailForm } from '@/components/email/email-form';
 import { ONBOARDING_STEPS, type OnboardingStep } from '@shared/settings';
 import { AddFiles } from '@/components/add-files';
 import { CountrySelect } from '@/components/country-select';
+import { PastLetters } from '@/components/letters/past-letters';
 import { CountryNote } from '@/components/personal/country-note';
 import { FromResume } from '@/components/personal/from-resume';
 import { ResumeEditor } from '@/components/resumes/editor';
@@ -105,6 +106,7 @@ function AddLetters() {
     <>
       <p className="mt-3">{t('letters.lead')}</p>
       <AddFiles kind="letters" />
+      <PastLetters />
     </>
   );
 }

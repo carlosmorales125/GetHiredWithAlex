@@ -18,6 +18,7 @@ let database: AlexDatabase;
 let calls: [string, Record<string, unknown>][];
 let runs: RunService;
 let service: LetterService;
+let changes: number;
 let settings: {
   letter_tone: 'warm';
   letter_length: 'short';
@@ -47,13 +48,14 @@ function create() {
         layout: path.endsWith('.docx') ? { fontSize: 11 } : null,
       }),
     settings: () => settings,
-    onChange: () => {},
+    onChange: () => void (changes += 1),
   });
 }
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'alex letters '));
   database = openDatabase({ file: join(folder, 'alex.db'), migrationsFolder });
   calls = [];
+  changes = 0;
   settings = { letter_tone: 'warm', letter_length: 'short', letter_style_choice: 'default' };
   create();
 });
@@ -164,6 +166,42 @@ describe('styles', () => {
 });
 
 describe('when reading fails', () => {
+  const fails = (index: number, error: 'no_model' | 'unknown') =>
+    says({
+      type: 'harness:error',
+      payload: { runId: started()[index]!.runId as string, error },
+    });
+
+  it('tells the interface, once', async () => {
+    await add('Hospital.txt', formalLetter);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    changes = 0;
+    fails(0, 'unknown');
+    expect(changes).toBe(1);
+    expect(service.list().samples).toMatchObject([{ reading: false, failed: true }]);
+    service.runsChanged();
+    expect(changes).toBe(1);
+  });
+
+  it('for lack of a model, goes on once the models change', async () => {
+    const id = await add('Hospital.txt', formalLetter);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    fails(0, 'no_model');
+    await service.modelsChanged();
+    await vi.waitFor(() => expect(started()).toHaveLength(2));
+    expect(started()[1]).toMatchObject({ input: { letters: [{ id, text: formalLetter }] } });
+    expect(service.list().samples).toMatchObject([{ reading: true, failed: false }]);
+  });
+
+  it('for another reason, waits for the user when the models change', async () => {
+    await add('Hospital.txt', formalLetter);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    fails(0, 'unknown');
+    await service.modelsChanged();
+    expect(started()).toHaveLength(1);
+    expect(service.list().samples).toMatchObject([{ failed: true }]);
+  });
+
   it('can be tried again', async () => {
     const id = await add('a.txt', formalLetter);
     await vi.waitFor(() => expect(started()).toHaveLength(1));

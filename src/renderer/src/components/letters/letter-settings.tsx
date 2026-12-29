@@ -6,7 +6,6 @@ import {
   LETTER_LENGTHS,
   LETTER_OPENINGS,
   LETTER_TONES,
-  type LetterSample,
   type LetterStyle,
   type LetterStyleSummary,
 } from '@shared/letters';
@@ -14,6 +13,7 @@ import type { Settings } from '@shared/settings';
 import { AddFiles } from '@/components/add-files';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { EditingForm, Field } from '@/components/editing';
+import { PastLetters } from '@/components/letters/past-letters';
 import { StyleSummary, useStyleName } from '@/components/letters/style-text';
 import { Choice, fieldClass, ProblemText, Section, Select } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
@@ -233,70 +233,20 @@ function StyleCard({ style, number }: { style: LetterStyleSummary; number: numbe
   );
 }
 
-function SampleRow({ sample }: { sample: LetterSample }) {
-  const { t } = useTranslation('letters');
-  const announce = useAnnounce();
-  const id = useId();
-  const remove = useMutation({
-    mutationFn: () => window.api.letters.removeLetter(sample.id),
-    onSuccess: () => announce(t('letters.removed', { file: sample.sourceName })),
-  });
-  const status = sample.failed
-    ? t('letters.failed')
-    : sample.reading
-      ? t('letters.reading')
-      : t('letters.learned');
-  return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2">
-      <span id={id} className="min-w-0 flex-1 basis-48 break-all font-semibold">
-        <bdi>{sample.sourceName}</bdi>
-      </span>
-      {sample.failed ? <ProblemText>{status}</ProblemText> : <span>{status}</span>}
-      <ConfirmButton
-        about={id}
-        tone="danger"
-        title={t('letters.removeTitle')}
-        message={t('letters.removeMessage', { file: sample.sourceName })}
-        confirmLabel={t('letters.remove')}
-        cancelLabel={t('keep')}
-        onConfirm={() => remove.mutate()}
-      >
-        {t('letters.remove')}
-      </ConfirmButton>
-    </li>
-  );
-}
-
 /** Settings → Cover letters: past letters, the styles learned from them, and how to pick one. */
 export function LetterSettings() {
   const { t } = useTranslation(['letters', 'settings']);
   const { settings } = useAppearance();
   const save = useSaveSettings();
   const { data } = useLetters();
-  const readAgain = useMutation({ mutationFn: () => window.api.letters.readAgain() });
   const styles = data?.styles ?? [];
-  const samples = data?.samples ?? [];
   const unnamed = styles.length > 1 && styles.some(({ name }) => !name);
   return (
     <Section id="letters" title={t('title')}>
       <p className="mt-3">{t('about')}</p>
       <AddFiles kind="letters" />
 
-      {samples.length > 0 && (
-        <>
-          <h3 className="mt-8 text-xl font-bold">{t('letters.title')}</h3>
-          <ul className="mt-2 divide-y divide-border">
-            {samples.map((sample) => (
-              <SampleRow key={sample.id} sample={sample} />
-            ))}
-          </ul>
-          {samples.some(({ failed }) => failed) && (
-            <Button className="mt-3" variant="outline" onClick={() => readAgain.mutate()}>
-              {t('letters.readAgain')}
-            </Button>
-          )}
-        </>
-      )}
+      <PastLetters />
 
       <h3 className="mt-8 text-xl font-bold">{t('styles.title')}</h3>
       {styles.length === 0 ? (

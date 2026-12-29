@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { asc, eq, inArray } from 'drizzle-orm';
-import { graphContracts } from '@shared/harness';
+import { graphContracts, type RunView } from '@shared/harness';
 import {
   defaultStyle,
   letterLayoutSchema,
@@ -57,6 +57,9 @@ const layoutOf = (json: string | null): LetterLayout | null =>
  * read go together in one run of `analyze_letter_styles`, one run at a time.
  */
 export class LetterService {
+  /** The failed or stopped runs the interface was told about. */
+  private told = '';
+
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
     for (const { id, runId } of this.samples()) {
@@ -67,14 +70,7 @@ export class LetterService {
 
   list(): Letters {
     const all = this.samples();
-    const failed = new Set(
-      this.options.runs
-        .list()
-        .filter(
-          ({ graph, status }) => graph === GRAPH && (status === 'failed' || status === 'stopped'),
-        )
-        .map(({ id }) => id),
-    );
+    const failed = new Set(this.unfinished().map(({ id }) => id));
     return {
       samples: all.map((row) => ({
         id: row.id,
@@ -168,19 +164,45 @@ export class LetterService {
       void this.options.runs.discard(view.id);
       return;
     }
+    const unfinished = this.unfinished()
+      .map(({ id, status }) => `${id} ${status}`)
+      .join();
+    if (unfinished !== this.told) {
+      this.told = unfinished;
+      this.options.onChange();
+    }
     this.startNext();
+  }
+
+  /**
+   * Letters added before there was a model are read once there is one, as the box they were added
+   * to says. After any other failure the user decides: the new model may be another company's.
+   */
+  async modelsChanged(): Promise<void> {
+    await this.putBack(({ error }) => error === 'no_model');
   }
 
   /** Puts letters whose reading failed or was stopped back in line. */
   async readAgain(): Promise<void> {
+    await this.putBack(() => true);
+  }
+
+  private unfinished(): RunView[] {
+    return this.options.runs
+      .list()
+      .filter(
+        ({ graph, status }) => graph === GRAPH && (status === 'failed' || status === 'stopped'),
+      );
+  }
+
+  private async putBack(which: (run: RunView) => boolean): Promise<void> {
     const runIds = new Set(
       this.samples()
         .filter((row) => row.styleId === null && row.runId !== null)
         .map(({ runId }) => runId!),
     );
-    const stuck = this.options.runs
-      .list()
-      .filter(({ id, status }) => runIds.has(id) && (status === 'failed' || status === 'stopped'));
+    const stuck = this.unfinished().filter((run) => runIds.has(run.id) && which(run));
+    if (stuck.length === 0) return;
     for (const { id } of stuck) {
       this.database().update(samples).set({ runId: null }).where(eq(samples.runId, id)).run();
       await this.options.runs.discard(id);

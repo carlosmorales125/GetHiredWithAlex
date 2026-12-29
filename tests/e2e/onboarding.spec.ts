@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { casualLetter, formalLetter } from '../fixtures/letters/samples';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { startVoiceModelsServer } from '../fixtures/voice-models-server';
 import { acceptTerms, expect, resize, root, test } from './app';
@@ -89,6 +90,71 @@ test('leads a new user from the first start to a finished resume', async ({ laun
 
   const third = await launch(firstRun());
   await expect(third.page.getByRole('navigation')).toBeVisible();
+});
+
+test('shows each past letter it was given, chosen or dropped', async ({ launch }) => {
+  server.state.answers = [
+    JSON.stringify({ tone: 'formal', opening: 'the_role', body: 'achievements', phrases: [] }),
+  ];
+  const { page } = await launch(firstRun());
+  await acceptTerms(page);
+  await page.evaluate(() =>
+    window.api.settings.set({ use_local: true, use_openrouter: false, onboarding: 'letters' }),
+  );
+  const step = page.locator('[data-step=letters]');
+  await expect(step).toBeVisible();
+  await expect(step.getByRole('heading', { name: 'Your past letters' })).toHaveCount(0);
+
+  await step.locator('input[type=file]').setInputFiles({
+    name: 'Hospital letter.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(formalLetter),
+  });
+  const letters = step.getByRole('listitem');
+  await expect(step.getByRole('heading', { name: 'Your past letters' })).toBeVisible();
+  await expect(letters.filter({ hasText: 'Hospital letter.txt' })).toContainText('Learned');
+
+  const dropped = await page.evaluateHandle((text) => {
+    const data = new DataTransfer();
+    data.items.add(new File([text], 'Clinic letter.txt', { type: 'text/plain' }));
+    return data;
+  }, casualLetter);
+  await step
+    .getByText('You can also drop files on this box.')
+    .dispatchEvent('drop', { dataTransfer: dropped });
+  await expect(letters.filter({ hasText: 'Clinic letter.txt' })).toContainText('Learned');
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+
+  // One added by mistake can be deleted here.
+  await letters
+    .filter({ hasText: 'Clinic letter.txt' })
+    .getByRole('button', { name: 'Delete' })
+    .click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+  await expect(letters).toHaveCount(1);
+});
+
+test('reads a past letter added before there was a model once one is set up', async ({
+  launch,
+}) => {
+  server.state.answers = [
+    JSON.stringify({ tone: 'formal', opening: 'the_role', body: 'achievements', phrases: [] }),
+  ];
+  const { page } = await launch(firstRun());
+  await acceptTerms(page);
+  await page.evaluate(() => window.api.settings.set({ onboarding: 'letters' }));
+  const letter = page.locator('[data-step=letters]').getByRole('listitem');
+  await page.locator('[data-step=letters] input[type=file]').setInputFiles({
+    name: 'Hospital letter.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(formalLetter),
+  });
+  await expect(letter).toContainText('Waiting for its turn');
+  await page.evaluate(() => window.api.settings.set({ use_local: true, use_openrouter: false }));
+  await expect(letter).toContainText('Learned', { timeout: 15_000 });
 });
 
 test('can be skipped, and can go back', async ({ launch }) => {

@@ -311,7 +311,11 @@ async function start(environment: Environment): Promise<void> {
     local,
     secrets,
     // With the key in the worker, OpenRouter listening that had no key may start (Voice mode on).
-    onSecretsChange: () => void worker.refreshSecrets().then(() => voiceSecretsChanged()),
+    onSecretsChange: () =>
+      void worker.refreshSecrets().then(() => {
+        voiceSecretsChanged();
+        void letters.modelsChanged();
+      }),
   });
   const runs: RunService = new RunService({
     database,
@@ -956,6 +960,7 @@ async function start(environment: Environment): Promise<void> {
     if (modelChoice(current) !== lastModelChoice) {
       lastModelChoice = modelChoice(current);
       queue?.settingsChanged();
+      void letters.modelsChanged();
     }
     void applyAppearance();
     send('settings:changed', appearance());

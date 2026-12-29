@@ -1,11 +1,11 @@
-import { expect, test } from './app';
+import { expect, openSettings, test } from './app';
 import { showTheme, violationsOn } from './layout';
 
 test('only an installed copy looks for updates, and the user can turn the check off', async ({
   launch,
 }) => {
   const { page } = await launch();
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'updates');
   const section = page.getByRole('region', { name: 'Updates' });
   await expect(section.getByRole('status')).toContainText('Only an installed copy');
   await expect(section.getByRole('button', { name: 'Check for updates' })).toHaveCount(0);
@@ -55,7 +55,7 @@ test('sends the user to the download page for a version Alex cannot install', as
   await expect(banner).toHaveCount(0);
   await expect(page.locator('#content')).toBeFocused();
 
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'updates');
   const section = page.getByRole('region', { name: 'Updates' });
   await expect(section.getByRole('status')).toContainText('Version 99.0.0 is out');
   expect(await violationsOn(page)).toEqual([]);
@@ -64,11 +64,7 @@ test('sends the user to the download page for a version Alex cannot install', as
 test('the update note and settings are accessible right to left', async ({ launch }) => {
   const { page } = await launch({ ALEX_FAKE_UPDATE: 'install', ALEX_PSEUDO_RTL: '1' });
   await expect(page.locator('section[aria-labelledby="update-banner"]')).toBeVisible();
-  await page
-    .getByRole('navigation')
-    .getByRole('button', { name: /Settings/ })
-    .click();
-  await page.locator('#updates').scrollIntoViewIfNeeded();
+  await openSettings(page, 'updates');
   for (const theme of ['light', 'dark'] as const) {
     await showTheme(page, theme);
     expect(await violationsOn(page)).toEqual([]);
@@ -77,7 +73,7 @@ test('the update note and settings are accessible right to left', async ({ launc
 
 test('keeps the focus on the check button while it checks', async ({ launch }) => {
   const { page } = await launch({ ALEX_FAKE_UPDATE: 'latest' });
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'updates');
   const section = page.getByRole('region', { name: 'Updates' });
   await expect(section.getByRole('status')).toContainText('Alex is up to date');
   const check = section.getByRole('button', { name: 'Check for updates' });

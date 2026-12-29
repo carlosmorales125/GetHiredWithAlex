@@ -1,6 +1,6 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { acceptTerms, expect, test } from './app';
+import { acceptTerms, expect, openSettings, test } from './app';
 import { showTheme, violationsOn } from './layout';
 import { addApplications } from './sample';
 
@@ -172,7 +172,7 @@ test('shares an email only with consent, and removes it from Settings', async ({
   const server = await emailServer();
   try {
     const { page } = await launch({ ALEX_TEST_EMAIL_API: server.url });
-    await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+    await openSettings(page, 'email');
     const section = page.getByRole('region', { name: 'Email' });
     await section.getByRole('textbox', { name: 'Your email address' }).fill('ana@example.com');
     await section.getByRole('button', { name: 'Share' }).click();

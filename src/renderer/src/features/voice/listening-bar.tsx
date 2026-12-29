@@ -169,7 +169,7 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
         <section
           aria-label={t('bar.label')}
           data-testid="listening-bar"
-          className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border-2 border-highlight-foreground bg-highlight px-4 py-3 text-highlight-foreground"
+          className="my-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border-2 border-highlight-foreground bg-highlight px-4 py-3 text-highlight-foreground"
         >
           <LevelMeter />
           <p className="font-semibold">{t('bar.listening')}</p>

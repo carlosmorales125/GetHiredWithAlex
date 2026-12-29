@@ -252,8 +252,8 @@ for (const [direction, language, extra] of [
       if (downloading) {
         await page.evaluate(() => window.api.voiceModels.download(['tts-piper-es']));
       }
-      const [, openSettings] = SCREENS.find(([name]) => name === 'settings')!;
-      await openSettings(page);
+      const [, openVoice] = SCREENS.find(([name]) => name === 'settings voice')!;
+      await openVoice(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       const progress = page.locator('progress');
       if (downloading) await expect(progress.first()).toBeVisible({ timeout: 30_000 });

@@ -157,6 +157,13 @@ export const resize = (app: ElectronApplication, width: number, height: number) 
 
 export { expect };
 
+/** Opens Settings at one of its tabs, by position and id, so it works in any language. */
+export async function openSettings(page: Page, tab = 'providers'): Promise<void> {
+  await page.getByRole('navigation').first().getByRole('button').nth(5).click();
+  await page.locator(`[data-tab=${tab}]`).click();
+  await expect(page.locator(`#panel-${tab}`)).toBeVisible();
+}
+
 /** The first start asks to accept the User Agreement before anything else. */
 export async function acceptTerms(page: Page): Promise<void> {
   await expect(page.getByRole('heading', { level: 1, name: 'Welcome to Alex' })).toBeVisible();

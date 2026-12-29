@@ -9,16 +9,26 @@ export const layoutProblems = (page: Page) =>
     if (root.scrollWidth > root.clientWidth) {
       problems.push(`page scrolls sideways: ${root.scrollWidth} > ${root.clientWidth}`);
     }
-    const boxes: { text: string; rect: DOMRect }[] = [];
+    // What scrolls inside the frame passes behind the bars, where it is out of sight.
+    const scroller = document.querySelector('[data-scroller=content]');
+    const boxes: { text: string; rect: DOMRect; scrolls: boolean }[] = [];
+    if (scroller) {
+      const area = scroller.getBoundingClientRect();
+      for (const bar of document.querySelectorAll('[data-frame]')) {
+        const { top, bottom } = bar.getBoundingClientRect();
+        if (top < area.bottom - 1 && bottom > area.top + 1)
+          problems.push('a bar covers the screen');
+      }
+    }
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const element = walker.currentNode.parentElement!;
       const text = walker.currentNode.textContent!.trim();
       if (!text || element.closest('.sr-only') || !element.checkVisibility()) continue;
       // A wide table scrolls inside its own area, which the keyboard can reach and scroll.
-      const scroller = element.closest<HTMLElement>('[data-scroll-x]');
-      if (scroller) {
-        if (scroller.tabIndex < 0) problems.push(`a scroll area the keyboard can't reach: ${text}`);
+      const wide = element.closest<HTMLElement>('[data-scroll-x]');
+      if (wide) {
+        if (wide.tabIndex < 0) problems.push(`a scroll area the keyboard can't reach: ${text}`);
         continue;
       }
       const range = document.createRange();
@@ -33,14 +43,18 @@ export const layoutProblems = (page: Page) =>
       const size = parseFloat(style.fontSize);
       for (const line of range.getClientRects()) {
         const top = (line.top + line.bottom - size) / 2;
-        boxes.push({ text, rect: new DOMRect(line.left, top, line.width, size) });
+        boxes.push({
+          text,
+          rect: new DOMRect(line.left, top, line.width, size),
+          scrolls: scroller?.contains(element) ?? false,
+        });
       }
     }
     boxes.forEach((a, i) => {
       for (const b of boxes.slice(i + 1)) {
         const x = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left);
         const y = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
-        if (a.text !== b.text && x > 2 && y > 2)
+        if (a.scrolls === b.scrolls && a.text !== b.text && x > 2 && y > 2)
           problems.push(`overlap: "${a.text}" and "${b.text}"`);
       }
     });

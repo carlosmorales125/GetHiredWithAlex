@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 import { physicianJob } from '../fixtures/jobs/postings';
 import { casualLetter, formalLetter } from '../fixtures/letters/samples';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
-import { expect, root, test } from './app';
+import { expect, openSettings, root, test } from './app';
 import { showTheme, violationsOn } from './layout';
 
 /** What the model says about each past letter. Plain code measures the rest. */
@@ -44,7 +44,7 @@ async function addLetters(page: Page, outputPath: (name: string) => string) {
     writeFileSync(path, text!);
     return path;
   });
-  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'letters');
   const section = page.getByRole('region', { name: 'Cover letters' });
   await section.locator('input[type=file]').setInputFiles(files);
   await expect(section.getByRole('heading', { level: 4 })).toHaveCount(2);

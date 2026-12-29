@@ -9,7 +9,7 @@ import {
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import JSZip from 'jszip';
-import { expect, test } from './app';
+import { expect, openSettings, test } from './app';
 import { showTheme, violationsOn } from './layout';
 
 const saveAnswer = (page: Page) =>
@@ -31,7 +31,7 @@ test('exports all data to a file the user picks', async ({ launch, userData }) =
     dialog.showSaveDialog = () => Promise.resolve({ canceled: false, filePath: path });
   }, path);
 
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'data');
   const section = page.getByRole('region', { name: 'Your data' });
   for (const theme of ['light', 'dark'] as const) {
     await section.scrollIntoViewIfNeeded();
@@ -59,7 +59,7 @@ test('deletes all data after the user confirms, and starts again empty', async (
   mkdirSync(join(userData, 'files'), { recursive: true });
   writeFileSync(join(userData, 'files', 'Resume.pdf'), 'pdf');
 
-  await first.page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(first.page, 'data');
   const section = first.page.getByRole('region', { name: 'Your data' });
   await section.getByRole('button', { name: 'Delete all data…' }).click();
   const dialog = first.page.getByRole('dialog', { name: 'Delete all data?' });
@@ -118,7 +118,7 @@ test('says so when it could not delete everything, and tries again', async ({
   writeFileSync(join(held, 'inside'), 'x');
   chmodSync(held, 0o500);
   try {
-    await first.page.getByRole('button', { name: 'Settings' }).click();
+    await openSettings(first.page, 'data');
     await first.page.getByRole('button', { name: 'Delete all data…' }).click();
     const quit = new Promise((done) => first.app.process().once('exit', done));
     await first.page
@@ -128,7 +128,7 @@ test('says so when it could not delete everything, and tries again', async ({
     await quit;
 
     const { page } = await launch();
-    await page.getByRole('button', { name: 'Settings' }).click();
+    await openSettings(page, 'data');
     await expect(page.getByRole('region', { name: 'Your data' })).toContainText(
       "Alex couldn't delete everything",
     );

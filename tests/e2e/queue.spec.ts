@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { physicianJob } from '../fixtures/jobs/postings';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
-import { expect, root, test } from './app';
+import { expect, openSettings, root, test } from './app';
 import { showTheme, violationsOn } from './layout';
 
 const developer = JSON.stringify(
@@ -188,7 +188,7 @@ for (const [name, extra] of [
       expect(await violationsOn(page)).toEqual([]);
     }
     // And its settings.
-    await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+    await openSettings(page, 'queue');
     await expect(page.getByRole('heading', { name: 'Queue' })).toBeVisible();
     for (const theme of ['light', 'dark'] as const) {
       await showTheme(page, theme);
@@ -202,7 +202,7 @@ test('the queue holds as many jobs as Settings say, and can wait for the user af
 }) => {
   const first = await launch(env({ ALEX_QUEUE_BATCH: 'read' }));
   const { page } = first;
-  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'queue');
   const most = page.getByLabel('Most jobs in the queue');
   await most.fill('1');
   await page.getByRole('radio', { name: 'Wait until I resume it' }).check();

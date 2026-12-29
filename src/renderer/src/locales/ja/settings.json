@@ -1,6 +1,5 @@
 {
   "title": "設定",
-  "contents": "このページの内容",
   "saveError": "この変更を保存できませんでした。もう一度お試しください。",
   "providers": {
     "title": "AI プロバイダー",

@@ -7,7 +7,7 @@ import { fullProfile } from '../fixtures/forms/common-fields';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { GOOD_KEY, startOpenRouterStub } from '../fixtures/openrouter-server';
 import { startMockAts } from '../fixtures/mock-ats';
-import { expect, root, test } from './app';
+import { expect, openSettings, root, test } from './app';
 import { showTheme, violationsOn } from './layout';
 import { acmeJob, developer, draft, fits, tailored, acmeLetter as letter } from './sample';
 
@@ -230,7 +230,7 @@ test('forgets browser sign-ins after filling was stopped, with the browser close
   );
   expect(existsSync(profile)).toBe(true);
 
-  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'agent');
   await page.getByRole('button', { name: 'Forget browser sign-ins' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Forget browser sign-ins' }).click();
   await expect(page.getByText('Browser sign-ins forgotten.')).toBeAttached();

@@ -3,6 +3,16 @@
 @import './tokens.css';
 @import './legal.css';
 
+/*
+ * The app's frame: with room for it, the bars stay and only the screen scrolls. `rem` here grows
+ * with the text size, so at 200% text in a small window there is no room.
+ */
+@custom-variant framed {
+  @container frame (min-width: 48rem) and (min-height: 30rem) {
+    @slot;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-interface);
   --color-background: var(--background);
@@ -71,6 +81,10 @@
   h1:focus {
     outline: none;
   }
+}
+
+@utility frame {
+  container: frame / size;
 }
 
 /* A swipe of highlighter behind the current place. Always paired with aria-current. */

@@ -208,7 +208,7 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
       id={ALEX_PANEL_ID}
       aria-labelledby={titleId}
       ref={panel}
-      className="flex w-full flex-col gap-4 rounded-lg border border-border bg-card p-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:w-[22rem] lg:shrink-0 lg:overflow-y-auto"
+      className="mb-6 flex w-full flex-col gap-4 rounded-lg border border-border bg-card p-4 lg:sticky lg:top-4 lg:max-h-[calc(100cqh-2rem)] lg:w-[22rem] lg:shrink-0 lg:overflow-y-auto"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={titleId} className="text-xl font-bold">

@@ -1,6 +1,5 @@
 {
   "title": "Settings",
-  "contents": "On this page",
   "saveError": "This change couldn't be saved. Try again.",
   "providers": {
     "title": "AI providers",

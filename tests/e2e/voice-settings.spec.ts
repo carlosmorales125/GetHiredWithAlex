@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import type { Settings } from '../../src/shared/settings';
 import { startOpenRouterStub, type OpenRouterStub } from '../fixtures/openrouter-server';
 import { startVoiceModelsServer } from '../fixtures/voice-models-server';
-import { expect, resize, root, test } from './app';
+import { expect, openSettings, resize, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
 
 let openRouter: OpenRouterStub;
@@ -16,13 +16,6 @@ test.afterEach(async () => {
 
 const openRouterEnv = () => ({ ALEX_OPENROUTER_URL: openRouter.url });
 
-const openSettings = async (page: Page) => {
-  await page
-    .getByRole('navigation')
-    .getByRole('button', { name: /Settings/ })
-    .click();
-  await expect(page.getByRole('heading', { level: 1, name: /Settings/ })).toBeVisible();
-};
 const section = (page: Page) =>
   // The pseudo right-to-left texts come between direction marks.
   page.getByRole('region', { name: /^\W*Voice\W*$/ });
@@ -43,14 +36,14 @@ test('Voice settings show for everyone', async ({ launch }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   // Nothing asked OpenRouter for speech models before Settings opened.
   expect(openRouter.requests.filter((request) => request.includes('/models'))).toEqual([]);
-  await openSettings(page);
+  await openSettings(page, 'voice');
   await expect(page.getByRole('link', { name: 'Voice', exact: true })).toBeVisible();
   await expect(section(page)).toBeVisible();
 });
 
 test('each Voice setting saves', async ({ launch }) => {
   const { page, consoleErrors } = await launch(openRouterEnv());
-  await openSettings(page);
+  await openSettings(page, 'voice');
   await page.getByRole('link', { name: 'Voice', exact: true }).click();
   const voice = section(page);
   await expect(voice).toBeVisible();
@@ -140,7 +133,7 @@ test('OpenRouter hears and speaks only after a yes, and voices are numbered, nev
   launch,
 }) => {
   const { page } = await launch(openRouterEnv());
-  await openSettings(page);
+  await openSettings(page, 'voice');
   const voice = section(page);
   const hearing = voice.getByRole('group', { name: 'Where your speech is turned into text' });
 
@@ -205,7 +198,7 @@ test('"Remove downloaded voice models" keeps only the bundled ones', async ({ la
   test.skip(!models.has('tts-piper-es'), 'Needs `pnpm voice:fetch --all`.');
   try {
     const { page } = await launch({ ...openRouterEnv(), ALEX_TEST_VOICE_MODELS_URL: models.url });
-    await openSettings(page);
+    await openSettings(page, 'voice');
     const voice = section(page);
     const spanish = voice.getByTestId('voice-model').filter({ hasText: "Alex's voice: Spanish" });
     await expect(spanish).toContainText('Not downloaded');
@@ -237,7 +230,7 @@ test('"Pause downloads" saves, and a model downloads and deletes on its own', as
   test.skip(!models.has('tts-piper-es'), 'Needs `pnpm voice:fetch --all`.');
   try {
     const { page } = await launch({ ...openRouterEnv(), ALEX_TEST_VOICE_MODELS_URL: models.url });
-    await openSettings(page);
+    await openSettings(page, 'voice');
     const voice = section(page);
     const pause = voice.getByRole('button', { name: 'Pause downloads' });
     await expect(pause).toHaveAttribute('aria-pressed', 'false');
@@ -305,7 +298,7 @@ test('the microphone test opens the microphone for a moment and sends nothing', 
       emit(event, payload);
     };
   });
-  await openSettings(page);
+  await openSettings(page, 'voice');
   const test1 = section(page).getByRole('button', { name: 'Test microphone' });
   await test1.click();
   await expect(test1).toHaveAttribute('aria-pressed', 'true');
@@ -338,7 +331,7 @@ test('Voice settings pass axe in light, dark and right to left, and fit at 200% 
         listen_mode: 'hold_to_talk',
       }),
     );
-    await openSettings(page);
+    await openSettings(page, 'voice');
     await expect(section(page)).toBeVisible();
     if (rtl) {
       await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');

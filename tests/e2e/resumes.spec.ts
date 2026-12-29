@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
-import { expect, resize, root, test } from './app';
+import { expect, openSettings, resize, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
 
 const fixture = (name: string) => join(root, 'tests/fixtures/resumes', name);
@@ -135,7 +135,7 @@ test('renames, duplicates, deletes, and asks for a new default', async ({ launch
   await expect(page.getByRole('group', { name: 'Your resumes' })).toBeFocused();
 
   // The same list is in Settings.
-  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'resumes');
   await page.getByRole('button', { name: /^Delete nurse/ }).click();
   const deleteDefault = page.getByRole('dialog', { name: 'Delete “nurse”?' });
   await expect(deleteDefault.getByLabel('Resume to use as the default instead')).toHaveValue(/.+/);

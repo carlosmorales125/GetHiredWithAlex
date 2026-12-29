@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { availableLanguages } from '@/i18n';
 import { NavigateContext } from '@/lib/navigation';
 import { useModels, useResumes, useSaveSettings } from '@/lib/queries';
+import { scrollToTop } from '@/lib/scrolling';
 
 function Welcome() {
   const { t } = useTranslation('onboarding');
@@ -157,7 +158,7 @@ export function Onboarding({ step, onDone }: { step: OnboardingStep; onDone: () 
   useEffect(() => {
     if (shown.current === step) return;
     shown.current = step;
-    window.scrollTo(0, 0);
+    scrollToTop();
     heading.current?.focus({ preventScroll: true });
   }, [step]);
 

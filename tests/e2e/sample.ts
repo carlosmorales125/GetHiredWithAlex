@@ -6,7 +6,7 @@ import { physicianJob } from '../fixtures/jobs/postings';
 import { fullProfile } from '../fixtures/forms/common-fields';
 import type { ModelServer } from '../fixtures/local-server';
 import type { Page } from '@playwright/test';
-import { expect, root, type Alex } from './app';
+import { type Alex, expect, openSettings, root } from './app';
 
 export const developer = JSON.stringify(
   (
@@ -147,6 +147,23 @@ export async function withSampleData(alex: Alex, server: ModelServer, userData: 
 const nav = (page: Page, index: number) =>
   page.getByRole('navigation').first().getByRole('button').nth(index);
 
+const SETTINGS_TABS = [
+  'providers',
+  'models',
+  'details',
+  'resumes',
+  'letters',
+  'queue',
+  'agent',
+  'voice',
+  'appearance',
+  'language',
+  'documents',
+  'updates',
+  'email',
+  'data',
+];
+
 /** Each screen, opened by position or by user content, so it works in any language. */
 export const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ['home', (page) => nav(page, 0).click()],
@@ -174,7 +191,10 @@ export const SCREENS: [string, (page: Page) => Promise<void>][] = [
       await page.locator('main nav').getByRole('button').nth(index).click();
     },
   ]),
-  ['settings', (page) => nav(page, 5).click()],
+  ...SETTINGS_TABS.map((tab): [string, (page: Page) => Promise<void>] => [
+    `settings ${tab}`,
+    (page) => openSettings(page, tab),
+  ]),
   ['about', (page) => nav(page, 6).click()],
   ...['terms', 'privacy', 'licenses'].map(
     (name, index): [string, (page: Page) => Promise<void>] => [

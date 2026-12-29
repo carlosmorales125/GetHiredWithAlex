@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { startModelServer } from '../fixtures/local-server';
-import { expect, resize, root, test } from './app';
+import { expect, openSettings, resize, root, test } from './app';
 import { layoutProblems } from './layout';
 import { SCREENS, withSampleData } from './sample';
 import { askAlexToggle, listening, voiceToggle } from './voice-helpers';
@@ -27,7 +27,7 @@ test('reports a translation problem by email, from About and Settings', async ({
   expect(mail.searchParams.get('subject')).toBe('Alex: a translation problem in English');
   expect(mail.searchParams.get('body')).toMatch(/^Language: English \(en\)\nAlex version: \d/);
 
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page, 'language');
   await page.getByRole('link', { name: /Report a translation problem/ }).click();
   await expect.poll(opened).toHaveLength(2);
 });

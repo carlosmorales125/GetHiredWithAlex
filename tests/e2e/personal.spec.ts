@@ -1,4 +1,4 @@
-import { expect, test } from './app';
+import { expect, openSettings, test } from './app';
 import { packFor } from '@shared/countries';
 import { showTheme, violationsOn } from './layout';
 
@@ -39,10 +39,7 @@ test('the country note and the country select pass axe right to left', async ({ 
   await expect(page.getByTestId('country-note')).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
 
-  await page
-    .getByRole('navigation', { name: 'Main' })
-    .getByRole('button', { name: 'Settings' })
-    .click();
+  await openSettings(page, 'language');
   const select = page.getByRole('combobox', { name: 'Your country' });
   await expect(select).toBeVisible();
   await select.selectOption('IN');

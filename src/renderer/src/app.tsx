@@ -34,6 +34,7 @@ import {
   useLegalStatus,
 } from '@/lib/queries';
 import { useAppearance } from '@/lib/appearance';
+import { useScrollKeys } from '@/lib/scrolling';
 import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
@@ -76,6 +77,7 @@ export function App() {
   useApplicationUpdates();
   // Open exactly while Voice mode is on.
   useMicrophone();
+  useScrollKeys();
   // Alex's spoken replies.
   useSpokenReplies();
 
@@ -143,104 +145,124 @@ export function App() {
       >
         {t('skipToContent')}
       </a>
-      <div className="flex min-h-dvh flex-col px-6 sm:px-10">
-        <header className="flex flex-wrap items-baseline gap-x-10 gap-y-2 py-6">
-          <span className="text-2xl font-extrabold">{t('appName')}</span>
-          {!inSetup && (
-            <nav aria-label={t('nav.label')}>
-              <ul className="flex flex-wrap gap-x-3 gap-y-2">
-                {links.map(([screen, label]) => (
-                  <li key={screen}>
-                    <button
-                      type="button"
-                      aria-current={place.screen === screen ? 'page' : undefined}
-                      onClick={() => navigate({ screen })}
-                      className={cn(
-                        'min-h-8 cursor-pointer px-2 font-semibold',
-                        place.screen === screen
-                          ? 'highlighter'
-                          : 'text-foreground underline-offset-4 hover:underline',
-                      )}
-                    >
-                      {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-          {/* At the logical end of the bar. Shown while on, wherever the person is (rule V-7). */}
-          {(!inSetup || voiceOn) && (
-            <div className="ms-auto flex flex-wrap items-center gap-3 self-center">
-              {!inSetup && (
-                <AskAlexButton
-                  ref={askButton}
-                  open={asking}
-                  onToggle={() => setAsking((open) => !open)}
-                />
-              )}
-              <VoiceModeButton />
-            </div>
-          )}
-        </header>
-        {/* Under the top bar on every screen while Voice mode is on. */}
-        <ListeningBar panelOpen={!inSetup && asking} />
-        {/* The screen and the Alex panel read the same screen context. */}
-        <ScreenContextProvider screen={place.screen} active={!inSetup}>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-            <main
-              id="content"
-              tabIndex={-1}
-              className="flex min-w-0 flex-1 flex-col gap-4 pb-10 outline-none"
-            >
-              <OfflineNote />
-              {!inSetup && legal && privacySeen !== legal.privacy && (
-                <NavigateContext value={navigate}>
-                  <PrivacyNotice />
-                </NavigateContext>
-              )}
-              {!inSetup && <SupportBanner />}
-              <UpdateBanner />
-              <ResumeNews />
-              <JobNews />
-              <ApplicationNews />
-              <RestartNotice />
-              {/* A new place starts with a fresh boundary, so a broken screen doesn't follow the user. */}
-              <ScreenBoundary
-                key={`${needsTerms ? 'terms' : inSetup ? 'setup' : place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
-                onHome={() => navigate({ screen: 'home' })}
-              >
-                {needsTerms ? (
-                  legal && (
-                    <TermsGate
-                      version={legal.terms}
-                      summary={legal.termsSummary}
-                      again={accepted !== null}
-                    />
-                  )
-                ) : onboarding !== 'done' ? (
-                  <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
-                ) : (
-                  <NavigateContext value={navigate}>
-                    <Current
-                      page={place.page}
-                      takeFocus={place.navigated}
-                      resume={place.resume}
-                      job={place.job}
-                      application={place.application}
-                    />
-                  </NavigateContext>
+      {/* The top bar and the support link frame the screen, and only what is between them scrolls. At
+          large text in a small window (see `framed`) they would leave no room, so all of it does. */}
+      <div className="frame h-dvh">
+        <div
+          data-scroller="all"
+          className="relative flex h-full flex-col overflow-y-auto framed:overflow-hidden"
+        >
+          <header
+            data-frame
+            className="flex shrink-0 flex-wrap items-baseline gap-x-10 gap-y-2 border-b border-border px-6 py-4 sm:px-10"
+          >
+            <span className="text-2xl font-extrabold">{t('appName')}</span>
+            {!inSetup && (
+              <nav aria-label={t('nav.label')}>
+                <ul className="flex flex-wrap gap-x-3 gap-y-2">
+                  {links.map(([screen, label]) => (
+                    <li key={screen}>
+                      <button
+                        type="button"
+                        aria-current={place.screen === screen ? 'page' : undefined}
+                        onClick={() => navigate({ screen })}
+                        className={cn(
+                          'min-h-8 cursor-pointer px-2 font-semibold',
+                          place.screen === screen
+                            ? 'highlighter'
+                            : 'text-foreground underline-offset-4 hover:underline',
+                        )}
+                      >
+                        {label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {/* At the logical end of the bar. Shown while on, wherever the person is (rule V-7). */}
+            {(!inSetup || voiceOn) && (
+              <div className="ms-auto flex flex-wrap items-center gap-3 self-center">
+                {!inSetup && (
+                  <AskAlexButton
+                    ref={askButton}
+                    open={asking}
+                    onToggle={() => setAsking((open) => !open)}
+                  />
                 )}
-              </ScreenBoundary>
-            </main>
-            {!inSetup && asking && <AlexPanel onClose={closePanel} />}
+                <VoiceModeButton />
+              </div>
+            )}
+          </header>
+          {/* Under the top bar on every screen while Voice mode is on. */}
+          <div data-frame className="relative shrink-0 px-6 sm:px-10">
+            <ListeningBar panelOpen={!inSetup && asking} />
           </div>
-        </ScreenContextProvider>
-        {!inSetup && (
-          <footer className="border-t border-border py-4">
-            <SupportLink />
-          </footer>
-        )}
+          {/* The screen and the Alex panel read the same screen context. */}
+          <ScreenContextProvider screen={place.screen} active={!inSetup}>
+            <div
+              data-scroller="content"
+              className="relative shrink-0 grow px-6 pt-6 sm:px-10 framed:min-h-0 framed:shrink framed:basis-0 framed:overflow-y-auto framed:[container-type:size]"
+            >
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+                <main
+                  id="content"
+                  tabIndex={-1}
+                  className="flex min-w-0 flex-1 flex-col gap-4 pb-10 outline-none"
+                >
+                  <OfflineNote />
+                  {!inSetup && legal && privacySeen !== legal.privacy && (
+                    <NavigateContext value={navigate}>
+                      <PrivacyNotice />
+                    </NavigateContext>
+                  )}
+                  {!inSetup && <SupportBanner />}
+                  <UpdateBanner />
+                  <ResumeNews />
+                  <JobNews />
+                  <ApplicationNews />
+                  <RestartNotice />
+                  {/* A new place starts with a fresh boundary, so a broken screen doesn't follow the user. */}
+                  <ScreenBoundary
+                    key={`${needsTerms ? 'terms' : inSetup ? 'setup' : place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
+                    onHome={() => navigate({ screen: 'home' })}
+                  >
+                    {needsTerms ? (
+                      legal && (
+                        <TermsGate
+                          version={legal.terms}
+                          summary={legal.termsSummary}
+                          again={accepted !== null}
+                        />
+                      )
+                    ) : onboarding !== 'done' ? (
+                      <Onboarding
+                        step={onboarding}
+                        onDone={() => navigate({ screen: 'resumes' })}
+                      />
+                    ) : (
+                      <NavigateContext value={navigate}>
+                        <Current
+                          page={place.page}
+                          takeFocus={place.navigated}
+                          resume={place.resume}
+                          job={place.job}
+                          application={place.application}
+                        />
+                      </NavigateContext>
+                    )}
+                  </ScreenBoundary>
+                </main>
+                {!inSetup && asking && <AlexPanel onClose={closePanel} />}
+              </div>
+            </div>
+          </ScreenContextProvider>
+          {!inSetup && (
+            <footer data-frame className="shrink-0 border-t border-border px-6 py-3 sm:px-10">
+              <SupportLink />
+            </footer>
+          )}
+        </div>
       </div>
     </>
   );

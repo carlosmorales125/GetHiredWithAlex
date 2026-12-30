@@ -14,6 +14,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 // Every number here is made up, or an example its source prints; none is a real person's.
 const never = (answer: string, question = 'Anything', countries: (string | null)[] = []) =>
@@ -545,39 +546,45 @@ describe('ID numbers', () => {
 });
 
 describe('phones', () => {
-  it('are never refused in their phone fields, nor after + anywhere', () => {
-    const digits = seeded(20261224);
-    const refused: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const ec = round % 4 ? `9${(round % 8) + 2}${digits(7)}` : `${(round % 6) + 2}2${digits(6)}`;
-      const uy = round % 4 ? `9${(round % 9) + 1}${digits(6)}` : `${round % 8 ? 2 : 4}${digits(7)}`;
-      const answers = {
-        EC: [
-          `0${ec}`,
-          `0${ec.slice(0, 2)} ${ec.slice(2, 5)} ${ec.slice(5)}`,
-          `+593 ${ec.slice(0, 2)} ${ec.slice(2)}`,
-          `+593${ec}`,
-          `00593${ec}`,
-        ],
-        UY: [
-          uy.startsWith('9') ? `0${uy}` : uy,
-          uy.startsWith('9')
-            ? `0${uy.slice(0, 2)} ${uy.slice(2, 5)} ${uy.slice(5)}`
-            : `${uy.slice(0, 4)} ${uy.slice(4)}`,
-          `+598 ${uy.slice(0, 2)} ${uy.slice(2)}`,
-          `+598${uy}`,
-          `00598${uy}`,
-        ],
-      };
-      for (const code of ['EC', 'UY'] as const)
-        for (const answer of answers[code]) {
-          for (const question of ['Celular', 'Teléfono', 'Phone'])
-            if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
-          if (answer.startsWith('+') && never(answer)) refused.push(answer);
-        }
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'are never refused in their phone fields, nor after + anywhere',
+    () => {
+      const digits = seeded(20261224);
+      const refused: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const ec =
+          round % 4 ? `9${(round % 8) + 2}${digits(7)}` : `${(round % 6) + 2}2${digits(6)}`;
+        const uy =
+          round % 4 ? `9${(round % 9) + 1}${digits(6)}` : `${round % 8 ? 2 : 4}${digits(7)}`;
+        const answers = {
+          EC: [
+            `0${ec}`,
+            `0${ec.slice(0, 2)} ${ec.slice(2, 5)} ${ec.slice(5)}`,
+            `+593 ${ec.slice(0, 2)} ${ec.slice(2)}`,
+            `+593${ec}`,
+            `00593${ec}`,
+          ],
+          UY: [
+            uy.startsWith('9') ? `0${uy}` : uy,
+            uy.startsWith('9')
+              ? `0${uy.slice(0, 2)} ${uy.slice(2, 5)} ${uy.slice(5)}`
+              : `${uy.slice(0, 4)} ${uy.slice(4)}`,
+            `+598 ${uy.slice(0, 2)} ${uy.slice(2)}`,
+            `+598${uy}`,
+            `00598${uy}`,
+          ],
+        };
+        for (const code of ['EC', 'UY'] as const)
+          for (const answer of answers[code]) {
+            for (const question of ['Celular', 'Teléfono', 'Phone'])
+              if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
+            if (answer.startsWith('+') && never(answer)) refused.push(answer);
+          }
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('are not an ID named in the answer or the question', () => {
     expect(never(`CI ${CEDULA}`, 'Celular', ['EC'])).toBe(true);

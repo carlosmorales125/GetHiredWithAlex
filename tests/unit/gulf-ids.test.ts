@@ -40,15 +40,26 @@ describe.each(CODES)('ID numbers in %s', (code) => {
 });
 
 describe('long lines', () => {
-  it('are read fast', () => {
-    for (const piece of ['Iqama ', 'رقم الهوية ', '2 1 ', 'CPR / الرقم ', '784-1990-', 'UID: 1 ']) {
-      const text = piece.repeat(Math.ceil(30_000 / piece.length));
-      const start = performance.now();
-      isNeverKept('Anything', text, { countries: ['SA'] });
-      removeForbidden(text);
-      expect(performance.now() - start, piece).toBeLessThan(within(5000));
-    }
-  }, 60_000);
+  it(
+    'are read fast',
+    () => {
+      for (const piece of [
+        'Iqama ',
+        'رقم الهوية ',
+        '2 1 ',
+        'CPR / الرقم ',
+        '784-1990-',
+        'UID: 1 ',
+      ]) {
+        const text = piece.repeat(Math.ceil(30_000 / piece.length));
+        const start = performance.now();
+        isNeverKept('Anything', text, { countries: ['SA'] });
+        removeForbidden(text);
+        expect(performance.now() - start, piece).toBeLessThan(within(5000));
+      }
+    },
+    within(60_000),
+  );
 });
 
 describe('phones in the Gulf and Yemen', () => {

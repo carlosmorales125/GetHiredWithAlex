@@ -9,6 +9,7 @@ import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { commonFields, fullProfile } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const reason = (label: string, language: LanguageCode = 'ar') =>
   yourselfReason(label, language, 'EG');
@@ -276,31 +277,35 @@ describe('Egypt, fix round 1: Arabic spellings', () => {
     }
   });
 
-  it('reads every Egypt label in its other spellings, with harakat and tatweel', () => {
-    const variants = (label: string) => [
-      label.replace(/ا/g, 'أ'),
-      label.replace(/ا/g, 'إ'),
-      label.replace(/ة/g, 'ه'),
-      label.replace(/ي/g, 'ى'),
-      label.replace(/ي/g, 'ی'),
-      label.replace(/[أإآ]/g, 'ا'),
-      label.replace(/ه/g, 'ة'),
-      label.replace(/(\p{Script=Arabic})(?=\p{Script=Arabic})/u, '$1ـ'),
-      label.replace(/(\p{Script=Arabic})/u, '$1َ'),
-    ];
-    const pack = packFor('EG')!;
-    for (const [kind, items] of [
-      ['id', pack.idFields],
-      ['sensitive', pack.sensitiveQuestions],
-    ] as const)
-      for (const { labels, exact } of items)
-        for (const label of [...(labels.ar ?? []), ...(exact?.ar ?? [])])
-          for (const variant of new Set(variants(label))) {
-            expect(reason(variant), `${label} → ${variant}`).toBe(kind);
-            expect(removed(`${variant}: X`), `${label} → ${variant}`).toBe(true);
-            if (kind === 'sensitive') expect(mayKeep(variant, 'X'), variant).toBe(false);
-          }
-  }, 30_000);
+  it(
+    'reads every Egypt label in its other spellings, with harakat and tatweel',
+    () => {
+      const variants = (label: string) => [
+        label.replace(/ا/g, 'أ'),
+        label.replace(/ا/g, 'إ'),
+        label.replace(/ة/g, 'ه'),
+        label.replace(/ي/g, 'ى'),
+        label.replace(/ي/g, 'ی'),
+        label.replace(/[أإآ]/g, 'ا'),
+        label.replace(/ه/g, 'ة'),
+        label.replace(/(\p{Script=Arabic})(?=\p{Script=Arabic})/u, '$1ـ'),
+        label.replace(/(\p{Script=Arabic})/u, '$1َ'),
+      ];
+      const pack = packFor('EG')!;
+      for (const [kind, items] of [
+        ['id', pack.idFields],
+        ['sensitive', pack.sensitiveQuestions],
+      ] as const)
+        for (const { labels, exact } of items)
+          for (const label of [...(labels.ar ?? []), ...(exact?.ar ?? [])])
+            for (const variant of new Set(variants(label))) {
+              expect(reason(variant), `${label} → ${variant}`).toBe(kind);
+              expect(removed(`${variant}: X`), `${label} → ${variant}`).toBe(true);
+              if (kind === 'sensitive') expect(mayKeep(variant, 'X'), variant).toBe(false);
+            }
+    },
+    within(30_000),
+  );
 
   it('still reads ordinary Arabic fields in any spelling', () => {
     expect(labelKey('المحافظه', 'ar')).toBe('region');

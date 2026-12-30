@@ -276,56 +276,60 @@ describe('other countries’ forms', () => {
         ).toBe('draft');
   });
 
-  it('hold for every word of the two packs that no shared list has', () => {
-    const shared = new Set(
-      Object.values(without).flatMap(({ idFields, sensitiveQuestions }) =>
-        [...idFields, ...sensitiveQuestions].map(({ id }) => id),
-      ),
-    );
-    const own = CODES.flatMap((code) => {
-      const { idFields, sensitiveQuestions } = packFor(code)!;
-      return [
-        ...idFields.map((entry) => ({ ...entry, number: true })),
-        ...sensitiveQuestions.map((entry) => ({ ...entry, number: false })),
-      ];
-    }).filter(({ id }) => !shared.has(id));
-    expect(own.length).toBeGreaterThan(20);
-    let count = 0;
-    for (const { id, labels, exact, number } of own)
-      for (const language of ['en', 'ar'] as const)
-        for (const label of [...(labels[language] ?? []), ...(exact?.[language] ?? [])]) {
-          // The words of one country's forms are ordinary elsewhere: `ONLY_THERE`.
-          if (/^(?:emirati-names|qatari-names|ae-qa-traits|ae-qa-words(?:-arabic)?)$/.test(id))
-            continue;
-          // The coordinator takes tribe and sect out of the shared list's kept answers.
-          // Forms elsewhere ask these too, and use a saved answer again.
-          const usedElsewhere =
-            /^(?:ae-qa-(?:visa|spouse|record|national-service)|(?:kw-bh-om|saudi-yemeni)-.*)$/.test(
-              id,
-            );
-          if (!id.startsWith('gulf-') && !usedElsewhere)
-            expect(mayKeep(label, 'Some words'), `${id}: ${label}`).toBe(false);
-          if (!number && !/^(?:kw-bh-om|saudi-yemeni)-/.test(id))
-            expect(isNeverDrafted(label), `${id}: ${label}`).toBe(true);
-          // One saved before this version is used on no form either.
-          if (!/^gulf-/.test(id) && !usedElsewhere && language === 'en' && ++count % 25 === 0)
-            for (const country of ['US', 'IN', null, ...CODES])
-              expect(
-                resolveField(
-                  { label, type: 'textarea' },
-                  {
-                    ...profileOf('AE', country),
-                    items: [],
-                    bank: (question) => ({
-                      ...{ id: '1', question, answer: 'Some words', source: 'user' as const },
-                      ...{ company: null, timesUsed: 0, updatedAt: 0 },
-                    }),
-                  },
-                ).kind,
-                `${id}: ${label} ${country}`,
-              ).toMatch(/^(?:yourself|ask)$/);
-        }
-  }, 90_000);
+  it(
+    'hold for every word of the two packs that no shared list has',
+    () => {
+      const shared = new Set(
+        Object.values(without).flatMap(({ idFields, sensitiveQuestions }) =>
+          [...idFields, ...sensitiveQuestions].map(({ id }) => id),
+        ),
+      );
+      const own = CODES.flatMap((code) => {
+        const { idFields, sensitiveQuestions } = packFor(code)!;
+        return [
+          ...idFields.map((entry) => ({ ...entry, number: true })),
+          ...sensitiveQuestions.map((entry) => ({ ...entry, number: false })),
+        ];
+      }).filter(({ id }) => !shared.has(id));
+      expect(own.length).toBeGreaterThan(20);
+      let count = 0;
+      for (const { id, labels, exact, number } of own)
+        for (const language of ['en', 'ar'] as const)
+          for (const label of [...(labels[language] ?? []), ...(exact?.[language] ?? [])]) {
+            // The words of one country's forms are ordinary elsewhere: `ONLY_THERE`.
+            if (/^(?:emirati-names|qatari-names|ae-qa-traits|ae-qa-words(?:-arabic)?)$/.test(id))
+              continue;
+            // The coordinator takes tribe and sect out of the shared list's kept answers.
+            // Forms elsewhere ask these too, and use a saved answer again.
+            const usedElsewhere =
+              /^(?:ae-qa-(?:visa|spouse|record|national-service)|(?:kw-bh-om|saudi-yemeni)-.*)$/.test(
+                id,
+              );
+            if (!id.startsWith('gulf-') && !usedElsewhere)
+              expect(mayKeep(label, 'Some words'), `${id}: ${label}`).toBe(false);
+            if (!number && !/^(?:kw-bh-om|saudi-yemeni)-/.test(id))
+              expect(isNeverDrafted(label), `${id}: ${label}`).toBe(true);
+            // One saved before this version is used on no form either.
+            if (!/^gulf-/.test(id) && !usedElsewhere && language === 'en' && ++count % 25 === 0)
+              for (const country of ['US', 'IN', null, ...CODES])
+                expect(
+                  resolveField(
+                    { label, type: 'textarea' },
+                    {
+                      ...profileOf('AE', country),
+                      items: [],
+                      bank: (question) => ({
+                        ...{ id: '1', question, answer: 'Some words', source: 'user' as const },
+                        ...{ company: null, timesUsed: 0, updatedAt: 0 },
+                      }),
+                    },
+                  ).kind,
+                  `${id}: ${label} ${country}`,
+                ).toMatch(/^(?:yourself|ask)$/);
+          }
+    },
+    within(90_000),
+  );
 
   it('read places, names and pay by their own rules', () => {
     for (const country of ['US', null]) {
@@ -1142,22 +1146,26 @@ describe('the country of a job', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', () => {
-    for (const text of [
-      ...['Are you a UAE national or ', 'emirate of ', 'expected aed ', 'noc from your '],
-      ...['الراتب الشهري المتوقع ', 'name in arabic ', 'sponsor ', 'which emirate do you '],
-    ]) {
-      const long = text.repeat(Math.ceil(30_000 / text.length));
-      for (const code of CODES) {
-        const start = performance.now();
-        fill(long, profileOf(code));
-        // Arabic letters take over a second on any country's form, as before these two.
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
-          /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
-        );
+  it(
+    'are read fast',
+    () => {
+      for (const text of [
+        ...['Are you a UAE national or ', 'emirate of ', 'expected aed ', 'noc from your '],
+        ...['الراتب الشهري المتوقع ', 'name in arabic ', 'sponsor ', 'which emirate do you '],
+      ]) {
+        const long = text.repeat(Math.ceil(30_000 / text.length));
+        for (const code of CODES) {
+          const start = performance.now();
+          fill(long, profileOf(code));
+          // Arabic letters take over a second on any country's form, as before these two.
+          expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
+            /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
+          );
+        }
       }
-    }
-  }, 60_000);
+    },
+    within(60_000),
+  );
 });
 
 describe('the send buttons', () => {

@@ -231,51 +231,55 @@ describe('other countries’ forms', () => {
       expect(mayKeep(label, 'A1'), label).toBe(false);
   });
 
-  it('never draft a personal question, but still essays about work', () => {
-    for (const label of [
-      ...['Which island are you from?', 'Which atoll is your family from?', 'Are you Palauan?'],
-      ...['Are you a RMI citizen?', 'Are you a COFA citizen?', 'Are you a citizen of Palau?'],
-      ...['What clan do you belong to?', 'Do you hold a traditional title?', 'Are you an alap?'],
-      ...['Have you been tested for tuberculosis?', 'Have you ever had a nervous breakdown?'],
-      ...['Do you chew betel nut?', 'Have you ever been exposed to radiation?'],
-      ...['Have you ever forfeited bail?', 'Have you ever pled guilty to a felony?'],
-      ...['Have you been deported from the United States?', 'Do you attend church?'],
-      ...['Are you a Seventh-day Adventist?', 'Do you have land rights?', 'Are you Nauruan?'],
-      ...['Family members who will accompany you', "Children's ages"],
-    ])
-      expect(isNeverDrafted(label), label).toBe(true);
-    for (const label of [
-      'Describe your experience treating tuberculosis patients',
-      'How would you support students who lost their land to rising seas?',
-      'Tell us about your experience living on a remote atoll',
-      'Describe your experience working with traditional leaders',
-      'Describe your experience working with church organizations',
-      'What does community mean to you?',
-      'Describe an island project you have managed',
-      'Describe your experience with FSM scheduling software',
-      'How would you run a facilities management contract?',
-      'Describe your experience working in the Pacific',
-      'Describe a time you worked across villages',
-      'Describe your experience in a phosphate mine',
-    ])
-      for (const country of ['US', 'IN', 'NR', 'MH'])
-        expect(
-          resolveField({ label, type: 'textarea' }, profileOf('MH', country)).kind,
-          `${label} ${country}`,
-        ).toBe('draft');
-    // Work, but not said in a clear frame: the four's own forms leave it to the person, others don't.
-    for (const label of [
-      'Describe your experience with nuclear waste clean-up',
-      'Describe your experience with radiation safety',
-      'How would you help communities affected by nuclear testing?',
-      "How do you adapt a lesson to children's ages?",
-    ])
-      for (const country of ['US', 'IN', 'NR', 'MH'])
-        expect(
-          resolveField({ label, type: 'textarea' }, profileOf('MH', country)).kind,
-          `${label} ${country}`,
-        ).toBe(country === 'US' || country === 'IN' ? 'draft' : 'yourself');
-  }, 60_000);
+  it(
+    'never draft a personal question, but still essays about work',
+    () => {
+      for (const label of [
+        ...['Which island are you from?', 'Which atoll is your family from?', 'Are you Palauan?'],
+        ...['Are you a RMI citizen?', 'Are you a COFA citizen?', 'Are you a citizen of Palau?'],
+        ...['What clan do you belong to?', 'Do you hold a traditional title?', 'Are you an alap?'],
+        ...['Have you been tested for tuberculosis?', 'Have you ever had a nervous breakdown?'],
+        ...['Do you chew betel nut?', 'Have you ever been exposed to radiation?'],
+        ...['Have you ever forfeited bail?', 'Have you ever pled guilty to a felony?'],
+        ...['Have you been deported from the United States?', 'Do you attend church?'],
+        ...['Are you a Seventh-day Adventist?', 'Do you have land rights?', 'Are you Nauruan?'],
+        ...['Family members who will accompany you', "Children's ages"],
+      ])
+        expect(isNeverDrafted(label), label).toBe(true);
+      for (const label of [
+        'Describe your experience treating tuberculosis patients',
+        'How would you support students who lost their land to rising seas?',
+        'Tell us about your experience living on a remote atoll',
+        'Describe your experience working with traditional leaders',
+        'Describe your experience working with church organizations',
+        'What does community mean to you?',
+        'Describe an island project you have managed',
+        'Describe your experience with FSM scheduling software',
+        'How would you run a facilities management contract?',
+        'Describe your experience working in the Pacific',
+        'Describe a time you worked across villages',
+        'Describe your experience in a phosphate mine',
+      ])
+        for (const country of ['US', 'IN', 'NR', 'MH'])
+          expect(
+            resolveField({ label, type: 'textarea' }, profileOf('MH', country)).kind,
+            `${label} ${country}`,
+          ).toBe('draft');
+      // Work, but not said in a clear frame: the four's own forms leave it to the person, others don't.
+      for (const label of [
+        'Describe your experience with nuclear waste clean-up',
+        'Describe your experience with radiation safety',
+        'How would you help communities affected by nuclear testing?',
+        "How do you adapt a lesson to children's ages?",
+      ])
+        for (const country of ['US', 'IN', 'NR', 'MH'])
+          expect(
+            resolveField({ label, type: 'textarea' }, profileOf('MH', country)).kind,
+            `${label} ${country}`,
+          ).toBe(country === 'US' || country === 'IN' ? 'draft' : 'yourself');
+    },
+    within(60_000),
+  );
 
   it('read places by their own rules', () => {
     for (const country of ['US', 'CA', null]) {
@@ -961,21 +965,25 @@ describe('the country of a job', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', () => {
-    for (const text of [
-      ...['Are you a citizen of the FSM or ', 'expected salary us$ ', '$ ', 'city state zip '],
-    ])
-      for (const code of CODES) {
-        const label = text.repeat(Math.ceil(30_000 / text.length));
-        // The best of three: other work on the computer slows a single one.
-        const times = [1, 2, 3].map(() => {
-          const start = performance.now();
-          fill(label, profileOf(code));
-          return performance.now() - start;
-        });
-        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(within(2000));
-      }
-  }, 60_000);
+  it(
+    'are read fast',
+    () => {
+      for (const text of [
+        ...['Are you a citizen of the FSM or ', 'expected salary us$ ', '$ ', 'city state zip '],
+      ])
+        for (const code of CODES) {
+          const label = text.repeat(Math.ceil(30_000 / text.length));
+          // The best of three: other work on the computer slows a single one.
+          const times = [1, 2, 3].map(() => {
+            const start = performance.now();
+            fill(label, profileOf(code));
+            return performance.now() - start;
+          });
+          expect(Math.min(...times), `${code} ${text}`).toBeLessThan(within(2000));
+        }
+    },
+    within(60_000),
+  );
 });
 
 describe('the send buttons', () => {
@@ -1219,13 +1227,17 @@ describe('the mock forms', () => {
         } as never,
       ).kind;
 
-    it('is left to the person, so no model reads the question', () => {
-      for (const label of PERSONAL) {
-        expect(asksOnlyAboutWork(label), label).toBe(false);
-        for (const country of CODES)
-          expect(answerOn(label, country), `${country} ${label}`).toBe('yourself');
-      }
-    }, 60_000);
+    it(
+      'is left to the person, so no model reads the question',
+      () => {
+        for (const label of PERSONAL) {
+          expect(asksOnlyAboutWork(label), label).toBe(false);
+          for (const country of CODES)
+            expect(answerOn(label, country), `${country} ${label}`).toBe('yourself');
+        }
+      },
+      within(60_000),
+    );
 
     it('stays ordinary where the label starts with work and asks of nothing else', () => {
       for (const label of WORK)
@@ -1233,110 +1245,133 @@ describe('the mock forms', () => {
           expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBeNull();
     });
 
-    it('changes nothing on another country’s form, or where the country is unknown', () => {
-      const elsewhere = COUNTRY_PACKS;
-      const before = Object.fromEntries(
-        Object.entries(elsewhere).filter(([code]) => !(CODES as readonly string[]).includes(code)),
-      ) as typeof COUNTRY_PACKS;
-      for (const label of [...PERSONAL, ...WORK])
-        for (const country of ['US', 'GB', 'IN', null] as const)
-          expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
-            yourselfReason(label, 'en', country, { packs: before }),
-          );
-      for (const label of WORK) {
-        expect(isNeverDrafted(label), label).toBe(false);
-        expect(mayKeep(label, 'Yes'), label).toBe(true);
-      }
-    }, 60_000);
-
-    it('is never drafted on any form when put as a whole question', () => {
-      const questions = COUNTRY_PACKS.FM!.sensitiveQuestions.filter(({ id }) =>
-        ['north-pacific-life', 'north-pacific-origin', 'north-pacific-nationals'].includes(id),
-      );
-      expect(questions).toHaveLength(3);
-      for (const { labels, exact } of questions)
-        for (const one of [...(labels.en ?? []), ...(exact?.en ?? [])])
-          expect(isNeverDrafted(`${one}?`), one).toBe(true);
-      // `north-pacific-words` counts on the four's forms only, so no whole question may stand there.
-      const bare = COUNTRY_PACKS.FM!.sensitiveQuestions.find(
-        ({ id }) => id === 'north-pacific-words',
-      )!;
-      for (const one of bare.labels.en!) expect(one).not.toMatch(/^(?:are|do|did|have|were) /i);
-    }, 120_000);
-
-    it('is found whatever follows it', () => {
-      const AFTER = [
-        ...[
-          '? If yes, please explain.',
-          '? If yes, give details',
-          '? (Yes/No)',
-          ' - please specify',
-        ],
-        ...['? Yes/No', ' (if any)', ', if so when?'],
-      ];
-      // The illness stems, an unclear one ("Do you have diabetes education experience?") among them.
-      for (const stem of [
-        ...['Have you ever had', 'Did you ever have', 'Have you been treated for', 'Have you had'],
-        ...['Do you have', 'Did you have', 'Have you been diagnosed with'],
-      ])
-        for (const after of AFTER) {
-          const label = `${stem} tuberculosis${after}`;
-          for (const country of CODES)
-            expect(answerOn(label, country), `${country} ${label}`).toBe('yourself');
-          expect(isNeverDrafted(label), label).toBe(true);
-          for (const country of ['US', 'GB', null])
-            expect(answerOn(label, country), `${country} ${label}`).not.toBe('draft');
+    it(
+      'changes nothing on another country’s form, or where the country is unknown',
+      () => {
+        const elsewhere = COUNTRY_PACKS;
+        const before = Object.fromEntries(
+          Object.entries(elsewhere).filter(
+            ([code]) => !(CODES as readonly string[]).includes(code),
+          ),
+        ) as typeof COUNTRY_PACKS;
+        for (const label of [...PERSONAL, ...WORK])
+          for (const country of ['US', 'GB', 'IN', null] as const)
+            expect(yourselfReason(label, 'en', country), `${country} ${label}`).toBe(
+              yourselfReason(label, 'en', country, { packs: before }),
+            );
+        for (const label of WORK) {
+          expect(isNeverDrafted(label), label).toBe(false);
+          expect(mayKeep(label, 'Yes'), label).toBe(true);
         }
-      // Every whole-label wording of the four, the shared ones too.
-      for (const code of ['NR', 'FM'] as const) {
-        const pack = COUNTRY_PACKS[code]!;
-        for (const { id, exact } of [...pack.sensitiveQuestions, ...pack.idFields]) {
-          const all = exact?.en ?? [];
-          for (const one of all.length > 100 ? all.filter((_, i) => i % 20 === 0) : all)
-            for (const after of AFTER.slice(0, 4))
-              expect(
-                yourselfReason(one + after, 'en', code),
-                `${id}: ${one}${after}`,
-              ).not.toBeNull();
-        }
-        for (const { id, exact } of pack.sensitiveQuestions)
-          if (id.startsWith('north-pacific-') || id.endsWith('-citizenship'))
-            for (const one of exact?.en ?? [])
-              for (const after of AFTER.slice(0, 2))
-                expect(isNeverDrafted(one + after), `${id}: ${one}${after}`).toBe(true);
-      }
-    }, 240_000);
+      },
+      within(60_000),
+    );
 
-    it('is never hidden by a long text before or after it', () => {
-      const LONG = 'We value every applicant and read each answer with care. '.repeat(40);
-      const PARTS = Array.from({ length: 45 }, (_, i) => `Part ${i + 1}`).join('. ');
-      expect(LONG.length).toBeGreaterThan(2_000);
-      expect(PARTS.length).toBeLessThan(2_000);
-      expect(questionsIn(LONG)).toBeNull();
-      expect(questionsIn(PARTS)).toBeNull();
-      for (const around of [LONG, `${PARTS}. `])
-        for (const question of [
-          ...['Do you have tuberculosis?', 'Have you ever had cancer? If yes, give details'],
-          ...['Are you a Catholic? (Yes/No)', 'Are you Palauan?', 'Citizenship', 'Passport'],
+    it(
+      'is never drafted on any form when put as a whole question',
+      () => {
+        const questions = COUNTRY_PACKS.FM!.sensitiveQuestions.filter(({ id }) =>
+          ['north-pacific-life', 'north-pacific-origin', 'north-pacific-nationals'].includes(id),
+        );
+        expect(questions).toHaveLength(3);
+        for (const { labels, exact } of questions)
+          for (const one of [...(labels.en ?? []), ...(exact?.en ?? [])])
+            expect(isNeverDrafted(`${one}?`), one).toBe(true);
+        // `north-pacific-words` counts on the four's forms only, so no whole question may stand there.
+        const bare = COUNTRY_PACKS.FM!.sensitiveQuestions.find(
+          ({ id }) => id === 'north-pacific-words',
+        )!;
+        for (const one of bare.labels.en!) expect(one).not.toMatch(/^(?:are|do|did|have|were) /i);
+      },
+      within(120_000),
+    );
+
+    it(
+      'is found whatever follows it',
+      () => {
+        const AFTER = [
+          ...[
+            '? If yes, please explain.',
+            '? If yes, give details',
+            '? (Yes/No)',
+            ' - please specify',
+          ],
+          ...['? Yes/No', ' (if any)', ', if so when?'],
+        ];
+        // The illness stems, an unclear one ("Do you have diabetes education experience?") among them.
+        for (const stem of [
+          ...[
+            'Have you ever had',
+            'Did you ever have',
+            'Have you been treated for',
+            'Have you had',
+          ],
+          ...['Do you have', 'Did you have', 'Have you been diagnosed with'],
         ])
-          for (const label of [`${around}${question}`, `${question} ${around}`]) {
+          for (const after of AFTER) {
+            const label = `${stem} tuberculosis${after}`;
             for (const country of CODES)
-              expect(answerOn(label, country), `${country} ${question}`).toBe('yourself');
-            expect(isNeverDrafted(label), question).toBe(true);
+              expect(answerOn(label, country), `${country} ${label}`).toBe('yourself');
+            expect(isNeverDrafted(label), label).toBe(true);
             for (const country of ['US', 'GB', null])
-              expect(answerOn(label, country), `${country} ${question}`).not.toBe('draft');
+              expect(answerOn(label, country), `${country} ${label}`).not.toBe('draft');
           }
-      // Right at the bounds every question is still read.
-      const forty = `${Array.from({ length: 39 }, (_, i) => `Part ${i + 1}`).join('. ')}. `;
-      expect(questionsIn(`${forty}Do you have cancer?`)).toHaveLength(40);
-      expect(answerOn(`${forty}Do you have cancer?`, 'PW')).toBe('yourself');
-      expect(isNeverDrafted(`${forty}Do you have cancer?`)).toBe(true);
-      expect(isNeverDrafted(`${forty}What did you learn?`)).toBe(false);
-      // A work question over the length `asksOnlyAboutWork` reads is the person's too.
-      expect(
-        asksOnlyAboutWork(`Describe your experience with ${'very '.repeat(50)}ill patients`),
-      ).toBe(false);
-    }, 120_000);
+        // Every whole-label wording of the four, the shared ones too.
+        for (const code of ['NR', 'FM'] as const) {
+          const pack = COUNTRY_PACKS[code]!;
+          for (const { id, exact } of [...pack.sensitiveQuestions, ...pack.idFields]) {
+            const all = exact?.en ?? [];
+            for (const one of all.length > 100 ? all.filter((_, i) => i % 20 === 0) : all)
+              for (const after of AFTER.slice(0, 4))
+                expect(
+                  yourselfReason(one + after, 'en', code),
+                  `${id}: ${one}${after}`,
+                ).not.toBeNull();
+          }
+          for (const { id, exact } of pack.sensitiveQuestions)
+            if (id.startsWith('north-pacific-') || id.endsWith('-citizenship'))
+              for (const one of exact?.en ?? [])
+                for (const after of AFTER.slice(0, 2))
+                  expect(isNeverDrafted(one + after), `${id}: ${one}${after}`).toBe(true);
+        }
+      },
+      within(240_000),
+    );
+
+    it(
+      'is never hidden by a long text before or after it',
+      () => {
+        const LONG = 'We value every applicant and read each answer with care. '.repeat(40);
+        const PARTS = Array.from({ length: 45 }, (_, i) => `Part ${i + 1}`).join('. ');
+        expect(LONG.length).toBeGreaterThan(2_000);
+        expect(PARTS.length).toBeLessThan(2_000);
+        expect(questionsIn(LONG)).toBeNull();
+        expect(questionsIn(PARTS)).toBeNull();
+        for (const around of [LONG, `${PARTS}. `])
+          for (const question of [
+            ...['Do you have tuberculosis?', 'Have you ever had cancer? If yes, give details'],
+            ...['Are you a Catholic? (Yes/No)', 'Are you Palauan?', 'Citizenship', 'Passport'],
+          ])
+            for (const label of [`${around}${question}`, `${question} ${around}`]) {
+              for (const country of CODES)
+                expect(answerOn(label, country), `${country} ${question}`).toBe('yourself');
+              expect(isNeverDrafted(label), question).toBe(true);
+              for (const country of ['US', 'GB', null])
+                expect(answerOn(label, country), `${country} ${question}`).not.toBe('draft');
+            }
+        // Right at the bounds every question is still read.
+        const forty = `${Array.from({ length: 39 }, (_, i) => `Part ${i + 1}`).join('. ')}. `;
+        expect(questionsIn(`${forty}Do you have cancer?`)).toHaveLength(40);
+        expect(answerOn(`${forty}Do you have cancer?`, 'PW')).toBe('yourself');
+        expect(isNeverDrafted(`${forty}Do you have cancer?`)).toBe(true);
+        expect(isNeverDrafted(`${forty}What did you learn?`)).toBe(false);
+        // A work question over the length `asksOnlyAboutWork` reads is the person's too.
+        expect(
+          asksOnlyAboutWork(`Describe your experience with ${'very '.repeat(50)}ill patients`),
+        ).toBe(false);
+      },
+      within(120_000),
+    );
 
     it('is read fast in a long label', () => {
       for (const text of ['Describe your experience in schools. ', 'a, ', 'if yes ', ' - ', '(']) {

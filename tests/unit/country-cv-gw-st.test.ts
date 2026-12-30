@@ -10,6 +10,7 @@ import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const never = (answer: string, question = 'Anything', countries: (string | null)[] = []) =>
   isNeverKept(question, answer, { countries });
@@ -417,30 +418,34 @@ describe('Cape Verdean, Bissau-Guinean and São Tomé phones (ruling 1)', () => 
     expect(never(written, 'Telefone ou CNI', ['CV'])).toBe(true);
   });
 
-  it('never refuses random mobiles in their phone fields, nor after + anywhere', () => {
-    let seed = 20261220;
-    const random = () => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed / 2147483648;
-    };
-    const digits = (count: number) =>
-      Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
-    const refused: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const numbers = {
-        CV: (round % 2 ? '9' : '5') + digits(6),
-        GW: '9' + (round % 2 ? '5' : '6') + digits(7),
-        ST: '9' + digits(6),
+  it(
+    'never refuses random mobiles in their phone fields, nor after + anywhere',
+    () => {
+      let seed = 20261220;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
       };
-      for (const code of CODES)
-        for (const answer of writings(code, numbers[code])) {
-          for (const question of ['Telefone', 'Telemóvel'])
-            if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
-          if (answer.startsWith('+') && never(answer)) refused.push(`${answer} (Anything)`);
-        }
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+      const digits = (count: number) =>
+        Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
+      const refused: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const numbers = {
+          CV: (round % 2 ? '9' : '5') + digits(6),
+          GW: '9' + (round % 2 ? '5' : '6') + digits(7),
+          ST: '9' + digits(6),
+        };
+        for (const code of CODES)
+          for (const answer of writings(code, numbers[code])) {
+            for (const question of ['Telefone', 'Telemóvel'])
+              if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
+            if (answer.startsWith('+') && never(answer)) refused.push(`${answer} (Anything)`);
+          }
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 });
 
 describe("these let-offs never weaken another country's ID (ruling 3)", () => {

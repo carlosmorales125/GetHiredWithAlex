@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CountryCode } from '../../src/shared/countries';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 const never = (question: string, answer: string, countries: CountryCode[] = []) =>
   isNeverKept(question, answer, { countries });
@@ -86,22 +87,30 @@ const PHONES: [CountryCode, string, string, [string, number][]][] = [
 ];
 
 describe.each(PHONES)('phones of %s', (country, code, trunk, starts) => {
-  it("are phones in their own country's phone fields, whatever their digits pass", () => {
-    for (const [first, digits] of starts)
-      for (const phone of numbers(first, digits))
-        for (const written of [
-          `${trunk}${phone}`,
-          `+${code}${phone}`,
-          `+${code} ${phone}`,
-          `00${code}${phone}`,
-        ])
-          expect(never('Celular', written, [country]), written).toBe(false);
-  }, 120_000);
-  it('are kept after + on an imported resume', () => {
-    for (const [first, digits] of starts)
-      for (const phone of numbers(first, digits).slice(0, 100))
-        expect(removeForbidden(`+${code} ${phone}`), phone).toContain(phone);
-  }, 120_000);
+  it(
+    "are phones in their own country's phone fields, whatever their digits pass",
+    () => {
+      for (const [first, digits] of starts)
+        for (const phone of numbers(first, digits))
+          for (const written of [
+            `${trunk}${phone}`,
+            `+${code}${phone}`,
+            `+${code} ${phone}`,
+            `00${code}${phone}`,
+          ])
+            expect(never('Celular', written, [country]), written).toBe(false);
+    },
+    within(120_000),
+  );
+  it(
+    'are kept after + on an imported resume',
+    () => {
+      for (const [first, digits] of starts)
+        for (const phone of numbers(first, digits).slice(0, 100))
+          expect(removeForbidden(`+${code} ${phone}`), phone).toContain(phone);
+    },
+    within(120_000),
+  );
 });
 
 it.each<[CountryCode, string, string]>([
@@ -124,12 +133,16 @@ it.each<[CountryCode, string, string]>([
   expect(never(label, answer, [country])).toBe(false);
 });
 
-it('US numbers in the new countries’ area codes stay phones on a US form', () => {
-  for (const area of ['503', '504', '505', '507', '412', '414'])
-    for (const phone of numbers(`${area}5`, 6))
-      for (const written of [phone, `(${area}) ${phone.slice(3, 6)}-${phone.slice(6)}`])
-        expect(never('Phone', written, ['US']), written).toBe(false);
-}, 120_000);
+it(
+  'US numbers in the new countries’ area codes stay phones on a US form',
+  () => {
+    for (const area of ['503', '504', '505', '507', '412', '414'])
+      for (const phone of numbers(`${area}5`, 6))
+        for (const written of [phone, `(${area}) ${phone.slice(3, 6)}-${phone.slice(6)}`])
+          expect(never('Phone', written, ['US']), written).toBe(false);
+  },
+  within(120_000),
+);
 
 it('an ordinary answer with numbers is still saved', () => {
   for (const answer of [

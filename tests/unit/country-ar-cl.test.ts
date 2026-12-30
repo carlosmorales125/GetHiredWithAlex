@@ -13,6 +13,7 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const never = (answer: string, question = 'Anything', countries: (string | null)[] = []) =>
   isNeverKept(question, answer, { countries });
@@ -704,48 +705,52 @@ describe('the security review of the Argentine and Chilean numbers', () => {
 // ── Phones ──────────────────────────────────────────────────────────────────────────────────
 
 describe('Argentine and Chilean phones', () => {
-  it('are never refused in their phone fields, nor after + anywhere', () => {
-    const digits = randomDigits(20261224);
-    const refused: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const [area, rest] = (
-        [
-          ['11', 8],
-          ['341', 7],
-          ['2944', 6],
-        ] as const
-      )[round % 3]!;
-      const number = `4${digits(rest - 1)}`;
-      const local = `${number.slice(0, -4)}-${number.slice(-4)}`;
-      const cell = `9${digits(8)}`;
-      const written = {
-        AR: [
-          `${area} ${local}`,
-          `0${area} 15 ${local}`,
-          `(0${area}) 15-${local}`,
-          `0${area}${number}`,
-          `+54 9 ${area} ${local}`,
-          `+549${area}${number}`,
-          `+54 ${area} ${local}`,
-        ],
-        CL: [
-          cell,
-          `${cell[0]} ${cell.slice(1, 5)} ${cell.slice(5)}`,
-          `+56 ${cell[0]} ${cell.slice(1, 5)} ${cell.slice(5)}`,
-          `+56${cell}`,
-          `0056${cell}`,
-          `+56 2 2${cell.slice(2, 5)} ${cell.slice(5)}`,
-        ],
-      };
-      for (const [code, answers] of Object.entries(written))
-        for (const answer of answers) {
-          for (const question of ['Teléfono', 'Celular'])
-            if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
-          if (answer.startsWith('+') && never(answer)) refused.push(`${answer} (Anything)`);
-        }
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'are never refused in their phone fields, nor after + anywhere',
+    () => {
+      const digits = randomDigits(20261224);
+      const refused: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const [area, rest] = (
+          [
+            ['11', 8],
+            ['341', 7],
+            ['2944', 6],
+          ] as const
+        )[round % 3]!;
+        const number = `4${digits(rest - 1)}`;
+        const local = `${number.slice(0, -4)}-${number.slice(-4)}`;
+        const cell = `9${digits(8)}`;
+        const written = {
+          AR: [
+            `${area} ${local}`,
+            `0${area} 15 ${local}`,
+            `(0${area}) 15-${local}`,
+            `0${area}${number}`,
+            `+54 9 ${area} ${local}`,
+            `+549${area}${number}`,
+            `+54 ${area} ${local}`,
+          ],
+          CL: [
+            cell,
+            `${cell[0]} ${cell.slice(1, 5)} ${cell.slice(5)}`,
+            `+56 ${cell[0]} ${cell.slice(1, 5)} ${cell.slice(5)}`,
+            `+56${cell}`,
+            `0056${cell}`,
+            `+56 2 2${cell.slice(2, 5)} ${cell.slice(5)}`,
+          ],
+        };
+        for (const [code, answers] of Object.entries(written))
+          for (const answer of answers) {
+            for (const question of ['Teléfono', 'Celular'])
+              if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
+            if (answer.startsWith('+') && never(answer)) refused.push(`${answer} (Anything)`);
+          }
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('let nothing off when the question names an ID too', () => {
     const id = cuil('2712345678')!;

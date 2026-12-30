@@ -11,6 +11,7 @@ import { COUNTRY_PACKS } from '@shared/countries';
 import type { SavedAnswer } from '@shared/personal';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const reason = (label: string, language: LanguageCode = 'ja') =>
   yourselfReason(label, language, 'JP');
@@ -571,7 +572,7 @@ describe('Japan, fix round 5: one label rule for redaction', () => {
             expect(removed(line), line).toBe(true);
           }
     },
-    240_000,
+    within(240_000),
   ); // Every label of every pack, each way: seconds here, several times that on CI.
 
   it('takes out the hand-written labels after any list mark, with any colon', () => {

@@ -22,6 +22,7 @@ import {
 } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const reason = (label: string, language: LanguageCode = 'pt-PT') =>
   yourselfReason(label, language, 'PT');
@@ -601,32 +602,36 @@ describe('Portuguese ID numbers against ordinary numbers (Review Focus 3)', () =
       expect(never(answer, 'Telefone', ['PT']), answer).toBe(true);
   });
 
-  it('never refuses random Portuguese phones in a Portuguese phone field, nor after +351 anywhere', () => {
-    let seed = 20261219;
-    const random = () => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed / 2147483648;
-    };
-    const digits = (count: number) =>
-      Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
-    const refused: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const start = ['91', '92', '93', '96', '21', '22', '23', '25', '28', '29'][round % 10]!;
-      const nine = start + digits(7);
-      const grouped = `${nine.slice(0, 3)} ${nine.slice(3, 6)} ${nine.slice(6)}`;
-      for (const [answer, question] of [
-        [grouped, 'Telefone'],
-        // Bare, only a mobile: a bare landline may be a NIF (the ruling's test above).
-        [start.startsWith('9') ? nine : grouped, 'Telemóvel'],
-        [`${nine.slice(0, 2)} ${nine.slice(2, 5)} ${nine.slice(5)}`, 'Telefone'],
-        [`+351 ${grouped}`, 'Telefone'],
-        [`+351 ${grouped}`, 'Anything'],
-        [`+351${nine}`, 'Anything'],
-      ] as const)
-        if (never(answer, question, ['PT'])) refused.push(`${answer} (${question})`);
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'never refuses random Portuguese phones in a Portuguese phone field, nor after +351 anywhere',
+    () => {
+      let seed = 20261219;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
+      };
+      const digits = (count: number) =>
+        Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
+      const refused: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const start = ['91', '92', '93', '96', '21', '22', '23', '25', '28', '29'][round % 10]!;
+        const nine = start + digits(7);
+        const grouped = `${nine.slice(0, 3)} ${nine.slice(3, 6)} ${nine.slice(6)}`;
+        for (const [answer, question] of [
+          [grouped, 'Telefone'],
+          // Bare, only a mobile: a bare landline may be a NIF (the ruling's test above).
+          [start.startsWith('9') ? nine : grouped, 'Telemóvel'],
+          [`${nine.slice(0, 2)} ${nine.slice(2, 5)} ${nine.slice(5)}`, 'Telefone'],
+          [`+351 ${grouped}`, 'Telefone'],
+          [`+351 ${grouped}`, 'Anything'],
+          [`+351${nine}`, 'Anything'],
+        ] as const)
+          if (never(answer, question, ['PT'])) refused.push(`${answer} (${question})`);
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('never refuses a US ZIP+4 that passes the NIF check, written 5-4', () => {
     expect(nif('30303000')).toBe('303030003');

@@ -16,6 +16,7 @@ import { JobService } from '../../src/main/services/job-service';
 import { QueueService } from '../../src/main/services/queue-service';
 import { RunService } from '../../src/main/services/run-service';
 import { nurseJob, nurseResume } from '../fixtures/jobs/postings';
+import { within } from '../speed';
 
 /** Three postings of the same job at different hospitals. Each has a word no other has. */
 const HOSPITALS = [
@@ -220,56 +221,60 @@ const waitingFor = (applicationId: string) =>
     if (view?.status !== 'question') throw new Error(`Still ${view?.status}`);
   });
 
-it('works through three jobs one at a time, moves on at a question, and keeps each to itself', async () => {
-  for (const hospital of HOSPITALS) {
-    expect(jobs.addText(postingAt(hospital), false, 'documents')).toBe('added');
-  }
-  const [first, second, third] = jobs.queued().map(({ job }) => job.id);
-
-  // The first job's documents wait for the user's review; meanwhile the second one goes on.
-  await vi.waitFor(() => expect(applications.list()).toHaveLength(1), { timeout: 5_000 });
-  const firstApplication = applications.list()[0]!.id;
-  await waitingFor(firstApplication);
-  const question = graphContracts.application.question.parse(
-    runs.list().find(({ id }) => id === firstApplication)!.question,
-  );
-  if (question.kind !== 'review_documents') throw new Error(`Asked ${question.kind}`);
-  await vi.waitFor(() => expect(jobs.get(second!)!.ready).toBe(true), { timeout: 5_000 });
-  await vi.waitFor(() => expect(requests).toHaveLength(HOLD_AT));
-
-  // Approved while Alex works on the second job: it goes next, before the third job is read.
-  expect(
-    await applications.answer(firstApplication, {
-      action: 'approve',
-      resume: question.resume,
-      letter: question.letter,
-    }),
-  ).toBe(true);
-  held.resolve();
-  await vi.waitFor(
-    () => expect(applications.get(firstApplication)!.status).toBe('documents_ready'),
-    { timeout: 5_000 },
-  );
-  // All three end at their reviews.
-  await vi.waitFor(() => expect(applications.list()).toHaveLength(3), { timeout: 10_000 });
-  for (const { id } of applications.list().slice(1)) await waitingFor(id);
-  expect(jobs.get(third!)!.ready).toBe(true);
-  const readThird = database.client
-    .prepare('select read_run_id as id from jobs where id = ?')
-    .get(third) as { id: string };
-  expect(launched.indexOf(`answer ${firstApplication}`)).toBeGreaterThan(-1);
-  expect(launched.indexOf(`answer ${firstApplication}`)).toBeLessThan(
-    launched.indexOf(`start ${readThird.id}`),
-  );
-  void first;
-
-  // Never two requests at once, and no request holds what is unique to another job.
-  expect(mostAtOnce).toBe(1);
-  for (const { runId, input } of requests) {
-    const own = HOSPITALS.find(({ company }) => companyOf(runId).includes(company))!;
-    for (const other of HOSPITALS.filter((hospital) => hospital !== own)) {
-      expect(input).not.toContain(other.company);
-      expect(input).not.toContain(other.word);
+it(
+  'works through three jobs one at a time, moves on at a question, and keeps each to itself',
+  async () => {
+    for (const hospital of HOSPITALS) {
+      expect(jobs.addText(postingAt(hospital), false, 'documents')).toBe('added');
     }
-  }
-}, 30_000);
+    const [first, second, third] = jobs.queued().map(({ job }) => job.id);
+
+    // The first job's documents wait for the user's review; meanwhile the second one goes on.
+    await vi.waitFor(() => expect(applications.list()).toHaveLength(1), { timeout: 5_000 });
+    const firstApplication = applications.list()[0]!.id;
+    await waitingFor(firstApplication);
+    const question = graphContracts.application.question.parse(
+      runs.list().find(({ id }) => id === firstApplication)!.question,
+    );
+    if (question.kind !== 'review_documents') throw new Error(`Asked ${question.kind}`);
+    await vi.waitFor(() => expect(jobs.get(second!)!.ready).toBe(true), { timeout: 5_000 });
+    await vi.waitFor(() => expect(requests).toHaveLength(HOLD_AT));
+
+    // Approved while Alex works on the second job: it goes next, before the third job is read.
+    expect(
+      await applications.answer(firstApplication, {
+        action: 'approve',
+        resume: question.resume,
+        letter: question.letter,
+      }),
+    ).toBe(true);
+    held.resolve();
+    await vi.waitFor(
+      () => expect(applications.get(firstApplication)!.status).toBe('documents_ready'),
+      { timeout: 5_000 },
+    );
+    // All three end at their reviews.
+    await vi.waitFor(() => expect(applications.list()).toHaveLength(3), { timeout: 10_000 });
+    for (const { id } of applications.list().slice(1)) await waitingFor(id);
+    expect(jobs.get(third!)!.ready).toBe(true);
+    const readThird = database.client
+      .prepare('select read_run_id as id from jobs where id = ?')
+      .get(third) as { id: string };
+    expect(launched.indexOf(`answer ${firstApplication}`)).toBeGreaterThan(-1);
+    expect(launched.indexOf(`answer ${firstApplication}`)).toBeLessThan(
+      launched.indexOf(`start ${readThird.id}`),
+    );
+    void first;
+
+    // Never two requests at once, and no request holds what is unique to another job.
+    expect(mostAtOnce).toBe(1);
+    for (const { runId, input } of requests) {
+      const own = HOSPITALS.find(({ company }) => companyOf(runId).includes(company))!;
+      for (const other of HOSPITALS.filter((hospital) => hospital !== own)) {
+        expect(input).not.toContain(other.company);
+        expect(input).not.toContain(other.word);
+      }
+    }
+  },
+  within(30_000),
+);

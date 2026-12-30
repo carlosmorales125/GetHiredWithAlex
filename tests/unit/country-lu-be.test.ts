@@ -16,6 +16,7 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
 import { mayKeep } from '../../src/main/personal/draft';
 import type { PageField } from '../../src/main/mcp/snapshot';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const removed = (line: string) => removeForbidden(`Keep\n${line}\nAnd this`) === 'Keep\nAnd this';
 const never = (answer: string, question = 'Anything', countries: string[] = []) =>
@@ -936,38 +937,42 @@ describe('ID numbers by their shape (Review Focus 2)', () => {
       expect(never(answer), answer).toBe(false);
   });
 
-  it('never refuses random Belgian and Luxembourg mobiles in a phone field, nor after + anywhere', () => {
-    let seed = 20261220;
-    const random = () => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed / 2147483648;
-    };
-    const digits = (count: number) =>
-      Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
-    const refused: string[] = [];
-    for (let round = 0; round < 150; round++) {
-      const be = `4${['55', '56', '60', '65', '66', '67', '68', '70', '75', '79', '83', '86', '90', '94', '99'][round % 15]}`;
-      const beRest = digits(6);
-      const beGrouped = `${beRest.slice(0, 2)} ${beRest.slice(2, 4)} ${beRest.slice(4)}`;
-      const lu = ['621', '651', '661', '671', '691'][round % 5]!;
-      const luRest = digits(6);
-      const cases: [string, string, string[]][] = [
-        [`0${be} ${beGrouped}`, 'Telefoon', ['BE']],
-        [`0${be}${beRest}`, 'GSM', ['BE']],
-        [`+32 ${be} ${beGrouped}`, 'Téléphone', ['BE']],
-        [`+32 ${be} ${beGrouped}`, 'Anything', []],
-        [`+32${be}${beRest}`, 'Anything', []],
-        [`${lu} ${luRest.slice(0, 3)} ${luRest.slice(3)}`, 'Téléphone', ['LU']],
-        [`${lu}${luRest}`, 'Telefon', ['LU']],
-        [`+352 ${lu} ${luRest.slice(0, 3)} ${luRest.slice(3)}`, 'Telefon', ['LU']],
-        [`+352 ${lu} ${luRest.slice(0, 3)} ${luRest.slice(3)}`, 'Anything', []],
-        [`+352${lu}${luRest}`, 'Anything', []],
-      ];
-      for (const [answer, question, countries] of cases)
-        if (never(answer, question, countries)) refused.push(`${answer} (${question})`);
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'never refuses random Belgian and Luxembourg mobiles in a phone field, nor after + anywhere',
+    () => {
+      let seed = 20261220;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
+      };
+      const digits = (count: number) =>
+        Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
+      const refused: string[] = [];
+      for (let round = 0; round < 150; round++) {
+        const be = `4${['55', '56', '60', '65', '66', '67', '68', '70', '75', '79', '83', '86', '90', '94', '99'][round % 15]}`;
+        const beRest = digits(6);
+        const beGrouped = `${beRest.slice(0, 2)} ${beRest.slice(2, 4)} ${beRest.slice(4)}`;
+        const lu = ['621', '651', '661', '671', '691'][round % 5]!;
+        const luRest = digits(6);
+        const cases: [string, string, string[]][] = [
+          [`0${be} ${beGrouped}`, 'Telefoon', ['BE']],
+          [`0${be}${beRest}`, 'GSM', ['BE']],
+          [`+32 ${be} ${beGrouped}`, 'Téléphone', ['BE']],
+          [`+32 ${be} ${beGrouped}`, 'Anything', []],
+          [`+32${be}${beRest}`, 'Anything', []],
+          [`${lu} ${luRest.slice(0, 3)} ${luRest.slice(3)}`, 'Téléphone', ['LU']],
+          [`${lu}${luRest}`, 'Telefon', ['LU']],
+          [`+352 ${lu} ${luRest.slice(0, 3)} ${luRest.slice(3)}`, 'Telefon', ['LU']],
+          [`+352 ${lu} ${luRest.slice(0, 3)} ${luRest.slice(3)}`, 'Anything', []],
+          [`+352${lu}${luRest}`, 'Anything', []],
+        ];
+        for (const [answer, question, countries] of cases)
+          if (never(answer, question, countries)) refused.push(`${answer} (${question})`);
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('never lets another country’s ID off as a Belgian or Luxembourg phone (rule 4g)', () => {
     // A Kazakh ИИН split after its birth date, and Vietnamese CCCDs.

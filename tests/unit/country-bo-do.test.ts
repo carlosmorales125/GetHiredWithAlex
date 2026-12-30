@@ -8,6 +8,7 @@ import { resolveField, type Profile } from '../../src/main/fill/resolve';
 import { yourselfReason } from '../../src/main/fill/yourself';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { clickKind } from '../../src/main/harness/guards/submit';
+import { within } from '../speed';
 
 const never = (question: string, answer: string, countries: CountryCode[] = []) =>
   isNeverKept(question, answer, { countries });
@@ -389,26 +390,34 @@ describe('phones', () => {
       return text;
     });
   };
-  it("are phones in their own country's phone fields, whatever their digits pass", () => {
-    for (const first of ['7', '6', '2', '3', '4'])
-      for (const phone of numbers(first, 7))
-        for (const written of [phone, `+591${phone}`, `+591 ${phone}`, `00591${phone}`])
-          expect(never('Celular', written, ['BO']), written).toBe(false);
-    for (const first of ['8092', '8295', '8499'])
-      for (const phone of numbers(first, 6)) {
-        const dashed = `${phone.slice(0, 3)}-${phone.slice(3, 6)}-${phone.slice(6)}`;
-        for (const written of [phone, `1${phone}`, `+1${phone}`, dashed, `+1 ${dashed}`])
-          expect(never('Teléfono', written, ['DO']), written).toBe(false);
-      }
-  }, 120_000);
+  it(
+    "are phones in their own country's phone fields, whatever their digits pass",
+    () => {
+      for (const first of ['7', '6', '2', '3', '4'])
+        for (const phone of numbers(first, 7))
+          for (const written of [phone, `+591${phone}`, `+591 ${phone}`, `00591${phone}`])
+            expect(never('Celular', written, ['BO']), written).toBe(false);
+      for (const first of ['8092', '8295', '8499'])
+        for (const phone of numbers(first, 6)) {
+          const dashed = `${phone.slice(0, 3)}-${phone.slice(3, 6)}-${phone.slice(6)}`;
+          for (const written of [phone, `1${phone}`, `+1${phone}`, dashed, `+1 ${dashed}`])
+            expect(never('Teléfono', written, ['DO']), written).toBe(false);
+        }
+    },
+    within(120_000),
+  );
   it('are no way round an ID named in the same question', () => {
     expect(never('Celular o C.I.', '71234567', ['BO'])).toBe(true);
     expect(never('Teléfono o cédula', '00112345678', ['DO'])).toBe(true);
   });
-  it('change nothing on a US form', () => {
-    for (const phone of numbers('8092', 6))
-      expect(never('Phone', `1${phone}`, ['US']), phone).toBe(false);
-  }, 120_000);
+  it(
+    'change nothing on a US form',
+    () => {
+      for (const phone of numbers('8092', 6))
+        expect(never('Phone', `1${phone}`, ['US']), phone).toBe(false);
+    },
+    within(120_000),
+  );
 });
 
 describe('job country', () => {

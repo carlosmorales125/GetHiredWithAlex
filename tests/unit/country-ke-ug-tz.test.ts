@@ -661,7 +661,7 @@ describe('the country of a job', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', { timeout: 60_000 }, () => {
+  it('are read fast', { timeout: within(60_000) }, () => {
     const start = performance.now();
     for (const text of ['Are you a Kenyan citizen or ', 'home county ', 'p.o. box ', 'postal '])
       for (const code of CODES) fill(text.repeat(Math.ceil(30_000 / text.length)), profileOf(code));

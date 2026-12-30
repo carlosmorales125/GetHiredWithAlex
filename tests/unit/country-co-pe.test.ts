@@ -13,6 +13,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 // Every number here is made up, or an example its source prints; none is a real person's.
 const never = (answer: string, question = 'Anything', countries: (string | null)[] = []) =>
@@ -765,23 +766,27 @@ describe('phones', () => {
     ],
   };
 
-  it('are never refused in their phone fields, nor after + anywhere', () => {
-    const digits = seeded(20261224);
-    const refused: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const numbers = {
-        CO: round % 4 ? `3${digits(9)}` : `60${'1245678'[round % 7]}${digits(7)}`,
-        PE: `9${digits(8)}`,
-      };
-      for (const code of ['CO', 'PE'] as const)
-        for (const answer of writings[code](numbers[code])) {
-          for (const question of ['Celular', 'Teléfono', 'Phone'])
-            if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
-          if (answer.startsWith('+') && never(answer)) refused.push(answer);
-        }
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'are never refused in their phone fields, nor after + anywhere',
+    () => {
+      const digits = seeded(20261224);
+      const refused: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const numbers = {
+          CO: round % 4 ? `3${digits(9)}` : `60${'1245678'[round % 7]}${digits(7)}`,
+          PE: `9${digits(8)}`,
+        };
+        for (const code of ['CO', 'PE'] as const)
+          for (const answer of writings[code](numbers[code])) {
+            for (const question of ['Celular', 'Teléfono', 'Phone'])
+              if (never(answer, question, [code])) refused.push(`${answer} (${question})`);
+            if (answer.startsWith('+') && never(answer)) refused.push(answer);
+          }
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('are not the country code alone, a cédula, or a number whose question names an ID', () => {
     // An Aadhaar that starts 573, in a Colombian phone field.

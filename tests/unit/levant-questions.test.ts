@@ -185,14 +185,18 @@ describe.each([...FIVE, ...ELSEWHERE])('on a form in %s', (country) => {
   it('nor one that may be kept', () => {
     expect(NOT_DRAFTED.filter((label) => !isNeverDrafted(label, country))).toEqual([]);
   });
-  it('questions about work are drafted', () => {
-    expect(WORK.filter((label) => draftRefusal(label, country))).toEqual([]);
-    // With no country known, 2.12.0 left "طائفة" (a sect, or a range of clients) to the person already.
-    if (country === null) return;
-    expect(
-      WORK.filter((label) => yourselfReason(label, language(label, country), country)),
-    ).toEqual([]);
-  }, 60_000);
+  it(
+    'questions about work are drafted',
+    () => {
+      expect(WORK.filter((label) => draftRefusal(label, country))).toEqual([]);
+      // With no country known, 2.12.0 left "طائفة" (a sect, or a range of clients) to the person already.
+      if (country === null) return;
+      expect(
+        WORK.filter((label) => yourselfReason(label, language(label, country), country)),
+      ).toEqual([]);
+    },
+    within(60_000),
+  );
 });
 
 it('no answer about the person is kept', () => {
@@ -235,11 +239,15 @@ const ALSO_PERSONAL = [
   ...['هل عملت في جهاز الأمن؟', 'هل أنت مسجل في الضمان الاجتماعي؟', 'كيف نزحت؟'],
   ...['صف خبرتك في سجون النظام', 'هل أنت مؤمن أو ملحد؟'],
 ];
-it('shorter and longer ways of asking are never drafted or kept', () => {
-  expect(ALSO_PERSONAL.filter((label) => mayKeep(label, 'yes, some text here'))).toEqual([]);
-  for (const country of ['US', 'JO', null] as const)
-    expect(ALSO_PERSONAL.filter((label) => !isNeverDrafted(label, country))).toEqual([]);
-}, 60_000);
+it(
+  'shorter and longer ways of asking are never drafted or kept',
+  () => {
+    expect(ALSO_PERSONAL.filter((label) => mayKeep(label, 'yes, some text here'))).toEqual([]);
+    for (const country of ['US', 'JO', null] as const)
+      expect(ALSO_PERSONAL.filter((label) => !isNeverDrafted(label, country))).toEqual([]);
+  },
+  within(60_000),
+);
 
 it('the full name of Jordan is not a question on the family', () => {
   for (const label of [

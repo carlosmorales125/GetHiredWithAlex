@@ -880,23 +880,27 @@ describe('the country of a job', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', () => {
-    for (const text of [
-      ...['Are you a Sudanese citizen or ', 'home chiefdom ', 'expected sudanese pounds '],
-      ...['الراتب الشهري المتوقع ', 'state of ', 'payam ', '( m '],
-    ]) {
-      const long = text.repeat(Math.ceil(30_000 / text.length));
-      for (const code of CODES) {
-        const start = performance.now();
-        fill(long, profileOf(code));
-        // Arabic letters take over a second on any country's form, as before these four.
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
-          /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
-        );
+  it(
+    'are read fast',
+    () => {
+      for (const text of [
+        ...['Are you a Sudanese citizen or ', 'home chiefdom ', 'expected sudanese pounds '],
+        ...['الراتب الشهري المتوقع ', 'state of ', 'payam ', '( m '],
+      ]) {
+        const long = text.repeat(Math.ceil(30_000 / text.length));
+        for (const code of CODES) {
+          const start = performance.now();
+          fill(long, profileOf(code));
+          // Arabic letters take over a second on any country's form, as before these four.
+          expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
+            /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
+          );
+        }
       }
-    }
-    // The limits above are the check; all of them together only need time on a busy computer.
-  }, 60_000);
+      // The limits above are the check; all of them together only need time on a busy computer.
+    },
+    within(60_000),
+  );
 });
 
 describe('the send buttons', () => {

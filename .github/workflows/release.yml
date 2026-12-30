@@ -50,6 +50,8 @@ jobs:
   # The unit tests take one machine too long, so four share them.
   test:
     strategy:
+      # Every part finishes, so one run shows everything that fails.
+      fail-fast: false
       matrix:
         shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest

@@ -18,6 +18,7 @@ import {
 import { mayKeep } from '../../src/main/personal/draft';
 import type { PageField } from '../../src/main/mcp/snapshot';
 import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const removed = (line: string) => removeForbidden(`Keep\n${line}\nAnd this`) === 'Keep\nAnd this';
 const never = (answer: string, question = 'Anything', countries: string[] = []) =>
@@ -783,41 +784,45 @@ describe('ID numbers by their shape (Review Focus 2)', () => {
       expect(never(answer), answer).toBe(false);
   });
 
-  it('never refuses random Austrian, Swiss and Liechtenstein mobiles in a phone field, nor after + anywhere', () => {
-    let seed = 20261219;
-    const random = () => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed / 2147483648;
-    };
-    const digits = (count: number) =>
-      Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
-    const refused: string[] = [];
-    for (let round = 0; round < 150; round++) {
-      const at = ['650', '660', '664', '676', '677', '680', '681', '688', '699'][round % 9]!;
-      const atRest = digits(round % 2 ? 8 : 7);
-      const ch = ['75', '76', '77', '78', '79'][round % 5]!;
-      const chRest = digits(7);
-      const chGrouped = `${chRest.slice(0, 3)} ${chRest.slice(3, 5)} ${chRest.slice(5)}`;
-      const li = `7${digits(6)}`;
-      const cases: [string, string, string[]][] = [
-        [`0${at} ${atRest}`, 'Telefon', ['AT']],
-        [`0${at}/${atRest}`, 'Mobilnummer', ['AT']],
-        [`+43 ${at} ${atRest}`, 'Telefon', ['AT']],
-        [`+43 ${at} ${atRest}`, 'Anything', []],
-        [`+43${at}${atRest}`, 'Anything', []],
-        [`0${ch} ${chGrouped}`, 'Telefon', ['CH']],
-        [`0${ch}${chRest}`, 'Téléphone', ['CH']],
-        [`+41 ${ch} ${chGrouped}`, 'Telefon', ['CH']],
-        [`+41 ${ch} ${chGrouped}`, 'Anything', []],
-        [`+41${ch}${chRest}`, 'Anything', []],
-        [`${li.slice(0, 3)} ${li.slice(3, 5)} ${li.slice(5)}`, 'Telefon', ['LI']],
-        [`+423 ${li.slice(0, 3)} ${li.slice(3, 5)} ${li.slice(5)}`, 'Anything', []],
-      ];
-      for (const [answer, question, countries] of cases)
-        if (never(answer, question, countries)) refused.push(`${answer} (${question})`);
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'never refuses random Austrian, Swiss and Liechtenstein mobiles in a phone field, nor after + anywhere',
+    () => {
+      let seed = 20261219;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
+      };
+      const digits = (count: number) =>
+        Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
+      const refused: string[] = [];
+      for (let round = 0; round < 150; round++) {
+        const at = ['650', '660', '664', '676', '677', '680', '681', '688', '699'][round % 9]!;
+        const atRest = digits(round % 2 ? 8 : 7);
+        const ch = ['75', '76', '77', '78', '79'][round % 5]!;
+        const chRest = digits(7);
+        const chGrouped = `${chRest.slice(0, 3)} ${chRest.slice(3, 5)} ${chRest.slice(5)}`;
+        const li = `7${digits(6)}`;
+        const cases: [string, string, string[]][] = [
+          [`0${at} ${atRest}`, 'Telefon', ['AT']],
+          [`0${at}/${atRest}`, 'Mobilnummer', ['AT']],
+          [`+43 ${at} ${atRest}`, 'Telefon', ['AT']],
+          [`+43 ${at} ${atRest}`, 'Anything', []],
+          [`+43${at}${atRest}`, 'Anything', []],
+          [`0${ch} ${chGrouped}`, 'Telefon', ['CH']],
+          [`0${ch}${chRest}`, 'Téléphone', ['CH']],
+          [`+41 ${ch} ${chGrouped}`, 'Telefon', ['CH']],
+          [`+41 ${ch} ${chGrouped}`, 'Anything', []],
+          [`+41${ch}${chRest}`, 'Anything', []],
+          [`${li.slice(0, 3)} ${li.slice(3, 5)} ${li.slice(5)}`, 'Telefon', ['LI']],
+          [`+423 ${li.slice(0, 3)} ${li.slice(3, 5)} ${li.slice(5)}`, 'Anything', []],
+        ];
+        for (const [answer, question, countries] of cases)
+          if (never(answer, question, countries)) refused.push(`${answer} (${question})`);
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('never lets another country’s ID off as an Austrian, Swiss or Liechtenstein phone (rule 4g)', () => {
     // A Kazakh ИИН split after its birth date, and Vietnamese CCCDs, one of them from Đắk Lắk

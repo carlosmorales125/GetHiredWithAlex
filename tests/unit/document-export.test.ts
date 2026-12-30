@@ -9,6 +9,7 @@ import { exportDocuments, writeWhole } from '../../src/main/documents/export';
 import { documentWords } from '../../src/main/i18n';
 import type { DocumentWords } from '../../src/main/templates/blocks';
 import { nurseResume } from '../fixtures/jobs/postings';
+import { within } from '../speed';
 
 const words: DocumentWords = {
   resume: 'Resume',
@@ -188,30 +189,34 @@ describe('exportDocuments', () => {
     { name: 'やまだはなこ'.repeat(20), company: '株式会社'.repeat(30), title: input.job.title },
     { name: 'Maria '.repeat(30), company: input.job.company, title: input.job.title },
   ];
-  it('gives every file its own name, in every document language, however long', async () => {
-    for (const { name, company, title } of NAMES) {
-      for (const language of LANGUAGE_CODES) {
-        const own = mkdtempSync(join(tmpdir(), 'alex export '));
-        try {
-          const result = await exportDocuments(
-            {
-              ...input,
-              language,
-              job: { company, title },
-              contact: { ...input.contact, name },
-              rirekisho: { ...person, name },
-            },
-            { ...options(), folder: own, words: documentWords },
-          );
-          const paths = result.files.map(({ path }) => path.toLowerCase());
-          expect(new Set(paths).size, `${language} ${name}`).toBe(6);
-          expect(readdirSync(result.folder), language).toHaveLength(6);
-        } finally {
-          rmSync(own, { recursive: true, force: true });
+  it(
+    'gives every file its own name, in every document language, however long',
+    async () => {
+      for (const { name, company, title } of NAMES) {
+        for (const language of LANGUAGE_CODES) {
+          const own = mkdtempSync(join(tmpdir(), 'alex export '));
+          try {
+            const result = await exportDocuments(
+              {
+                ...input,
+                language,
+                job: { company, title },
+                contact: { ...input.contact, name },
+                rirekisho: { ...person, name },
+              },
+              { ...options(), folder: own, words: documentWords },
+            );
+            const paths = result.files.map(({ path }) => path.toLowerCase());
+            expect(new Set(paths).size, `${language} ${name}`).toBe(6);
+            expect(readdirSync(result.folder), language).toHaveLength(6);
+          } finally {
+            rmSync(own, { recursive: true, force: true });
+          }
         }
       }
-    }
-  }, 20_000);
+    },
+    within(20_000),
+  );
 
   it('replaces each file whole: a reader during the export gets the old file, never part of the new', async () => {
     const first = await exportDocuments(input, {

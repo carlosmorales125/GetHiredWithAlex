@@ -4,6 +4,7 @@ import { unusableAnswer } from '../../src/main/fill/resolve';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 /** A small seeded random generator (mulberry32), so every run draws the same numbers. */
 function seeded(seed: number): () => number {
@@ -76,30 +77,42 @@ const typed = (label: string, value: string, jobCountry: string | null, items = 
 
 describe('the person’s own phone in a phone field, typed or saved (Review Focus 4)', () => {
   for (const { name, country, phones } of DRAWN)
-    it(`never refuses ${COUNT} random ${name} phones for a job in ${country}`, () => {
-      const refused = phones.filter(
-        (phone) =>
-          ['Телефон', 'Мобильный телефон', 'Phone', 'WhatsApp'].some((question) =>
-            isNeverKept(question, phone, { countries: [country] }),
-          ) || typed('Телефон', phone, country).ok === false,
-      );
-      expect(refused).toEqual([]);
-    }, 120_000);
+    it(
+      `never refuses ${COUNT} random ${name} phones for a job in ${country}`,
+      () => {
+        const refused = phones.filter(
+          (phone) =>
+            ['Телефон', 'Мобильный телефон', 'Phone', 'WhatsApp'].some((question) =>
+              isNeverKept(question, phone, { countries: [country] }),
+            ) || typed('Телефон', phone, country).ok === false,
+        );
+        expect(refused).toEqual([]);
+      },
+      within(120_000),
+    );
 
-  it('counts the home country from Your details where the job country is unknown', () => {
-    for (const { country, phones } of DRAWN) {
-      const home = [...noPhone, item('person', { firstName: 'А', lastName: 'Б', country })];
-      const refused = phones.filter((phone) => typed('Телефон', phone, null, home).ok === false);
-      expect(refused, country).toEqual([]);
-    }
-  }, 120_000);
+  it(
+    'counts the home country from Your details where the job country is unknown',
+    () => {
+      for (const { country, phones } of DRAWN) {
+        const home = [...noPhone, item('person', { firstName: 'А', lastName: 'Б', country })];
+        const refused = phones.filter((phone) => typed('Телефон', phone, null, home).ok === false);
+        expect(refused, country).toEqual([]);
+      }
+    },
+    within(120_000),
+  );
 
-  it('lets a saved answer with a phone question off for the home country', () => {
-    for (const { country, phones } of DRAWN) {
-      const refused = phones.filter((phone) => unusableAnswer('WhatsApp', phone, [country]));
-      expect(refused, country).toEqual([]);
-    }
-  }, 120_000);
+  it(
+    'lets a saved answer with a phone question off for the home country',
+    () => {
+      for (const { country, phones } of DRAWN) {
+        const refused = phones.filter((phone) => unusableAnswer('WhatsApp', phone, [country]));
+        expect(refused, country).toEqual([]);
+      }
+    },
+    within(120_000),
+  );
 });
 
 describe('the same numbers as IDs', () => {

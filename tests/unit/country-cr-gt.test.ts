@@ -13,6 +13,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 // Every number here is made up, or an example its source prints; none is a real person's.
 const never = (answer: string, question = 'Anything', countries: (string | null)[] = []) =>
@@ -673,39 +674,43 @@ Certificado n.º 98765432
 });
 
 describe('phones', () => {
-  it('are never refused in their phone fields, nor after + anywhere', () => {
-    const digits = seeded(20261224);
-    const refusedPhones: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const numbers = {
-        CR: ['502'[0] + digits(7), `8${digits(7)}`, `2${digits(7)}`, `6${digits(7)}`][round % 4]!,
-        GT: `${'234567'[round % 6]}${digits(7)}`,
-      };
-      for (const [code, prefix] of [
-        ['CR', '506'],
-        ['GT', '502'],
-      ] as const) {
-        const n = numbers[code];
-        const four = `${n.slice(0, 4)} ${n.slice(4)}`;
-        for (const answer of [
-          n,
-          four,
-          four.replace(' ', '-'),
-          `+${prefix} ${four}`,
-          `+${prefix}${n}`,
-          `(${prefix}) ${four}`,
-          `${prefix} ${four}`,
-          `00${prefix} ${four}`,
-          `00${prefix}${n}`,
-        ]) {
-          for (const question of ['Celular', 'Teléfono', 'Phone'])
-            if (never(answer, question, [code])) refusedPhones.push(`${answer} (${question})`);
-          if (answer.startsWith('+') && never(answer)) refusedPhones.push(answer);
+  it(
+    'are never refused in their phone fields, nor after + anywhere',
+    () => {
+      const digits = seeded(20261224);
+      const refusedPhones: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const numbers = {
+          CR: ['502'[0] + digits(7), `8${digits(7)}`, `2${digits(7)}`, `6${digits(7)}`][round % 4]!,
+          GT: `${'234567'[round % 6]}${digits(7)}`,
+        };
+        for (const [code, prefix] of [
+          ['CR', '506'],
+          ['GT', '502'],
+        ] as const) {
+          const n = numbers[code];
+          const four = `${n.slice(0, 4)} ${n.slice(4)}`;
+          for (const answer of [
+            n,
+            four,
+            four.replace(' ', '-'),
+            `+${prefix} ${four}`,
+            `+${prefix}${n}`,
+            `(${prefix}) ${four}`,
+            `${prefix} ${four}`,
+            `00${prefix} ${four}`,
+            `00${prefix}${n}`,
+          ]) {
+            for (const question of ['Celular', 'Teléfono', 'Phone'])
+              if (never(answer, question, [code])) refusedPhones.push(`${answer} (${question})`);
+            if (answer.startsWith('+') && never(answer)) refusedPhones.push(answer);
+          }
         }
       }
-    }
-    expect(refusedPhones).toEqual([]);
-  }, 120_000);
+      expect(refusedPhones).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('are not the country code alone, nor a number whose question names an ID', () => {
     const digits = seeded(7);

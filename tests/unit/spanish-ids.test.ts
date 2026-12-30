@@ -497,103 +497,116 @@ describe('IDs beside other text (security review of the merge)', () => {
   });
 });
 
-it('reads rows of repeated signs and words quickly, wherever an ID name is', () => {
-  const parts = [
-    ...[
-      '$',
-      '€',
-      '£',
-      'S/',
-      'S/.',
-      '(2020)',
-      '(',
-      ')',
-      '#',
-      '.',
-      '-',
-      '–',
-      '_',
-      '=',
-      '*',
-      '/',
-      '|',
-      '° ',
-    ],
-    ...[
-      'n° ',
-      'n.º ',
-      'n o ',
-      'no ',
-      'es ',
-      'el ',
-      'mi ',
-      'tel. ',
-      'cel ',
-      'US$',
-      'Bs. ',
-      'Bs',
-      'USD ',
-      'COP $',
-      'pesos ',
-    ],
-    ...[
-      '1/1/2019 ',
-      '$ 1.000 ',
-      '1 ',
-      '12.',
-      '+57 ',
-      'DNI ',
-      'CC ',
-      'a@b.',
-      'x.co/',
-      'Número ',
-      'de ',
-    ],
-  ];
-  const slow: string[] = [];
-  for (const part of parts)
-    for (const name of [
-      'DNI',
-      'Tarjeta de identidad',
-      'CC',
-      'DPI',
-      'CUI',
-      'NIT',
-      'No. de afiliación al IGSS',
-      'Cédula',
-      'Ced.',
-      'DIMEX',
-      'NITE',
-      'Número de asegurado',
-      'Cuenta monetaria',
-      'C.I.',
-      'CI',
-      'RNC',
-      'NUA',
-      'Libreta de servicio militar',
-      'Date of birth',
-      'Certificate',
-      ...['RUC', 'RUT', 'Credencial cívica', 'Libreta de conducir'],
-      ...['DUI', 'Número de identidad', 'RTN', 'INSS', 'Seguro social', 'RIF', 'V-', 'Pago móvil'],
-      ...['Carnet de la Patria', 'C.I.C.', 'IHSS', 'NUP'],
-    ])
-      for (const line of [
-        `${name} ${part.repeat(300)} x 12345678`,
-        `12345678 x ${part.repeat(300)} ${name}`,
-      ]) {
-        const time = () => {
-          const start = performance.now();
-          removeForbidden(line);
-          never(line);
-          return performance.now() - start;
-        };
-        let took = time();
-        // A slow line is slow every time; a busy CI machine is slow once.
-        for (let again = 0; again < 2 && took > 500; again++) took = Math.min(took, time());
-        if (took > 500) slow.push(`${name}, ${part}: ${Math.round(took)} ms`);
-      }
-  expect(slow).toEqual([]);
-}, 120_000);
+it(
+  'reads rows of repeated signs and words quickly, wherever an ID name is',
+  () => {
+    const parts = [
+      ...[
+        '$',
+        '€',
+        '£',
+        'S/',
+        'S/.',
+        '(2020)',
+        '(',
+        ')',
+        '#',
+        '.',
+        '-',
+        '–',
+        '_',
+        '=',
+        '*',
+        '/',
+        '|',
+        '° ',
+      ],
+      ...[
+        'n° ',
+        'n.º ',
+        'n o ',
+        'no ',
+        'es ',
+        'el ',
+        'mi ',
+        'tel. ',
+        'cel ',
+        'US$',
+        'Bs. ',
+        'Bs',
+        'USD ',
+        'COP $',
+        'pesos ',
+      ],
+      ...[
+        '1/1/2019 ',
+        '$ 1.000 ',
+        '1 ',
+        '12.',
+        '+57 ',
+        'DNI ',
+        'CC ',
+        'a@b.',
+        'x.co/',
+        'Número ',
+        'de ',
+      ],
+    ];
+    const slow: string[] = [];
+    for (const part of parts)
+      for (const name of [
+        'DNI',
+        'Tarjeta de identidad',
+        'CC',
+        'DPI',
+        'CUI',
+        'NIT',
+        'No. de afiliación al IGSS',
+        'Cédula',
+        'Ced.',
+        'DIMEX',
+        'NITE',
+        'Número de asegurado',
+        'Cuenta monetaria',
+        'C.I.',
+        'CI',
+        'RNC',
+        'NUA',
+        'Libreta de servicio militar',
+        'Date of birth',
+        'Certificate',
+        ...['RUC', 'RUT', 'Credencial cívica', 'Libreta de conducir'],
+        ...[
+          'DUI',
+          'Número de identidad',
+          'RTN',
+          'INSS',
+          'Seguro social',
+          'RIF',
+          'V-',
+          'Pago móvil',
+        ],
+        ...['Carnet de la Patria', 'C.I.C.', 'IHSS', 'NUP'],
+      ])
+        for (const line of [
+          `${name} ${part.repeat(300)} x 12345678`,
+          `12345678 x ${part.repeat(300)} ${name}`,
+        ]) {
+          const time = () => {
+            const start = performance.now();
+            removeForbidden(line);
+            never(line);
+            return performance.now() - start;
+          };
+          let took = time();
+          // A slow line is slow every time; a busy CI machine is slow once.
+          for (let again = 0; again < 2 && took > 500; again++) took = Math.min(took, time());
+          if (took > 500) slow.push(`${name}, ${part}: ${Math.round(took)} ms`);
+        }
+    expect(slow).toEqual([]);
+  },
+  within(120_000),
+);
 
 describe('A phone below an ID that has its number (resume headers)', () => {
   const phones = [

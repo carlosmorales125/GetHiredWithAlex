@@ -234,7 +234,7 @@ describe('what is left to the person', () => {
           );
       }
     },
-    90_000,
+    within(90_000),
   );
 
   it('questions other countries ask too are kept there as before, and never drafted', () => {

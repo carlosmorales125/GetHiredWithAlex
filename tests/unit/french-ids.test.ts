@@ -7,6 +7,7 @@ import {
   namesForbidden,
   removeForbidden,
 } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 const never = (question: string, answer: string, countries: CountryCode[] = []) =>
   isNeverKept(question, answer, { countries });
@@ -152,36 +153,44 @@ const PHONES: [CountryCode, string, string, string[], number, number[][]][] = [
 ];
 
 describe.each(PHONES)('phones of %s', (country, code, trunk, starts, rest, groups) => {
-  it("are phones in their own country's phone fields, however they are written", () => {
-    for (const start of starts)
-      for (let turn = 0; turn < 40; turn++) {
-        const phone = start + digits(rest);
-        const written = [
-          `${trunk}${phone}`,
-          `+${code}${phone}`,
-          `+${code} ${phone}`,
-          `00${code}${phone}`,
-          `00${code} ${phone}`,
-        ];
-        const sign = [' ', '-', '.'][turn % 3]!;
-        for (const sizes of groups) {
-          const apart = grouped(phone, sizes, sign);
-          written.push(`${trunk}${apart}`, `+${code} ${apart}`, `(+${code}) ${apart}`);
-          written.push(`00${code} ${apart}`, `${code} ${apart}`);
+  it(
+    "are phones in their own country's phone fields, however they are written",
+    () => {
+      for (const start of starts)
+        for (let turn = 0; turn < 40; turn++) {
+          const phone = start + digits(rest);
+          const written = [
+            `${trunk}${phone}`,
+            `+${code}${phone}`,
+            `+${code} ${phone}`,
+            `00${code}${phone}`,
+            `00${code} ${phone}`,
+          ];
+          const sign = [' ', '-', '.'][turn % 3]!;
+          for (const sizes of groups) {
+            const apart = grouped(phone, sizes, sign);
+            written.push(`${trunk}${apart}`, `+${code} ${apart}`, `(+${code}) ${apart}`);
+            written.push(`00${code} ${apart}`, `${code} ${apart}`);
+          }
+          if (country === 'FR') written.push(`+33 (0)${grouped(phone, groups[0]!, sign)}`);
+          if (country === 'CA')
+            written.push(`(${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`);
+          for (const one of written) expect(never('Téléphone', one, [country]), one).toBe(false);
         }
-        if (country === 'FR') written.push(`+33 (0)${grouped(phone, groups[0]!, sign)}`);
-        if (country === 'CA')
-          written.push(`(${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`);
-        for (const one of written) expect(never('Téléphone', one, [country]), one).toBe(false);
-      }
-  }, 120_000);
-  it('are kept after + on an imported resume', () => {
-    for (const start of starts)
-      for (let turn = 0; turn < 50; turn++) {
-        const phone = start + digits(rest);
-        expect(removeForbidden(`+${code} ${phone}`), phone).toContain(phone);
-      }
-  }, 120_000);
+    },
+    within(120_000),
+  );
+  it(
+    'are kept after + on an imported resume',
+    () => {
+      for (const start of starts)
+        for (let turn = 0; turn < 50; turn++) {
+          const phone = start + digits(rest);
+          expect(removeForbidden(`+${code} ${phone}`), phone).toContain(phone);
+        }
+    },
+    within(120_000),
+  );
 });
 
 it.each<[CountryCode, string, string]>([
@@ -299,23 +308,31 @@ describe('long lines and repeated names', () => {
       return time() > most && time() > most && time() > most;
     });
 
-  it('30,000 characters of one part are read in about a second', () => {
-    const lines = PARTS.map(
-      (part) => `Sécurité sociale CNPS CNI ${part.repeat(30_000 / part.length)}x`,
-    );
-    expect(slow(lines, 2000).map((line) => line.slice(0, 60))).toEqual([]);
-  }, 120_000);
-  it('each name stays fast before and after repeated parts', () => {
-    const lines = NAMES.flatMap((name) =>
-      PARTS.flatMap((part) => [
-        `${name} ${part.repeat(100)} x 12345678`,
-        `12345678 x ${part.repeat(100)} ${name}`,
-      ]),
-    );
-    lines.push(...NAMES.map((name) => `${name} `.repeat(30_000 / (name.length + 1))));
-    lines.push(...NAMES.map((name) => `${name} | 07 01 02 03 04\n`.repeat(1000)));
-    expect(slow(lines, 1000).map((line) => line.slice(0, 60))).toEqual([]);
-  }, 300_000);
+  it(
+    '30,000 characters of one part are read in about a second',
+    () => {
+      const lines = PARTS.map(
+        (part) => `Sécurité sociale CNPS CNI ${part.repeat(30_000 / part.length)}x`,
+      );
+      expect(slow(lines, 2000).map((line) => line.slice(0, 60))).toEqual([]);
+    },
+    within(120_000),
+  );
+  it(
+    'each name stays fast before and after repeated parts',
+    () => {
+      const lines = NAMES.flatMap((name) =>
+        PARTS.flatMap((part) => [
+          `${name} ${part.repeat(100)} x 12345678`,
+          `12345678 x ${part.repeat(100)} ${name}`,
+        ]),
+      );
+      lines.push(...NAMES.map((name) => `${name} `.repeat(30_000 / (name.length + 1))));
+      lines.push(...NAMES.map((name) => `${name} | 07 01 02 03 04\n`.repeat(1000)));
+      expect(slow(lines, 1000).map((line) => line.slice(0, 60))).toEqual([]);
+    },
+    within(300_000),
+  );
 });
 
 describe("Monaco's residence card", () => {

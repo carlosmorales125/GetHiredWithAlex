@@ -621,32 +621,36 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     expect(never('+49 170 73141211')).toBe(false);
   });
 
-  it('never refuses random German mobiles in a phone field, nor after +49 anywhere', () => {
-    let seed = 20261220;
-    const random = () => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed / 2147483648;
-    };
-    const digits = (count: number) =>
-      Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
-    const refused: string[] = [];
-    for (let round = 0; round < 300; round++) {
-      const prefix = ['151', '152', '157', '160', '162', '170', '171', '176', '177'][round % 9]!;
-      // 015x numbers have eight digits after the code; 016x and 017x seven or eight.
-      const rest = digits(prefix.startsWith('15') || round % 2 === 1 ? 8 : 7);
-      const home = `0${prefix} ${rest}`;
-      const international = `+49 ${prefix} ${rest}`;
-      for (const [answer, question] of [
-        [home, 'Telefon'],
-        [home.replace(' ', ''), 'Mobilnummer'],
-        [international, 'Telefon'],
-        [international, 'Anything'],
-        [international.replace(/ /g, ''), 'Anything'],
-      ] as const)
-        if (never(answer, question, ['DE'])) refused.push(`${answer} (${question})`);
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'never refuses random German mobiles in a phone field, nor after +49 anywhere',
+    () => {
+      let seed = 20261220;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
+      };
+      const digits = (count: number) =>
+        Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
+      const refused: string[] = [];
+      for (let round = 0; round < 300; round++) {
+        const prefix = ['151', '152', '157', '160', '162', '170', '171', '176', '177'][round % 9]!;
+        // 015x numbers have eight digits after the code; 016x and 017x seven or eight.
+        const rest = digits(prefix.startsWith('15') || round % 2 === 1 ? 8 : 7);
+        const home = `0${prefix} ${rest}`;
+        const international = `+49 ${prefix} ${rest}`;
+        for (const [answer, question] of [
+          [home, 'Telefon'],
+          [home.replace(' ', ''), 'Mobilnummer'],
+          [international, 'Telefon'],
+          [international, 'Anything'],
+          [international.replace(/ /g, ''), 'Anything'],
+        ] as const)
+          if (never(answer, question, ['DE'])) refused.push(`${answer} (${question})`);
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 
   it('never refuses postal codes', () => {
     for (const answer of ['10115', '80331', 'PLZ 10115', 'D-10115 Berlin'])

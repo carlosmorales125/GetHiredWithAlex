@@ -290,8 +290,12 @@ describe('postings in two countries', () => {
   });
 });
 
-it('reads a label of nothing but brackets fast', () => {
-  const started = Date.now();
-  isNeverKept('('.repeat(30_000), 'yes');
-  expect(Date.now() - started).toBeLessThan(within(5_000));
-}, 120_000);
+it(
+  'reads a label of nothing but brackets fast',
+  () => {
+    const started = Date.now();
+    isNeverKept('('.repeat(30_000), 'yes');
+    expect(Date.now() - started).toBeLessThan(within(5_000));
+  },
+  within(120_000),
+);

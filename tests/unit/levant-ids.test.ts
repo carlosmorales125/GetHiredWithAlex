@@ -40,24 +40,28 @@ describe.each(CODES)('ID numbers in %s', (code) => {
 });
 
 describe('long lines', () => {
-  it('are read fast', () => {
-    for (const piece of [
-      'رقم القيد ',
-      'رقم الهوية ',
-      'N° registre ',
-      'Khana ',
-      '9 1 ',
-      'الرقم الوطني 1 ',
-      'IQ20 ',
-      '71/',
-    ]) {
-      const text = piece.repeat(Math.ceil(30_000 / piece.length));
-      const start = performance.now();
-      isNeverKept('Anything', text, { countries: ['LB'] });
-      removeForbidden(text);
-      expect(performance.now() - start, piece).toBeLessThan(within(5000));
-    }
-  }, 60_000);
+  it(
+    'are read fast',
+    () => {
+      for (const piece of [
+        'رقم القيد ',
+        'رقم الهوية ',
+        'N° registre ',
+        'Khana ',
+        '9 1 ',
+        'الرقم الوطني 1 ',
+        'IQ20 ',
+        '71/',
+      ]) {
+        const text = piece.repeat(Math.ceil(30_000 / piece.length));
+        const start = performance.now();
+        isNeverKept('Anything', text, { countries: ['LB'] });
+        removeForbidden(text);
+        expect(performance.now() - start, piece).toBeLessThan(within(5000));
+      }
+    },
+    within(60_000),
+  );
 });
 
 describe('numbers below their names and in tables', () => {

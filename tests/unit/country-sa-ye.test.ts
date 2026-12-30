@@ -22,6 +22,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['SA', 'YE'] as const;
 type Code = (typeof CODES)[number];
@@ -1086,28 +1087,32 @@ describe('where the job is', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', () => {
-    for (const text of [
-      ...[
-        'Is your iqama or ',
-        'name as in the ',
-        'gcc experience ',
-        'the kingdom of ',
-        'region / ',
-      ],
-      ...['الراتب الشهري المتوقع ', 'هل لديك إقامة ', 'district or city, '],
-    ]) {
-      const long = text.repeat(Math.ceil(30_000 / text.length));
-      for (const code of CODES) {
-        const start = performance.now();
-        fill(long, profileOf(code));
-        // Arabic letters take over a second on any country's form, as before these two.
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
-          /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
-        );
+  it(
+    'are read fast',
+    () => {
+      for (const text of [
+        ...[
+          'Is your iqama or ',
+          'name as in the ',
+          'gcc experience ',
+          'the kingdom of ',
+          'region / ',
+        ],
+        ...['الراتب الشهري المتوقع ', 'هل لديك إقامة ', 'district or city, '],
+      ]) {
+        const long = text.repeat(Math.ceil(30_000 / text.length));
+        for (const code of CODES) {
+          const start = performance.now();
+          fill(long, profileOf(code));
+          // Arabic letters take over a second on any country's form, as before these two.
+          expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
+            /\p{Script=Arabic}/u.test(text) ? 8000 : 4000,
+          );
+        }
       }
-    }
-  }, 60_000);
+    },
+    within(60_000),
+  );
 });
 
 describe('the send buttons', () => {

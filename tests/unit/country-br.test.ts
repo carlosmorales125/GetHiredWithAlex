@@ -371,28 +371,32 @@ describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a
     expect(removed('مذہب: اسلام')).toBe(true);
   });
 
-  it('takes out every pack label with any such symbol before or after it', () => {
-    const symbols = ['º', 'ª', '¹', '²', '™', '℃', '°'];
-    // Removal reads no country, so each label is tried once, whichever packs share it.
-    const every = new Set<string>();
-    for (const pack of Object.values(COUNTRY_PACKS))
-      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
-      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
-        ({ formOnly }) => !formOnly,
-      ))
-        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
-          for (const label of (list ?? []).filter(
-            (one) =>
-              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
-                one,
-              ),
-          ))
-            every.add(label);
-    for (const label of every)
-      for (const symbol of symbols)
-        for (const line of [`${label}${symbol}: X`, `${symbol}${label}: X`])
-          expect(removed(line), line).toBe(true);
-  }, 60_000);
+  it(
+    'takes out every pack label with any such symbol before or after it',
+    () => {
+      const symbols = ['º', 'ª', '¹', '²', '™', '℃', '°'];
+      // Removal reads no country, so each label is tried once, whichever packs share it.
+      const every = new Set<string>();
+      for (const pack of Object.values(COUNTRY_PACKS))
+        // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+        for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
+          ({ formOnly }) => !formOnly,
+        ))
+          for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+            for (const label of (list ?? []).filter(
+              (one) =>
+                !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                  one,
+                ),
+            ))
+              every.add(label);
+      for (const label of every)
+        for (const symbol of symbols)
+          for (const line of [`${label}${symbol}: X`, `${symbol}${label}: X`])
+            expect(removed(line), line).toBe(true);
+    },
+    within(60_000),
+  );
 });
 
 describe('Brazil, fix round 4: labels in both readings, without a sentinel, through invisible characters', () => {
@@ -445,37 +449,41 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
     expect(reason('C\u200BPF')).toBe('id');
   });
 
-  it('takes out every pack label with a symbol or an invisible character around or inside it', () => {
-    const symbols = ['º', 'ª', '¹', '™', '°', '\u00AD', '\u200B'];
-    const invisible = new Set(['\u00AD', '\u200B']);
-    // Countries share many labels; each line is read once.
-    const seen = new Set<string>();
-    for (const pack of Object.values(COUNTRY_PACKS))
-      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
-      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
-        ({ formOnly }) => !formOnly,
-      ))
-        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
-          for (const label of (list ?? []).filter(
-            (one) =>
-              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
-                one,
-              ),
-          ))
-            for (const symbol of symbols) {
-              const chars = [...label];
-              const middle = Math.floor(chars.length / 2);
-              const lines = [`${label}${symbol}: X`, `${symbol}${label}: X`];
-              if (invisible.has(symbol))
-                lines.push(
-                  `${chars.slice(0, middle).join('')}${symbol}${chars.slice(middle).join('')}: X`,
-                );
-              for (const line of lines.filter((one) => !seen.has(one))) {
-                seen.add(line);
-                expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+  it(
+    'takes out every pack label with a symbol or an invisible character around or inside it',
+    () => {
+      const symbols = ['º', 'ª', '¹', '™', '°', '\u00AD', '\u200B'];
+      const invisible = new Set(['\u00AD', '\u200B']);
+      // Countries share many labels; each line is read once.
+      const seen = new Set<string>();
+      for (const pack of Object.values(COUNTRY_PACKS))
+        // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+        for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
+          ({ formOnly }) => !formOnly,
+        ))
+          for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+            for (const label of (list ?? []).filter(
+              (one) =>
+                !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                  one,
+                ),
+            ))
+              for (const symbol of symbols) {
+                const chars = [...label];
+                const middle = Math.floor(chars.length / 2);
+                const lines = [`${label}${symbol}: X`, `${symbol}${label}: X`];
+                if (invisible.has(symbol))
+                  lines.push(
+                    `${chars.slice(0, middle).join('')}${symbol}${chars.slice(middle).join('')}: X`,
+                  );
+                for (const line of lines.filter((one) => !seen.has(one))) {
+                  seen.add(line);
+                  expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+                }
               }
-            }
-  }, 120_000);
+    },
+    within(120_000),
+  );
 
   it('reads a long line with many colons, symbols and invisible characters quickly', () => {
     const line = Array.from({ length: 200 }, (_, i) => `part\u00AD${i}º: value ${i}`).join(' ');
@@ -555,30 +563,34 @@ describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon l
     expect(removed('本籍：東京都')).toBe(true);
   });
 
-  it('takes out every pack label with invisible gaps or a circled first letter and a glued ™', () => {
-    // Countries share many labels; each line is read once.
-    const seen = new Set<string>();
-    for (const pack of Object.values(COUNTRY_PACKS))
-      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
-      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
-        ({ formOnly }) => !formOnly,
-      ))
-        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
-          for (const label of (list ?? []).filter(
-            (one) =>
-              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
-                one,
-              ),
-          )) {
-            const lines: string[] = [];
-            if (label.includes(' ')) lines.push(`${label.replaceAll(' ', '\u200B')}: X`);
-            if (/^[A-Za-z]/.test(label)) lines.push(`${circled(label[0]!)}${label.slice(1)}™: X`);
-            for (const line of lines.filter((one) => !seen.has(one))) {
-              seen.add(line);
-              expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+  it(
+    'takes out every pack label with invisible gaps or a circled first letter and a glued ™',
+    () => {
+      // Countries share many labels; each line is read once.
+      const seen = new Set<string>();
+      for (const pack of Object.values(COUNTRY_PACKS))
+        // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+        for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
+          ({ formOnly }) => !formOnly,
+        ))
+          for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+            for (const label of (list ?? []).filter(
+              (one) =>
+                !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                  one,
+                ),
+            )) {
+              const lines: string[] = [];
+              if (label.includes(' ')) lines.push(`${label.replaceAll(' ', '\u200B')}: X`);
+              if (/^[A-Za-z]/.test(label)) lines.push(`${circled(label[0]!)}${label.slice(1)}™: X`);
+              for (const line of lines.filter((one) => !seen.has(one))) {
+                seen.add(line);
+                expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+              }
             }
-          }
-  }, 30_000);
+    },
+    within(30_000),
+  );
 
   it('reads a long line with many colons quickly', () => {
     const plain = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');

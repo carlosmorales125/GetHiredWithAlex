@@ -1052,28 +1052,32 @@ describe('the country of a job', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', () => {
-    for (const text of [
-      ...['Are you a citizen of Fiji or ', 'expected salary fj$ ', '$ ', 'province '],
-      ...[
-        'Are you from ',
-        'are you iTaukei affairs ',
-        'village / ',
-        'phone number 2 ',
-        'papua new ',
-      ],
-    ])
-      for (const code of CODES) {
-        const label = text.repeat(Math.ceil(30_000 / text.length));
-        // The best of three: other work on the computer slows a single one.
-        const times = [1, 2, 3].map(() => {
-          const start = performance.now();
-          fill(label, profileOf(code));
-          return performance.now() - start;
-        });
-        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(within(1000));
-      }
-  }, 60_000);
+  it(
+    'are read fast',
+    () => {
+      for (const text of [
+        ...['Are you a citizen of Fiji or ', 'expected salary fj$ ', '$ ', 'province '],
+        ...[
+          'Are you from ',
+          'are you iTaukei affairs ',
+          'village / ',
+          'phone number 2 ',
+          'papua new ',
+        ],
+      ])
+        for (const code of CODES) {
+          const label = text.repeat(Math.ceil(30_000 / text.length));
+          // The best of three: other work on the computer slows a single one.
+          const times = [1, 2, 3].map(() => {
+            const start = performance.now();
+            fill(label, profileOf(code));
+            return performance.now() - start;
+          });
+          expect(Math.min(...times), `${code} ${text}`).toBeLessThan(within(1000));
+        }
+    },
+    within(60_000),
+  );
 });
 
 describe('the send buttons', () => {

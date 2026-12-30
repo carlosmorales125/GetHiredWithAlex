@@ -12,6 +12,7 @@ import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const never = (answer: string, question = 'Anything', countries: (string | null)[] = []) =>
   isNeverKept(question, answer, { countries });
@@ -357,38 +358,42 @@ describe('Angolan and Mozambican phones (ruling 1)', () => {
     expect(never(`NUIT ${'400339910'}`, 'Celular', ['MZ'])).toBe(true);
   });
 
-  it('never refuses random Angolan and Mozambican mobiles in their phone fields, nor after + anywhere', () => {
-    let seed = 20261220;
-    const random = () => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed / 2147483648;
-    };
-    const digits = (count: number) =>
-      Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
-    const refused: string[] = [];
-    for (let round = 0; round < 400; round++) {
-      const ao = '9' + digits(8);
-      const aoGrouped = `${ao.slice(0, 3)} ${ao.slice(3, 6)} ${ao.slice(6)}`;
-      const mz = '8' + String(2 + (round % 6)) + digits(7);
-      const mzGrouped = `${mz.slice(0, 2)} ${mz.slice(2, 5)} ${mz.slice(5)}`;
-      for (const [answer, question, code] of [
-        [ao, 'Celular', 'AO'],
-        [aoGrouped, 'Telefone', 'AO'],
-        [`+244 ${aoGrouped}`, 'Telefone', 'AO'],
-        [`00244 ${aoGrouped}`, 'Telefone', 'AO'],
-        [`+244 ${aoGrouped}`, 'Anything', null],
-        [`+244${ao}`, 'Anything', null],
-        [mz, 'Celular', 'MZ'],
-        [mzGrouped, 'Telefone', 'MZ'],
-        [`+258 ${mzGrouped}`, 'Telefone', 'MZ'],
-        [`00258 ${mzGrouped}`, 'Telefone', 'MZ'],
-        [`+258 ${mzGrouped}`, 'Anything', null],
-        [`+258${mz}`, 'Anything', null],
-      ] as const)
-        if (never(answer, question, code ? [code] : [])) refused.push(`${answer} (${question})`);
-    }
-    expect(refused).toEqual([]);
-  }, 120_000);
+  it(
+    'never refuses random Angolan and Mozambican mobiles in their phone fields, nor after + anywhere',
+    () => {
+      let seed = 20261220;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
+      };
+      const digits = (count: number) =>
+        Array.from({ length: count }, () => Math.floor(random() * 10)).join('');
+      const refused: string[] = [];
+      for (let round = 0; round < 400; round++) {
+        const ao = '9' + digits(8);
+        const aoGrouped = `${ao.slice(0, 3)} ${ao.slice(3, 6)} ${ao.slice(6)}`;
+        const mz = '8' + String(2 + (round % 6)) + digits(7);
+        const mzGrouped = `${mz.slice(0, 2)} ${mz.slice(2, 5)} ${mz.slice(5)}`;
+        for (const [answer, question, code] of [
+          [ao, 'Celular', 'AO'],
+          [aoGrouped, 'Telefone', 'AO'],
+          [`+244 ${aoGrouped}`, 'Telefone', 'AO'],
+          [`00244 ${aoGrouped}`, 'Telefone', 'AO'],
+          [`+244 ${aoGrouped}`, 'Anything', null],
+          [`+244${ao}`, 'Anything', null],
+          [mz, 'Celular', 'MZ'],
+          [mzGrouped, 'Telefone', 'MZ'],
+          [`+258 ${mzGrouped}`, 'Telefone', 'MZ'],
+          [`00258 ${mzGrouped}`, 'Telefone', 'MZ'],
+          [`+258 ${mzGrouped}`, 'Anything', null],
+          [`+258${mz}`, 'Anything', null],
+        ] as const)
+          if (never(answer, question, code ? [code] : [])) refused.push(`${answer} (${question})`);
+      }
+      expect(refused).toEqual([]);
+    },
+    within(120_000),
+  );
 });
 
 describe("Angola's and Mozambique's phone let-offs never weaken another country's ID (ruling 4)", () => {

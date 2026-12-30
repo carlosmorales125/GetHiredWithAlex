@@ -2,12 +2,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ICON_FILES, renderIcons } from '../../scripts/lib/icons';
+import { within } from '../speed';
 
 const root = join(__dirname, '../..');
 
 describe('app icons', () => {
   // Drawing thirteen images takes a few seconds on a busy computer.
-  it('are drawn from build/icon.svg and up to date', { timeout: 30_000 }, () => {
+  it('are drawn from build/icon.svg and up to date', { timeout: within(30_000) }, () => {
     const files = renderIcons(
       readFileSync(join(root, 'build/icon.svg')),
       readFileSync(join(root, 'site/public/favicon.svg')),

@@ -8,6 +8,7 @@ import { yourselfReason } from '../../src/main/fill/yourself';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { AnswerBankService } from '../../src/main/services/answer-bank-service';
+import { within } from '../speed';
 
 /**
  * Forms in Kazakh, Kyrgyz and Belarusian: their labels are Cyrillic, so Alex reads them as Russian
@@ -332,15 +333,19 @@ const RUSSIAN_LABELS = [
 ];
 
 describe('ordinary Russian labels with the stems', () => {
-  it('asks them and keeps their answers as before', () => {
-    for (const country of ['KZ', 'KG', 'BY', 'RU'] as const)
-      for (const label of RUSSIAN_LABELS)
-        expect(yourselfReason(label, 'ru', country), `${label} (${country})`).toBeNull();
-    for (const label of RUSSIAN_LABELS) {
-      expect(mayKeep(label), label).toBe(true);
-      expect(mayKeep(label, 'Да, могу'), label).toBe(true);
-    }
-  }, 30_000);
+  it(
+    'asks them and keeps their answers as before',
+    () => {
+      for (const country of ['KZ', 'KG', 'BY', 'RU'] as const)
+        for (const label of RUSSIAN_LABELS)
+          expect(yourselfReason(label, 'ru', country), `${label} (${country})`).toBeNull();
+      for (const label of RUSSIAN_LABELS) {
+        expect(mayKeep(label), label).toBe(true);
+        expect(mayKeep(label, 'Да, могу'), label).toBe(true);
+      }
+    },
+    within(30_000),
+  );
 
   it('keeps text answers to Russian questions with a year in them', () => {
     expect(mayKeep('Опыт работы', 'С 2015 года в продажах')).toBe(true);

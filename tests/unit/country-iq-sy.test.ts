@@ -22,6 +22,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['IQ', 'SY'] as const;
 type Code = (typeof CODES)[number];
@@ -480,30 +481,38 @@ describe('other countries’ forms', () => {
     expect(kept).toEqual([]);
   });
 
-  it('never keep, use again or draft a question on the person’s own life, for any country', () => {
-    for (const id of Object.keys(LIFE))
-      expect(
-        CODES.some((code) => packFor(code)!.sensitiveQuestions.some((one) => one.id === id)),
-        id,
-      ).toBe(true);
-    expect([...PERSONAL, ...FOUND_LATER].filter((label) => mayKeep(label, 'Some words'))).toEqual(
-      [],
-    );
-    const everywhere = ['US', 'IN', 'EG', 'IQ', 'SY', null];
-    const all = [...PERSONAL, ...FOUND_LATER];
-    expect(wrong(all, everywhere, (label, code) => !isNeverDrafted(label, code))).toEqual([]);
-  }, 60_000);
+  it(
+    'never keep, use again or draft a question on the person’s own life, for any country',
+    () => {
+      for (const id of Object.keys(LIFE))
+        expect(
+          CODES.some((code) => packFor(code)!.sensitiveQuestions.some((one) => one.id === id)),
+          id,
+        ).toBe(true);
+      expect([...PERSONAL, ...FOUND_LATER].filter((label) => mayKeep(label, 'Some words'))).toEqual(
+        [],
+      );
+      const everywhere = ['US', 'IN', 'EG', 'IQ', 'SY', null];
+      const all = [...PERSONAL, ...FOUND_LATER];
+      expect(wrong(all, everywhere, (label, code) => !isNeverDrafted(label, code))).toEqual([]);
+    },
+    within(60_000),
+  );
 
-  it('never use an answer saved to one, as an earlier version might have', () => {
-    expect(
-      wrong(
-        PERSONAL,
-        ['US', 'IQ', null],
-        (label, code) =>
-          fill(label, { ...profileOf('IQ', code), bank: () => saved(label) }) === 'Saved',
-      ),
-    ).toEqual([]);
-  }, 60_000);
+  it(
+    'never use an answer saved to one, as an earlier version might have',
+    () => {
+      expect(
+        wrong(
+          PERSONAL,
+          ['US', 'IQ', null],
+          (label, code) =>
+            fill(label, { ...profileOf('IQ', code), bank: () => saved(label) }) === 'Saved',
+        ),
+      ).toEqual([]);
+    },
+    within(60_000),
+  );
 
   it('never draft service in the army or the police, and no bare word where the country is unknown', () => {
     const everywhere = ['US', 'IN', 'EG', 'IQ', 'SY', null];
@@ -1584,34 +1593,38 @@ describe('where the job is', () => {
 });
 
 describe('long labels', () => {
-  it('are read fast', () => {
-    for (const text of [
-      ...[
-        'Are you displaced or ',
-        'name as in the ',
-        'experience in iraq ',
-        'governorate / ',
-        'military service ',
-      ],
-      ...[
-        'الراتب الشهري المتوقع ',
-        'هل أنت نازح ',
-        'القومية و ',
-        'district or city, ',
-        'هل كنت عضوا في ',
-      ],
-    ]) {
-      const long = text.repeat(Math.ceil(30_000 / text.length));
-      for (const code of CODES) {
-        const start = performance.now();
-        fill(long, profileOf(code));
-        // Arabic letters take over a second on any country's form, as before these two.
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
-          languageOf(text) === 'ar' ? 8000 : 4000,
-        );
+  it(
+    'are read fast',
+    () => {
+      for (const text of [
+        ...[
+          'Are you displaced or ',
+          'name as in the ',
+          'experience in iraq ',
+          'governorate / ',
+          'military service ',
+        ],
+        ...[
+          'الراتب الشهري المتوقع ',
+          'هل أنت نازح ',
+          'القومية و ',
+          'district or city, ',
+          'هل كنت عضوا في ',
+        ],
+      ]) {
+        const long = text.repeat(Math.ceil(30_000 / text.length));
+        for (const code of CODES) {
+          const start = performance.now();
+          fill(long, profileOf(code));
+          // Arabic letters take over a second on any country's form, as before these two.
+          expect(performance.now() - start, `${code} ${text}`).toBeLessThan(
+            languageOf(text) === 'ar' ? 8000 : 4000,
+          );
+        }
       }
-    }
-  }, 100_000);
+    },
+    within(100_000),
+  );
 });
 
 describe('the send buttons', () => {
@@ -1835,77 +1848,89 @@ describe('a personal word that work questions hold too', () => {
   const own = (label: string, country: 'IQ' | 'SY') =>
     yourselfReason(label, /^\p{Script=Arabic}/u.test(label) ? 'ar' : 'en', country);
 
-  it('stays the person’s however it is asked, beside a work question too', () => {
-    const open = PERSONAL_USES.flatMap((label) =>
-      (['IQ', 'SY'] as const).flatMap((country) =>
-        own(label, country) === 'sensitive' ? [] : [`${country} ${label}`],
-      ),
-    );
-    expect(open).toEqual([]);
-    const drafted = PERSONAL_USES.flatMap((label) =>
-      EVERYWHERE.flatMap((country) =>
-        isNeverDrafted(label, country) ? [] : [`${String(country)} ${label}`],
-      ),
-    );
-    expect(drafted).toEqual([]);
-  }, 60_000);
-
-  it('leaves clear essays about work ordinary', () => {
-    expect(
-      AT_WORK.flatMap((label) => [
-        ...(['IQ', 'SY'] as const).flatMap((one) => (own(label, one) ? [`${one} ${label}`] : [])),
-        ...EVERYWHERE.flatMap((one) =>
-          isNeverDrafted(label, one) ? [`draft ${String(one)} ${label}`] : [],
+  it(
+    'stays the person’s however it is asked, beside a work question too',
+    () => {
+      const open = PERSONAL_USES.flatMap((label) =>
+        (['IQ', 'SY'] as const).flatMap((country) =>
+          own(label, country) === 'sensitive' ? [] : [`${country} ${label}`],
         ),
-      ]),
-    ).toEqual([]);
-  }, 60_000);
-
-  it('never fills a US equal-opportunity answer outside the US, and still does there', () => {
-    const eeo = item('eeo', { disability: 'yes', gender: 'female' });
-    // The only saved answer of its kind, so it is the one read.
-    const withAnswer = (code: Code, language: 'en' | 'ar' = 'en'): Profile => {
-      const on = profileOf(code, code, [], language);
-      return { ...on, items: [...on.items.filter(({ kind }) => kind !== 'eeo'), eeo] };
-    };
-    const options = ['Yes, I have a disability', 'No', 'Prefer not to answer'];
-    const LABELS = [...AT_WORK, 'Disability', 'Disability status', 'الإعاقة'];
-    const TYPES = ['text', 'textarea', 'select', 'radio'] as const;
-    for (const code of [...CODES, null])
-      for (const label of LABELS)
-        for (const type of TYPES) {
-          const field: FormField = { label, type, ...(/^text/.test(type) ? {} : { options }) };
-          const language = /^\p{Script=Arabic}/u.test(label) ? 'ar' : 'en';
-          const on = { ...withAnswer(code ?? 'IQ', language), jobCountry: code };
-          const at = `${String(code)} ${type} ${label}`;
-          expect(resolveField(field, on).kind, at).not.toBe('fill');
-          for (const value of [...options, 'yes'])
-            expect(
-              checkFill(
-                { field, value, source: { kind: 'personal', itemIds: [eeo.id] } },
-                { items: on.items, answers: [], language, jobCountry: code },
-              ).ok,
-              at,
-            ).toBe(false);
-        }
-    // A list of choices is no essay: the person's.
-    for (const code of CODES)
-      expect(
-        resolveField({ label: AT_WORK[0]!, type: 'radio', options }, withAnswer(code, 'ar')).kind,
-      ).toBe('yourself');
-    for (const type of ['select', 'radio'] as const) {
-      const field: FormField = { label: 'Disability status', type, options };
-      const on = { ...withAnswer('IQ'), jobCountry: 'US' as const };
-      const found = resolveField(field, on);
-      expect(found.kind === 'fill' && found.value).toBe(options[0]);
-      expect(
-        checkFill(
-          { field, value: options[0]!, source: { kind: 'personal', itemIds: [eeo.id] } },
-          { items: on.items, answers: [], language: 'en', jobCountry: 'US' },
+      );
+      expect(open).toEqual([]);
+      const drafted = PERSONAL_USES.flatMap((label) =>
+        EVERYWHERE.flatMap((country) =>
+          isNeverDrafted(label, country) ? [] : [`${String(country)} ${label}`],
         ),
-      ).toEqual({ ok: true });
-    }
-  }, 60_000);
+      );
+      expect(drafted).toEqual([]);
+    },
+    within(60_000),
+  );
+
+  it(
+    'leaves clear essays about work ordinary',
+    () => {
+      expect(
+        AT_WORK.flatMap((label) => [
+          ...(['IQ', 'SY'] as const).flatMap((one) => (own(label, one) ? [`${one} ${label}`] : [])),
+          ...EVERYWHERE.flatMap((one) =>
+            isNeverDrafted(label, one) ? [`draft ${String(one)} ${label}`] : [],
+          ),
+        ]),
+      ).toEqual([]);
+    },
+    within(60_000),
+  );
+
+  it(
+    'never fills a US equal-opportunity answer outside the US, and still does there',
+    () => {
+      const eeo = item('eeo', { disability: 'yes', gender: 'female' });
+      // The only saved answer of its kind, so it is the one read.
+      const withAnswer = (code: Code, language: 'en' | 'ar' = 'en'): Profile => {
+        const on = profileOf(code, code, [], language);
+        return { ...on, items: [...on.items.filter(({ kind }) => kind !== 'eeo'), eeo] };
+      };
+      const options = ['Yes, I have a disability', 'No', 'Prefer not to answer'];
+      const LABELS = [...AT_WORK, 'Disability', 'Disability status', 'الإعاقة'];
+      const TYPES = ['text', 'textarea', 'select', 'radio'] as const;
+      for (const code of [...CODES, null])
+        for (const label of LABELS)
+          for (const type of TYPES) {
+            const field: FormField = { label, type, ...(/^text/.test(type) ? {} : { options }) };
+            const language = /^\p{Script=Arabic}/u.test(label) ? 'ar' : 'en';
+            const on = { ...withAnswer(code ?? 'IQ', language), jobCountry: code };
+            const at = `${String(code)} ${type} ${label}`;
+            expect(resolveField(field, on).kind, at).not.toBe('fill');
+            for (const value of [...options, 'yes'])
+              expect(
+                checkFill(
+                  { field, value, source: { kind: 'personal', itemIds: [eeo.id] } },
+                  { items: on.items, answers: [], language, jobCountry: code },
+                ).ok,
+                at,
+              ).toBe(false);
+          }
+      // A list of choices is no essay: the person's.
+      for (const code of CODES)
+        expect(
+          resolveField({ label: AT_WORK[0]!, type: 'radio', options }, withAnswer(code, 'ar')).kind,
+        ).toBe('yourself');
+      for (const type of ['select', 'radio'] as const) {
+        const field: FormField = { label: 'Disability status', type, options };
+        const on = { ...withAnswer('IQ'), jobCountry: 'US' as const };
+        const found = resolveField(field, on);
+        expect(found.kind === 'fill' && found.value).toBe(options[0]);
+        expect(
+          checkFill(
+            { field, value: options[0]!, source: { kind: 'personal', itemIds: [eeo.id] } },
+            { items: on.items, answers: [], language: 'en', jobCountry: 'US' },
+          ),
+        ).toEqual({ ok: true });
+      }
+    },
+    within(60_000),
+  );
 
   it('reads الكنية as the family name in Syria only', () => {
     expect(own('الكنية', 'SY')).toBeNull();

@@ -108,7 +108,7 @@ export const settingsSchema = z.strictObject({
   model_resume: modelRefSchema.nullable(),
   model_cover_letter: modelRefSchema.nullable(),
   model_apply: modelRefSchema.nullable(),
-  /** For understanding typed and spoken requests. `null` uses `model_resume`'s model. */
+  /** For understanding typed and spoken requests. Its own, as the others: `null` lets Alex choose. */
   model_voice: modelRefSchema.nullable(),
   browser_agent: z.enum(['ask', 'always', 'off']),
   /** Limits of one run of the browser agent. Cost in US dollars; 0 for none. */

@@ -57,6 +57,13 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   // Yemen: no bundled format and no postcode (UPU).
   SA: '%A%n%D%n%Z %C',
   YE: '%A%n%D%n%C',
+  // Iraq: the postcode below the town (UPU: "AL ASMAEE, AL BASRAH / 61002"). Syria: no bundled format, no postcode.
+  IQ: '%A%n%D%n%C%n%Z',
+  SY: '%A%n%D%n%C',
+  // Jordan and Palestine: the postcode after the town (UPU: "AMMAN 11937"). Lebanon: none.
+  JO: '%A%n%D%n%C %Z',
+  PS: '%A%n%D%n%C %Z',
+  LB: '%A%n%D%n%C',
   // Sierra Leone and The Gambia: no bundled format and no postcode (UPU: "7A Ross Road Cline", then the town).
   SL: '%A%n%D%n%C',
   GM: '%A%n%D%n%C',

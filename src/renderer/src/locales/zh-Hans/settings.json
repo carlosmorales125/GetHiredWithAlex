@@ -125,7 +125,7 @@
       "voice": "理解请求"
     },
     "taskHint": {
-      "voice": "读懂你对 Alex 说的话。未选择时，使用撰写简历的模型。"
+      "voice": "读懂你对 Alex 说的话。"
     },
     "automatic": "由Alex选择",
     "none": "还没有模型。请连接OpenRouter或使用你电脑上的模型。",

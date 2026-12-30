@@ -125,7 +125,7 @@
       "voice": "Compréhension des demandes"
     },
     "taskHint": {
-      "voice": "Comprend ce que vous écrivez à Alex. Sans choix ici, le modèle de rédaction des CV est utilisé."
+      "voice": "Comprend ce que vous écrivez à Alex."
     },
     "automatic": "Choisi par Alex",
     "none": "Aucun modèle pour l’instant. Connectez OpenRouter ou utilisez un modèle sur votre ordinateur.",

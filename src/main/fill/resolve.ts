@@ -1,3 +1,12 @@
+import {
+  asksNameOnPaperThere,
+  inJordanPalestineLebanon,
+  lebaneseHalves,
+  lebanesePayInEnglish,
+  namesLevantZone,
+  scriptOfName,
+  withShekelsNamed,
+} from './jo-ps-lb';
 import type { FormLanguage } from '@shared/languages';
 import { namesCaribbeanZone as namesEasternCaribbeanZone } from './antigua-dominica-kitts-lucia';
 import { namesPacificZone as namesMelanesianZone } from './fiji-png-solomons';
@@ -26,7 +35,7 @@ import {
   hasArabicForms,
   holdsArabic,
   isBareArabicName,
-  latinFormLanguage,
+  latinFormLanguages,
 } from './arabic';
 import { namesCaribbeanZone } from './jm-bs-bz-gy';
 import { namesPacificZone as namesNorthPacificZone } from './nauru-marshall-micronesia-palau';
@@ -44,6 +53,8 @@ import {
   namesGulfZone as namesSaudiGulfZone,
   nameScript,
 } from './sa-ye';
+import { namesMoneyOtherwise, payChoice } from './arab-pay';
+import { asksNameOfAncestors, inIraqOrSyria, nameRulesOf, namesIraqiSyrianZone } from './iq-sy';
 import { namesPacificZone } from './ws-to-tv-ki';
 import { australianStateOption, australianTownFits, withUnitFirst } from './australasia';
 import { asksOtherCurrency, congoOption, CONGOS } from './congo';
@@ -103,13 +114,7 @@ import {
   namesComuna,
   namesDistrito,
 } from './country-keys';
-import {
-  asksBahrainiBlock,
-  inKuwaitBahrainOman,
-  nameInScript,
-  namesGulfZone,
-  payOption,
-} from './kw-bh-om';
+import { asksBahrainiBlock, nameInScript, namesGulfZone } from './kw-bh-om';
 import {
   holdsOtherSensitive,
   isIdLabel,
@@ -128,6 +133,9 @@ const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['JM', 'BS', 'BZ', 'GY'],
   // Saudi Arabia's regions and Yemen's governorates.
   ...['SA', 'YE'],
+  ...['IQ', 'SY'],
+  // The governorates of Jordan, Palestine and Lebanon.
+  ...['JO', 'PS', 'LB'],
   ...['TT', 'BB', 'GD', 'VC'],
   ...['AG', 'DM', 'KN', 'LC'],
   ...['FJ', 'PG', 'SB'],
@@ -137,7 +145,10 @@ const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['KW', 'BH', 'OM'],
 ]);
 /** Regions saved by the Latin letters' name and written in Arabic only on their own country's forms. */
-const ARABIC_AT_HOME: ReadonlySet<string> = new Set(['SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM']);
+const ARABIC_AT_HOME: ReadonlySet<string> = new Set([
+  ...['SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM', 'IQ', 'SY'],
+  ...['JO', 'PS', 'LB'],
+]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
 const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL', 'PG', 'SB']);
 
@@ -372,7 +383,9 @@ function authorizationFor(
     namesEasternCaribbeanZone(written, jobCountry) ||
     namesMelanesianZone(written, jobCountry) ||
     namesNorthPacificZone(written, jobCountry) ||
-    namesGulfZone(written, jobCountry)
+    namesGulfZone(written, jobCountry) ||
+    namesIraqiSyrianZone(written, jobCountry) ||
+    namesLevantZone(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
@@ -603,15 +616,19 @@ function lookUp(
   const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
   // A field for the name in Latin letters (姓名拼音, 英文名, "English name") takes only a name
   // written so in Your details; a name in Han characters is never spelled out by Alex.
-  // So on Saudi and Yemeni forms, for the name in Arabic too.
-  const script = nameScript(written, profile.jobCountry ?? null);
+  // So on Saudi, Yemeni, Iraqi and Syrian forms, and on Jordanian to Lebanese ones, for the name in Arabic too.
+  const script =
+    nameScript(written, nameRulesOf(profile.jobCountry)) ??
+    scriptOfName(written, profile.jobCountry ?? null);
   const nameIn = (name: string | undefined) =>
     name &&
     (((asksLatinName(label) || asksEnglishName(written, profile.jobCountry)) &&
       !LATIN_NAME.test(name)) ||
       (asksArabicName(written, profile.jobCountry) && !holdsArabic(name)) ||
       !isInScript(name, script) ||
-      asksNameOnPaper(written, profile.jobCountry ?? null))
+      asksNameOnPaper(written, nameRulesOf(profile.jobCountry)) ||
+      asksNameOfAncestors(written, profile.jobCountry ?? null) ||
+      asksNameOnPaperThere(written, profile.jobCountry ?? null))
       ? ''
       : nameInScript(name, written, profile.jobCountry ?? null);
   const besideSurname = givenNameBesideSurname(written, profile.jobCountry ?? null, profile.page);
@@ -699,6 +716,12 @@ function lookUp(
         person,
       );
     case 'preferredName':
+      // Often a laqab or a kunya there ("Abu Omar"), which nobody saved as the name they go by.
+      if (
+        (inIraqOrSyria(profile.jobCountry) || inJordanPalestineLebanon(profile.jobCountry)) &&
+        /(?<!\p{L})(?:nick ?names?|surnom|sobriquet)(?!\p{L})/iu.test(written)
+      )
+        return null;
       return text(person?.data.preferredName || person?.data.firstName, person);
     case 'email': {
       const email = primary(ofKind(items, 'email'));
@@ -914,18 +937,33 @@ function lookUp(
       if (IN_THOUSANDS.test(written)) return null;
       if (BY_WEEK.test(written)) return null;
       if (namesOtherCurrency(written, availability?.data.salaryCurrency ?? '')) return null;
+      if (
+        availability &&
+        namesMoneyOtherwise(written, availability.data.salaryCurrency, profile.jobCountry)
+      )
+        return null;
       if (availability) {
         const pay = englishPay(
-          arabicPayInEnglish(written, profile.jobCountry ?? null),
+          lebanesePayInEnglish(
+            arabicPayInEnglish(written, profile.jobCountry ?? null),
+            profile.jobCountry ?? null,
+          ),
           availability.data,
           profile.jobCountry,
         );
         if (pay !== undefined) {
           const found = pay === null ? null : text(String(pay), availability);
-          // "1.250 KD" in a list is one and a quarter, never 1250.
-          return pay !== null && found?.kind === 'text' && inKuwaitBahrainOman(profile.jobCountry)
-            ? { ...found, option: (options) => payOption(pay, options) }
-            : found;
+          // Only an option in the saved money: "1500 USD" is no 1,500 dinars, and "1.250 KD" is one and a quarter.
+          const option =
+            pay === null
+              ? undefined
+              : payChoice(
+                  written,
+                  { amount: pay, currency: availability.data.salaryCurrency },
+                  profile.jobCountry,
+                  matchingOption,
+                );
+          return option && found?.kind === 'text' ? { ...found, option } : found;
         }
       }
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
@@ -1576,14 +1614,47 @@ function placedKey(
 }
 
 /**
+ * "Country code" as a list of dialing codes in Iraq, Syria, Jordan, Palestine and Lebanon ("Jordan (+962)"): the one the saved
+ * phone starts with. A list of countries, or one with two such options ("United States (+1)", "Canada (+1)"), is asked.
+ */
+function dialingCodeOption(
+  field: FormField,
+  items: readonly PersonalItem[],
+  jobCountry: CountryCode | null,
+): Resolution | null {
+  if (!inIraqOrSyria(jobCountry) && !inJordanPalestineLebanon(jobCountry)) return null;
+  if (!CHOICES.has(field.type)) return null;
+  if (
+    !/^(?:(?:phone|mobile|telephone)(?: number)? )?country (?:calling |dialing |dialling )?code$/u.test(
+      normalizeLabel(field.label),
+    )
+  )
+    return null;
+  const phones = ofKind(items, 'phone');
+  const phone = phones.find(({ data }) => data.primary) ?? phones[0];
+  const number = phone?.data.number.replace(/[\s().-]/gu, '') ?? '';
+  if (!phone || !number.startsWith('+')) return null;
+  const same = (field.options ?? []).filter((option) => {
+    const codes = option.match(/\+ ?\d{1,4}(?!\d)/gu) ?? [];
+    return codes.length === 1 && number.startsWith(codes[0].replace(' ', ''));
+  });
+  return same.length === 1
+    ? { kind: 'fill', key: 'phone', value: same[0]!, source: personal(phone) }
+    : null;
+}
+
+/**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
  * ID numbers and sensitive questions are left to the person. Nothing is ever guessed. `placed`:
  * what a model said the field asks for, used only when code can't tell and refuses nothing
  * (`mayPlace`).
  */
-export function resolveField(field: FormField, profile: Profile, placed?: Placement): Resolution {
+export function resolveField(asked: FormField, profile: Profile, placed?: Placement): Resolution {
+  const field = withShekelsNamed(asked, profile.jobCountry);
   const { items } = profile;
+  const dialed = dialingCodeOption(field, items, profile.jobCountry);
+  if (dialed) return dialed;
   const language = labelLanguage(field.label, profile.language, profile.jobCountry, profile.packs);
   // Before any lookup: what the person fills in themselves is never looked up at all.
   const yourself = yourselfReason(field.label, language, profile.jobCountry, { field });
@@ -1596,7 +1667,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
-  const key = bareNameKey(
+  const readKey = bareNameKey(
     departmentKey(
       municipalityKey(
         districtKey(
@@ -1626,15 +1697,21 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.page,
     profile.jobCountry,
   );
+  // The US answers are for US forms only, whatever let the label through (`yourselfReason` leaves these questions to
+  // the person elsewhere, but not an essay about work with people with disabilities).
+  const key = readKey && EEO_KEYS.has(readKey) && profile.jobCountry !== 'US' ? null : readKey;
   // Chad, Djibouti, the Comoros, Sudan, the United Arab Emirates and Qatar.
   const both = hasArabicForms(profile.jobCountry) ? profile.jobCountry! : null;
   if (key && !(both && profile.page?.arabicSurname && isBareArabicName(field.label, both))) {
     // A label in French or English and Arabic is answered as its first half asks.
-    const half = both ? arabicFormHalf(field.label, both, key) : null;
+    const half =
+      (both ? arabicFormHalf(field.label, both, key) : null) ??
+      lebaneseHalves(field.label, profile.jobCountry)?.[0] ??
+      null;
     const read = half?.language ?? language;
     // Its lists may be in either language, whichever the label is in.
     const languages = new Set<FormLanguage>(
-      both && CHOICES.has(field.type) ? [read, latinFormLanguage(both), 'ar'] : [read],
+      both && CHOICES.has(field.type) ? [read, ...latinFormLanguages(both), 'ar'] : [read],
     );
     let result: Resolution | null = null;
     for (const one of languages) {

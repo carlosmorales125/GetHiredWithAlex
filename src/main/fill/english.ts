@@ -1,3 +1,11 @@
+import {
+  JO_PS_LB_CURRENCIES,
+  JO_PS_LB_PAY,
+  jordanianKey,
+  lebaneseKey,
+  palestinianKey,
+  withoutScriptOfName,
+} from './jo-ps-lb';
 import type { CountryCode } from '@shared/countries';
 import type { PersonalData } from '@shared/personal';
 import { EMIRATI_MONEY, EMIRATI_QATARI_PAY, emiratiKey, QATARI_MONEY, qatariKey } from './ae-qa';
@@ -62,6 +70,7 @@ import {
   YEMENI_CURRENCIES,
   yemeniKey,
 } from './sa-ye';
+import { IRAQI_AND_SYRIAN_PAY, IRAQI_CURRENCIES, iraqiSyrianKey, SYRIAN_CURRENCIES } from './iq-sy';
 import { SOUTHERN_CURRENCIES, SOUTHERN_PAY_OTHERWISE, southernKey } from './southern-africa';
 import {
   MALAWIAN_MONEY,
@@ -142,6 +151,23 @@ const southCentral = (
   places: { state: 'asked', county: 'asked', territory: 'asked', region: 'asked', ...places },
   own: southCentralKey,
   payOtherwise: PAY_IN_THE_FOUR,
+});
+
+/** A row of Iraq or Syria. */
+const iraqiSyrian = (
+  money: string,
+  currencies: NonNullable<EnglishForms['currencies']>,
+): EnglishForms => ({
+  money,
+  paidInTwo: true,
+  currencies,
+  places: {
+    ...{ county: 'asked', state: 'asked', territory: 'asked' },
+    ...{ region: 'asked', district: 'asked' },
+  },
+  own: iraqiSyrianKey,
+  clean: withoutNameScript,
+  payOtherwise: IRAQI_AND_SYRIAN_PAY,
 });
 
 /** A row of Trinidad and Tobago, Barbados, Grenada or Saint Vincent and the Grenadines. */
@@ -233,6 +259,20 @@ const gulf = (
   currencies: gulfMoney(money),
   payOtherwise: GULF_PAY,
 });
+
+/** What Jordan, Palestine and Lebanon share: the governorate is the region, and other parts are asked. */
+const LEVANT = {
+  places: {
+    county: 'asked',
+    state: 'asked',
+    territory: 'asked',
+    region: 'asked',
+    province: 'asked',
+  },
+  clean: withoutScriptOfName,
+  currencies: JO_PS_LB_CURRENCIES,
+  payOtherwise: JO_PS_LB_PAY,
+} as const;
 
 /**
  * The countries whose forms are read here. A new one needs a row, and a pack with
@@ -349,6 +389,15 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
     currencies: YEMENI_CURRENCIES,
     payOtherwise: SAUDI_AND_YEMENI_PAY,
   },
+  // Iraq and Syria (`iq-sy.ts`): the governorate is the region. Aid organizations pay in dollars, others in the
+  // country's money, so pay that names neither is asked.
+  IQ: iraqiSyrian('IQD', IRAQI_CURRENCIES),
+  SY: iraqiSyrian('SYP', SYRIAN_CURRENCIES),
+  // Jordan, Palestine and Lebanon (`jo-ps-lb.ts`). In the last two pay is in more than one money, so a label that
+  // names none is asked; Jordan has the dinar alone.
+  JO: { money: 'JOD', asksDollars: true, own: jordanianKey, ...LEVANT },
+  PS: { money: 'ILS', paidInTwo: true, own: palestinianKey, ...LEVANT },
+  LB: { money: 'LBP', paidInTwo: true, own: lebaneseKey, ...LEVANT },
   // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
   // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
   NG: {

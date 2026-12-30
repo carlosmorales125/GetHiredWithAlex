@@ -3295,6 +3295,221 @@ const YEMENI_ARABIC_FIELDS = [
 ];
 
 /**
+ * Iraq, in English: the name, birth, marital status and "Are you currently or have you been …?" as the European
+ * Union mission's form for local staff asks them, the rest ordinary, with the country's own parts of an address.
+ */
+const IRAQI_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('fatherName', "Father's Name"),
+  text('lastName', 'Family Name', 'text', true),
+  text('passportName', 'Full name as in passport'),
+  text('dob', 'Date of birth', 'date'),
+  text('nationality', 'Present nationality'),
+  select('marital', 'Marital status', ['Single', 'Married']),
+  text('idNumber', 'Unified National Card Number'),
+  text('ethnicity', 'Ethnicity'),
+  select('officer', 'Are you currently or have you been a Military Officer?', ['Yes', 'No']),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('whatsapp', 'WhatsApp Number'),
+  text('email', 'Email', 'email', true),
+  text('street', 'Street Address'),
+  text('neighborhood', 'Neighborhood'),
+  text('mahalla', 'Mahalla / Zuqaq / Dar'),
+  text('district', 'District'),
+  text('city', 'City'),
+  select('governorate', 'Governorate', ['Al-Anbar', 'Baghdad', 'Basra', 'Erbil', 'Ninewa']),
+  select('authorized', 'Are you authorized to work in Iraq?', ['Yes', 'No']),
+  select('kri', 'Are you authorized to work in the Kurdistan Region?', ['Yes', 'No']),
+  text('pay', 'Expected monthly salary (IQD)'),
+  text('payUsd', 'Expected monthly salary (USD)'),
+];
+
+/** Iraq, in Arabic (right to left): the parts of the address as universities' forms name them. No employer's was read. */
+const IRAQI_ARABIC_FIELDS = [
+  text('firstName', 'الاسم الأول', 'text', true),
+  text('fatherName', 'اسم الأب'),
+  text('lastName', 'اسم العائلة', 'text', true),
+  text('motherName', 'اسم الأم'),
+  text('idNumber', 'رقم البطاقة الوطنية'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('ethnicity', 'القومية'),
+  text('phone', 'رقم الموبايل', 'tel'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  select('governorate', 'المحافظة', ['أربيل', 'البصرة', 'بغداد', 'نينوى']),
+  text('qadha', 'القضاء'),
+  text('nahiya', 'الناحية'),
+  text('area', 'الحي'),
+  text('mahalla', 'المحلة'),
+  text('zuqaq', 'الزقاق'),
+  text('dar', 'رقم الدار'),
+  text('city', 'المدينة'),
+  text('pay', 'الراتب الشهري المتوقع بالدينار العراقي'),
+];
+
+/** Syria, in English and Arabic: labels of an organization's form in both languages, and the address's own parts. */
+const SYRIAN_FIELDS = [
+  text('fullName', 'Full Name/الاسم الكامل', 'text', true),
+  select('gender', 'Gender/الجنس', ['Male/ذكر', 'Female/أنثى']),
+  select('marital', 'Marital status/الحالة الاجتماعية', ['Single/أعزب', 'Married/متزوج']),
+  text('dob', 'Birth Date/تاريخ الميلاد', 'date'),
+  text('birthplace', 'Place of birth /مكان الولادة'),
+  text('nationality', 'Nationality/الجنسية'),
+  text('phone', 'Phone Number/رقم الهاتف', 'tel'),
+  text('whatsapp', 'WhatsApp Number/رقم الوتس اب'),
+  text('email', 'Email/البريد الالكتروني', 'email', true),
+  select('relative', 'Do you have any relative working in Acme/هل لديك أي أقارب في المنظمة', [
+    'Yes/نعم',
+    'No/لا',
+  ]),
+  select('needs', 'Are you with special needs?/هل انت من ذوي الاحتياجات الخاصة', [
+    'Yes/نعم',
+    'No/لا',
+  ]),
+  select('displaced', 'Are you an internally displaced person?', ['Yes', 'No']),
+  text('street', 'Street Address'),
+  text('city', 'City/المدينة'),
+  text('district', 'Area/المنطقة'),
+  select('governorate', 'Governorate', ['Aleppo', 'Damascus', 'Rif Dimashq', 'Homs']),
+  text('languages', 'Mother languages/اللغة الام'),
+  text('pay', 'Expected monthly salary (SYP)'),
+  text('payUsd', 'Salary Expectation ($) الراتب المتوقع'),
+];
+
+/** Syria, in Arabic (right to left): the names, birth and nationality as an organization's form asks them. */
+const SYRIAN_ARABIC_FIELDS = [
+  text('fullName', 'الاسم / الكنية', 'text', true),
+  text('fatherName', 'اسم الأب'),
+  text('motherName', 'اسم الأم'),
+  text('idNumber', 'الرقم الوطني'),
+  text('khana', 'محل ورقم القيد'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('birthplace', 'مكان الولادة'),
+  text('gender', 'الجنس'),
+  text('nationality', 'الجنسية'),
+  text('service', 'خدمة العلم'),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('email', 'البريد الالكتروني', 'email', true),
+  text('street', 'الشارع'),
+  text('area', 'الحي'),
+  text('nahiya', 'الناحية'),
+  text('city', 'المدينة'),
+  select('governorate', 'المحافظة', ['حلب', 'دمشق', 'ريف دمشق']),
+  text('pay', 'الراتب الشهري المتوقع بالليرة السورية'),
+];
+
+/**
+ * Jordan, in English: the national number, the civil record and the passport as a university's guide to its job portal
+ * names them; the names in four parts, the governorate and the pay are ordinary labels.
+ */
+const JORDANIAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('fatherName', "Father's Name"),
+  text('grandfather', "Grandfather's Name"),
+  text('lastName', 'Family Name', 'text', true),
+  text('nameArabic', 'Full Name in Arabic'),
+  text('nationalId', 'National ID'),
+  text('civilRecord', 'Civil Record ID'),
+  text('nationality', 'Nationality'),
+  text('dob', 'Date of Birth', 'date'),
+  select('service', 'Military Service Status', ['Completed', 'Exempted', 'Postponed']),
+  text('ssc', 'Social Security Number'),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('homePhone', 'Home Phone', 'tel'),
+  text('email', 'Email', 'email', true),
+  text('street', 'Street Address'),
+  text('area', 'Area'),
+  text('building', 'Building No.'),
+  text('city', 'City'),
+  select('governorate', 'Governorate', ['Zarqa', 'Amman Governorate', "Ma'an", 'Aqaba']),
+  text('poBox', 'P.O. Box'),
+  select('authorized', 'Are you legally authorized to work in Jordan?', ['Yes', 'No']),
+  text('current', 'Current monthly salary (JOD)'),
+  text('expected', 'Expected monthly salary (JOD)'),
+];
+
+/**
+ * Palestine, in Arabic (right to left): the identity number, the place of birth and the refugee's question as two
+ * universities' job application forms ask them, the rest ordinary Modern Standard Arabic.
+ */
+const PALESTINIAN_FIELDS = [
+  text('fullName', 'الاسم الكامل', 'text', true),
+  text('fourNames', 'الاسم الرباعي'),
+  text('idNumber', 'رقم الهوية'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('birthplace', 'مكان الميلاد'),
+  select('marital', 'الحالة الاجتماعية', ['أعزب', 'متزوج']),
+  select('refugee', 'هل أنت لاجئ؟', ['نعم', 'لا']),
+  text('camp', 'اسم المخيم'),
+  text('party', 'الانتماء السياسي'),
+  select('detained', 'هل سبق اعتقالك؟', ['نعم', 'لا']),
+  text('phone', 'رقم الجوال', 'tel'),
+  text('landline', 'هاتف المنزل', 'tel'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('street', 'العنوان'),
+  text('zone', 'المنطقة'),
+  text('village', 'القرية'),
+  text('city', 'المدينة'),
+  select('governorate', 'المحافظة', ['نابلس', 'رام الله والبيرة', 'الخليل', 'غزة']),
+  text('payAny', 'الراتب المتوقع'),
+  text('pay', 'الراتب الشهري المتوقع بالشيكل'),
+];
+
+/**
+ * Lebanon, in English and Arabic in one label, as a school's online form writes them: the register's place and number,
+ * the sect and the fund's number are what forms there ask besides.
+ */
+const LEBANESE_FIELDS = [
+  text('firstName', 'First Name / الاسم', 'text', true),
+  text('fatherName', "Father's Name / اسم الأب"),
+  text('lastName', 'Family Name / الشهرة', 'text', true),
+  text('nationality', 'Nationality / الجنسية'),
+  text('register', 'Place and Number of Register / محل ورقم القيد'),
+  text('sect', 'Sect / الطائفة'),
+  text('dob', 'Date of Birth / تاريخ الولادة', 'date'),
+  text('nssf', 'NSSF Number / رقم الضمان الاجتماعي'),
+  text('mobile', 'Mobile / الخلوي', 'tel'),
+  text('email', 'Email / البريد الإلكتروني', 'email', true),
+  text('street', 'Street / الشارع'),
+  text('floor', 'Floor / الطابق'),
+  text('city', 'City / المدينة'),
+  text('caza', 'Caza / القضاء'),
+  select('governorate', 'Governorate / المحافظة', ['Mount Lebanon', 'Beirut', 'Bekaa']),
+  select('authorized', 'Are you legally authorized to work in Lebanon?', ['Yes', 'No']),
+  text('payAny', 'Expected monthly salary'),
+  text('pay', 'Expected monthly salary (USD)'),
+];
+
+/**
+ * Lebanon, in French: the father's given name, the register, the rite and the CNSS as a university's own forms ask
+ * them, some labels in French and English; the address and the pay are ordinary labels.
+ */
+const LEBANESE_FRENCH_FIELDS = [
+  text('lastName', 'Nom / Surname', 'text', true),
+  text('firstName', 'Prénom / First name', 'text', true),
+  text('fatherName', 'Prénom du père'),
+  text('maidenName', 'Nom de jeune fille'),
+  text('nationality', 'Nationalité'),
+  text('register', 'Numéro de registre'),
+  text('rite', 'Rite'),
+  text('dob', 'Date de naissance', 'date'),
+  select('family', 'Situation familiale', ['Célibataire', 'Marié(e)']),
+  text('cnss', 'Numéro CNSS'),
+  text('phone', 'Téléphone portable', 'tel'),
+  text('landline', 'Téléphone fixe', 'tel'),
+  text('email', 'Adresse e-mail', 'email', true),
+  text('street', 'Rue'),
+  text('building', 'Immeuble'),
+  text('area', 'Quartier'),
+  text('city', 'Ville'),
+  text('caza', 'Caza'),
+  select('governorate', 'Mohafazat', ['Mont-Liban', 'Beyrouth', 'Békaa']),
+  select('country', 'Pays de résidence', ['France', 'Liban', 'Syrie']),
+  select('authorized', 'Êtes-vous autorisé à travailler au Liban ?', ['Oui', 'Non']),
+  text('current', 'Salaire actuel'),
+  text('expected', 'Prétentions salariales mensuelles (USD)'),
+];
+
+/**
  * Chad, in Arabic (right to left), some labels in French too. No real one was found: the places are the
  * factfile's words (ولاية the province, محافظة the département, بلدية the commune), the rest ordinary
  * Modern Standard Arabic.
@@ -4309,6 +4524,65 @@ const COUNTRY_FORMS = {
     fields: YEMENI_ARABIC_FIELDS,
     submit: 'إرسال الطلب',
   },
+  iq: {
+    lang: 'en-IQ',
+    title: 'Application – Acme Baghdad',
+    heading: 'Senior Engineer',
+    fields: IRAQI_FIELDS,
+    submit: 'Submit application',
+  },
+  iqar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Basra',
+    heading: 'مهندس أول',
+    fields: IRAQI_ARABIC_FIELDS,
+    submit: 'قدّم الآن',
+  },
+  sy: {
+    lang: 'en-SY',
+    title: 'Application – Acme Damascus',
+    heading: 'Senior Engineer',
+    fields: SYRIAN_FIELDS,
+    submit: 'Submit',
+  },
+  syar: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Aleppo',
+    heading: 'مهندس أول',
+    fields: SYRIAN_ARABIC_FIELDS,
+    submit: 'إرسال',
+  },
+  jo: {
+    lang: 'en-JO',
+    title: 'Application – Acme Amman',
+    heading: 'Senior Engineer',
+    fields: JORDANIAN_FIELDS,
+    submit: 'Submit CV',
+  },
+  ps: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Ramallah',
+    heading: 'مهندس أول',
+    fields: PALESTINIAN_FIELDS,
+    submit: 'تقديم الطلب',
+  },
+  lb: {
+    lang: 'en-LB',
+    title: 'Application – Acme Beirut',
+    heading: 'Senior Engineer',
+    fields: LEBANESE_FIELDS,
+    submit: 'Submit application',
+  },
+  lbfr: {
+    lang: 'fr-LB',
+    title: 'Candidature – Acme Beyrouth',
+    heading: 'Ingénieur principal',
+    fields: LEBANESE_FRENCH_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -4522,7 +4796,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `sa`, `saar`, `ye`, `year`, `ae`, `aear`, `qa`, `kw`, `bh`, `om`, `omar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `sa`, `saar`, `ye`, `year`, `iq`, `iqar`, `sy`, `syar`, `jo`, `ps`, `lb`, `lbfr`, `ae`, `aear`, `qa`, `kw`, `bh`, `om`, `omar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -4610,6 +4884,14 @@ export async function startMockAts(
       saar: {},
       ye: {},
       year: {},
+      iq: {},
+      iqar: {},
+      sy: {},
+      syar: {},
+      jo: {},
+      ps: {},
+      lb: {},
+      lbfr: {},
       lr: {},
       sl: {},
       gm: {},
@@ -4880,7 +5162,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|sa|saar|ye|year|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|sa|saar|ye|year|jo|ps|lb|lbfr|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw|iq|iqar|sy|syar)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -4961,6 +5243,14 @@ export async function startMockAts(
             saar: ['Riyadh', 'Al Khobar'],
             ye: ['Yemen', "Sana'a, Yemen"],
             year: ['Aden', 'Aden, Yemen'],
+            iq: ['Baghdad', 'Baghdad, Iraq'],
+            iqar: ['Basra', 'البصرة، العراق'],
+            sy: ['Damascus', 'Damascus, Syria'],
+            syar: ['Aleppo', 'حلب، سوريا'],
+            jo: ['Amman', 'Amman, Jordan'],
+            ps: ['Ramallah', 'Ramallah, Palestine'],
+            lb: ['Beirut', 'Beirut, Lebanon'],
+            lbfr: ['Beyrouth', 'Beyrouth, Liban'],
             lr: ['Liberia', 'Monrovia, Liberia'],
             sl: ['Sierra Leone', 'Freetown'],
             gm: ['Gambia', 'Banjul'],
@@ -5084,6 +5374,14 @@ export async function startMockAts(
             | 'saar'
             | 'ye'
             | 'year'
+            | 'iq'
+            | 'iqar'
+            | 'sy'
+            | 'syar'
+            | 'jo'
+            | 'ps'
+            | 'lb'
+            | 'lbfr'
             | 'lr'
             | 'sl'
             | 'gm'
@@ -5175,7 +5473,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|sa|saar|ye|year|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|sa|saar|ye|year|jo|ps|lb|lbfr|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw|iq|iqar|sy|syar)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

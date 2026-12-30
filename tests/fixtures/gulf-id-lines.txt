@@ -471,7 +471,7 @@ AE keep Tender No. 101/2018/123456
 AE keep Contract 501/2017/0001234
 AE keep Building permit 401/2019/123456
 AE keep Linux UID 100045678
-AE keep رقم القيد 12345
+AE drop رقم القيد 12345
 KW keep CID: 123456789012
 KW keep Civil No. 21-1234567
 BH resume CPR: 123456789 AHA

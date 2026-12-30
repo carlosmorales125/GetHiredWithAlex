@@ -125,7 +125,7 @@
       "voice": "Compreender pedidos"
     },
     "taskHint": {
-      "voice": "Interpreta os pedidos dirigidos a Alex. Sem escolha, é usado o modelo que escreve currículos."
+      "voice": "Interpreta os pedidos dirigidos a Alex."
     },
     "automatic": "Escolhido por Alex",
     "none": "Ainda sem modelo. Ligue o OpenRouter ou use um modelo no seu computador.",

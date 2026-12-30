@@ -1734,7 +1734,7 @@ describe('the country of a job', () => {
       ['عمان', { formLanguage: 'ar-OM' }, 'OM'],
       ['عمان', { formLanguage: 'ar' }, null],
       ['عمان', { formLanguage: 'ar', home: 'OM' }, null],
-      ['عمان', { url: 'https://jobs.example.jo/1' }, null],
+      ['عمان', { url: 'https://jobs.example.jo/1' }, 'JO'],
       ['Saar', { url: 'https://jobs.example.bh/1' }, 'BH'],
       ['Ahmadi', { url: 'https://jobs.example.com.kw/1' }, 'KW'],
       ['Remote', { url: 'https://jobs.example.com.kw/1' }, 'KW'],

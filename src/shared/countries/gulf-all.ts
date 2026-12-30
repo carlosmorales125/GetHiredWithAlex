@@ -120,7 +120,7 @@ const AT_WORK = (language: 'en' | 'ar') => [
   ]),
 ];
 const SHARED = { en: AT_WORK('en'), ar: AT_WORK('ar') };
-const GULF_ID = /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni)-/;
+const GULF_ID = /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni|jo-ps-lb)-/;
 /** An entry's own phrases with the shared ones, the longest first: each is taken out in turn. */
 const withShared = (own: readonly string[] | undefined, language: 'en' | 'ar'): string[] =>
   [...new Set([...(own ?? []), ...SHARED[language]])].sort(
@@ -155,4 +155,30 @@ export const withGulfNumbers = (pack: CountryPack, others: readonly CountryPack[
     idFields.filter(({ id }) => NAMES_A_NUMBER.test(id) && !held.has(id)),
   );
   return { ...pack, idFields: [...pack.idFields, ...more] };
+};
+
+/** Iraq's to Lebanon's entries on the person. Not a nationality, bare words ("Page", "Camp"), or Lebanon's French ones. */
+const ON_THE_PERSON = /^(?:iraqi-syrian|jo-ps-lb)-(?!.*(?:words|community|citizenship|french))/;
+/** Where a family is registered in one country, the block of a home's address in Iraq. */
+const AN_ADDRESS: ReadonlySet<string> = new Set(['المحلة']);
+/** A pack with the questions on the person of the other packs of Iraq, Syria, Jordan, Palestine and Lebanon. */
+export const withLevantQuestions = (
+  pack: CountryPack,
+  others: readonly CountryPack[],
+): CountryPack => {
+  const held = new Set(pack.sensitiveQuestions.map(({ id }) => id));
+  const more = others
+    .flatMap(({ sensitiveQuestions }) =>
+      sensitiveQuestions.filter(
+        ({ id }) => ON_THE_PERSON.test(id) && !held.has(id) && held.add(id),
+      ),
+    )
+    .map((entry) => ({
+      ...entry,
+      ...(entry.exact?.ar && {
+        exact: { ...entry.exact, ar: entry.exact.ar.filter((word) => !AN_ADDRESS.has(word)) },
+      }),
+      except: { ...entry.except, en: [...(entry.except?.en ?? []), 'kurdish speaker'] },
+    }));
+  return { ...pack, sensitiveQuestions: [...pack.sensitiveQuestions, ...more] };
 };

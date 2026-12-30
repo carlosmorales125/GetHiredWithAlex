@@ -30,7 +30,10 @@ type Code = (typeof CODES)[number];
 const only = Object.fromEntries(CODES.map((code) => [code, COUNTRY_PACKS[code]!]));
 const without = Object.fromEntries(
   Object.entries(COUNTRY_PACKS).filter(
-    ([code]) => !['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM'].includes(code),
+    ([code]) =>
+      !['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM'].includes(code) &&
+      // These hold the seven's questions too (`acrossTheGulf`).
+      !['IQ', 'SY', 'JO', 'PS', 'LB'].includes(code),
   ),
 );
 

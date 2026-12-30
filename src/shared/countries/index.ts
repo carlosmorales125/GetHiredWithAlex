@@ -100,10 +100,15 @@ import { SC_PACK } from './sc';
 import { KW_PACK } from './kw';
 import { BH_PACK } from './bh';
 import { OM_PACK } from './om';
-import { withGulfNumbers } from './gulf-all';
+import { withGulfNumbers, withLevantQuestions } from './gulf-all';
 import { SA_PACK } from './sa';
 import { SD_PACK } from './sd';
 import { YE_PACK } from './ye';
+import { IQ_PACK } from './iq';
+import { SY_PACK } from './sy';
+import { JO_PACK } from './jo';
+import { PS_PACK } from './ps';
+import { LB_PACK } from './lb';
 import { SG_PACK } from './sg';
 import { SN_PACK } from './sn';
 import { SS_PACK } from './ss';
@@ -134,6 +139,11 @@ export { countryPackSchema, type CountryCode, type CountryPack } from './schema'
 export { LANGUAGE_COUNTRIES } from './targets';
 
 const GULF_PACKS = [SA_PACK, YE_PACK, AE_PACK, QA_PACK, KW_PACK, BH_PACK, OM_PACK];
+/** Iraq to Lebanon hold the Gulf's number names and each other's, never the reverse. */
+const LEVANT_PACKS = [IQ_PACK, SY_PACK, JO_PACK, PS_PACK, LB_PACK];
+const LEVANT_NUMBERS = [...LEVANT_PACKS, ...GULF_PACKS];
+const levant = (pack: CountryPack): CountryPack =>
+  countryPackSchema.parse(withLevantQuestions(withGulfNumbers(pack, LEVANT_NUMBERS), LEVANT_PACKS));
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
   AE: countryPackSchema.parse(withGulfNumbers(AE_PACK, GULF_PACKS)),
   AO: countryPackSchema.parse(AO_PACK),
@@ -262,6 +272,11 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   OM: countryPackSchema.parse(withGulfNumbers(OM_PACK, GULF_PACKS)),
   SA: countryPackSchema.parse(withGulfNumbers(SA_PACK, GULF_PACKS)),
   YE: countryPackSchema.parse(withGulfNumbers(YE_PACK, GULF_PACKS)),
+  IQ: levant(IQ_PACK),
+  SY: levant(SY_PACK),
+  JO: levant(JO_PACK),
+  PS: levant(PS_PACK),
+  LB: levant(LB_PACK),
 });
 
 export function packFor(code: CountryCode): CountryPack | null {

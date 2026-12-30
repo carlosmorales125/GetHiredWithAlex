@@ -22,9 +22,9 @@ import type { IdNaming } from './spanish-ids';
  */
 
 /** From a name to its number, also over a cell's edge or the same name in the other language. */
-const TO = `(?:${GAP}|[ \\t]?\\|[ \\t]?|${NAMED_SAID}?[ ]?\\/ ?[\\p{L} .]{2,40}: ?)`;
+export const TO = `(?:${GAP}|[ \\t]?\\|[ \\t]?|${NAMED_SAID}?[ ]?\\/ ?[\\p{L} .]{2,40}: ?)`;
 /** A run of exactly so many digits, together or in groups, and no amount or count after it. */
-const digits = (least: number, most = least) =>
+export const digits = (least: number, most = least) =>
   `(?! ?(?:\\+|00))\\d(?:[ -]?\\d){${least - 1},${most - 1}}${END}${NOT_COUNTED}${NO_MONEY}`;
 const YEAR = '(?:19|20)\\d\\d';
 /** The century (2 for 19xx, 3 for 20xx) and the birth year of a person of working age. */
@@ -38,15 +38,16 @@ const BAHRAINI = `\\d{2}[ -]?(?:0[1-9]|1[0-2])(?!0{5})(?:[ -]?\\d){5}${END}${NOT
 /** Saudi Arabia's ten digits after a name in Arabic, never a phone (from 0) or a service's number (from 9). */
 const SAUDI = `[1-7](?:[ -]?\\d){9}${END}`;
 /** The Gulf's own money after a sum, and what is counted, in Arabic. */
-const NO_GULF_MONEY = '(?! ?(?:(?:SAR|AED|QAR|KWD|BHD|OMR|YER)(?!\\p{L})|عميل|ريال|درهم|دينار))';
+export const NO_GULF_MONEY =
+  '(?! ?(?:(?:SAR|AED|QAR|KWD|BHD|OMR|YER|IQD|SYP|JOD|ILS|LBP)(?!\\p{L})|عميل|ريال|درهم|دينار|ليرة|شيكل|دولار))';
 const SEPARATED = '[ \\t]?(?:رقم )?[:：|]?[ \\t]?';
 const KUWAITI = `${BORN}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{5}`;
 /** Yemen's: the governorate (1 to 22) and nine more, together or in groups; no London or toll-free phone. */
 const YEMENI = `(?!0[ -]?2[ -]?0[ -]?[378]|1[ -]?8[ -]?(?:00|33|44|55|66|77|88))(?:0[ -]?[1-9]|1[ -]?\\d|2[ -]?[0-2])(?:[ -]?\\d){9}${END}`;
 const EMIRATI = `784[ ./-]?${YEAR}[ ./-]?\\d{7}[ ./-]?\\d`;
 /** The name of a card with or without its number word; a bare name needs its number right after it. */
-const said = (name: string, number: string) => `${any(name)}${TO}${number}`;
-const numbered = (name: string, number: string) => `${any(name)}${NAMED_SAID}${number}`;
+export const said = (name: string, number: string) => `${any(name)}${TO}${number}`;
+export const numbered = (name: string, number: string) => `${any(name)}${NAMED_SAID}${number}`;
 
 const NAMED = new RegExp(
   '(?<![\\p{L}\\p{N}])(?:' +

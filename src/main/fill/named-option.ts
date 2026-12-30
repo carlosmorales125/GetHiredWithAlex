@@ -21,6 +21,10 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['AE', 'QA'],
   // "KSA", "Kingdom of Saudi Arabia", "السعودية", "Republic of Yemen".
   ...['SA', 'YE'],
+  // "Republic of Iraq", "Syrian Arab Republic", "سوريا".
+  ...['IQ', 'SY'],
+  // "Palestine, State of", "Palestinian Territories", "لبنان", "Liban".
+  ...['JO', 'PS', 'LB'],
   ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
   // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
   ...['AG', 'DM', 'KN', 'LC'],
@@ -54,7 +58,7 @@ function countryOf(option: string): CountryCode | null {
   if (/^\s*(?:the )?(?:RMI|FSM|ROP)\s*$/iu.test(option)) option = withNamesWrittenOut(option);
   // "السعودية", "الجمهورية اليمنية": whole names in Arabic, which `namedPlaces` doesn't read.
   const whole = countryCodeOf(option);
-  if (whole === 'SA' || whole === 'YE') return whole;
+  if (whole !== null && ['SA', 'YE', 'IQ', 'SY', 'JO', 'PS', 'LB'].includes(whole)) return whole;
   // Amman's name too: `omaniOption` decides.
   if (OMAN_OR_AMMAN.test(option)) return null;
   const { countries } = namedPlaces(option);

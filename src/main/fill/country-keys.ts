@@ -1,9 +1,15 @@
+import {
+  asksLebaneseLeaveToWork,
+  LEBANESE_FRENCH_ASKED,
+  lebaneseHalves,
+  lebaneseKey,
+} from './jo-ps-lb';
 import type { CountryCode } from '@shared/countries';
 import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormKey, readsArabicWhole } from './arabic';
 import { CONGOS, namesPostNom } from './congo';
 import { asksUnkeptInEnglish, englishKey } from './english';
-import { normalizeLabel, type FieldKey } from './field-labels';
+import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import {
   asksGivenNames,
   holdsGivenNames,
@@ -469,12 +475,12 @@ const WORK_CONDITION =
   /(?<!\p{L})(?:(?:permits?|permis|visas?|needs?|needed|not|cannot|unable|only|solely|ne|n|pas|non|without|sans|sauf|except|unless|until|jusqu|seulement|uniquement|basis|base|status|statut|how|what|which|why|when|since|comment|pourquoi|quand|depuis|date|proof|preuve|documents?|employers?|employeurs?|besoin|faut)(?!\p{L})|\p{L}+n't(?!\p{L})|requir|requis|exig|n[ée]cess|restrict|condition|limit|expir|sponsor|parrain|fondement|motif|quel)/u;
 
 /**
- * Whether a label on a Canadian or Haitian form asks about a permit, a condition, an end or the
+ * Whether a label on a Canadian, Haitian or Lebanese form asks about a permit, a condition, an end or the
  * opposite of leave to work ("entitled to work only with a permit?", "On what basis…"): a saved
  * "yes" is no answer to it, so it is asked and never placed by a model.
  */
 export function asksWorkCondition(label: string, jobCountry: CountryCode | null): boolean {
-  if (jobCountry !== 'CA' && jobCountry !== 'HT') return false;
+  if (jobCountry !== 'CA' && jobCountry !== 'HT' && jobCountry !== 'LB') return false;
   const text = normalizeLabel(label);
   return LEAVE_TO_WORK.test(text) && WORK_CONDITION.test(text);
 }
@@ -544,6 +550,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   HN: [RURAL_ASKED.HN!],
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   KM: COMOROS_ASKED,
+  LB: LEBANESE_FRENCH_ASKED,
   MC: FRANCE_ASKED,
   MG: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED, ...MALAGASY_ASKED],
   ML: MALI_ASKED,
@@ -710,6 +717,26 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'VU',
 ]);
 
+const IRAQ_TO_PALESTINE: ReadonlySet<CountryCode> = new Set(['IQ', 'SY', 'JO', 'PS']);
+/**
+ * A label in French on a form in Iraq, Syria, Jordan or Palestine, where French is rare: read with Lebanon's rules, so a
+ * landline, a permanent address and a place that isn't the home are asked.
+ */
+const asksOtherwiseInFrench = (
+  key: FieldKey | null,
+  label: string,
+  jobCountry: CountryCode | null,
+): boolean => {
+  if (key === null || jobCountry === null || !IRAQ_TO_PALESTINE.has(jobCountry)) return false;
+  if (labelKey(label, 'fr') !== key || labelKey(label, 'en') !== null) return false;
+  const text = normalizeLabel(label);
+  return (
+    LEBANESE_FRENCH_ASKED.some((pattern) => pattern.test(text)) ||
+    !asksHomePlace(key, text) ||
+    frenchAfricaKey(key, text) === null
+  );
+};
+
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */
 export const namesDistrito = (label: string): boolean =>
   /(?<![\p{L}\p{N}])(?:distrito|district)(?![\p{L}\p{N}])/u.test(normalizeLabel(label));
@@ -752,8 +779,28 @@ export function countryKey(
     return null;
   if (readsArabicWhole(label, jobCountry))
     return arabicFormKey(label, jobCountry, (french, half) => countryKey(french, half, jobCountry));
+  const halves = lebaneseHalves(label, jobCountry);
+  if (halves) {
+    const [first, second] = halves.map((half) =>
+      countryKey(labelKey(half.label, half.language), half.label, jobCountry),
+    );
+    return first === second ? first! : null;
+  }
+  if (jobCountry === 'LB' && asksLebaneseLeaveToWork(normalizeLabel(label))) return 'authorized';
+  if (asksOtherwiseInFrench(key, label, jobCountry)) return null;
   const inEnglish = englishKey(key, label, jobCountry);
   if (inEnglish !== undefined) return inEnglish;
+  // A Lebanese form in French: its own words, then what French labels mean in other countries too.
+  if (jobCountry === 'LB') {
+    const text = normalizeLabel(label);
+    const own = lebaneseKey(text);
+    if (own !== undefined) return own;
+    return asksWorkCondition(label, jobCountry) ||
+      asksUnkeptPart(label, jobCountry) ||
+      (key !== null && !asksHomePlace(key, text))
+      ? null
+      : frenchAfricaKey(key, text);
+  }
   if (asksUnkeptPart(label, jobCountry)) return null;
   if (
     (jobCountry === 'CD' || jobCountry === 'BI') &&

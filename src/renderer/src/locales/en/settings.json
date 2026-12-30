@@ -125,7 +125,7 @@
       "voice": "Understanding requests"
     },
     "taskHint": {
-      "voice": "Reads what you type to Alex. Without a choice here, it uses the model for writing resumes."
+      "voice": "Reads what you type to Alex."
     },
     "automatic": "Chosen by Alex",
     "none": "No model yet. Connect OpenRouter or use a model on your computer.",

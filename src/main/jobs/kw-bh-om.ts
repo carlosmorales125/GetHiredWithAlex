@@ -225,11 +225,13 @@ export function gulfLocation(location: string): string {
 }
 
 const OMAN_OR_AMMAN = /(?<!\p{L})(?:ب|في )?عمان(?!\p{L})/u;
-const JORDAN = /(?<!\p{L})(?:الأردن|الاردن|jordan|amman|إربد|اربد|الزرقاء|العقبة)(?!\p{L})/iu;
+/** Jordan, its towns, and quarters of Amman ("العبدلي، عمان"); "عمان والزرقاء" has its "and" joined. */
+const JORDAN =
+  /(?<!\p{L})و?(?:الأردن|الاردن|jordan|amman|إربد|اربد|الزرقاء|العقبة|مادبا|مأدبا|السلط|العبدلي|الشميساني|الصويفية|عبدون|تلاع العلي|جبل (?:عمان|الحسين|اللويبدة))(?!\p{L})/iu;
 /**
  * What "عمان" is in a location: written alike, it is Oman or Jordan's capital. Oman where "سلطنة" stands before it,
- * another place of Oman beside it, or the site or the posting's tag is Oman's; null (no country) otherwise,
- * whatever the person's home. Undefined where the location doesn't hold it, or names Jordan or another country too.
+ * another place of Oman beside it, or the site or the posting's tag is Oman's; Jordan where the site or the tag is
+ * Jordan's; null (no country) otherwise, whatever the person's home. Undefined where the location doesn't hold it, or names Jordan or another country too.
  */
 export function fromOmanOrAmman(
   location: string,
@@ -246,7 +248,9 @@ export function fromOmanOrAmman(
     return 'OM';
   const beside = countryOf(rest);
   if (beside !== null) return beside === 'OM' ? 'OM' : null;
-  return sign.host === 'OM' || /^(?:ar|en)[-_]OM$/iu.test(sign.formLanguage) ? 'OM' : null;
+  if (sign.host === 'OM' || sign.host === 'JO') return sign.host;
+  const tag = /^(?:ar|en)[-_](OM|JO)$/iu.exec(sign.formLanguage)?.[1];
+  return tag && sign.host === null ? tag.toUpperCase() : null;
 }
 
 /**

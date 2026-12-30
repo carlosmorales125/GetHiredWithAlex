@@ -1,5 +1,13 @@
+import { tellsOfOnesLife } from '@shared/countries/ar-jo-ps-lb';
+import {
+  asksLevantFacts,
+  asksLevantLife,
+  foldLetters,
+  foldedReadings,
+} from '../personal/levant-life';
 import { isPrivateTopic, namesConvictions } from '../personal/private-topics';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
+import { DISABILITY_AT_WORK } from '@shared/countries/ar-iq-sy';
 import { ENGLISH_QUESTION_IDS } from '@shared/countries/en-questions';
 import type { FormLanguage } from '@shared/languages';
 import {
@@ -114,6 +122,29 @@ const SAUDI_AND_YEMENI_NAMES = [
   'saudi-yemeni-relatives',
   'gulf-asked-there',
 ];
+/**
+ * The same on Iraqi and Syrian forms: a passport, a bank, a payment card, and words such as "Rank", "Camp" and "Security
+ * clearance" (`ar-iq-sy.ts`). Entries that name the number (`iraqi-number-names`) are never here, nor a whole question
+ * about the person (`iraqi-syrian-own-life`).
+ */
+const IRAQI_AND_SYRIAN_NAMES = [
+  ...[
+    'iraqi-names',
+    'syrian-names',
+    'iraqi-syrian-relationship',
+    'iraqi-syrian-words',
+    'iraqi-syrian-words-arabic',
+  ],
+];
+/**
+ * The same on Jordanian, Palestinian and Lebanese forms: a passport, a bank, "Social security", and bare words such as
+ * "Camp" and "Registry". Whole questions about the person are in `NEVER_KEPT_PERSONAL` or `PERSONAL_THERE`, and
+ * entries that name a number (`jordanian-number-names`) in no list.
+ */
+const JORDANIAN_TO_LEBANESE_NAMES = [
+  ...['jordanian-names', 'palestinian-names', 'lebanese-names'],
+  ...['jo-ps-lb-words', 'jo-ps-lb-community', 'lebanese-words-french'],
+];
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
 /** The same on Liberian, Sierra Leonean, Gambian and Maltese forms: "Mobile money", "Voter ID", "PE", "NI". */
@@ -186,6 +217,20 @@ const NEVER_KEPT_PERSONAL = [
   ...['emirati-citizenship', 'qatari-citizenship'],
   ...['saudi-yemeni-family', 'saudi-yemeni-origin', 'saudi-citizenship', 'yemeni-citizenship'],
   ...['yemeni-war', 'saudi-yemeni-traits'],
+  // Iraq's and Syria's (`ar-iq-sy.ts`): the community, the party, displacement, detention, the army, the family's register.
+  ...['iraqi-syrian-origin', 'iraqi-syrian-party', 'iraqi-syrian-displacement'],
+  ...['iraqi-syrian-detention', 'iraqi-syrian-service', 'iraqi-syrian-civil-registration'],
+  ...['iraqi-syrian-person', 'iraqi-citizenship', 'syrian-citizenship'],
+  ...[
+    'iraqi-syrian-own-life',
+    'iraqi-syrian-own-life-arabic',
+    'iraqi-syrian-asked-outright-arabic',
+  ],
+  // Jordan's, Palestine's and Lebanon's (`ar-jo-ps-lb.ts`): registration as a refugee, a camp, the sect, a party, a
+  // detention, the civil register and the citizenship.
+  ...['jo-ps-lb-registered', 'jo-ps-lb-faith', 'jo-ps-lb-party', 'jo-ps-lb-detention'],
+  ...['jo-ps-lb-register', 'lebanese-person-french', 'lebanese-status-french'],
+  ...['jordanian-citizenship', 'palestinian-citizenship', 'lebanese-citizenship'],
 ];
 /**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
@@ -209,9 +254,13 @@ const PERSONAL_THERE = [
   'omani-citizenship',
   // The United Arab Emirates' and Qatar's that forms elsewhere ask too: a visa, a spouse, a police record, service.
   ...['ae-qa-visa', 'ae-qa-spouse', 'ae-qa-record', 'ae-qa-national-service'],
+  // Iraq's and Syria's on the army, the police, an injury or debts, which forms elsewhere ask too.
+  'iraqi-syrian-asked-elsewhere',
   // Saudi Arabia's and Yemen's own words (`shared/countries/ar-sa-ye.ts`): "Visa sponsorship" is a US form's too.
   'saudi-yemeni-residence',
   'saudi-yemeni-sponsor',
+  // Jordan's, Palestine's and Lebanon's that other forms ask too: service, dependents, a certificate of conduct.
+  ...['jo-ps-lb-service', 'jo-ps-lb-relatives', 'jo-ps-lb-record', 'lebanese-papers-french'],
   'injuries',
   'court-outcomes',
   'debts',
@@ -384,6 +433,8 @@ const ORDINARY_ELSEWHERE = new Set([
   ...KUWAITI_TO_OMANI_NAMES,
   ...EMIRATI_QATARI_NAMES,
   ...SAUDI_AND_YEMENI_NAMES,
+  ...IRAQI_AND_SYRIAN_NAMES,
+  ...JORDANIAN_TO_LEBANESE_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
@@ -413,6 +464,8 @@ const ONLY_THERE = new Set([
   ...KUWAITI_TO_OMANI_NAMES,
   ...EMIRATI_QATARI_NAMES,
   ...SAUDI_AND_YEMENI_NAMES,
+  ...IRAQI_AND_SYRIAN_NAMES,
+  ...JORDANIAN_TO_LEBANESE_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
@@ -503,6 +556,8 @@ function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
 const COMMUNITIES_OF_OTHERS = new Set([
   ...['english-communities', 'ae-qa-traits', 'ae-qa-words', 'ae-qa-disability'],
   ...['gulf-bidoon', 'gulf-sect', 'gulf-tribe', 'saudi-yemeni-traits'],
+  ...['iraqi-syrian-origin', 'iraqi-syrian-displacement', 'iraqi-syrian-detention'],
+  'iraqi-syrian-words',
 ]);
 /** "Supporting…", "you supported…", "your work with…", up to the end of the clause. */
 const WORK_WITH_OTHERS =
@@ -532,9 +587,9 @@ const asksOne = (label: string, fields: Labelled): boolean => {
   );
 };
 
-/** The entries of the seven Gulf countries' lists, but for the names of numbers. */
+/** The entries of the seven Gulf countries' lists and of Iraq's and Syria's, but for the names of numbers. */
 const GULF_ENTRY =
-  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni)-|^(?:saudi|yemeni|emirati|qatari|kuwaiti|bahraini|omani)-(?!num)/;
+  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni|iraqi-syrian|jo-ps-lb)-(?!asked-outright)|^(?:saudi|yemeni|emirati|qatari|kuwaiti|bahraini|omani|iraqi|syrian|jordanian|palestinian|lebanese)-(?!num|syrian-asked-outright)/;
 /** What a person has or is, after "your": "Describe your sponsor". */
 const OWN_THING =
   '(?:visa|resid|iqama|sponsor(?! (?:outreach|relations|strategy|pitch|bank))|kafeel|permit|immigra|national|citizen|passport|relig|faith|belie|sect|trib|clan|origin(?! story)|descent|famil|spouse|husband|wife|child|guardian|marital|marri|health|disab|illness|pregnan|hijab|legal|police|criminal|convic|loan|debt|status|father|mother|parent|hair|pray|deport|ban(?!k|d)|fast(?!er)|background|kids?(?!\\p{L})|sons?(?!\\p{L})|daughter|birth|age(?!n)|body|height|weight|race|racial|ethnic|colou?r|skin|(?:mother |native )?tongue|politic|relative|sexual|veil|accent)';
@@ -610,12 +665,63 @@ const holdsOnlyWork = (label: string, fields: Labelled): boolean => {
   const holding = eachQuestion(label)?.filter((question) => names(question, fields));
   return holding !== undefined && holding.length > 0 && holding.every(isWorkEssay);
 };
-/** Whether a word of the Gulf's lists is about work in a question that names none of the seven countries' forms. */
+/** The entries of Jordan, Palestine and Lebanon among them. */
+const LEVANT_ENTRY = /^(?:jo-ps-lb|jordanian|palestinian|lebanese)-/;
+/** Whether a word of the Gulf's lists is about work in a question that names none of these countries' forms. */
 const isGulfWordAtWork = (label: string, field: Labelled[number]): boolean => {
+  if (LEVANT_ENTRY.test(field.id) && tellsOfOnesLife(label)) return false;
   if (holdsOnlyWork(label, [field])) return true;
   const rest = label.replace(/[’`´]/gu, "'").replace(NO_PERMIT, ' ');
   return rest !== label && !names(rest, [field]);
 };
+
+/** Iraq, Syria, Jordan, Palestine and Lebanon, whose own forms aid agencies and offices use too. */
+const LEVANT: ReadonlySet<CountryCode> = new Set(['IQ', 'SY', 'JO', 'PS', 'LB']);
+/** Work with what those forms ask of the person: experience with it, ending in a word only a job gives it. */
+const WORK_WITH_IT =
+  /^\s*(?:(?:please )?(?:describe|tell us about) your experience|do you have (?:any )?experience|what (?:is your experience|experience do you have)|have you (?:ever )?worked) (?:with|in|on) (?:(?!(?:you|your|my|own|personal|as|and|or|while|when|being|from|a|an)(?!\p{L}))[\p{L}\p{N}/'-]+ ){1,5}(?:systems?|software|levels?|management|applications?|processing|program(?:me)?s?|databases?|data|research|policy|policies|projects?|digiti[sz]ation|coverage|platforms?|tools?|regulations?)\s*[?.!]?\s*$/iu;
+const ARABIC_WORK_WITH_IT =
+  /^\s*(?:(?:صف|ما|ما هي|اشرح|تحدث عن) خبر(?:ا)?تك (?:في|مع)|كيف (?:تتعامل|تعاملت|تدير|أدرت|تغطي|غطيت|تستخرج|تنظم|تدقق|تطور|تعالج)) [^\s؟?.!،؛:,;]+ [^؟?.!،؛:,;\n]+[؟?.!]?\s*$/u;
+/** What one went through, which such a sentence may still ask about: "خبرتك في سجون النظام". */
+const WENT_THROUGH = new RegExp(
+  foldLetters(
+    String.raw`(?<!\p{L})[وبل]?(?:ال)?(?:سجن|سجون|اعتقال|معتقل|معتقلات|أسر|احتجاز|نزوح|لجوء|تعذيب|إعاقة|مرض|بعث|نظام السابق|جيش|عسكري(?:ة|ا)?|تجنيد|ميليشيا|ميليشيات|مليشيا|مليشيات|فصيل|فصائل|أحزاب|حشد|بيشمركة|البشمركة|مقاومة|ثورة|حرب|قصف|حزب(?! المستخدمين))(?!\p{L})`,
+  ),
+  'u',
+);
+const CASES_OF_OTHERS = /(?<!\p{L})(?:حالات|طلبات|ملفات|قضايا) (?:اللجوء|النزوح)(?!\p{L})/gu;
+const asksWorkWithIt = (written: string): boolean => {
+  // Longer than the readings below go: in doubt it is the person's.
+  if (written.length > 2_000 || written.normalize('NFKC').length > 2_000) return false;
+  if (asksLevantLife(written) || asksLevantFacts(written)) return false;
+  const plain = written
+    .normalize('NFKC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/[’`´]/gu, "'")
+    .replace(/[\u064B-\u0652\u0670\u0640]/gu, '');
+  // Every way of reading the label must be about work.
+  if (
+    foldedReadings(plain.replace(CASES_OF_OTHERS, ' ')).some((reading) =>
+      WENT_THROUGH.test(reading),
+    )
+  )
+    return false;
+  return [plain, plain.replace(/[-_/]+/gu, ' ')].every(
+    (label) =>
+      !tellsOfOnesLife(label) &&
+      (WORK_WITH_IT.test(label) ||
+        (ARABIC_WORK_WITH_IT.test(label) && !ARABIC_ABOUT_ONESELF.test(label))),
+  );
+};
+/** The entries of the Gulf's and these countries' lists, and those of the latter alone. */
+const ARAB_ENTRY =
+  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni|iraqi|syrian|jo-ps-lb|jordanian|palestinian|lebanese)-/;
+const OF_THE_LEVANT = /^(?:iraqi|syrian|jo-ps-lb|jordanian|palestinian|lebanese)-/;
+/** A pack's personal questions a label may ask on its forms: in those five, not where it asks about work with them. */
+const questionsThere = (label: string, pack: CountryPack): Labelled =>
+  LEVANT.has(pack.code) && asksWorkWithIt(label)
+    ? pack.sensitiveQuestions.filter(({ id }) => !ARAB_ENTRY.test(id) || /asked-outright/.test(id))
+    : pack.sensitiveQuestions;
 
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
 const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
@@ -627,7 +733,8 @@ const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
           ((use === 'draft' ? !ONLY_THERE.has(field.id) : !ORDINARY_ELSEWHERE.has(field.id)) &&
             !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field)) &&
             !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
-            !(GULF_ENTRY.test(field.id) && isGulfWordAtWork(label, field))),
+            !(GULF_ENTRY.test(field.id) && isGulfWordAtWork(label, field)) &&
+            !(OF_THE_LEVANT.test(field.id) && names(label, [field]) && asksWorkWithIt(label))),
       );
 
 /** The entries on convictions of the countries whose forms leave them to the person. */
@@ -1077,19 +1184,33 @@ const asksPacificPerson = (written: string, fields: Labelled): boolean => {
   );
 };
 
-/** Papers, relatives and what the Gulf's forms ask as bare words, which are the person's own unless a phrase says they are about work. */
+/** Papers, relatives and what the forms of the Gulf, Iraq and Syria ask as bare words, which are the person's own unless a phrase says they are about work. */
 const BARE_PAPERS = new Set([
   ...['saudi-yemeni-permits', 'saudi-yemeni-relatives', 'gulf-asked-there'],
+  ...['iraqi-syrian-words', 'iraqi-syrian-words-arabic'],
+  ...['jo-ps-lb-words', 'lebanese-words-french'],
 ]);
+const PAPERS_ASKED = [COUNTRY_PACKS.SA!, COUNTRY_PACKS.IQ!, COUNTRY_PACKS.LB!].flatMap((pack) =>
+  pack.sensitiveQuestions.filter(({ id }) => BARE_PAPERS.has(id)),
+);
 /** Whether it may ask about a permit or a relative, where no job's country says which forms' words count. */
 const mayAskOwnPapers = (question: string): boolean => {
-  const papers = COUNTRY_PACKS.SA!.sensitiveQuestions.filter(({ id }) => BARE_PAPERS.has(id));
   const rest = question.trim().replace(/[’`´]/gu, "'").replace(NO_PERMIT, ' ');
-  return names(rest, papers) && !holdsOnlyWork(rest, papers);
+  return (
+    PAPERS_ASKED.some(
+      (field) =>
+        names(rest, [field]) &&
+        !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(rest, field)),
+    ) &&
+    (tellsOfOnesLife(rest) || !holdsOnlyWork(rest, PAPERS_ASKED))
+  );
 };
 
 /** The countries whose own lists already tell their work questions apart (`gulf-all.ts`). */
-const GULF: ReadonlySet<CountryCode> = new Set(['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM']);
+const GULF: ReadonlySet<CountryCode> = new Set([
+  ...['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM', 'IQ', 'SY'],
+  ...['JO', 'PS', 'LB'],
+]);
 /**
  * Whether the job country's own forms leave the question to the person ("Explain any visa refusals" in Saudi
  * Arabia, "Do you need any reasonable adjustments?" in the United Kingdom). A question about work with others is
@@ -1098,7 +1219,7 @@ const GULF: ReadonlySet<CountryCode> = new Set(['SA', 'YE', 'AE', 'QA', 'KW', 'B
 const leavesToPersonThere = (question: string, jobCountry: CountryCode | null): boolean => {
   const pack = jobCountry === null ? undefined : COUNTRY_PACKS[jobCountry];
   if (!pack || jobCountry === null || PACIFIC.has(jobCountry)) return false;
-  const fields = [...pack.sensitiveQuestions, ...pack.idFields];
+  const fields = [...questionsThere(question, pack), ...pack.idFields];
   if (!names(question, fields)) return false;
   if (asksOnlyAboutWork(question) && !GULF.has(jobCountry)) return false;
   return fields.some(
@@ -1981,7 +2102,9 @@ export function yourselfReason(
   // every form, never answered from the US answers either.
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
-  if (pack && asksOne(label, pack.sensitiveQuestions)) return 'sensitive';
+  if (pack && asksOne(label, questionsThere(label, pack))) return 'sensitive';
+  if (pack && LEVANT.has(pack.code) && (asksLevantLife(label) || asksLevantFacts(label)))
+    return 'sensitive';
   // "Citizen? If yes, please explain": each question by itself, on the forms of the Pacific.
   if (pack && PACIFIC.has(pack.code)) {
     if (asksPacificLife(label)) return 'sensitive';
@@ -2018,7 +2141,14 @@ export function yourselfReason(
   )
     return 'sensitive';
   if (jobCountry !== 'US') {
-    const key = fieldKey(label, language);
+    // In Iraq and Syria the words for one's work with people with disabilities are read apart first, as their lists do:
+    // in a field to write in. A list of choices is no essay, so it stays the person's.
+    const written = !more.field || more.field.type === 'text' || more.field.type === 'textarea';
+    const read =
+      written && (jobCountry === 'IQ' || jobCountry === 'SY')
+        ? withoutPhrases(normalizeLabel(label), DISABILITY_AT_WORK)
+        : label;
+    const key = fieldKey(read, language);
     if (key && US_EQUAL_OPPORTUNITY.has(key)) return 'sensitive';
   }
   return null;

@@ -13,7 +13,7 @@ import { SUDANS_FORM_QUESTIONS } from './sudans';
 type Questions = CountryPack['sensitiveQuestions'];
 
 /** The parts of the shared lists of eastern Africa that hold nothing of Africa's own. */
-const picked = (entries: Questions, ids: readonly string[]): Questions =>
+export const picked = (entries: Questions, ids: readonly string[]): Questions =>
   entries.filter(({ id }) => ids.includes(id));
 
 export const SAUDI_YEMENI_ID_FIELDS: CountryPack['idFields'] = picked(EAST_AFRICAN_ID_FIELDS, [
@@ -83,7 +83,7 @@ const FAMILY_AND_FAITH = [
   ...['blood group', 'blood type'],
 ];
 /** Everyday words ("weight" of a load, "origin" of a bug): only where the form asks them of the person. */
-const askedOf = (nouns: readonly string[]): string[] => [
+export const askedOf = (nouns: readonly string[]): string[] => [
   ...joined(
     [
       ...['your', 'my', 'applicant', "applicant's", 'candidate', "candidate's", 'employee'],
@@ -266,13 +266,13 @@ export const SAUDI_YEMENI_QUESTIONS: Questions = [
 const PREFIXES = ['', 'و', 'ف', 'ب', 'ل', 'ك'];
 const ENDINGS = ['ك', 'كم', 'ه', 'ها', 'ي'];
 /** "جنسية": جنسيتك، وجنسيتك، بجنسيتكم; "كفيل": كفيلك، لكفيلك. */
-const yours = (...nouns: readonly string[]): string[] =>
+export const yours = (...nouns: readonly string[]): string[] =>
   nouns.flatMap((noun) => {
     const stem = noun.endsWith('ة') ? `${noun.slice(0, -1)}ت` : noun;
     return PREFIXES.flatMap((prefix) => ENDINGS.map((ending) => `${prefix}${stem}${ending}`));
   });
 /** "والجنسية", "بالجنسية", "للجنسية". */
-const joinedToThe = (...nouns: readonly string[]): string[] =>
+export const joinedToThe = (...nouns: readonly string[]): string[] =>
   nouns.flatMap((noun) => [
     ...['و', 'ف', 'ب', 'ك', 'وب'].map((prefix) => `${prefix}ال${noun}`),
     `لل${noun}`,
@@ -298,7 +298,7 @@ const WHERE_YOU_LIVE = [
 ].flatMap((place) => ENDINGS.map((ending) => `${place} إقامت${ending}`));
 
 /** "مسلم": مسلمة، والمسلم، للمسلمة, as `yours` and `joinedToThe` do for nouns. */
-const inEveryForm = (...traits: readonly string[]): string[] =>
+export const inEveryForm = (...traits: readonly string[]): string[] =>
   traits.flatMap((trait) =>
     [trait, `${trait}ة`].flatMap((form) => [
       ...['', 'و', 'ف', 'ك', 'ال', 'وال', 'بال', 'كال', 'لل'].map((prefix) => `${prefix}${form}`),
@@ -330,7 +330,7 @@ const TRAITS_AT_WORK_IN_ARABIC = [
   ),
 ];
 /** A person's words that mean nothing about work: with "the", joined to another word, and "your". */
-const nounInEveryForm = (...nouns: readonly string[]): string[] => [
+export const nounInEveryForm = (...nouns: readonly string[]): string[] => [
   ...nouns.flatMap((noun) => [noun, `و${noun}`, `ال${noun}`]),
   ...yours(...nouns),
   ...joinedToThe(...nouns),

@@ -1158,10 +1158,15 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [ENGLISH_SHAPES.kw, '965'],
   [ENGLISH_SHAPES.bh, '973'],
   [ENGLISH_SHAPES.om, '968'],
+  [ENGLISH_SHAPES.iq, '964'],
+  [ENGLISH_SHAPES.sy, '963'],
+  [ENGLISH_SHAPES.jo, '962'],
+  [ENGLISH_SHAPES.ps, '970'],
+  [ENGLISH_SHAPES.lb, '961'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
-  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269|44|353|61|64|27|264|267|234|233|63|254|256|255|260|263|265|230|266|268|211|249|231|232|220|356|501|592|679|675|677|685|676|688|686|674|692|691|680|966|967|971|974|965|973|968|1)[ .-]/.test(
+  /^00(?:33|377|225|221|509|237|241|223|226|243|242|229|228|227|235|224|236|261|248|678|257|250|253|269|44|353|61|64|27|264|267|234|233|63|254|256|255|260|263|265|230|266|268|211|249|231|232|220|356|501|592|679|675|677|685|676|688|686|674|692|691|680|966|967|971|974|965|973|968|964|963|962|970|972|961|1)[ .-]/.test(
     text,
   ) &&
   [...Object.values(FRENCH_SHAPES), ...Object.values(ENGLISH_SHAPES)].some(([shape]) =>
@@ -1172,7 +1177,7 @@ const KENYAN_ID = /(?<!\p{L})ID(?: ?(?:[Cc]ard|[Nn]umber|[Nn]o\.?))?(?: is)? ?:?
  * The mobiles (the Gulf's landlines too) of the English-speaking countries of Africa, the Pacific, the Gulf, the Philippines and Malta with their code and no "+" ("2348031234567"), as people there write them: phones in a phone field for a job there.
  */
 const MOBILE_WITH_CODE =
-  /^(?:270?[6-8]\d{8}|2640?8\d{8}|2677\d{7}|2340?[7-9]\d{9}|2330?[25]\d{8}|630?9\d{9}|2540?[17]\d{8}|2560?7\d{8}|2550?[67]\d{8}|2600?[79]\d{8}|2630?7\d{8}|2650?[89]\d{8}|2305\d{7}|266[56]\d{7}|2687\d{7}|2(?:11|49)0?9\d{8}|2310?[578]\d{8}|2320?[2-8]\d{7}|220[2-9]\d{6}|356[79]\d{7}|5016\d{6}|5926\d{6}|675[78]\d{7}|686[67]\d{7}|9660?(?:5\d{8}|1[1-7]\d{7})|9677\d{8}|9710?(?:5\d{8}|[2-46-9]\d{7})|974[3-7]\d{7}|965[24569]\d{7}|973[136]\d{7}|968[279]\d{7})$/;
+  /^(?:270?[6-8]\d{8}|2640?8\d{8}|2677\d{7}|2340?[7-9]\d{9}|2330?[25]\d{8}|630?9\d{9}|2540?[17]\d{8}|2560?7\d{8}|2550?[67]\d{8}|2600?[79]\d{8}|2630?7\d{8}|2650?[89]\d{8}|2305\d{7}|266[56]\d{7}|2687\d{7}|2(?:11|49)0?9\d{8}|2310?[578]\d{8}|2320?[2-8]\d{7}|220[2-9]\d{6}|356[79]\d{7}|5016\d{6}|5926\d{6}|675[78]\d{7}|686[67]\d{7}|9660?(?:5\d{8}|1[1-7]\d{7})|9677\d{8}|9710?(?:5\d{8}|[2-46-9]\d{7})|974[3-7]\d{7}|965[24569]\d{7}|973[136]\d{7}|968[279]\d{7}|9640?(?:7\d{9}|1\d{7})|9630?(?:9\d{8}|[1-5]\d{7,8})|9620?(?:7[789]|[2356])\d{7}|97[02]0?(?:5[69]|[2489])\d{7}|9610?(?:7\d{7}|81\d{6}|3\d{6}))$/;
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/[ .-]/.test(run.text[prefix.length] ?? '');
@@ -3049,13 +3054,15 @@ export function isNeverKept(
   // Nor is one the whole answer to a phone question in the job's or the person's own country's
   // form ("00244 923 123 456", fourteen digits, one in ten of which passes Luhn's check); no card
   // number starts with 0, nor is one written with 225 or 229 apart, as an Ivorian or Beninese
-  // phone is, nor has one thirteen digits from 234, as a Nigerian mobile with its code has.
+  // phone is, nor has one thirteen digits from 234 or 9647, as a Nigerian or Iraqi mobile with its code has.
   return [...value.matchAll(CARD)].some(({ 0: found, index }) => {
     const digits = found.replace(/\D/g, '');
     if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
     if (isFrenchPhoneAfter00(found.trim())) return false;
     if (
-      (digits.startsWith('0') || /^22[59][ .-]/.test(found) || /^2340?[7-9]\d{9}$/.test(digits)) &&
+      (digits.startsWith('0') ||
+        /^22[59][ .-]/.test(found) ||
+        /^(?:2340?[7-9]|9640?7)\d{9}$/.test(digits)) &&
       ownCountryPhone(
         { text: found, digits, start: index },
         value,

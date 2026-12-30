@@ -125,7 +125,7 @@
       "voice": "Memahami permintaan"
     },
     "taskHint": {
-      "voice": "Memahami apa yang Anda ketik untuk Alex. Jika tidak dipilih, model penulisan CV yang dipakai."
+      "voice": "Memahami apa yang Anda ketik untuk Alex."
     },
     "automatic": "Dipilih oleh Alex",
     "none": "Belum ada model. Hubungkan OpenRouter atau gunakan model di komputer Anda.",

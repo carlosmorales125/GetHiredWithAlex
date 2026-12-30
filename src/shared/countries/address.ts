@@ -20,6 +20,13 @@ import {
   SOUTH_SUDANESE_STATES,
   SUDANESE_STATES,
 } from './lesotho-eswatini-sudans-places';
+import { IRAQI_GOVERNORATES, SYRIAN_GOVERNORATES } from './iq-sy-places';
+import {
+  JORDANIAN_GOVERNORATES,
+  LEBANESE_GOVERNORATES,
+  lebaneseGovernorateInFrench,
+  PALESTINIAN_GOVERNORATES,
+} from './jo-ps-lb-places';
 import { SAUDI_REGIONS, YEMENI_GOVERNORATES } from './sa-ye-places';
 
 export type AddressField = 'street' | 'area' | 'city' | 'region' | 'postalCode';
@@ -831,6 +838,11 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   AE: EMIRATES_IN_LISTS,
   SA: SAUDI_REGIONS,
   YE: YEMENI_GOVERNORATES,
+  IQ: IRAQI_GOVERNORATES,
+  SY: SYRIAN_GOVERNORATES,
+  JO: JORDANIAN_GOVERNORATES,
+  PS: PALESTINIAN_GOVERNORATES,
+  LB: LEBANESE_GOVERNORATES,
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
@@ -889,6 +901,11 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   AE: /^emirate of | emirate$|^اماره /,
   SA: /^(?:emirate|province|region) of | emirate$/,
   YE: /^governorate of | governorate$/,
+  IQ: GOVERNORATE,
+  SY: GOVERNORATE,
+  JO: GOVERNORATE,
+  PS: GOVERNORATE,
+  LB: /^(?:governorate|governate|gouvernorat|mou?hafazat?) (?:of |de |du |d')?(?:the |la |l')?|^محافظه | (?:governorate|governate|gov\.?|mou?hafazat?)$/,
   LR: /^county of | county$/,
   SL: /^district of | district$/,
   JM: /^parish of | parish$/,
@@ -921,6 +938,9 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'AE',
   'SA',
   'YE',
+  'IQ',
+  'SY',
+  ...['JO', 'PS', 'LB'],
   'LR',
   'SL',
   'JM',
@@ -1175,6 +1195,47 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'region',
     r: 'AC',
     k: YEMENI_GOVERNORATES.map((names) => [...names]),
+  },
+  // Iraq: the bundled layout with the neighborhood (الحي) and Halabja, a governorate since 2025. The postcode, which few
+  // use, below the town (UPU).
+  IQ: {
+    f: '%N%n%O%n%A%n%D%n%C%n%Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    z: '\\d{5}',
+    k: IRAQI_GOVERNORATES.map((names) => [...names]),
+  },
+  // Syria: no bundled layout and no postcode (UPU).
+  SY: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: SYRIAN_GOVERNORATES.map((names) => [...names]),
+  },
+  // Jordan: the bundled layout with the neighborhood and the governorate (المحافظة), which forms ask apart; the
+  // postcode goes after the town (UPU). Palestine and Lebanon: the same; the UPU knows no Lebanese postcode.
+  JO: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: JORDANIAN_GOVERNORATES.map((names) => [...names]),
+  },
+  PS: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: PALESTINIAN_GOVERNORATES.map((names) => [...names]),
+  },
+  LB: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: LEBANESE_GOVERNORATES.map((names) => [...names]),
   },
   // Liberia: the county, which the bundled layout leaves out, but forms and CV guides ask it. The
   // community ("Sinkor") goes under the street. Neither is needed.
@@ -2050,7 +2111,8 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 
 /** Countries whose list gives the name in Latin letters first and in Arabic second. */
 const IN_TWO_SCRIPTS: ReadonlySet<string> = new Set([
-  ...['TD', 'DJ', 'KM', 'SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM'],
+  ...['TD', 'DJ', 'KM', 'SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM', 'IQ', 'SY'],
+  ...['JO', 'PS', 'LB'],
 ]);
 
 /**
@@ -2058,7 +2120,8 @@ const IN_TWO_SCRIPTS: ReadonlySet<string> = new Set([
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
  * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and the
  * Arabic name of a Chadian province, a Djiboutian région, a Comorian island, a Sudanese state, a Saudi region, an
- * emirate or a Yemeni, Kuwaiti, Bahraini or Omani governorate on an Arabic form;
+ * emirate or a Yemeni, Kuwaiti, Bahraini, Omani, Iraqi, Syrian, Jordanian, Palestinian or Lebanese governorate on an
+ * Arabic form;
  * otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
@@ -2080,6 +2143,7 @@ export function regionIn(country: string, region: string, language: string): str
   if (IN_TWO_SCRIPTS.has(country)) {
     const names = centralAfricanRegion(country, region);
     if (!names) return region;
+    if (country === 'LB' && language === 'fr') return lebaneseGovernorateInFrench(names[0]!);
     return language === 'ar' ? names[1]! : names[0]!;
   }
   if (language !== 'ru') return region;

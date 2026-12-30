@@ -1359,6 +1359,90 @@ const yemeniProfile = lusophoneProfile(
   400000,
   'month',
 );
+const iraqiProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Noor', lastName: 'Alwan' },
+    '+964 770 123 4567',
+    {
+      street: 'Karrada Street',
+      area: 'Karrada',
+      city: 'Baghdad',
+      region: 'Baghdad',
+      postalCode: '10069',
+      country: 'IQ',
+    },
+    'IQD',
+    1500000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'IQ', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const syrianProfile = lusophoneProfile(
+  { firstName: 'Lina', lastName: 'Haddad' },
+  '+963 944 123 456',
+  {
+    street: 'Baghdad Street',
+    area: 'Al Qassaa',
+    city: 'Damascus',
+    region: 'Damascus',
+    postalCode: '',
+    country: 'SY',
+  },
+  'SYP',
+  20000,
+  'month',
+);
+const jordanianProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Lina', lastName: 'Haddad' },
+    '+962 79 012 3456',
+    {
+      street: '12 Rainbow Street',
+      area: 'Jabal Amman',
+      city: 'Amman',
+      region: 'Amman',
+      postalCode: '11181',
+      country: 'JO',
+    },
+    'JOD',
+    900,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'JO', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const palestinianProfile = lusophoneProfile(
+  { firstName: 'Yara', lastName: 'Nasser' },
+  '+970 59 912 3456',
+  {
+    street: 'Al-Irsal Street',
+    area: 'Al-Masyoun',
+    city: 'Ramallah',
+    region: 'Ramallah and al-Bireh',
+    postalCode: '',
+    country: 'PS',
+  },
+  'ILS',
+  4500,
+  'month',
+);
+const lebaneseProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Maya', lastName: 'Khoury' },
+    '+961 71 123 456',
+    {
+      street: 'Gouraud Street',
+      area: 'Gemmayzeh',
+      city: 'Beirut',
+      region: 'Beirut',
+      postalCode: '',
+      country: 'LB',
+    },
+    'USD',
+    1500,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'LB', authorized: 'yes', needsSponsorship: 'no' } },
+];
 const liberianProfile = lusophoneProfile(
   { firstName: 'Hawa', lastName: 'Kollie' },
   '+231 770 554 538',
@@ -2422,6 +2506,38 @@ const arabicYemen = {
   profile: yemeniProfile,
   job: jobIn('Acme Aden', 'Aden, Yemen'),
   code: 'year',
+};
+const iraq = { profile: iraqiProfile, job: jobIn('Acme Baghdad', 'Baghdad, Iraq'), code: 'iq' };
+const arabicIraq = {
+  profile: iraqiProfile,
+  job: jobIn('Acme Basra', 'البصرة، العراق'),
+  code: 'iqar',
+};
+const syria = {
+  profile: syrianProfile,
+  job: jobIn('Acme Damascus', 'Damascus, Syria'),
+  code: 'sy',
+};
+const arabicSyria = {
+  profile: syrianProfile,
+  job: jobIn('Acme Aleppo', 'حلب، سوريا'),
+  code: 'syar',
+};
+const jordan = { profile: jordanianProfile, job: jobIn('Acme Amman', 'Amman, Jordan'), code: 'jo' };
+const palestine = {
+  profile: palestinianProfile,
+  job: jobIn('Acme Ramallah', 'Ramallah, Palestine'),
+  code: 'ps',
+};
+const lebanon = {
+  profile: lebaneseProfile,
+  job: jobIn('Acme Beirut', 'Beirut, Lebanon'),
+  code: 'lb',
+};
+const frenchLebanon = {
+  profile: lebaneseProfile,
+  job: jobIn('Acme Beyrouth', 'Beyrouth, Liban'),
+  code: 'lbfr',
 };
 const liberia = {
   profile: liberianProfile,
@@ -7237,6 +7353,369 @@ test.describe('Yemen', () => {
       rtlProbe: 'الجنسية',
     });
     expect(site.state.forms.year.phone?.replace(/\D/g, '')).toContain('712345678');
+  });
+});
+
+test.describe('Iraq', () => {
+  test('fills the governorate and the pay in Iraqi dinars, asks the district, the block and pay in dollars, and leaves the National Card, the ethnicity and service as an officer', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: iraq,
+      shows: ['Noor', 'Alwan', 'Karrada Street', 'Baghdad', '1500000'],
+      yourself: [
+        "Father's Name",
+        'Full name as in passport',
+        'Date of birth',
+        'Present nationality',
+        'Marital status',
+        'Unified National Card Number',
+        'Ethnicity',
+        'Are you currently or have you been a Military Officer?',
+      ],
+      form: {
+        firstName: 'Noor',
+        lastName: 'Alwan',
+        email: 'noor.alwan@example.com',
+        street: 'Karrada Street',
+        neighborhood: 'Karrada',
+        city: 'Baghdad',
+        governorate: 'Baghdad',
+        authorized: 'Yes',
+        pay: '1500000',
+        whatsapp: '',
+        mahalla: '',
+        district: '',
+        kri: '',
+        payUsd: '',
+        fatherName: '',
+        passportName: '',
+        dob: '',
+        nationality: '',
+        marital: '',
+        idNumber: '',
+        ethnicity: '',
+        officer: '',
+      },
+      note: null,
+      rtlProbe: 'Ethnicity',
+    });
+    expect(site.state.forms.iq.mobile?.replace(/\D/g, '')).toContain('7701234567');
+  });
+
+  test('fills an Arabic form with the governorate in Arabic, asks the qadha, nahiya, mahalla, zuqaq and dar, and leaves the parents’ names and the ethnicity', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicIraq,
+      shows: ['Noor', 'Alwan', 'بغداد', '1500000'],
+      yourself: ['اسم الأب', 'اسم الأم', 'رقم البطاقة الوطنية', 'تاريخ الميلاد', 'القومية'],
+      form: {
+        firstName: 'Noor',
+        lastName: 'Alwan',
+        email: 'noor.alwan@example.com',
+        governorate: 'بغداد',
+        area: 'Karrada',
+        city: 'Baghdad',
+        pay: '1500000',
+        qadha: '',
+        nahiya: '',
+        mahalla: '',
+        zuqaq: '',
+        dar: '',
+        fatherName: '',
+        motherName: '',
+        idNumber: '',
+        dob: '',
+        ethnicity: '',
+      },
+      note: null,
+      rtlProbe: 'القومية',
+    });
+    expect(site.state.forms.iqar.phone?.replace(/\D/g, '')).toContain('7701234567');
+  });
+});
+
+test.describe('Syria', () => {
+  test('fills a form in English and Arabic with the governorate and the pay in Syrian pounds, asks the area and pay in dollars, and leaves the birthplace, relatives and displacement', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: syria,
+      shows: ['Lina Haddad', 'Baghdad Street', 'Damascus', '20000'],
+      yourself: [
+        'Gender/الجنس',
+        'Marital status/الحالة الاجتماعية',
+        'Birth Date/تاريخ الميلاد',
+        'Place of birth /مكان الولادة',
+        'Nationality/الجنسية',
+        'Do you have any relative working in Acme/هل لديك أي أقارب في المنظمة',
+        'Are you with special needs?/هل انت من ذوي الاحتياجات الخاصة',
+        'Are you an internally displaced person?',
+        'Mother languages/اللغة الام',
+      ],
+      form: {
+        fullName: 'Lina Haddad',
+        email: 'lina.haddad@example.com',
+        street: 'Baghdad Street',
+        city: 'Damascus',
+        governorate: 'Damascus',
+        pay: '20000',
+        whatsapp: '',
+        district: '',
+        payUsd: '',
+        gender: '',
+        marital: '',
+        dob: '',
+        birthplace: '',
+        nationality: '',
+        relative: '',
+        needs: '',
+        displaced: '',
+        languages: '',
+      },
+      note: null,
+      rtlProbe: 'Are you an internally displaced person?',
+    });
+    expect(site.state.forms.sy.phone?.replace(/\D/g, '')).toContain('944123456');
+  });
+
+  test('fills an Arabic form that asks the first name and الكنية together, and leaves the national number, the place of registration and military service', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicSyria,
+      shows: ['Lina Haddad', 'Baghdad Street', 'دمشق', '20000'],
+      yourself: [
+        'اسم الأب',
+        'اسم الأم',
+        'الرقم الوطني',
+        'محل ورقم القيد',
+        'تاريخ الميلاد',
+        'مكان الولادة',
+        'الجنس',
+        'الجنسية',
+        'خدمة العلم',
+      ],
+      form: {
+        fullName: 'Lina Haddad',
+        email: 'lina.haddad@example.com',
+        street: 'Baghdad Street',
+        area: 'Al Qassaa',
+        city: 'Damascus',
+        governorate: 'دمشق',
+        pay: '20000',
+        nahiya: '',
+        fatherName: '',
+        motherName: '',
+        idNumber: '',
+        khana: '',
+        dob: '',
+        birthplace: '',
+        gender: '',
+        nationality: '',
+        service: '',
+      },
+      note: null,
+      rtlProbe: 'خدمة العلم',
+    });
+    expect(site.state.forms.syar.phone?.replace(/\D/g, '')).toContain('944123456');
+  });
+});
+
+test.describe('Jordan', () => {
+  test('fills the governorate in a list, the area and the pay in dinars, asks the building, the name in Arabic and the home phone, and leaves the national number, the father’s and grandfather’s names and military service', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: jordan,
+      shows: ['Lina', 'Haddad', 'Jabal Amman', 'Amman Governorate', '900'],
+      yourself: [
+        "Father's Name",
+        "Grandfather's Name",
+        'National ID',
+        'Civil Record ID',
+        'Nationality',
+        'Date of Birth',
+        'Military Service Status',
+        'Social Security Number',
+      ],
+      form: {
+        firstName: 'Lina',
+        lastName: 'Haddad',
+        email: 'lina.haddad@example.com',
+        street: '12 Rainbow Street',
+        area: 'Jabal Amman',
+        city: 'Amman',
+        governorate: 'Amman Governorate',
+        authorized: 'Yes',
+        expected: '900',
+        nameArabic: '',
+        building: '',
+        homePhone: '',
+        poBox: '',
+        current: '',
+        fatherName: '',
+        grandfather: '',
+        nationalId: '',
+        civilRecord: '',
+        nationality: '',
+        dob: '',
+        service: '',
+        ssc: '',
+      },
+      note: null,
+      rtlProbe: 'Military Service Status',
+    });
+    expect(site.state.forms.jo.mobile?.replace(/\D/g, '')).toContain('790123456');
+  });
+});
+
+test.describe('Palestine', () => {
+  test('fills an Arabic form with the governorate in Arabic and the pay in shekels, asks the area, the village and pay with no currency, and leaves the identity number and whether the person is a refugee', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: palestine,
+      shows: ['Yara Nasser', 'Al-Irsal Street', 'رام الله والبيرة', '4500'],
+      yourself: [
+        'الاسم الرباعي',
+        'رقم الهوية',
+        'تاريخ الميلاد',
+        'مكان الميلاد',
+        'الحالة الاجتماعية',
+        'هل أنت لاجئ؟',
+        'اسم المخيم',
+        'الانتماء السياسي',
+        'هل سبق اعتقالك؟',
+      ],
+      form: {
+        fullName: 'Yara Nasser',
+        email: 'yara.nasser@example.com',
+        street: 'Al-Irsal Street',
+        city: 'Ramallah',
+        governorate: 'رام الله والبيرة',
+        pay: '4500',
+        zone: '',
+        village: '',
+        landline: '',
+        payAny: '',
+        fourNames: '',
+        idNumber: '',
+        dob: '',
+        birthplace: '',
+        marital: '',
+        refugee: '',
+        camp: '',
+        party: '',
+        detained: '',
+      },
+      note: null,
+      rtlProbe: 'هل أنت لاجئ؟',
+    });
+    expect(site.state.forms.ps.phone?.replace(/\D/g, '')).toContain('599123456');
+  });
+});
+
+test.describe('Lebanon', () => {
+  test('fills a form in English and Arabic with the governorate and the pay in dollars, asks the floor, the caza and pay with no currency, and leaves the register, the sect and the NSSF number', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: lebanon,
+      shows: ['Maya', 'Khoury', 'Gouraud Street', 'Beirut', '1500'],
+      yourself: [
+        "Father's Name / اسم الأب",
+        'Nationality / الجنسية',
+        'Place and Number of Register / محل ورقم القيد',
+        'Sect / الطائفة',
+        'Date of Birth / تاريخ الولادة',
+        'NSSF Number / رقم الضمان الاجتماعي',
+      ],
+      form: {
+        firstName: 'Maya',
+        lastName: 'Khoury',
+        email: 'maya.khoury@example.com',
+        street: 'Gouraud Street',
+        city: 'Beirut',
+        governorate: 'Beirut',
+        authorized: 'Yes',
+        pay: '1500',
+        floor: '',
+        caza: '',
+        payAny: '',
+        fatherName: '',
+        nationality: '',
+        register: '',
+        sect: '',
+        dob: '',
+        nssf: '',
+      },
+      note: null,
+      rtlProbe: 'Sect / الطائفة',
+    });
+    expect(site.state.forms.lb.mobile?.replace(/\D/g, '')).toContain('71123456');
+  });
+
+  test('fills a form in French, some labels in English too, with the governorate in French and the country, asks the birth name, the landline and the building, and leaves the rite, the register and the CNSS', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: frenchLebanon,
+      shows: ['Maya', 'Khoury', 'Gemmayzeh', 'Beyrouth', 'Liban', '1500'],
+      yourself: [
+        'Prénom du père',
+        'Nationalité',
+        'Numéro de registre',
+        'Rite',
+        'Date de naissance',
+        'Situation familiale',
+        'Numéro CNSS',
+      ],
+      form: {
+        firstName: 'Maya',
+        lastName: 'Khoury',
+        email: 'maya.khoury@example.com',
+        street: 'Gouraud Street',
+        area: 'Gemmayzeh',
+        city: 'Beirut',
+        governorate: 'Beyrouth',
+        country: 'Liban',
+        authorized: 'Oui',
+        expected: '1500',
+        maidenName: '',
+        landline: '',
+        building: '',
+        caza: '',
+        current: '',
+        fatherName: '',
+        nationality: '',
+        register: '',
+        rite: '',
+        dob: '',
+        family: '',
+        cnss: '',
+      },
+      note: null,
+      rtlProbe: 'Situation familiale',
+    });
+    expect(site.state.forms.lbfr.phone?.replace(/\D/g, '')).toContain('71123456');
   });
 });
 

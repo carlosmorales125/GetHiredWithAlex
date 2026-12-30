@@ -54,10 +54,6 @@ export class ModelService {
 
     const choose = (task: Task): ModelOverview['tasks'][Task] => {
       const picked = settings[`model_${task}`];
-      // Understanding requests is short work: it follows the resume model unless told otherwise.
-      if (task === 'voice' && !(picked && usable[picked.provider])) {
-        return choose('resume');
-      }
       if (picked && usable[picked.provider]) return { ref: picked, automatic: false };
       // Writing needs less of a model than applying, so it can stay on the user's computer.
       const order = task === 'apply' ? [cloud.models, local.models] : [local.models, cloud.models];
@@ -66,7 +62,8 @@ export class ModelService {
         const model = provider && usable[provider] ? chooseModel(task, models) : null;
         if (provider && model) return { ref: { provider, model }, automatic: true };
       }
-      return { ref: null, automatic: true };
+      // Requests to Alex still work when only the model picked for resumes can answer.
+      return task === 'voice' ? choose('resume') : { ref: null, automatic: true };
     };
     const tasks = {
       resume: choose('resume'),

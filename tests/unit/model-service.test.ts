@@ -84,21 +84,24 @@ const chosen = async () => {
 };
 
 describe('the model for each task', () => {
-  it('lets voice follow the resume model until it has its own', async () => {
+  it('for requests to Alex stays the same when the model for resumes changes', async () => {
+    const before = (await service.overview()).tasks.voice;
+    expect(before).toEqual({ ref: { provider: 'openrouter', model: free }, automatic: true });
     settings.model_resume = { provider: 'openrouter', model: 'a/paid' };
-    expect((await service.overview()).tasks.voice).toEqual({
-      ref: settings.model_resume,
-      automatic: false,
-    });
-    expect((await service.targets()).voice).toMatchObject({ model: 'a/paid' });
-    settings.model_voice = { provider: 'openrouter', model: free };
-    expect((await service.overview()).tasks.voice).toEqual({
-      ref: settings.model_voice,
-      automatic: false,
-    });
+    expect((await service.overview()).tasks.voice).toEqual(before);
     expect((await service.targets()).voice).toMatchObject({ model: free });
-    // A voice model on a provider that is off isn't used.
+    settings.model_voice = { provider: 'openrouter', model: 'a/paid' };
+    settings.model_resume = null;
+    const { resume, voice } = (await service.overview()).tasks;
+    expect(voice).toEqual({ ref: settings.model_voice, automatic: false });
+    expect(resume.automatic).toBe(true);
+    // A model on a provider that is off isn't used.
     settings.model_voice = { provider: 'local', model: 'gone' };
+    expect((await service.overview()).tasks.voice).toEqual(before);
+  });
+  it('for requests to Alex is the one for resumes when no other can do it', async () => {
+    cloud = { ...cloud, models: cloud.models.filter(({ id }) => id === 'a/paid') };
+    settings.model_resume = { provider: 'openrouter', model: 'a/paid' };
     expect((await service.overview()).tasks.voice.ref).toEqual(settings.model_resume);
   });
   it('is a free OpenRouter model at first', async () => {

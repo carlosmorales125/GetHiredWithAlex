@@ -95,6 +95,9 @@ test('picks an OpenRouter model by price and contacts nobody else', async ({ lau
       .first(),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: /Writing resumes/ })).toBeFocused();
+  // The other tasks keep their own: only one of the four was picked.
+  await expect(page.getByText('Chosen by Alex', { exact: true })).toHaveCount(3);
+  await expect(page.locator('#panel-models').getByText(/DeepSeek V4.1 Flash/)).toHaveCount(1);
 
   server.state.answers = [developer];
   expect((await importResume(page)).ok).toBe(true);

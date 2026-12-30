@@ -1,3 +1,5 @@
+import { asksLevantFacts, asksLevantLife } from './levant-life';
+
 /**
  * What the person may save and use again on a form, but no model writes about or reads: convictions
  * and arrests, citizenship or immigration status, and the person's own disability. The words are written by hand and not checked
@@ -115,6 +117,7 @@ const OWN_LIFE_IN_ARABIC =
   /(?<!\p{L})(?:[ولب]?(?:قبيلتك|عشيرتك|ديانتك|دينك|مذهبك|طائفتك)(?!\p{L})|عدد (?:أطفالك|اطفالك|أولادك|اولادك)(?! في)|حالتك الاجتماعية|(?:من )?أي قبيلة|هل لديك (?:أطفال|اطفال|أولاد|اولاد)(?!\p{L})|هل (?:أنت|انت) (?:مسلم|مسيحي|متزوج|نازح|لاجئ)ة?(?!\p{L}| ل))/u;
 /** Whether a question asks of the person's own life in one of these ways. */
 export const asksOwnLife = (text: string): boolean =>
+  asksLevantLife(text) ||
   readings(text).some((one) => OWN_LIFE.test(one) || OWN_LIFE_IN_ARABIC.test(one));
 
 /** Whether a question or answer never goes into a request for a draft. */
@@ -122,4 +125,5 @@ export const isPrivateTopic = (text: string): boolean =>
   namesConvictions(text) ||
   namesStatus(text) ||
   asksOwnLife(text) ||
+  asksLevantFacts(text) ||
   readings(text).some((one) => DISABILITY.test(one));

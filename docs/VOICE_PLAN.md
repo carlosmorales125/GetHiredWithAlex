@@ -279,7 +279,7 @@ When Voice mode is on, all of these show at once:
 - Speech recognition: **On this computer (private, free)** or **OpenRouter (cloud)** with model picker and live price per minute; language (auto = interface language).
 - Alex's voice: on/off, engine (this computer / system voices / OpenRouter), voice picker with preview, speed.
 - Privacy: "Don't read personal details aloud" (on), "Keep my voice recordings" (off; not offered in the first voice release).
-- `model_voice` (optional): model used to interpret commands; defaults to the resume model. A small, fast local model works well here.
+- `model_voice` (optional): model used to interpret commands; chosen by Alex unless the person picks one (until 2.12.0 it defaulted to the resume model). A small, fast local model works well here.
 - Downloaded voice models: size, language, delete.
 
 New `settings` keys: `voice_start_on`, `voice_idle_timeout_min`, `voice_require_name`, `voice_sounds`, `voice_shortcut`, `stt_engine`, `stt_model`, `stt_language`, `tts_engine`, `tts_voice`, `tts_rate`, `voice_replies`, `listen_mode` (`hands_free` / `hold_to_talk`), `ptt_shortcut`, `global_shortcut_enabled`, `read_personal_details`, `model_voice`.

@@ -1,3 +1,4 @@
+import { withShekelsNamed } from '../../fill/jo-ps-lb';
 import type { FillSetup } from '@shared/apply';
 import type { CountryCode } from '@shared/countries';
 import type { FormLanguage } from '@shared/languages';
@@ -144,8 +145,10 @@ function ownDetails(context: FillContext) {
  * in a field for facts, and nothing Alex never keeps.
  */
 export function checkFill(fill: Fill, context: FillContext): FillCheck {
-  const { field, value, source } = fill;
+  const { value, source } = fill;
   const jobCountry = context.jobCountry ?? null;
+  // "(NIS)" is shekels in Palestine and beside it, not the Caribbean's insurance number.
+  const field = withShekelsNamed(fill.field, jobCountry);
   // As `resolveField` reads the label, so the planner and the guard agree.
   const language = labelLanguage(field.label, context.language ?? 'en', jobCountry);
   const { phones, own } = ownDetails(context);
@@ -173,7 +176,10 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const notAnOption = CHOICES.has(field.type) && !(field.options ?? []).includes(value);
 
   const key = fieldKey(field.label, language);
-  if (key && EEO.has(key)) {
+  // The US answers are for US forms only, as `resolveField` reads them.
+  if (key && EEO.has(key) && jobCountry !== 'US' && source.kind === 'personal')
+    return block('left_to_person');
+  if (key && EEO.has(key) && jobCountry === 'US') {
     if (source.kind === 'user') return notAnOption ? block('not_an_option') : { ok: true };
     if (source.kind !== 'personal' || !CHOICES.has(field.type)) return block('eeo_not_chosen');
     const eeo = context.items.find((item) => item.kind === 'eeo');

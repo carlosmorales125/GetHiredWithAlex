@@ -19,8 +19,11 @@ const NAMES_APART: ReadonlySet<CountryCode> = new Set([
   // Malta's employment agency asks "Name" and "Surname" too; the other three are read alike.
   ...['GM', 'LR', 'MT', 'SL', 'ZM', 'ZW', 'MW', 'MU', 'SS', 'SD'],
   ...['AE', 'QA', 'KW', 'BH', 'OM'],
-  // Saudi Arabia and Yemen.
+  // Saudi Arabia and Yemen, and Iraq and Syria.
   ...['SA', 'YE'],
+  ...['IQ', 'SY'],
+  // Jordan, Palestine and Lebanon.
+  ...['JO', 'PS', 'LB'],
   ...['JM', 'BS', 'BZ', 'GY'],
   ...['TT', 'BB', 'GD', 'VC'],
   // Antigua and Barbuda, Dominica, Saint Kitts and Nevis, and Saint Lucia.

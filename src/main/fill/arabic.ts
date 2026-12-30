@@ -2,11 +2,13 @@ import type { CountryCode } from '@shared/countries';
 import type { FormLanguage } from '@shared/languages';
 import type { PersonalData } from '@shared/personal';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
+import { LEBANESE_LABELS, LEVANT_LABELS } from './jo-ps-lb';
 import { inKuwaitBahrainOman, withoutArabicScript } from './kw-bh-om';
 
 /**
  * Forms in Arabic, or in French and Arabic in one label ("Nom / اللقب"), in Chad, Djibouti and the
- * Comoros, and in English and Arabic in Sudan, Saudi Arabia, Yemen, the United Arab Emirates, Qatar, Kuwait, Bahrain and Oman. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
+ * Comoros, and in English and Arabic in Sudan, Saudi Arabia, Yemen, the United Arab Emirates, Qatar, Kuwait, Bahrain, Oman,
+ * Iraq and Syria. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
  * label is read only when every word of it is known, so "العنوان البريدي" (a PO box), "هاتف العمل" or
  * "اسم الكفيل" is asked. Hardly any form in Arabic of these countries was found, so the words are
  * ordinary Modern Standard ones.
@@ -153,6 +155,10 @@ interface ArabicForms {
   currencies: readonly string[];
   /** The language of its forms in Latin letters. */
   latin: 'fr' | 'en';
+  /** A second language of its forms in Latin letters, read where the first knows no field in the label. */
+  secondLatin?: 'fr';
+  /** Other money its pay is named in, with the word `englishPay` reads for it. */
+  otherMoney?: readonly { words: ReadonlySet<string>; code: string }[];
   /** Its money in Latin letters, a note beside a label ("Prétentions salariales (FCFA)"). */
   latinMoney: string;
 }
@@ -187,6 +193,13 @@ const SAUDI_YEMENI_LABELS = table({
   startDate: ['تاريخ المباشرة', 'تاريخ الالتحاق المتوقع', 'متى يمكنك البدء', 'متى يمكنك المباشرة'],
 });
 
+/** Iraq's and Syria's, some from the two Syrian forms read. */
+const IRAQI_SYRIAN_LABELS = table({
+  phone: ['الهاتف الخلوي', 'رقم الهاتف الخلوي', 'الخلوي', 'رقم الخلوي', 'رقم الموبايل الشخصي'],
+  currentTitle: ['المنصب الحالي'],
+  startDate: ['تاريخ المباشرة المتاح', 'تاريخ التوفر', 'متى يمكنك المباشرة بالعمل'],
+});
+
 /** "الولاية", "ولاية الإقامة", "الولاية التي تقيم فيها": a feminine word for the region as the home's. */
 const feminineRegion = (word: string) => [
   `ال${word}`,
@@ -216,6 +229,9 @@ const EMIRATI_QATARI_LABELS = table({
   phone: ['المتحرك', 'هاتف متحرك', 'الهاتف المتحرك', 'رقم الهاتف المتحرك', 'رقم المتحرك'],
   area: ['المنطقة السكنية'],
 });
+
+/** Dollars in Arabic, where pay is named in them too. */
+const US_DOLLARS = { words: words('دولار بالدولار أمريكي الأمريكي أميركي الأميركي'), code: 'USD' };
 
 /**
  * The countries whose Arabic labels are read whole. A word for a part of the country that isn't its
@@ -346,6 +362,78 @@ const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
     latinMoney: 'yer',
     own: SAUDI_YEMENI_LABELS,
   },
+  // The district (قضاء, and منطقة in Syria), the subdistrict (ناحية) and the numbers of a block, an alley and a house
+  // (محلة, زقاق, دار) are asked, and so is "المنطقة", a neighborhood to some.
+  IQ: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['العراق', 'جمهورية العراق']),
+    money: words('دينار بالدينار عراقي العراقي'),
+    currencies: ['IQD'],
+    latin: 'en',
+    latinMoney: 'iqd',
+    own: new Map([...SAUDI_YEMENI_LABELS, ...IRAQI_SYRIAN_LABELS]),
+  },
+  SY: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['سوريا', 'سورية', 'الجمهورية العربية السورية']),
+    money: words('ليرة بالليرة سورية السورية'),
+    currencies: ['SYP'],
+    latin: 'en',
+    latinMoney: 'syp',
+    own: new Map([
+      ...SAUDI_YEMENI_LABELS,
+      ...IRAQI_SYRIAN_LABELS,
+      // The family name there; elsewhere a nickname ("أبو أحمد").
+      ...table({
+        lastName: ['الكنية', 'كنيتك'],
+        fullName: ['الاسم والكنية', 'الاسم و الكنية', 'الاسم الكنية'],
+      }),
+    ]),
+  },
+  // Jordan, Palestine and Lebanon: the governorate, محافظة. "المنطقة" is the part of town in the first and the last;
+  // in Palestine it is also one of the areas A, B and C, so it is asked. القضاء, اللواء, المخيم and القرية are asked.
+  JO: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf([
+      ...['الأردن', 'الاردن', 'المملكة الأردنية الهاشمية', 'المملكة'],
+    ]),
+    own: new Map([...SAUDI_YEMENI_LABELS, ...table({ ...LEVANT_LABELS, area: GULF_AREA })]),
+    money: words('دينار بالدينار أردني الأردني'),
+    currencies: ['JOD'],
+    otherMoney: [US_DOLLARS],
+    latin: 'en',
+    latinMoney: 'jod|jd',
+  },
+  PS: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['فلسطين', 'دولة فلسطين']),
+    own: new Map([...SAUDI_YEMENI_LABELS, ...table(LEVANT_LABELS)]),
+    money: words('شيكل شيقل شاقل بالشيكل بالشيقل إسرائيلي'),
+    currencies: ['ILS'],
+    otherMoney: [US_DOLLARS, { words: words('دينار بالدينار أردني الأردني'), code: 'JOD' }],
+    latin: 'en',
+    latinMoney: 'ils|nis',
+  },
+  LB: {
+    region: new Set(folded(feminineRegion('محافظة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['لبنان', 'الجمهورية اللبنانية']),
+    own: new Map([
+      ...SAUDI_YEMENI_LABELS,
+      ...table({ ...LEVANT_LABELS, area: GULF_AREA }),
+      ...table(LEBANESE_LABELS),
+    ]),
+    money: words('ليرة بالليرة لبنانية اللبنانية'),
+    currencies: ['LBP'],
+    otherMoney: [US_DOLLARS],
+    latin: 'en',
+    secondLatin: 'fr',
+    latinMoney: 'lbp|ll',
+  },
 };
 
 /** Whether a label on a form for a job there is in Arabic, at least in part, and read whole. */
@@ -353,9 +441,18 @@ export const readsArabicWhole = (
   label: string,
   jobCountry: CountryCode | null,
 ): jobCountry is CountryCode => hasArabicForms(jobCountry) && holdsArabic(label);
-/** The language of a country's forms in Latin letters, beside its Arabic ones. */
-export const latinFormLanguage = (jobCountry: CountryCode): FormLanguage =>
-  FORMS[jobCountry]!.latin;
+/** The language of a label's half in Latin letters: in Lebanon French where English knows no field in it. */
+const latinHalfLanguage = (latin: string, country: CountryCode): FormLanguage => {
+  const { latin: first, secondLatin } = FORMS[country]!;
+  return secondLatin && labelKey(latin, first) === null && labelKey(latin, secondLatin) !== null
+    ? secondLatin
+    : first;
+};
+/** Every language of a country's forms in Latin letters. */
+export const latinFormLanguages = (jobCountry: CountryCode): FormLanguage[] => {
+  const { latin, secondLatin } = FORMS[jobCountry]!;
+  return secondLatin ? [latin, secondLatin] : [latin];
+};
 export const hasArabicForms = (jobCountry: CountryCode | null | undefined): boolean =>
   !!jobCountry && Object.hasOwn(FORMS, jobCountry);
 
@@ -387,7 +484,10 @@ export function arabicPayFits(
   return (
     !(names(PAY_MONTH) && period !== 'month') &&
     !(names(PAY_YEAR) && period !== 'year') &&
-    !(names(money) && !currencies.includes(salaryCurrency.toUpperCase()))
+    !(names(money) && !currencies.includes(salaryCurrency.toUpperCase())) &&
+    (FORMS[jobCountry]!.otherMoney ?? []).every(
+      (other) => !names(other.words) || other.code === salaryCurrency.toUpperCase(),
+    )
   );
 }
 
@@ -400,7 +500,7 @@ export function arabicPayInEnglish(label: string, jobCountry: CountryCode | null
   const { latin, arabic } = halves(label, jobCountry);
   const all = arabic.split(' ');
   const names = (set: ReadonlySet<string>) => all.some((word) => set.has(word));
-  const { money, latinMoney } = FORMS[jobCountry]!;
+  const { money, latinMoney, otherMoney = [] } = FORMS[jobCountry]!;
   // `halves` takes the money's code away as a note, and here it counts.
   const code = new RegExp(`(?<!\\p{L})(?:${latinMoney})(?!\\p{L})`, 'iu').exec(label)?.[0] ?? '';
   return [
@@ -408,6 +508,12 @@ export function arabicPayInEnglish(label: string, jobCountry: CountryCode | null
     names(PAY_MONTH) ? 'monthly' : '',
     names(PAY_YEAR) ? 'annual' : '',
     names(money) || code ? latinMoney : '',
+    ...otherMoney
+      .filter(
+        (other) =>
+          names(other.words) || new RegExp(`(?<!\\p{L})${other.code}(?!\\p{L})`, 'iu').test(label),
+      )
+      .map((other) => other.code.toLowerCase()),
   ]
     .filter(Boolean)
     .join(' ');
@@ -424,7 +530,10 @@ const latinNote = (money: string) =>
     'giu',
   );
 const LATIN_NOTES: Readonly<Record<CountryCode, RegExp>> = Object.fromEntries(
-  Object.entries(FORMS).map(([country, { latinMoney }]) => [country, latinNote(latinMoney)]),
+  Object.entries(FORMS).map(([country, { latinMoney, otherMoney = [] }]) => [
+    country,
+    latinNote([latinMoney, ...otherMoney.map(({ code }) => code.toLowerCase())].join('|')),
+  ]),
 );
 
 /** A label's French (or English) and Arabic halves, normalized; empty where there is none. */
@@ -456,7 +565,12 @@ function wholeKey(written: string, country: CountryCode): FieldKey | null {
   const forms = FORMS[country]!;
   if (forms.region.has(arabic)) return 'region';
   if (forms.leaveToWork.has(arabic)) return 'authorized';
-  return asksPayWanted(arabic, forms.money) ? 'salary' : null;
+  const { otherMoney = [] } = forms;
+  const money =
+    otherMoney.length === 0
+      ? forms.money
+      : new Set([...forms.money, ...otherMoney.flatMap((other) => [...other.words])]);
+  return asksPayWanted(arabic, money) ? 'salary' : null;
 }
 
 /**
@@ -474,7 +588,7 @@ export function arabicFormKey(
   if (!latin) return inArabic;
   // A word that mixes the scripts, with no space between the two ("Nomالاسم"), is read as neither.
   if (holdsArabic(latin)) return null;
-  const inFrench = french(labelKey(latin, latinFormLanguage(country)), latin);
+  const inFrench = french(labelKey(latin, latinHalfLanguage(latin, country)), latin);
   if (!arabic || inFrench === null) return arabic ? null : inFrench;
   const settled =
     BESIDE_FRENCH[inFrench]?.includes(arabic) ||
@@ -507,6 +621,6 @@ export function arabicFormHalf(
   const { latin, arabic, latinFirst } = halves(label, country);
   if (!latin || !arabic) return null;
   return latinFirst || (key !== null && NAMES.has(key))
-    ? { label: latin, language: latinFormLanguage(country) }
+    ? { label: latin, language: latinHalfLanguage(latin, country) }
     : { label: arabic, language: 'ar' };
 }

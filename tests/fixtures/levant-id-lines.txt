@@ -1,0 +1,402 @@
+# How people in Iraq, Syria, Jordan, Palestine and Lebanon write their numbers: "country drop|keep line". \n is a line break. Every number is made up. "resume": kept on a resume, though refused as an answer to a question that asks no phone.
+IQ drop رقم البطاقة الوطنية: 199012345678
+IQ drop البطاقة الوطنية الموحدة 198512345678
+IQ drop الرقم الوطني: ١٩٩٠١٢٣٤٥٦٧٨
+IQ drop رقم الهوية: 1990 1234 5678
+IQ drop National ID: 199012345678
+IQ drop Unified National Card No. 199012345678
+IQ drop Iraqi ID number 200112345678
+IQ drop National Card number: AB1234567
+IQ drop رقم البطاقة: AB1234567
+IQ drop الرقم العائلي: 1001M12345678901234
+IQ drop Family number: 100112345678901234
+IQ drop رقم هوية الأحوال المدنية: 00123456
+IQ drop هوية الأحوال المدنية رقم 123456 سجل 1234 صحيفة 56
+IQ drop رقم شهادة الجنسية: 123456
+IQ drop Nationality certificate no. 123456
+IQ drop رقم بطاقة السكن: 123456
+IQ drop رقم البطاقة التموينية: 1234567
+IQ drop Ration card number: 1234567
+IQ drop رقم الجواز: A12345678
+IQ drop Passport No. B12345678
+IQ drop جواز سفر رقم A 12345678
+IQ drop IBAN: IQ20CBIQ861800101010500
+IQ drop IQ20 CBIQ 8618 0010 1010 500
+IQ drop رقم الحساب المصرفي: 0012345678901
+IQ drop كي كارد: 4111 1111 1111 1111
+IQ drop زين كاش: 0780 123 4567
+IQ drop FastPay: 0750 123 4567
+IQ drop رقم إجازة السوق: 1234567
+IQ drop رقم الضمان الاجتماعي: 1234567
+IQ keep الموبايل: 0770 123 4567
+IQ keep Phone: +964 770 123 4567
+IQ keep Tel. 00964 780 123 4567
+IQ keep هاتف: ٠٧٧٠ ١٢٣ ٤٥٦٧
+IQ keep Office: +964 1 717 1234
+IQ keep نينوى، الموصل 41001
+IQ keep Karrada, Mahalla 903, Zuqaq 12, Dar 5, Baghdad
+IQ keep محلة 903 زقاق 12 دار 5
+IQ keep راتب 1,500,000 دينار عراقي
+IQ keep Managed a budget of 250,000,000 IQD
+IQ keep Budget 1.200.000 USD
+IQ keep Trained 1,250 teachers in 14 schools
+IQ keep PMP, ID No. 1234567
+IQ keep Contract IRQ-2023-00123
+IQ keep Unified the ID card system for 120000 staff
+IQ keep Issued 120000 national cards at the civil status office
+IQ keep رقم السجل التجاري للشركة: موحد لكل الفروع
+IQ keep الهوية البصرية لعام 2023
+IQ keep Served 199,012 patients in 2019-2021
+IQ keep FastPay integration, 2021-2023
+IQ keep Asiacell, 2015 - 2019
+IQ keep Qi Card, Product Manager, 2018-2022
+IQ keep Labour Law 37 of 2015
+IQ keep عام 2019 - 2022
+IQ keep ISO 9001:2015
+SY drop الرقم الوطني: 01020304050
+SY drop الرقم الوطني 02120012345
+SY drop الرقم الوطني: ٠١٠٢٠٣٠٤٠٥٠
+SY drop رقمي الوطني هو 00031234567
+SY drop National number: 01020304050
+SY drop National ID No. 010-20304050
+SY drop Syrian ID: 03010123456
+SY drop رقم الهوية: 12345678
+SY drop رقم البطاقة الشخصية 12345678
+SY drop محل ورقم القيد: الميدان 245
+SY drop القيد: صالحية 123
+SY drop الخانة: ركن الدين 87
+SY drop رقم الخانة: 87
+SY drop Khana number: 87
+SY drop Place and number of registration: Midan 245
+SY drop رقم دفتر العائلة: 0123456
+SY drop رقم الجواز: N012345678
+SY drop Passport No. N 012345678
+SY drop رقم إصدار الجواز: 001-21-L012345
+SY drop الرقم التأميني: 1234567
+SY drop رقم الكملك: 99123456789
+SY drop Kimlik No: 99123456789
+SY drop TC Kimlik 99123456789
+SY drop رقم ملف المفوضية: 123-12C12345
+SY drop UNHCR case no. 123-12C12345
+SY drop شام كاش: a1b2c3d4e5f6
+SY drop Syriatel Cash: 0933 123 456
+SY drop رقم الحساب البنكي: 0123456789012
+SY drop رقم دفتر الخدمة: 123456
+SY keep الموبايل: 0944 123 456
+SY keep Phone: +963 944 123 456
+SY keep Tel. 00963 11 123 4567
+SY keep هاتف: ٠٩٤٤ ١٢٣ ٤٥٦
+SY keep +90 532 123 45 67
+SY keep +961 3 123 456
+SY keep دمشق، المزة، شارع 12 بناء 4
+SY keep راتب 20,000 ليرة سورية جديدة
+SY keep 2,500,000 ل.س
+SY keep Budget of 01.02.2020 - 05.06.2021
+SY keep Law 17 of 2010
+SY keep القيد المحاسبي المزدوج منذ 2015
+SY keep إعداد 1200 قيد محاسبي شهريا
+SY keep نقابة المهندسين، رقم القيد الهندسي متاح عند الطلب
+SY keep رقم الإصدار 2.10.3
+SY keep Release 01020304
+SY keep Supported 12,000 displaced families in 45 camps
+SY keep Registered 35,000 households with UNHCR in 2016
+SY keep Syriatel, Network Engineer, 2012-2017
+SY keep MTN Syria 2015 - 2019
+SY keep Sham Cash integration in three apps, 2025
+SY keep خانة الآحاد والعشرات: كتاب الصف 2
+SY keep PMP, ID No. 1234567
+JO drop الرقم الوطني: 9871012345
+JO drop الرقم الوطني 9871012345
+JO drop الرقم الوطني : ٩٨٧١٠١٢٣٤٥
+JO drop رقمي الوطني هو 9871012345
+JO drop National number: 9871012345
+JO drop National No. 9871012345
+JO drop National ID: 987-101-2345
+JO drop Jordanian ID No. 9871012345
+JO drop رقم الهوية: ABC12345
+JO drop رقم الهوية الشخصية: ABC12345
+JO drop رقم القيد المدني: 1234
+JO drop Civil Record ID: 12345678
+JO drop Civil registry number 12345/67
+JO drop رقم الجواز: N123456
+JO drop Passport No. T1234567
+JO drop جواز سفر أردني رقم 1234567
+JO drop رقم الضمان الاجتماعي: 9871012345
+JO drop SSC No. 9871012345
+JO drop الرقم الضريبي: 12345678
+JO drop IBAN: JO94CBJO0010000000000131000302
+JO drop JO94 CBJO 0010 0000 0000 0131 0003 02
+JO drop رقم الحساب: 0131000302123
+JO drop CliQ alias: LINAH90
+JO drop كليك: 0790123456
+JO drop زين كاش: 0790123456
+JO drop Orange Money: 077 012 3456
+JO drop رقم دفتر العائلة: 123456
+JO keep Mobile: 079 012 3456
+JO keep Phone: +962 79 012 3456
+JO keep Tel. 00962 6 512 3456
+JO keep هاتف: ٠٧٩٠١٢٣٤٥٦
+JO keep 06 512 3456
+JO keep Amman 11937 Jordan
+JO keep عمان 11181
+JO keep P.O. Box 926232, Amman 11190
+JO keep ص.ب 35247 عمان 11180
+JO keep Orange Money, Product Manager, 2018 - 2022
+JO keep Zain Cash integration, 2021
+JO keep Orange Jordan, 2015-2019
+JO keep Launched CliQ payments for 1200000 customers
+JO keep Budget of 1,250,000 JOD
+JO keep راتب 900 دينار
+JO keep PMP, ID No. 1234567
+JO keep JEA membership No. 12345
+JO keep Updated the national number database of 7000000 records
+JO keep الرقم الوطني للمنشأة: 200012345
+JO keep National ID project, 2016-2019
+JO keep Social Security Corporation, 2012 - 2016
+JO keep Labour Law No. 8 of 1996
+JO keep قانون العمل رقم 8 لسنة 1996
+JO keep ISO 9001:2015
+JO keep GPA 3.85
+PS drop رقم الهوية: 912345678
+PS drop رقم الهوية 812345678
+PS drop رقم الهوية : ٩١٢٣٤٥٦٧٨
+PS drop هوية رقم 412345678
+PS drop ID No. 912345678
+PS drop ID number: 9-1234567-8
+PS drop Palestinian ID: 912345678
+PS drop Identity No.: 812345678
+PS drop رقم بطاقة الهوية: 912345678
+PS drop رقم كرت المؤن: 1-12345678
+PS drop UNRWA registration number: 1-23456789
+PS drop UNRWA card No. 12345678
+PS drop رقم اللاجئ: 12345678
+PS drop رقم الجواز: 1234567
+PS drop Passport No. 1234567
+PS drop رقم التصريح: 123456789
+PS drop Permit No. 123456789
+PS drop رقم البطاقة الممغنطة: 1234567
+PS drop IBAN: PS92PALS000000000400123456702
+PS drop PS92 PALS 0000 0000 0400 1234 5670 2
+PS drop رقم الحساب: 400123456702
+PS drop Jawwal Pay: 059 912 3456
+PS drop محفظة بال باي 0599123456
+PS drop رقم المشتغل المرخص: 562123456
+PS keep جوال: 0599123456
+PS keep رقم الجوال: 059 912 3456
+PS keep Mobile: +970 59 912 3456
+PS keep Mobile: +972 56 912 3456
+PS keep Tel. 02 298 1234
+PS keep هاتف: 022981234
+PS resume 00970599123456
+PS keep 599123456
+PS keep Ramallah P6100154
+PS keep رام الله ص.ب 1234
+PS keep Jawwal, Sales Manager, 2015-2019
+PS keep جوال، مدير مبيعات، 2015 - 2019
+PS keep Jawwal Pay, Product Owner, 2020 - 2023
+PS keep UNRWA, Teacher, 2012-2018
+PS keep الأونروا، معلم، 2012 - 2018
+PS keep Taught 1200 pupils in 14 UNRWA schools
+PS keep Issued 45000 permits a year
+PS keep PMP, ID No. 1234567
+PS keep Budget of 1,250,000 USD
+PS keep راتب 4500 شيكل
+PS keep قانون العمل رقم 7 لسنة 2000
+PS keep Labour Law No. 7 of 2000
+PS keep Grant No. 2019-00123
+PS keep ISO 9001:2015
+LB drop رقم الهوية: 000012345678
+LB drop رقم بطاقة الهوية 000012345678
+LB drop ID No. 000012345678
+LB drop Lebanese ID: 000012345678
+LB drop Identity card No. 0000 1234 5678
+LB drop N° carte d'identité : 000012345678
+LB drop Numéro d'identité: 000012345678
+LB drop رقم القيد: 52 زحلة
+LB drop محل ورقم القيد: زحلة 52
+LB drop رقم السجل: 52
+LB drop Register No. 52, Zahle
+LB drop Place and number of register: Zahle 52
+LB drop Numéro de registre : 52 Zahlé
+LB drop N° registre: 52
+LB drop الرقم المالي: 1234567
+LB drop MOF No. 1234567
+LB drop Numéro fiscal : 1234567
+LB drop رقم الضمان الاجتماعي: 12345678
+LB drop NSSF No. 12345678
+LB drop N° CNSS : 12345678
+LB drop Passport No. LR1234567
+LB drop رقم الجواز: RL1234567
+LB drop N° de passeport : LR1234567
+LB drop N° carte de séjour: 123456
+LB drop IBAN: LB62099900000001001901229114
+LB drop LB62 0999 0000 0001 0019 0122 9114
+LB drop Whish Money: 71 123 456
+LB drop ويش: 71123456
+LB keep Mobile: 71 123 456
+LB keep Mobile: +961 71 123 456
+LB keep 03/123456
+LB keep Tel. 01/345678
+LB keep هاتف: ٧١/١٢٣٤٥٦
+LB keep Tél. fixe : 01 345 678
+LB keep Portable : 00961 3 123 456
+LB keep خلوي: 70-123456
+LB keep Beirut 2038 3054
+LB keep P.O. Box 11-0236, Riad El Solh
+LB keep B.P. 17-5208 Mar Mikhaël, Beyrouth 1104 2020
+LB keep Whish Money, Software Engineer, 2020-2023
+LB keep OMT, Branch Manager, 2014 - 2019
+LB keep NSSF audits, 2016-2018
+LB keep Déclarations CNSS pour 250 salariés
+LB keep Prepared NSSF filings for 120 employees
+LB keep Ministry of Finance, 2011 - 2015
+LB keep Registered nurse, No. 1234567
+LB keep Order of Engineers and Architects, No. 45123
+LB keep Registre des risques, 2021
+LB keep رقم السجل التجاري: 1012345
+LB keep Budget 1,500,000 USD
+LB keep راتب 1500 دولار
+LB keep Code du travail, article 26
+LB keep PMP, ID No. 1234567
+LB keep ISO 9001:2015
+SY drop UNHCR case 123-12C12345
+SY drop UNHCR: 123-12C12345
+SY drop UNHCR 123-12C12345
+SY drop UNHCR ProGres ID 123-00012345
+SY drop شهادة المفوضية 123-12C12345
+SY drop مفوضية اللاجئين: 123-12C12345
+SY drop محل ورقم القيد: دمشق - الميدان 245
+SY drop قيد 245 الميدان
+SY drop الخانة 245
+SY drop خانة ٢٤٥ الميدان
+SY drop الأمانة: الميدان خانة 245
+SY drop Khana 123
+SY drop Qaid 245 Midan
+SY drop Civil registry: Homs, khana 312
+SY drop دفتر العائلة: ح 123456
+SY drop Temporary protection card 99123456789
+PS drop UNRWA: 1-23456789
+PS drop UNRWA card 1-23456789
+PS drop رقم وكالة الغوث 1-23456789
+PS drop رقم التسجيل في الأونروا 1-23456789
+PS drop Palestinian identity number 912345678
+PS drop Identity 852369741
+PS drop Hawiya 912345678
+PS drop ID 9-1234567-8
+PS drop Jerusalem ID 081234567
+PS drop هوية مقدسية 081234567
+PS drop Israeli ID 312345678
+PS drop Teudat zehut 312345678
+PS drop Magnetic card 1234567
+PS drop مشتغل مرخص 562123456
+PS drop Israeli permit 123456789
+PS drop بنك فلسطين حساب رقم 1234567
+JO drop Nat. No. 9871234567
+JO drop Jordan ID 9871234567
+JO drop ID (Jordan): 9871234567
+JO drop Married, Jordanian, 9871234567
+JO drop الضمان الاجتماعي: 1234567890
+JO drop الرقم الوطني / الشخصي: 9871234567
+JO drop بنك الإسكان حساب 1234567890
+JO drop Arab Bank 0123456789012
+JO drop حساب البنك العربي رقم 0123456789012
+JO drop CliQ: AHMAD123
+JO drop CliQ 0791234567
+JO drop Zain Cash JO 0791234567
+JO drop eFAWATEERcom 123456789
+IQ drop Civil ID (hawiya) 00123456
+IQ drop Jinsiya: 123456
+IQ drop PDS card: 1234567
+IQ drop Housing card 1234567
+IQ drop KRG residency card 123456
+IQ drop Unified ID card number: 199012345678
+IQ drop Kurdistan ID 123456789
+IQ drop رقم حساب الرافدين: 1234567890
+IQ drop مصرف الرشيد حساب 1234567890
+IQ drop Rasheed Bank 1234567890
+IQ drop السجل 1234 الصحيفة 5678
+IQ drop سجل ١٢٣٤ صحيفة ٥٦٧٨
+LB drop Lebanese identity 000012345678
+LB drop NSSF 1234567
+LB drop رقم الضمان 1234567
+LB drop الضمان: 1234567
+LB drop MOF 1234567
+LB drop رقم المالية: 1234567
+LB drop General Security card 1234567
+LB drop إقامة رقم 1234567
+LB drop رخصة سوق رقم 1234567
+LB drop رقم دفتر السواقة 1234567
+LB drop Bank Audi account 123456 001 001
+LB drop سجل رقم 45 الأشرفية
+LB drop السجل 45 / المذهب ماروني
+LB drop Registre n° 45 Achrafieh
+LB drop Sejel 45 Achrafieh
+LB drop Sijil No. 45
+LB drop Place and record no. Achrafieh 45
+LB drop رقم القيد 245
+LB keep N° de registre professionnel 12345
+LB keep N° registre des architectes 12345
+LB keep Numéro de registre des kinésithérapeutes 1234
+LB keep Numéro de registre OPQ 12345
+LB keep N° registre de commerce 12345
+LB keep Registry number 12345 (nurse)
+LB keep Registry No. 123456, New York State nursing
+LB keep Register No. 123 Lloyd's
+LB keep نقابة المهندسين رقم القيد 12345
+LB keep رقم القيد في النقابة 12345
+LB keep رقم القيد بنقابة المحامين 12345
+LB keep رقم السجل في نقابة الممرضين 45678
+LB keep رقم سجل الشركة 45678
+LB keep رقم القيد بالجامعة 20181234
+LB keep OMT 70 123 456
+LB keep OMT: 01 391 000
+LB keep Whish: 01 391 000
+LB keep MOF number 2015
+LB keep Decision MOF no. 1234
+LB keep Lebanese ID 2015-2019
+LB keep الرقم المالي 2015
+LB keep الرقم المالي: 1200000 دولار
+LB keep القيد: 2500 قيد يومي
+LB keep رقم القيد 500 طالب
+LB keep رقم السجل: 12 مشروعا
+LB keep الخانة: 4 منازل
+PS keep رقم التصريح 123456 للبناء
+PS keep رقم التصريح 2019-2020
+PS keep Permit No. 201234567, City of Chicago
+PS keep Pal pay 12345678
+JO keep National number 1300 123 456
+JO keep National number 08 1234 5678
+JO keep National number 021 123 4567
+JO keep CliQ: 10000000
+JO keep Orange Money: 10000000
+JO keep الضمان الاجتماعي 2015-2019
+JO keep Arab Bank, 2015-2019, Amman 0791234567
+JO keep Arab Bank 065600000
+IQ keep Fast pay 20250101
+IQ keep FastPay 12000000
+IQ keep Qi Card: 12000000
+IQ keep UNHCR, Field Officer, 2019-2021
+IQ keep UNHCR 12-2019
+IQ keep UNRWA schools 2015-2018
+SY keep مشروع السجل المدني 2015-2019
+SY keep Khana Khazana, 2015
+LB drop محل ورقم القيد | الميدان 245
+LB drop رقم القيد | 245
+LB drop محل ورقم القيد: جامعة 45
+LB drop السجل المدني: زحلة 52، ممرض في شركة
+SY drop الرقم الوطني: 01020304050 قيد 245
+SY drop الرقم الوطني 01020304050 سجل 12
+SY drop مهندس في شركة النور للمقاولات في دمشق، محل ورقم القيد: الميدان 245
+SY drop مهندس في شركة النور للمقاولات العامة في مدينة دمشق، رقم القيد: 245
+SY drop رقم القيد: الجامع 245
+IQ drop رقم البطاقة الوطنية: 199012345678 حالة اجتماعية متزوج
+PS keep Small business, Tax ID No. 45-1234567
+PS drop Name | ID No.\nAli | 912345678
+PS drop My ID number: 912345678
+PS drop Personal ID No. 912345678
+PS drop Palestine ID number 912345678
+PS drop Holder of ID No. 912345678
+PS drop Passport and ID No.\n912345678
+PS drop Name | My ID number | City\nAli | 912345678 | Nablus
+PS keep Employee ID No. 451234567
+PS keep Certification ID No. 451234567

@@ -122,3 +122,67 @@ describe('the other yes or no answers kept in Your details', () => {
     expect(answer(label, language, 'US')).not.toBe('fill');
   });
 });
+
+describe('what a review found', () => {
+  it.each([
+    ['es', '¿Tiene menos de 18 años?'],
+    ['es', '¿No tiene 18 años?'],
+    ['fr', 'Avez-vous moins de 18 ans ?'],
+    ['pt-BR', 'Você tem menos de 18 anos?'],
+    ['pt-PT', 'Não tem 18 anos?'],
+    ['ru', 'Вам менее 18 лет?'],
+    ['ru', 'Вам нет 18 лет?'],
+    ['de', 'Sind Sie unter 18 Jahre alt?'],
+    ['de', 'Sind Sie nicht volljährig?'],
+    ['nl', 'Ben je jonger dan 18 jaar?'],
+    ['id', 'Apakah usia Anda kurang dari 18 tahun?'],
+    ['vi', 'Bạn chưa đủ 18 tuổi?'],
+    ['vi', 'Bạn dưới 18 tuổi?'],
+    ['ar', 'هل عمرك أقل من 18 سنة؟'],
+    ['hi', 'क्या आपकी आयु 18 वर्ष से कम है?'],
+    ['mr', 'तुमचे वय 18 वर्षांपेक्षा कमी आहे का?'],
+    ['bn', 'আপনার বয়স কি ১৮ বছরের কম?'],
+    ['te', 'మీ వయస్సు 18 సంవత్సరాలు కంటే తక్కువ?'],
+    ['ur', 'کیا آپ کی عمر 18 سال سے کم ہے؟'],
+    ['ja', '18歳未満ですか？'],
+    ['zh-Hans', '您是否未满18岁？'],
+  ] as const)('"under 18" is never answered with "over 18" (%s): %s', (language, label) => {
+    expect(answer(label, language, 'US')).not.toBe('fill');
+    expect(answer(label, language, null)).not.toBe('fill');
+  });
+  it.each(['de', 'es', 'fr', 'nl', 'pt-BR', 'ru', 'ja', 'ar'] as const)(
+    'a question in English is read as English on a form in %s',
+    (language) => {
+      for (const label of [
+        'Are you authorized to work in the United States and over 21?',
+        'Are you not authorized to work in the United States?',
+        'Are you authorized to work in the United States without a visa?',
+        'Are you unwilling to relocate?',
+        'Are you willing to relocate or travel?',
+        'Are you a citizen and over 18?',
+      ])
+        expect(answer(label, language, 'US'), label).not.toBe('fill');
+    },
+  );
+  it.each([
+    'Are You Authorized To Work In The United States Without Sponsorship?',
+    'Are You Legally Authorized to Work in the United States Without A Visa?',
+    'Are You Authorized To Work In The United States And Over 21?',
+    'Are You Willing To Relocate And Travel?',
+    'Are You Willing to Relocate for Work and Travel Often?',
+    'ARE YOU AUTHORIZED TO WORK IN THE UNITED STATES WITHOUT SPONSORSHIP?',
+    'Are you authorized to work in the United States Without Restriction?',
+    'Are you willing to relocate to Austin and Travel?',
+  ])('capital letters hide nothing: %s', (label) => {
+    for (const country of ['US', 'GB', null])
+      expect(answer(label, 'en', country), String(country)).not.toBe('fill');
+  });
+  it.each([
+    'Are You Legally Authorized To Work In The United States?',
+    'ARE YOU LEGALLY AUTHORIZED TO WORK IN THE UNITED STATES?',
+    'Are You Willing To Relocate?',
+    'Will You Now Or In The Future Require Sponsorship?',
+  ])('a plain question in capitals still fills: %s', (label) => {
+    expect(answer(label, 'en', 'US')).toBe('fill');
+  });
+});

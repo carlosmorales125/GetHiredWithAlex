@@ -406,8 +406,10 @@ const BEFORE_PLACE =
   /(?<![\p{L}\p{M}])(?:en|au|aux|à|no|na|nos|nas|em|di|in|tại|ở|в|في)(?: (?:l['’]|la |los |el )?)(?=\p{L})/giu;
 function withoutPlaceAtEnd(text: string): string {
   // "بجيبوتي": the Arabic "in" is joined to the name.
-  const joinedTo = /(?<![\p{L}\p{M}])ب(\p{L}+(?: \p{L}+){0,3})(?=[\s*?.؟:]*$)/u.exec(text);
-  if (joinedTo && countryCodeOf(joinedTo[1]!) !== null) return text.slice(0, joinedTo.index);
+  for (const start of text.matchAll(/(?<![\p{L}\p{M}])ب(?=\p{L})/gu)) {
+    const name = text.slice(start.index + 1).replace(/[\s*?.؟:]+$/u, '');
+    if (countryCodeOf(name) !== null) return text.slice(0, start.index);
+  }
   for (const start of text.matchAll(BEFORE_PLACE)) {
     const from = start.index + start[0].length;
     const name = text

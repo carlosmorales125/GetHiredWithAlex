@@ -14,18 +14,26 @@ export const foldLetters = (text: string): string =>
     .normalize('NFD')
     .replace(/\p{M}|\u0640/gu, '')
     .replace(/ى/gu, 'ي');
-/** The label as shown, and with its hyphens and strokes as spaces ("war-survivor"), without characters nobody sees. */
+/** Long texts are read in parts of this many characters, each starting before the last one ends, so none goes unread. */
+const PART = 2_000;
+const OVERLAP = 300;
+/** The text as shown, and with its hyphens and strokes as spaces ("war-survivor"), without characters nobody sees. */
 export const foldedReadings = (text: string): string[] => {
   const plain = foldLetters(
     text
-      .slice(0, 4_000)
       .normalize('NFKC')
       .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
-      .slice(0, 2_000)
       .replace(/[’‘ʼ`´]/gu, "'")
       .replace(/[\u2010-\u2015]/gu, '-'),
   ).replace(/\s+/gu, ' ');
-  return [plain, plain.replace(/[-_/]+/gu, ' ').replace(/ +/gu, ' ')];
+  const parts: string[] = [];
+  for (let start = 0; start === 0 || start + OVERLAP < plain.length; start += PART - OVERLAP) {
+    // Cut between words: half a word could look like another one.
+    const from = start === 0 ? 0 : plain.lastIndexOf(' ', start) + 1 || start;
+    const part = plain.slice(from, start + PART);
+    parts.push(part, part.replace(/[-_/]+/gu, ' ').replace(/ +/gu, ' '));
+  }
+  return parts;
 };
 const words = (...patterns: readonly string[]): RegExp =>
   new RegExp(`(?<!\\p{L})(?:${patterns.map(foldLetters).join('|')})(?!\\p{L})`, 'iu');

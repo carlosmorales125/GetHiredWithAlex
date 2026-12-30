@@ -1,3 +1,4 @@
+import { isPrivateTopic } from '../../src/main/personal/private-topics';
 import { describe, expect, it } from 'vitest';
 import type { CountryCode } from '../../src/shared/countries';
 import { labelLanguage, isNeverDrafted, yourselfReason } from '../../src/main/fill/yourself';
@@ -299,4 +300,16 @@ it('a very long label is never let off as a question about work', () => {
   const long = `صف خبرتك في ${'إدارة المشاريع و'.repeat(200)} الجيش الحر`;
   expect(long.length).toBeGreaterThan(2_000);
   for (const country of FIVE) expect(isNeverDrafted(long, country), country).toBe(true);
+});
+
+it('a long saved answer is read to its end before it may help with a draft', () => {
+  const work = 'I led a team of five engineers. ';
+  const told = 'My house was destroyed. ';
+  for (const before of [0, 60, 62, 63, 130, 400])
+    expect(isPrivateTopic(work.repeat(before) + told + work.repeat(20)), String(before)).toBe(true);
+  expect(isPrivateTopic('\u200b'.repeat(4_100) + told)).toBe(true);
+  expect(isPrivateTopic(work.repeat(400))).toBe(false);
+  const started = performance.now();
+  isPrivateTopic(work.repeat(1_000));
+  expect(performance.now() - started).toBeLessThan(2_000);
 });

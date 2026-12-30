@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex পিজিন (Pijin) ভাষার ফর্ম পড়ে না।
 
 ## এরপর কী
 
-এই রিলিজে [ফিজি](/blog/alex-in-fiji) আর [পাপুয়া নিউ গিনি](/blog/alex-in-papua-new-guinea)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [ফিজি](/blog/alex-in-fiji) আর [পাপুয়া নিউ গিনি](/blog/alex-in-papua-new-guinea)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে।
 
 ## সংক্ষেপে
 

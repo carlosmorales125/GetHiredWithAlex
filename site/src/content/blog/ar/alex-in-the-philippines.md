@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: 3c89887dc541cb7e
+  hash: 244066874dc5e90d
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[بوتسوانا](/blog/alex-in-botswana) و[نيجيريا](/blog/alex-in-nigeria) و[غانا](/blog/alex-in-ghana) و[كينيا](/blog/alex-in-kenya) و[أوغندا](/blog/alex-in-uganda) و[تنزانيا](/blog/alex-in-tanzania). ويعمل Alex من قبل في [سنغافورة](/blog/alex-in-singapore) و[فيتنام](/blog/alex-in-vietnam)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[بوتسوانا](/blog/alex-in-botswana) و[نيجيريا](/blog/alex-in-nigeria) و[غانا](/blog/alex-in-ghana) و[كينيا](/blog/alex-in-kenya) و[أوغندا](/blog/alex-in-uganda) و[تنزانيا](/blog/alex-in-tanzania). ويعمل Alex من قبل في [سنغافورة](/blog/alex-in-singapore) و[فيتنام](/blog/alex-in-vietnam).
 
 ## باختصار
 

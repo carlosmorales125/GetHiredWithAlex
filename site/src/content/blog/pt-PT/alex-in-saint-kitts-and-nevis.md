@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 0885bc79ef91b0eb
+  hash: df25afe760059660
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Este suporte foi construído a partir de fontes públicas, como o formulário da
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Domínica](/blog/alex-in-dominica) e [Santa Lúcia](/blog/alex-in-saint-lucia), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic), e estão previstos mais países.
+Esta versão acrescenta também [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Domínica](/blog/alex-in-dominica) e [Santa Lúcia](/blog/alex-in-saint-lucia), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic).
 
 ## Em resumo
 

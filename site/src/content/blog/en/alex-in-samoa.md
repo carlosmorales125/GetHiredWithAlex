@@ -60,7 +60,7 @@ That is why Your details shows a note when Samoa is your home country, with a **
 
 ## What's next
 
-This release also adds [Tonga](/blog/alex-in-tonga), [Tuvalu](/blog/alex-in-tuvalu) and [Kiribati](/blog/alex-in-kiribati). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand), and more countries are planned.
+This release also adds [Tonga](/blog/alex-in-tonga), [Tuvalu](/blog/alex-in-tuvalu) and [Kiribati](/blog/alex-in-kiribati). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand).
 
 ## In short
 

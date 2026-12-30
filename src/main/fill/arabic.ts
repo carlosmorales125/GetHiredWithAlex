@@ -3,12 +3,14 @@ import type { FormLanguage } from '@shared/languages';
 import type { PersonalData } from '@shared/personal';
 import { labelKey, normalizeLabel, type FieldKey } from './field-labels';
 import { LEBANESE_LABELS, LEVANT_LABELS } from './jo-ps-lb';
+import { LIBYAN_LABELS, MAURITANIAN_LABELS, SOMALI_LABELS } from './ly-mr-so';
 import { inKuwaitBahrainOman, withoutArabicScript } from './kw-bh-om';
+import { ALGERIAN_LABELS, MOROCCAN_LABELS, TUNISIAN_LABELS } from './ma-dz-tn';
 
 /**
  * Forms in Arabic, or in French and Arabic in one label ("Nom / اللقب"), in Chad, Djibouti and the
  * Comoros, and in English and Arabic in Sudan, Saudi Arabia, Yemen, the United Arab Emirates, Qatar, Kuwait, Bahrain, Oman,
- * Iraq and Syria. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
+ * Iraq and Syria, Jordan to Lebanon, Libya and Somalia; Mauritania's are in French and Arabic. `FIELD_LABELS.ar` finds a field's word anywhere in a label, as Egypt's forms need; here a
  * label is read only when every word of it is known, so "العنوان البريدي" (a PO box), "هاتف العمل" or
  * "اسم الكفيل" is asked. Hardly any form in Arabic of these countries was found, so the words are
  * ordinary Modern Standard ones.
@@ -95,6 +97,9 @@ const BESIDE_FRENCH: Partial<Record<FieldKey, readonly string[]>> = {
   fullName: folded(['اللقب والاسم', 'الاسم الشخصي والعائلي', 'الاسم العائلي والشخصي']),
   salary: folded(['الراتب', 'الأجر']),
 };
+
+const BARE_NAME = normalizeLabel('الاسم');
+const NAMES_DIFFER: ReadonlySet<CountryCode> = new Set(['MA', 'DZ', 'TN', 'MR']);
 
 /** "Are you allowed to work (in Chad)?": nothing on a permit, a condition or another country. */
 const leaveToWork = (countries: readonly string[]): ReadonlySet<string> => {
@@ -434,6 +439,73 @@ const FORMS: Readonly<Record<CountryCode, ArabicForms>> = {
     secondLatin: 'fr',
     latinMoney: 'lbp|ll',
   },
+  // Morocco: the région, جهة; الإقليم and العمالة (a province and a prefecture) and الجماعة are asked. Algeria: the wilaya,
+  // ولاية; الدائرة and البلدية are asked. Tunisia: the gouvernorat, ولاية too; المعتمدية, العمادة and البلدية are asked.
+  MA: {
+    region: new Set(folded(feminineRegion('جهة'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['المغرب', 'المملكة المغربية', 'المملكة']),
+    own: table(MOROCCAN_LABELS),
+    money: words('درهم بالدرهم دراهم مغربي المغربي مغربية'),
+    currencies: ['MAD'],
+    latin: 'fr',
+    latinMoney: 'mad|dhs|dh',
+  },
+  DZ: {
+    region: new Set(folded(feminineRegion('ولاية'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['الجزائر', 'الجمهورية الجزائرية']),
+    own: table(ALGERIAN_LABELS),
+    money: words('دينار بالدينار جزائري الجزائري دج'),
+    currencies: ['DZD'],
+    latin: 'fr',
+    latinMoney: 'dzd|da',
+  },
+  TN: {
+    region: new Set(folded(feminineRegion('ولاية'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['تونس', 'الجمهورية التونسية']),
+    own: table(TUNISIAN_LABELS),
+    money: words('دينار بالدينار تونسي التونسي'),
+    currencies: ['TND'],
+    latin: 'fr',
+    latinMoney: 'tnd|dt',
+  },
+  // Libya: the district, شعبية; البلدية (a municipality) and "المنطقة" (either, or a quarter) are asked. Mauritania: the
+  // wilaya; المقاطعة (the moughataa) is asked. Somalia: the region, إقليم; الولاية is a federal member state, so asked.
+  LY: {
+    region: new Set(folded(feminineRegion('شعبية'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['ليبيا', 'دولة ليبيا']),
+    own: new Map([...SAUDI_YEMENI_LABELS, ...table(LIBYAN_LABELS)]),
+    money: words('دينار بالدينار ليبي الليبي'),
+    currencies: ['LYD'],
+    otherMoney: [US_DOLLARS],
+    latin: 'en',
+    latinMoney: 'lyd|ld',
+  },
+  MR: {
+    region: new Set(folded(feminineRegion('ولاية'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['موريتانيا', 'الجمهورية الإسلامية الموريتانية']),
+    own: new Map([...SAUDI_YEMENI_LABELS, ...table(MAURITANIAN_LABELS)]),
+    money: words('أوقية بالأوقية أوقيات بالأوقيات جديدة الجديدة'),
+    currencies: ['MRU'],
+    otherMoney: [US_DOLLARS],
+    latin: 'fr',
+    latinMoney: 'mru',
+  },
+  SO: {
+    region: new Set(folded(masculineRegion('إقليم'))),
+    besideRegion: new Set(),
+    leaveToWork: leaveToWorkInTheGulf(['الصومال', 'جمهورية الصومال الفيدرالية']),
+    own: new Map([...SAUDI_YEMENI_LABELS, ...table(SOMALI_LABELS)]),
+    money: words('شلن بالشلن صومالي الصومالي'),
+    currencies: ['SOS'],
+    otherMoney: [US_DOLLARS],
+    latin: 'en',
+    latinMoney: 'sos',
+  },
 };
 
 /** Whether a label on a form for a job there is in Arabic, at least in part, and read whole. */
@@ -590,6 +662,8 @@ export function arabicFormKey(
   if (holdsArabic(latin)) return null;
   const inFrench = french(labelKey(latin, latinHalfLanguage(latin, country)), latin);
   if (!arabic || inFrench === null) return arabic ? null : inFrench;
+  // "Nom / الاسم" in Morocco, Algeria, Tunisia and Mauritania: the family name in French, a name or the given one in Arabic.
+  if (inFrench === 'lastName' && NAMES_DIFFER.has(country) && arabic === BARE_NAME) return null;
   const settled =
     BESIDE_FRENCH[inFrench]?.includes(arabic) ||
     (inFrench === 'region' && FORMS[country]!.besideRegion.has(arabic));
@@ -604,7 +678,10 @@ export const isBareArabicName = (label: string, country: CountryCode): boolean =
 const SURNAMES = folded(['اللقب', 'اسم العائلة', 'الاسم العائلي', 'الاسم الأخير', 'الكنية']);
 /** Whether a field asks for the family name in Arabic: then a bare "الاسم" beside it may be the given one. */
 export const asksArabicSurname = (label: string, jobCountry: CountryCode | null): boolean =>
-  readsArabicWhole(label, jobCountry) && SURNAMES.includes(halves(label, jobCountry).arabic);
+  readsArabicWhole(label, jobCountry) &&
+  (SURNAMES.includes(halves(label, jobCountry).arabic) ||
+    // A Moroccan form has "الإسم" for the family name beside "الإسم الشخصي".
+    (jobCountry === 'MA' && halves(label, jobCountry).arabic === normalizeLabel('الاسم الشخصي')));
 
 const NAMES: ReadonlySet<FieldKey> = new Set(['firstName', 'middleName', 'lastName', 'fullName']);
 /**

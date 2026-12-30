@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [العراق](/blog/alex-in-iraq) و[سوريا](/blog/alex-in-syria) و[فلسطين](/blog/alex-in-palestine) و[لبنان](/blog/alex-in-lebanon). وAlex شغال من قبل كده في [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[مصر](/blog/alex-in-egypt)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [العراق](/blog/alex-in-iraq) و[سوريا](/blog/alex-in-syria) و[فلسطين](/blog/alex-in-palestine) و[لبنان](/blog/alex-in-lebanon). وAlex شغال من قبل كده في [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[مصر](/blog/alex-in-egypt).
 
 ## باختصار
 

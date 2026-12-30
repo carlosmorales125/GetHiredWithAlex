@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Karena itulah Data Anda menampilkan catatan jika Arab Saudi adalah negara tempat
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

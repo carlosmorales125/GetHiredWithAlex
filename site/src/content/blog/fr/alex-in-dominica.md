@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand la Dominique est votr
 
 ## La suite
 
-Cette version ajoute aussi [Antigua-et-Barbuda](/blog/alex-in-antigua-and-barbuda), [Saint-Christophe-et-Niévès](/blog/alex-in-saint-kitts-and-nevis) et [Sainte-Lucie](/blog/alex-in-saint-lucia), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic), et d’autres pays sont prévus.
+Cette version ajoute aussi [Antigua-et-Barbuda](/blog/alex-in-antigua-and-barbuda), [Saint-Christophe-et-Niévès](/blog/alex-in-saint-kitts-and-nevis) et [Sainte-Lucie](/blog/alex-in-saint-lucia), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic).
 
 ## En bref
 

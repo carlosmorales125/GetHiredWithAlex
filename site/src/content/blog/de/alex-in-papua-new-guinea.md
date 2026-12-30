@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Papua-Neuguinea Ihr Wohnland ist
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Fidschi](/blog/alex-in-fiji) und die [Salomonen](/blog/alex-in-solomon-islands) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Fidschi](/blog/alex-in-fiji) und die [Salomonen](/blog/alex-in-solomon-islands) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

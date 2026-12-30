@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: 0292b9e90772b008
+  hash: 7c6f684361f4356b
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex não lê formulários em kwéyòl (o crioulo de lá). Pergunta-lhe sobre os
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Domínica](/blog/alex-in-dominica) e [São Cristóvão e Neves](/blog/alex-in-saint-kitts-and-nevis), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic), e estão previstos mais países.
+Esta versão acrescenta também [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Domínica](/blog/alex-in-dominica) e [São Cristóvão e Neves](/blog/alex-in-saint-kitts-and-nevis), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic).
 
 ## Em resumo
 

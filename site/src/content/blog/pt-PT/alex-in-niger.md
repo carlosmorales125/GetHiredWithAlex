@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Este suporte foi construído a partir de fontes públicas, como o decreto acima 
 
 ## O que vem a seguir
 
-Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Chade](/blog/alex-in-chad), a [Guiné (Conacri)](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona no [Mali](/blog/alex-in-mali) e no [Burquina Faso](/blog/alex-in-burkina-faso), e seguem-se outros países.
+Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Chade](/blog/alex-in-chad), a [Guiné (Conacri)](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona no [Mali](/blog/alex-in-mali) e no [Burquina Faso](/blog/alex-in-burkina-faso).
 
 ## Em resumo
 

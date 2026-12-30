@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: 1e2212c0144400fe
+  hash: e0e16568218eefc6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Guinea es tu país de residencia, con 
 
 ## Lo que viene
 
-Esta versión también añade [Benín](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Níger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) y la [República Centroafricana](/blog/alex-in-central-african-republic). Alex ya funciona en los países vecinos de Guinea: [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) y [Costa de Marfil](/blog/alex-in-ivory-coast), y después vendrán otros países.
+Esta versión también añade [Benín](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Níger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad) y la [República Centroafricana](/blog/alex-in-central-african-republic). Alex ya funciona en los países vecinos de Guinea: [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) y [Costa de Marfil](/blog/alex-in-ivory-coast).
 
 ## En resumen
 

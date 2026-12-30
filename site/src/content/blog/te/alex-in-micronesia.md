@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [మార్షల్ దీవులు](/blog/alex-in-the-marshall-islands), [పాలావ్](/blog/alex-in-palau), [నౌరు](/blog/alex-in-nauru) కూడా చేరాయి. Alex ఇప్పటికే [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [మార్షల్ దీవులు](/blog/alex-in-the-marshall-islands), [పాలావ్](/blog/alex-in-palau), [నౌరు](/blog/alex-in-nauru) కూడా చేరాయి. Alex ఇప్పటికే [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

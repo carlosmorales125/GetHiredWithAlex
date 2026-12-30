@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex はトンガ語のフォームを読み取りません。読み取れない
 
 ## 今後の予定
 
-今回のリリースでは、[サモア](/blog/alex-in-samoa)、[ツバル](/blog/alex-in-tuvalu)、[キリバス](/blog/alex-in-kiribati)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サモア](/blog/alex-in-samoa)、[ツバル](/blog/alex-in-tuvalu)、[キリバス](/blog/alex-in-kiribati)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しています。
 
 ## まとめ
 

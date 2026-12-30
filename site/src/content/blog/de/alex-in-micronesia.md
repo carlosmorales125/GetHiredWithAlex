@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Mikronesien Ihr Wohnland ist, mi
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem die [Marshallinseln](/blog/alex-in-the-marshall-islands), [Palau](/blog/alex-in-palau) und [Nauru](/blog/alex-in-nauru) hinzu. In [Australien](/blog/alex-in-australia), in [Neuseeland](/blog/alex-in-new-zealand) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem die [Marshallinseln](/blog/alex-in-the-marshall-islands), [Palau](/blog/alex-in-palau) und [Nauru](/blog/alex-in-nauru) hinzu. In [Australien](/blog/alex-in-australia), in [Neuseeland](/blog/alex-in-new-zealand) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

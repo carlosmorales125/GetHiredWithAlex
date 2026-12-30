@@ -56,7 +56,7 @@ That is why Your details shows a note when Ireland is your home country, with a 
 
 ## What's next
 
-This release also adds [the United Kingdom](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand). Alex already works in [Canada](/blog/alex-in-canada) and [Singapore](/blog/alex-in-singapore), and more countries are planned.
+This release also adds [the United Kingdom](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand). Alex already works in [Canada](/blog/alex-in-canada) and [Singapore](/blog/alex-in-singapore).
 
 ## In short
 

@@ -1,12 +1,21 @@
 import { tellsOfOnesLife } from '@shared/countries/ar-jo-ps-lb';
+import { asksMaghrebLife } from '../personal/maghreb-life';
 import {
   asksLevantFacts,
   asksLevantLife,
   foldLetters,
   foldedReadings,
 } from '../personal/levant-life';
+import { asksLibyanToSomaliLife } from '../personal/ly-mr-so-life';
+import { withoutOtherMeanings } from '../personal/other-meanings';
 import { isPrivateTopic, namesConvictions } from '../personal/private-topics';
-import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
+import {
+  BUILT_BY_LEVANT,
+  COUNTRY_PACKS,
+  LEVANT_ENTRIES,
+  type CountryCode,
+  type CountryPack,
+} from '@shared/countries';
 import { DISABILITY_AT_WORK } from '@shared/countries/ar-iq-sy';
 import { ENGLISH_QUESTION_IDS } from '@shared/countries/en-questions';
 import type { FormLanguage } from '@shared/languages';
@@ -145,6 +154,18 @@ const JORDANIAN_TO_LEBANESE_NAMES = [
   ...['jordanian-names', 'palestinian-names', 'lebanese-names'],
   ...['jo-ps-lb-words', 'jo-ps-lb-community', 'lebanese-words-french'],
 ];
+/** The same on Moroccan, Algerian and Tunisian forms: a bank, "CNSS", "CIN", "ANEM", "ICE", "Village". */
+const MOROCCAN_TO_TUNISIAN_NAMES = [
+  ...['moroccan', 'algerian', 'tunisian'].flatMap((people) => [
+    ...[`${people}-names`, `${people}-names-french`, `${people}-names-arabic`],
+  ]),
+  'ma-dz-tn-words-french',
+];
+/** The same on Libyan, Mauritanian and Somali forms: a passport, a bank, "CNSS", "NIRA", "Sahal". */
+const LIBYAN_TO_SOMALI_NAMES = [
+  ...['libyan-names', 'mauritanian-names', 'mauritanian-names-french', 'somali-names'],
+  'mauritanian-words-french',
+];
 /** The same on Nigerian, Ghanaian and Philippine forms: a passport, a bank, "PVC", "SSS", "CTC". */
 const NIGERIAN_GHANAIAN_PHILIPPINE_NAMES = ['nigerian-names', 'ghanaian-names', 'philippine-names'];
 /** The same on Liberian, Sierra Leonean, Gambian and Maltese forms: "Mobile money", "Voter ID", "PE", "NI". */
@@ -231,6 +252,18 @@ const NEVER_KEPT_PERSONAL = [
   ...['jo-ps-lb-registered', 'jo-ps-lb-faith', 'jo-ps-lb-party', 'jo-ps-lb-detention'],
   ...['jo-ps-lb-register', 'lebanese-person-french', 'lebanese-status-french'],
   ...['jordanian-citizenship', 'palestinian-citizenship', 'lebanese-citizenship'],
+  // Morocco's, Algeria's and Tunisia's (`ar-ma-dz-tn.ts`): the origin, the place of birth, a martyr's family, a
+  // detention, a party, the family and its register, health, faith and the citizenship.
+  ...['ma-dz-tn-origin', 'ma-dz-tn-origin-french', 'ma-dz-tn-origin-arabic'],
+  ...['ma-dz-tn-status-french', 'ma-dz-tn-status-arabic'],
+  ...['ma-dz-tn-person-french', 'ma-dz-tn-person-arabic'],
+  ...['moroccan-citizenship', 'algerian-citizenship', 'tunisian-citizenship'].flatMap((id) => [
+    ...[id, `${id}-french`, `${id}-arabic`],
+  ]),
+  // Libya's, Mauritania's and Somalia's (`ar-ly-mr-so.ts`): the clan, descent, displacement, armed groups, citizenship.
+  ...['ly-mr-so-clan', 'ly-mr-so-descent', 'ly-mr-so-displaced', 'ly-mr-so-armed'],
+  ...['libyan-citizenship', 'mauritanian-citizenship', 'somali-citizenship'],
+  'mauritanian-person-french',
 ];
 /**
  * Personal questions of these countries' forms whose saved answers other forms use again (an injury,
@@ -261,6 +294,10 @@ const PERSONAL_THERE = [
   'saudi-yemeni-sponsor',
   // Jordan's, Palestine's and Lebanon's that other forms ask too: service, dependents, a certificate of conduct.
   ...['jo-ps-lb-service', 'jo-ps-lb-relatives', 'jo-ps-lb-record', 'lebanese-papers-french'],
+  // Morocco's, Algeria's and Tunisia's that other forms ask too: the national service, a record, a residence permit.
+  ...['ma-dz-tn-papers', 'ma-dz-tn-papers-french', 'ma-dz-tn-papers-arabic'],
+  // Libya's, Mauritania's and Somalia's that other forms ask too: a people, a birth certificate, the family's papers.
+  ...['ly-mr-so-peoples', 'ly-mr-so-papers', 'mauritanian-papers-french'],
   'injuries',
   'court-outcomes',
   'debts',
@@ -435,6 +472,8 @@ const ORDINARY_ELSEWHERE = new Set([
   ...SAUDI_AND_YEMENI_NAMES,
   ...IRAQI_AND_SYRIAN_NAMES,
   ...JORDANIAN_TO_LEBANESE_NAMES,
+  ...MOROCCAN_TO_TUNISIAN_NAMES,
+  ...LIBYAN_TO_SOMALI_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
@@ -466,6 +505,8 @@ const ONLY_THERE = new Set([
   ...SAUDI_AND_YEMENI_NAMES,
   ...IRAQI_AND_SYRIAN_NAMES,
   ...JORDANIAN_TO_LEBANESE_NAMES,
+  ...MOROCCAN_TO_TUNISIAN_NAMES,
+  ...LIBYAN_TO_SOMALI_NAMES,
   ...NIGERIAN_GHANAIAN_PHILIPPINE_NAMES,
   ...SOUTH_CENTRAL_AFRICAN_NAMES,
   ...LIBERIAN_TO_MALTESE_NAMES,
@@ -588,8 +629,10 @@ const asksOne = (label: string, fields: Labelled): boolean => {
 };
 
 /** The entries of the seven Gulf countries' lists and of Iraq's and Syria's, but for the names of numbers. */
-const GULF_ENTRY =
-  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni|iraqi-syrian|jo-ps-lb)-(?!asked-outright)|^(?:saudi|yemeni|emirati|qatari|kuwaiti|bahraini|omani|iraqi|syrian|jordanian|palestinian|lebanese)-(?!num|syrian-asked-outright)/;
+const GULF_ENTRIES =
+  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni)-(?!asked-outright)|^(?:saudi|yemeni|emirati|qatari|kuwaiti|bahraini|omani)-(?!num)/;
+export const isGulfEntry = (id: string): boolean =>
+  GULF_ENTRIES.test(id) || (LEVANT_ENTRIES.has(id) && !/asked-outright|-num/.test(id));
 /** What a person has or is, after "your": "Describe your sponsor". */
 const OWN_THING =
   '(?:visa|resid|iqama|sponsor(?! (?:outreach|relations|strategy|pitch|bank))|kafeel|permit|immigra|national|citizen|passport|relig|faith|belie|sect|trib|clan|origin(?! story)|descent|famil|spouse|husband|wife|child|guardian|marital|marri|health|disab|illness|pregnan|hijab|legal|police|criminal|convic|loan|debt|status|father|mother|parent|hair|pray|deport|ban(?!k|d)|fast(?!er)|background|kids?(?!\\p{L})|sons?(?!\\p{L})|daughter|birth|age(?!n)|body|height|weight|race|racial|ethnic|colou?r|skin|(?:mother |native )?tongue|politic|relative|sexual|veil|accent)';
@@ -665,18 +708,17 @@ const holdsOnlyWork = (label: string, fields: Labelled): boolean => {
   const holding = eachQuestion(label)?.filter((question) => names(question, fields));
   return holding !== undefined && holding.length > 0 && holding.every(isWorkEssay);
 };
-/** The entries of Jordan, Palestine and Lebanon among them. */
-const LEVANT_ENTRY = /^(?:jo-ps-lb|jordanian|palestinian|lebanese)-/;
+/** The entries of the countries after Iraq and Syria (`LEVANT_ENTRIES`), read with `tellsOfOnesLife` too. */
+export const isLevantEntry = (id: string): boolean =>
+  LEVANT_ENTRIES.has(id) && !/^(?:iraqi|syrian)-/.test(id);
 /** Whether a word of the Gulf's lists is about work in a question that names none of these countries' forms. */
 const isGulfWordAtWork = (label: string, field: Labelled[number]): boolean => {
-  if (LEVANT_ENTRY.test(field.id) && tellsOfOnesLife(label)) return false;
+  if (isLevantEntry(field.id) && (tellsOfOnesLife(label) || asksMaghrebLife(label))) return false;
   if (holdsOnlyWork(label, [field])) return true;
   const rest = label.replace(/[’`´]/gu, "'").replace(NO_PERMIT, ' ');
   return rest !== label && !names(rest, [field]);
 };
 
-/** Iraq, Syria, Jordan, Palestine and Lebanon, whose own forms aid agencies and offices use too. */
-const LEVANT: ReadonlySet<CountryCode> = new Set(['IQ', 'SY', 'JO', 'PS', 'LB']);
 /** Work with what those forms ask of the person: experience with it, ending in a word only a job gives it. */
 const WORK_WITH_IT =
   /^\s*(?:(?:please )?(?:describe|tell us about) your experience|do you have (?:any )?experience|what (?:is your experience|experience do you have)|have you (?:ever )?worked) (?:with|in|on) (?:(?!(?:you|your|my|own|personal|as|and|or|while|when|being|from|a|an)(?!\p{L}))[\p{L}\p{N}/'-]+ ){1,5}(?:systems?|software|levels?|management|applications?|processing|program(?:me)?s?|databases?|data|research|policy|policies|projects?|digiti[sz]ation|coverage|platforms?|tools?|regulations?)\s*[?.!]?\s*$/iu;
@@ -713,14 +755,13 @@ const asksWorkWithIt = (written: string): boolean => {
         (ARABIC_WORK_WITH_IT.test(label) && !ARABIC_ABOUT_ONESELF.test(label))),
   );
 };
-/** The entries of the Gulf's and these countries' lists, and those of the latter alone. */
-const ARAB_ENTRY =
-  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni|iraqi|syrian|jo-ps-lb|jordanian|palestinian|lebanese)-/;
-const OF_THE_LEVANT = /^(?:iraqi|syrian|jo-ps-lb|jordanian|palestinian|lebanese)-/;
-/** A pack's personal questions a label may ask on its forms: in those five, not where it asks about work with them. */
+/** The entries of the Gulf's and these countries' lists. */
+export const isArabEntry = (id: string): boolean =>
+  /^(?:gulf|kw-bh-om|ae-qa|saudi-yemeni)-/.test(id) || LEVANT_ENTRIES.has(id);
+/** A pack's personal questions a label may ask on its forms: in the countries `levant` builds, not where it asks about work with them. */
 const questionsThere = (label: string, pack: CountryPack): Labelled =>
-  LEVANT.has(pack.code) && asksWorkWithIt(label)
-    ? pack.sensitiveQuestions.filter(({ id }) => !ARAB_ENTRY.test(id) || /asked-outright/.test(id))
+  BUILT_BY_LEVANT.has(pack.code) && asksWorkWithIt(label)
+    ? pack.sensitiveQuestions.filter(({ id }) => !isArabEntry(id) || /asked-outright/.test(id))
     : pack.sensitiveQuestions;
 
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
@@ -733,8 +774,8 @@ const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
           ((use === 'draft' ? !ONLY_THERE.has(field.id) : !ORDINARY_ELSEWHERE.has(field.id)) &&
             !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field)) &&
             !(COMMUNITIES_OF_OTHERS.has(field.id) && isWorkWithOthers(label, field)) &&
-            !(GULF_ENTRY.test(field.id) && isGulfWordAtWork(label, field)) &&
-            !(OF_THE_LEVANT.test(field.id) && names(label, [field]) && asksWorkWithIt(label))),
+            !(isGulfEntry(field.id) && isGulfWordAtWork(label, field)) &&
+            !(LEVANT_ENTRIES.has(field.id) && names(label, [field]) && asksWorkWithIt(label))),
       );
 
 /** The entries on convictions of the countries whose forms leave them to the person. */
@@ -1003,7 +1044,22 @@ function readingsOf(label: string): readonly string[] {
 function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
   const texts = readingsOf(label);
   if (texts.length === 0) return false;
-  return fields.some((field) => namesOne(texts, field, exact));
+  return fields.some((field) => namesOneOnce(texts, field, exact));
+}
+
+/**
+ * `namesOne`, asked once for a text and an entry: many packs share their entries, so one question is asked about the
+ * same ones again for every country. Kept only as long as `readingsOf` keeps the text.
+ */
+const answered = new WeakMap<readonly string[], Map<Labelled[number], Map<ExactRule, boolean>>>();
+function namesOneOnce(texts: readonly string[], field: Labelled[number], exact: ExactRule) {
+  const byField = answered.get(texts) ?? new Map<Labelled[number], Map<ExactRule, boolean>>();
+  answered.set(texts, byField);
+  const byRule = byField.get(field) ?? new Map<ExactRule, boolean>();
+  byField.set(field, byRule);
+  let known = byRule.get(exact);
+  if (known === undefined) byRule.set(exact, (known = namesOne(texts, field, exact)));
+  return known;
 }
 
 /** A list's phrases by their first word, each with its place in the list: they are taken out in that order. */
@@ -1206,10 +1262,12 @@ const mayAskOwnPapers = (question: string): boolean => {
   );
 };
 
+/** Where the everyday words of `ly-mr-so-life.ts` count bare. */
+const LIBYA_TO_SOMALIA: ReadonlySet<CountryCode> = new Set(['LY', 'MR', 'SO']);
 /** The countries whose own lists already tell their work questions apart (`gulf-all.ts`). */
-const GULF: ReadonlySet<CountryCode> = new Set([
-  ...['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM', 'IQ', 'SY'],
-  ...['JO', 'PS', 'LB'],
+export const GULF: ReadonlySet<CountryCode> = new Set([
+  ...['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM'],
+  ...BUILT_BY_LEVANT,
 ]);
 /**
  * Whether the job country's own forms leave the question to the person ("Explain any visa refusals" in Saudi
@@ -1219,8 +1277,10 @@ const GULF: ReadonlySet<CountryCode> = new Set([
 const leavesToPersonThere = (question: string, jobCountry: CountryCode | null): boolean => {
   const pack = jobCountry === null ? undefined : COUNTRY_PACKS[jobCountry];
   if (!pack || jobCountry === null || PACIFIC.has(jobCountry)) return false;
+  if (LIBYA_TO_SOMALIA.has(jobCountry) && asksLibyanToSomaliLife(question, true)) return true;
   const fields = [...questionsThere(question, pack), ...pack.idFields];
-  if (!names(question, fields)) return false;
+  // A clan in a game and an agile tribe are set phrases, with no person's life in them.
+  if (!names(question, fields) || !names(withoutOtherMeanings(question), fields)) return false;
   if (asksOnlyAboutWork(question) && !GULF.has(jobCountry)) return false;
   return fields.some(
     (field) =>
@@ -1239,7 +1299,7 @@ const leavesToPersonThere = (question: string, jobCountry: CountryCode | null): 
  * (`isSensitiveLabel`).
  */
 export const isNeverDrafted = (question: string, jobCountry: CountryCode | null = null): boolean =>
-  isSensitiveLabel(question, undefined, 'draft') ||
+  isSensitiveLabel(withoutOtherMeanings(question), undefined, 'draft') ||
   holdsPacificQuestion(question) ||
   (jobCountry === null && (mayAskOwnHealth(question) || mayAskOwnPapers(question))) ||
   leavesToPersonThere(question, jobCountry) ||
@@ -2103,7 +2163,13 @@ export function yourselfReason(
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
   if (pack && asksOne(label, questionsThere(label, pack))) return 'sensitive';
-  if (pack && LEVANT.has(pack.code) && (asksLevantLife(label) || asksLevantFacts(label)))
+  if (
+    pack &&
+    BUILT_BY_LEVANT.has(pack.code) &&
+    (asksLevantLife(label) ||
+      asksLevantFacts(label) ||
+      asksLibyanToSomaliLife(label, LIBYA_TO_SOMALIA.has(pack.code)))
+  )
     return 'sensitive';
   // "Citizen? If yes, please explain": each question by itself, on the forms of the Pacific.
   if (pack && PACIFIC.has(pack.code)) {

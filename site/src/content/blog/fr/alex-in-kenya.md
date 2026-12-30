@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kenya
 translatedFrom:
   language: en
-  hash: 9114ab36f4b96c95
+  hash: 0ea1a69b796a37d4
 draft: false
 ---
 
@@ -65,7 +65,7 @@ C’est pourquoi Vos informations affichent une note quand le Kenya est votre pa
 
 ## La suite
 
-Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), la [Namibie](/blog/alex-in-namibia), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Rwanda](/blog/alex-in-rwanda), au [Burundi](/blog/alex-in-burundi) et au [Royaume-Uni](/blog/alex-in-the-uk), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), la [Namibie](/blog/alex-in-namibia), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), le [Ghana](/blog/alex-in-ghana), les [Philippines](/blog/alex-in-the-philippines), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà au [Rwanda](/blog/alex-in-rwanda), au [Burundi](/blog/alex-in-burundi) et au [Royaume-Uni](/blog/alex-in-the-uk).
 
 ## En bref
 

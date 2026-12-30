@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex టోంగన్ భాషలో ఉన్న ఫారమ్‌లను
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సమోవా](/blog/alex-in-samoa), [టువాలు](/blog/alex-in-tuvalu), [కిరిబాటి](/blog/alex-in-kiribati) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సమోవా](/blog/alex-in-samoa), [టువాలు](/blog/alex-in-tuvalu), [కిరిబాటి](/blog/alex-in-kiribati) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

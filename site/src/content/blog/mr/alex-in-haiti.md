@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: 0ec43d321958211c
+  hash: ec1db437956a58f9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex फ्रेंच आणि इंग्रजी फॉर्म वा�
 
 ## पुढे काय
 
-या रिलीझमध्ये [फ्रान्स](/blog/alex-in-france), [मोनॅको](/blog/alex-in-monaco), [कॅनडा](/blog/alex-in-canada), [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे. यानंतर इतर देशांची पाळी आहे.
+या रिलीझमध्ये [फ्रान्स](/blog/alex-in-france), [मोनॅको](/blog/alex-in-monaco), [कॅनडा](/blog/alex-in-canada), [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) या देशांचीही भर पडली आहे.
 
 ## थोडक्यात
 

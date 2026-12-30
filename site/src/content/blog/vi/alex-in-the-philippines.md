@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: 3c89887dc541cb7e
+  hash: 244066874dc5e90d
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Philippines là quốc gia bạn sống, Thông tin của bạn h
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Singapore](/blog/alex-in-singapore) và [Việt Nam](/blog/alex-in-vietnam), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Singapore](/blog/alex-in-singapore) và [Việt Nam](/blog/alex-in-vietnam).
 
 ## Tóm lại
 

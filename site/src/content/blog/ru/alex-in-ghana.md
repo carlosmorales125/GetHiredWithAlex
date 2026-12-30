@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [ЮАР](/blog/alex-in-south-africa), [Намибия](/blog/alex-in-namibia), [Ботсвана](/blog/alex-in-botswana), [Нигерия](/blog/alex-in-nigeria), [Филиппины](/blog/alex-in-the-philippines), [Кения](/blog/alex-in-kenya), [Уганда](/blog/alex-in-uganda) и [Танзания](/blog/alex-in-tanzania). Alex уже работает в [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) и [Того](/blog/alex-in-togo), и в планах — другие страны.
+В этой же версии появились [ЮАР](/blog/alex-in-south-africa), [Намибия](/blog/alex-in-namibia), [Ботсвана](/blog/alex-in-botswana), [Нигерия](/blog/alex-in-nigeria), [Филиппины](/blog/alex-in-the-philippines), [Кения](/blog/alex-in-kenya), [Уганда](/blog/alex-in-uganda) и [Танзания](/blog/alex-in-tanzania). Alex уже работает в [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) и [Того](/blog/alex-in-togo).
 
 ## Коротко
 

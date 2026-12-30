@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: b11b4ecbc17f2473
+  hash: e773832f30b0d354
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Belize là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Jamaica](/blog/alex-in-jamaica), [Bahamas](/blog/alex-in-the-bahamas), [Guyana](/blog/alex-in-guyana) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Jamaica](/blog/alex-in-jamaica), [Bahamas](/blog/alex-in-the-bahamas), [Guyana](/blog/alex-in-guyana) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius).
 
 ## Tóm lại
 

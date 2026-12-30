@@ -6,6 +6,13 @@ import {
   palestinianKey,
   withoutScriptOfName,
 } from './jo-ps-lb';
+import {
+  LIBYAN_AND_SOMALI_PAY,
+  LIBYAN_CURRENCIES,
+  libyanKey,
+  SOMALI_CURRENCIES,
+  somaliKey,
+} from './ly-mr-so';
 import type { CountryCode } from '@shared/countries';
 import type { PersonalData } from '@shared/personal';
 import { EMIRATI_MONEY, EMIRATI_QATARI_PAY, emiratiKey, QATARI_MONEY, qatariKey } from './ae-qa';
@@ -398,6 +405,24 @@ export const ENGLISH_FORMS: Readonly<Record<CountryCode, EnglishForms>> = {
   JO: { money: 'JOD', asksDollars: true, own: jordanianKey, ...LEVANT },
   PS: { money: 'ILS', paidInTwo: true, own: palestinianKey, ...LEVANT },
   LB: { money: 'LBP', paidInTwo: true, own: lebaneseKey, ...LEVANT },
+  // Libya and Somalia (`ly-mr-so.ts`): the district (shabiya) and the region are kept, other parts asked. Firms from
+  // abroad and aid organizations pay in dollars, so a label that names no money is asked.
+  LY: {
+    ...LEVANT,
+    money: 'LYD',
+    paidInTwo: true,
+    own: libyanKey,
+    currencies: LIBYAN_CURRENCIES,
+    payOtherwise: LIBYAN_AND_SOMALI_PAY,
+  },
+  SO: {
+    ...LEVANT,
+    money: 'SOS',
+    paidInTwo: true,
+    own: somaliKey,
+    currencies: SOMALI_CURRENCIES,
+    payOtherwise: LIBYAN_AND_SOMALI_PAY,
+  },
   // The local government area and the digital address have their own rules (`nigeria-ghana-philippines.ts`).
   // "Region" in Nigeria is a zone of several states, and in the Philippines of several provinces.
   NG: {

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Vì vậy, khi Quần đảo Marshall là quốc gia bạn sống, Thông tin c�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Liên bang Micronesia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) và [Nauru](/blog/alex-in-nauru). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Liên bang Micronesia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) và [Nauru](/blog/alex-in-nauru). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines).
 
 ## Tóm lại
 

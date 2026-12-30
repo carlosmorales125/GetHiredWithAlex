@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex はキリバス語のフォームを読み取りません。読み取れな
 
 ## 今後の予定
 
-今回のリリースでは、[サモア](/blog/alex-in-samoa)、[トンガ](/blog/alex-in-tonga)、[ツバル](/blog/alex-in-tuvalu)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サモア](/blog/alex-in-samoa)、[トンガ](/blog/alex-in-tonga)、[ツバル](/blog/alex-in-tuvalu)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しています。
 
 ## まとめ
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Karena itulah Data Anda menampilkan catatan jika Oman adalah negara tempat tingg
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Palau adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Mikronesia](/blog/alex-in-micronesia), [Kepulauan Marshall](/blog/alex-in-the-marshall-islands), dan [Nauru](/blog/alex-in-nauru). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Mikronesia](/blog/alex-in-micronesia), [Kepulauan Marshall](/blog/alex-in-the-marshall-islands), dan [Nauru](/blog/alex-in-nauru). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

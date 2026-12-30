@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex não lê formulários em marshalês. Pergunta-lhe pelos rótulos que não c
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Micronésia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) e [Nauru](/blog/alex-in-nauru). Alex já funciona na [Austrália](/blog/alex-in-australia), na [Nova Zelândia](/blog/alex-in-new-zealand) e nas [Filipinas](/blog/alex-in-the-philippines), e estão previstos mais países.
+Esta versão acrescenta também a [Micronésia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) e [Nauru](/blog/alex-in-nauru). Alex já funciona na [Austrália](/blog/alex-in-australia), na [Nova Zelândia](/blog/alex-in-new-zealand) e nas [Filipinas](/blog/alex-in-the-philippines).
 
 ## Em resumo
 

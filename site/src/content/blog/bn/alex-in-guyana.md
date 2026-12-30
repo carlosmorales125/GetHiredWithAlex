@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c7359018fefdc711
+  hash: dad2b89b2d722148
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [জামাইকা](/blog/alex-in-jamaica), [বাহামা দ্বীপপুঞ্জ](/blog/alex-in-the-bahamas) আর [বেলিজ](/blog/alex-in-belize)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই যুক্তরাষ্ট্র, [কানাডা](/blog/alex-in-canada), [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [মরিশাসে](/blog/alex-in-mauritius) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [জামাইকা](/blog/alex-in-jamaica), [বাহামা দ্বীপপুঞ্জ](/blog/alex-in-the-bahamas) আর [বেলিজ](/blog/alex-in-belize)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই যুক্তরাষ্ট্র, [কানাডা](/blog/alex-in-canada), [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [মরিশাসে](/blog/alex-in-mauritius) কাজ করে।
 
 ## সংক্ষেপে
 

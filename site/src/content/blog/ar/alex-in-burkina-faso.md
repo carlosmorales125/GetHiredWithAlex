@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 7f1ab89f4a503880
+  hash: 228d2e57fe8a1099
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [الكاميرون](/blog/alex-in-cameroon) و[الغابون](/blog/alex-in-gabon) و[جمهورية الكونغو الديمقراطية](/blog/alex-in-dr-congo) و[جمهورية الكونغو (برازافيل)](/blog/alex-in-republic-of-the-congo) و[مالي](/blog/alex-in-mali). ويعمل Alex من قبل في [ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal)، وتأتي بعد ذلك بلدان أخرى.
+يضيف هذا الإصدار أيضًا [الكاميرون](/blog/alex-in-cameroon) و[الغابون](/blog/alex-in-gabon) و[جمهورية الكونغو الديمقراطية](/blog/alex-in-dr-congo) و[جمهورية الكونغو (برازافيل)](/blog/alex-in-republic-of-the-congo) و[مالي](/blog/alex-in-mali). ويعمل Alex من قبل في [ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal).
 
 ## باختصار
 

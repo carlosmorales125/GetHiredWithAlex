@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 0885bc79ef91b0eb
+  hash: df25afe760059660
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand Saint-Christophe-et-N
 
 ## La suite
 
-Cette version ajoute aussi [Antigua-et-Barbuda](/blog/alex-in-antigua-and-barbuda), la [Dominique](/blog/alex-in-dominica) et [Sainte-Lucie](/blog/alex-in-saint-lucia), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic), et d’autres pays sont prévus.
+Cette version ajoute aussi [Antigua-et-Barbuda](/blog/alex-in-antigua-and-barbuda), la [Dominique](/blog/alex-in-dominica) et [Sainte-Lucie](/blog/alex-in-saint-lucia), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic).
 
 ## En bref
 

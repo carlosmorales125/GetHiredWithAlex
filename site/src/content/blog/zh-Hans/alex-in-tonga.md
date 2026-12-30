@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex 不读汤加语的表格。遇到读不懂的标签，Alex 会问你，而�
 
 ## 接下来
 
-这次更新还新增了对[萨摩亚](/blog/alex-in-samoa)、[图瓦卢](/blog/alex-in-tuvalu)和[基里巴斯](/blog/alex-in-kiribati)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)，并计划支持更多国家。
+这次更新还新增了对[萨摩亚](/blog/alex-in-samoa)、[图瓦卢](/blog/alex-in-tuvalu)和[基里巴斯](/blog/alex-in-kiribati)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)。
 
 ## 简而言之
 

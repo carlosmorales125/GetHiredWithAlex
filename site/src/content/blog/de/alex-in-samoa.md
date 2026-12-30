@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-samoa
 translatedFrom:
   language: en
-  hash: 3a334e89ea826c77
+  hash: a41ac6167c0044e7
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Samoa Ihr Wohnland ist, mit dem 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Tonga](/blog/alex-in-tonga), [Tuvalu](/blog/alex-in-tuvalu) und [Kiribati](/blog/alex-in-kiribati) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Tonga](/blog/alex-in-tonga), [Tuvalu](/blog/alex-in-tuvalu) und [Kiribati](/blog/alex-in-kiribati) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

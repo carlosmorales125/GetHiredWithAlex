@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-vincent-and-the-grenadines
 translatedFrom:
   language: en
-  hash: ea45c25282c0b4d3
+  hash: e57409e8a35b6ceb
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [ترینیداد اور ٹوباگو](/blog/alex-in-trinidad-and-tobago)، [بارباڈوس](/blog/alex-in-barbados) اور [گریناڈا](/blog/alex-in-grenada) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ [سلطنت متحدہ](/blog/alex-in-the-uk) اور [کینیڈا](/blog/alex-in-canada) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [ترینیداد اور ٹوباگو](/blog/alex-in-trinidad-and-tobago)، [بارباڈوس](/blog/alex-in-barbados) اور [گریناڈا](/blog/alex-in-grenada) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ [سلطنت متحدہ](/blog/alex-in-the-uk) اور [کینیڈا](/blog/alex-in-canada) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

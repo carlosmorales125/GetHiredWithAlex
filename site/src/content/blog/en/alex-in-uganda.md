@@ -61,7 +61,7 @@ That is why Your details shows a note when Uganda is your home country, with a *
 
 ## What's next
 
-This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) and [the United Kingdom](/blog/alex-in-the-uk), and more countries are planned.
+This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) and [the United Kingdom](/blog/alex-in-the-uk).
 
 ## In short
 

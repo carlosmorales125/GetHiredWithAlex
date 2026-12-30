@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Por eso Tus datos muestra una nota cuando Catar es tu país de residencia, con u
 
 ## Lo que viene
 
-Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Baréin](/blog/alex-in-bahrain), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [India](/blog/alex-in-india), [Bangladés](/blog/alex-in-bangladesh), [Filipinas](/blog/alex-in-the-philippines) y [Kenia](/blog/alex-in-kenya), y hay más países previstos.
+Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Baréin](/blog/alex-in-bahrain), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [India](/blog/alex-in-india), [Bangladés](/blog/alex-in-bangladesh), [Filipinas](/blog/alex-in-the-philippines) y [Kenia](/blog/alex-in-kenya).
 
 ## En resumen
 

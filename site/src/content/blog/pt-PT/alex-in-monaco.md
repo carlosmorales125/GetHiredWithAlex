@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: d999d9a43a03b8b7
+  hash: 78d73f336827c309
 draft: false
 ---
 
@@ -60,7 +60,7 @@ O suporte para o Mónaco foi construído a partir de fontes públicas, como a le
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [França](/blog/alex-in-france), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Seguem-se outros países.
+Esta versão acrescenta também a [França](/blog/alex-in-france), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal).
 
 ## Em resumo
 

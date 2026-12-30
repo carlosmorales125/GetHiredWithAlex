@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: 495fec0d5ff2a45a
+  hash: bd8b8a71055b5332
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Bahama adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Jamaika](/blog/alex-in-jamaica), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Jamaika](/blog/alex-in-jamaica), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius).
 
 ## Singkatnya
 

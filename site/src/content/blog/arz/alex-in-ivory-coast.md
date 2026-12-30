@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: a1ee2667ba1f778a
+  hash: 80b77019d53cb3ea
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [فرنسا](/blog/alex-in-france) و[موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[السنغال](/blog/alex-in-senegal)، وكل بلد فيهم ليها مقال لوحدها. وبعد كده جاية بلاد تانية.
+الإصدار ده بيضيف كمان [فرنسا](/blog/alex-in-france) و[موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[السنغال](/blog/alex-in-senegal)، وكل بلد فيهم ليها مقال لوحدها.
 
 ## باختصار
 

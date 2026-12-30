@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: 2618536463cfea2b
+  hash: 4c8a4c7b6bc45b08
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[巴巴多斯](/blog/alex-in-barbados)、[格林纳达](/blog/alex-in-grenada)和[圣文森特和格林纳丁斯](/blog/alex-in-saint-vincent-and-the-grenadines)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持[英国](/blog/alex-in-the-uk)和[加拿大](/blog/alex-in-canada)，并计划支持更多国家。
+这次更新还新增了对[巴巴多斯](/blog/alex-in-barbados)、[格林纳达](/blog/alex-in-grenada)和[圣文森特和格林纳丁斯](/blog/alex-in-saint-vincent-and-the-grenadines)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持[英国](/blog/alex-in-the-uk)和[加拿大](/blog/alex-in-canada)。
 
 ## 简而言之
 

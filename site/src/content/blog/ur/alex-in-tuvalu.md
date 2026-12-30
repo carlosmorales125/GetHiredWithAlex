@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [ساموآ](/blog/alex-in-samoa)، [ٹونگا](/blog/alex-in-tonga) اور [کریباتی](/blog/alex-in-kiribati) بھی شامل ہوئے ہیں۔ [وینوآٹو](/blog/alex-in-vanuatu)، [آسٹریلیا](/blog/alex-in-australia) اور [نیوزی لینڈ](/blog/alex-in-new-zealand) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [ساموآ](/blog/alex-in-samoa)، [ٹونگا](/blog/alex-in-tonga) اور [کریباتی](/blog/alex-in-kiribati) بھی شامل ہوئے ہیں۔ [وینوآٹو](/blog/alex-in-vanuatu)، [آسٹریلیا](/blog/alex-in-australia) اور [نیوزی لینڈ](/blog/alex-in-new-zealand) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

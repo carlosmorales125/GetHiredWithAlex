@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex টোঙ্গান ভাষার ফর্ম পড়ে না। �
 
 ## এরপর কী
 
-এই রিলিজে [সামোয়া](/blog/alex-in-samoa), [টুভালু](/blog/alex-in-tuvalu) আর [কিরিবাতি](/blog/alex-in-kiribati)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সামোয়া](/blog/alex-in-samoa), [টুভালু](/blog/alex-in-tuvalu) আর [কিরিবাতি](/blog/alex-in-kiribati)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে।
 
 ## সংক্ষেপে
 

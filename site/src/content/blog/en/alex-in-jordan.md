@@ -63,7 +63,7 @@ That is why Your details shows a note when Jordan is your home country, with a *
 
 ## What's next
 
-This release also adds [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Palestine](/blog/alex-in-palestine) and [Lebanon](/blog/alex-in-lebanon). Alex already works in [Saudi Arabia](/blog/alex-in-saudi-arabia), [the United Arab Emirates](/blog/alex-in-the-uae) and [Egypt](/blog/alex-in-egypt), and more countries are planned.
+This release also adds [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Palestine](/blog/alex-in-palestine) and [Lebanon](/blog/alex-in-lebanon). Alex already works in [Saudi Arabia](/blog/alex-in-saudi-arabia), [the United Arab Emirates](/blog/alex-in-the-uae) and [Egypt](/blog/alex-in-egypt).
 
 ## In short
 

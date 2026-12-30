@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: 27eebf8be42cc5fe
+  hash: be0427a73f59f41a
 draft: false
 ---
 
@@ -61,7 +61,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [نيوزيلندا](/blog/alex-in-new-zealand) و[المملكة المتحدة](/blog/alex-in-the-uk) و[أيرلندا](/blog/alex-in-ireland). ويعمل Alex من قبل في [كندا](/blog/alex-in-canada) و[سنغافورة](/blog/alex-in-singapore)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [نيوزيلندا](/blog/alex-in-new-zealand) و[المملكة المتحدة](/blog/alex-in-the-uk) و[أيرلندا](/blog/alex-in-ireland). ويعمل Alex من قبل في [كندا](/blog/alex-in-canada) و[سنغافورة](/blog/alex-in-singapore).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-একই রিলিজে [সিরিয়া](/blog/alex-in-syria)-ও আসছে। Alex আগে থেকেই [সৌদি আরব](/blog/alex-in-saudi-arabia), [কুয়েত](/blog/alex-in-kuwait), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae) আর [মিশরে](/blog/alex-in-egypt) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+একই রিলিজে [সিরিয়া](/blog/alex-in-syria)-ও আসছে। Alex আগে থেকেই [সৌদি আরব](/blog/alex-in-saudi-arabia), [কুয়েত](/blog/alex-in-kuwait), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae) আর [মিশরে](/blog/alex-in-egypt) কাজ করে।
 
 ## সংক্ষেপে
 

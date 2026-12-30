@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 40c166439a11c4e5
+  hash: 710a0098a60456ca
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Grenada adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Trinidad dan Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [Saint Vincent dan Grenadine](/blog/alex-in-saint-vincent-and-the-grenadines), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Trinidad dan Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [Saint Vincent dan Grenadine](/blog/alex-in-saint-vincent-and-the-grenadines), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk) dan [Kanada](/blog/alex-in-canada).
 
 ## Singkatnya
 

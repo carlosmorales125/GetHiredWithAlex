@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex কোয়েয়োল (Kwéyòl) ভাষার ফর্ম পড�
 
 ## এরপর কী
 
-এই রিলিজে [অ্যান্টিগুয়া ও বারবুডা](/blog/alex-in-antigua-and-barbuda), [সেন্ট কিটস ও নেভিস](/blog/alex-in-saint-kitts-and-nevis) আর [সেন্ট লুসিয়া](/blog/alex-in-saint-lucia)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই [কানাডা](/blog/alex-in-canada), [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [ডোমেনিকান প্রজাতন্ত্রে](/blog/alex-in-dominican-republic) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [অ্যান্টিগুয়া ও বারবুডা](/blog/alex-in-antigua-and-barbuda), [সেন্ট কিটস ও নেভিস](/blog/alex-in-saint-kitts-and-nevis) আর [সেন্ট লুসিয়া](/blog/alex-in-saint-lucia)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই [কানাডা](/blog/alex-in-canada), [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [ডোমেনিকান প্রজাতন্ত্রে](/blog/alex-in-dominican-republic) কাজ করে।
 
 ## সংক্ষেপে
 

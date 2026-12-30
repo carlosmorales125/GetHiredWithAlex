@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: 1e2212c0144400fe
+  hash: e0e16568218eefc6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando a Guiné é seu país de residência
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Benin](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona nos vizinhos da Guiné: [Guiné-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) e [Costa do Marfim](/blog/alex-in-ivory-coast), e outros países vêm em seguida.
+Esta versão também adiciona o [Benin](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona nos vizinhos da Guiné: [Guiné-Bissau](/blog/alex-in-guinea-bissau), [Senegal](/blog/alex-in-senegal), [Mali](/blog/alex-in-mali) e [Costa do Marfim](/blog/alex-in-ivory-coast).
 
 ## Resumindo
 

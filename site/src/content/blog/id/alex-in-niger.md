@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Niger adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di [Mali](/blog/alex-in-mali) dan [Burkina Faso](/blog/alex-in-burkina-faso), dan negara lainnya menyusul.
+Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di [Mali](/blog/alex-in-mali) dan [Burkina Faso](/blog/alex-in-burkina-faso).
 
 ## Singkatnya
 

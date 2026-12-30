@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Nauru adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Kepulauan Marshall](/blog/alex-in-the-marshall-islands), [Mikronesia](/blog/alex-in-micronesia), dan [Palau](/blog/alex-in-palau). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Kepulauan Marshall](/blog/alex-in-the-marshall-islands), [Mikronesia](/blog/alex-in-micronesia), dan [Palau](/blog/alex-in-palau). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

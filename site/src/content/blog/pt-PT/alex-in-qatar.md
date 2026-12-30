@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Convém dizer com clareza o que sabemos e o que não sabemos. Em inglês, lemos 
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Koweit](/blog/alex-in-kuwait), o [Barém](/blog/alex-in-bahrain), [Omã](/blog/alex-in-oman) e o [Iémen](/blog/alex-in-yemen). Alex já funciona na [Índia](/blog/alex-in-india), no [Bangladeche](/blog/alex-in-bangladesh), nas [Filipinas](/blog/alex-in-the-philippines) e no [Quénia](/blog/alex-in-kenya), e estão previstos mais países.
+Esta versão acrescenta também a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Koweit](/blog/alex-in-kuwait), o [Barém](/blog/alex-in-bahrain), [Omã](/blog/alex-in-oman) e o [Iémen](/blog/alex-in-yemen). Alex já funciona na [Índia](/blog/alex-in-india), no [Bangladeche](/blog/alex-in-bangladesh), nas [Filipinas](/blog/alex-in-the-philippines) e no [Quénia](/blog/alex-in-kenya).
 
 ## Em resumo
 

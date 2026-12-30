@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[マダガスカル](/blog/alex-in-madagascar)、[セーシェル](/blog/alex-in-seychelles)、[バヌアツ](/blog/alex-in-vanuatu)、[ブルンジ](/blog/alex-in-burundi)、[ルワンダ](/blog/alex-in-rwanda)、[ジブチ](/blog/alex-in-djibouti)にも対応しました。[フランス](/blog/alex-in-france)と[チャド](/blog/alex-in-chad)には、Alex はすでに対応しています。次は、ほかの国々です。
+今回のリリースでは、[マダガスカル](/blog/alex-in-madagascar)、[セーシェル](/blog/alex-in-seychelles)、[バヌアツ](/blog/alex-in-vanuatu)、[ブルンジ](/blog/alex-in-burundi)、[ルワンダ](/blog/alex-in-rwanda)、[ジブチ](/blog/alex-in-djibouti)にも対応しました。[フランス](/blog/alex-in-france)と[チャド](/blog/alex-in-chad)には、Alex はすでに対応しています。
 
 ## まとめ
 

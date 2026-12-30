@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Kepulauan Solomon adalah negara
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Fiji](/blog/alex-in-fiji) dan [Papua Nugini](/blog/alex-in-papua-new-guinea). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Fiji](/blog/alex-in-fiji) dan [Papua Nugini](/blog/alex-in-papua-new-guinea). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

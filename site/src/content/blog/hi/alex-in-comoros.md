@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [मेडागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वनुआतू](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) और [जिबूती](/blog/alex-in-djibouti) भी जुड़े हैं। Alex [फ़्रांस](/blog/alex-in-france) और [चाड](/blog/alex-in-chad) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [मेडागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वनुआतू](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) और [जिबूती](/blog/alex-in-djibouti) भी जुड़े हैं। Alex [फ़्रांस](/blog/alex-in-france) और [चाड](/blog/alex-in-chad) में पहले से काम करता है।
 
 ## संक्षेप में
 

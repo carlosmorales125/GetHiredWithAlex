@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex não lê formulários em gilbertês. Pergunta-lhe pelos rótulos que não c
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Tuvalu](/blog/alex-in-tuvalu). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e estão previstos mais países.
+Esta versão acrescenta também [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Tuvalu](/blog/alex-in-tuvalu). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Em resumo
 

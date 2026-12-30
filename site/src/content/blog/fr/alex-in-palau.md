@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ C’est pourquoi Vos informations affichent une note quand les Palaos sont votre
 
 ## La suite
 
-Cette version ajoute aussi la [Micronésie](/blog/alex-in-micronesia), les [îles Marshall](/blog/alex-in-the-marshall-islands) et [Nauru](/blog/alex-in-nauru). Alex fonctionne déjà en [Australie](/blog/alex-in-australia), en [Nouvelle-Zélande](/blog/alex-in-new-zealand) et aux [Philippines](/blog/alex-in-the-philippines), et d’autres pays sont prévus.
+Cette version ajoute aussi la [Micronésie](/blog/alex-in-micronesia), les [îles Marshall](/blog/alex-in-the-marshall-islands) et [Nauru](/blog/alex-in-nauru). Alex fonctionne déjà en [Australie](/blog/alex-in-australia), en [Nouvelle-Zélande](/blog/alex-in-new-zealand) et aux [Philippines](/blog/alex-in-the-philippines).
 
 ## En bref
 

@@ -4,6 +4,13 @@ import {
   lebaneseHalves,
   lebaneseKey,
 } from './jo-ps-lb';
+import {
+  asksMaghrebMobile,
+  asksMaghrebRegion,
+  asksUnkeptInMaghreb,
+  inMoroccoAlgeriaTunisia,
+} from './ma-dz-tn';
+import { asksMauritanianWilaya, MAURITANIAN_ASKED } from './ly-mr-so';
 import type { CountryCode } from '@shared/countries';
 import { FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import { arabicFormKey, readsArabicWhole } from './arabic';
@@ -475,12 +482,18 @@ const WORK_CONDITION =
   /(?<!\p{L})(?:(?:permits?|permis|visas?|needs?|needed|not|cannot|unable|only|solely|ne|n|pas|non|without|sans|sauf|except|unless|until|jusqu|seulement|uniquement|basis|base|status|statut|how|what|which|why|when|since|comment|pourquoi|quand|depuis|date|proof|preuve|documents?|employers?|employeurs?|besoin|faut)(?!\p{L})|\p{L}+n't(?!\p{L})|requir|requis|exig|n[ée]cess|restrict|condition|limit|expir|sponsor|parrain|fondement|motif|quel)/u;
 
 /**
- * Whether a label on a Canadian, Haitian or Lebanese form asks about a permit, a condition, an end or the
- * opposite of leave to work ("entitled to work only with a permit?", "On what basis…"): a saved
+ * Whether a label on a Canadian, Haitian, Lebanese, Moroccan, Algerian or Tunisian form asks about a permit, a
+ * condition, an end or the opposite of leave to work ("entitled to work only with a permit?", "On what basis…"): a saved
  * "yes" is no answer to it, so it is asked and never placed by a model.
  */
 export function asksWorkCondition(label: string, jobCountry: CountryCode | null): boolean {
-  if (jobCountry !== 'CA' && jobCountry !== 'HT' && jobCountry !== 'LB') return false;
+  if (
+    jobCountry !== 'CA' &&
+    jobCountry !== 'HT' &&
+    jobCountry !== 'LB' &&
+    !inMoroccoAlgeriaTunisia(jobCountry)
+  )
+    return false;
   const text = normalizeLabel(label);
   return LEAVE_TO_WORK.test(text) && WORK_CONDITION.test(text);
 }
@@ -539,6 +552,8 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   // The département is the region Your details keep there (`CONGO_HOME_REGION`).
   CG: [...frenchAfricaAsked('sous-d[ée]partements?'), ...CONGO_ASKED],
   DJ: DJIBOUTI_ASKED,
+  // Beside `asksUnkeptInMaghreb`, for Morocco and Tunisia too.
+  DZ: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED],
   EC: [
     /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
     /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
@@ -551,9 +566,11 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   KM: COMOROS_ASKED,
   LB: LEBANESE_FRENCH_ASKED,
+  MA: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED],
   MC: FRANCE_ASKED,
   MG: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED, ...MALAGASY_ASKED],
   ML: MALI_ASKED,
+  MR: [...SAHEL_ASKED, ...ENGLISH_ASKED, ...MAURITANIAN_ASKED],
   NE: NIGER_ASKED,
   NI: [
     /(?<![\p{L}\p{N}])(?:distritos?|districts?)(?![\p{L}\p{N}])/u,
@@ -575,6 +592,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   SV: [RURAL_ASKED.SV!],
   TG: TOGO_ASKED,
   TD: SAHEL_ASKED,
+  TN: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED],
   VE: VENEZUELA_ASKED,
   VU: [...FRENCH_AFRICA_ASKED, ...ENGLISH_ASKED, ...VANUATU_ASKED],
 };
@@ -592,6 +610,9 @@ export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): b
   if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
   const text = normalizeLabel(label);
   if (jobCountry === 'KM' && HOME_ISLAND.test(text)) return false;
+  if (asksMaghrebRegion(text, jobCountry)) return false;
+  if (asksUnkeptInMaghreb(text, jobCountry)) return true;
+  if (jobCountry === 'MR' && asksMauritanianWilaya(text)) return false;
   return (
     UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
     seychelloisPart(text, jobCountry) === 'asked' ||
@@ -703,23 +724,27 @@ const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set([
   'CI',
   'CM',
   'DJ',
+  'DZ',
   'GA',
   'GN',
   'KM',
+  'MA',
   'MG',
   'ML',
+  'MR',
   'NE',
   'RW',
   'SC',
   'SN',
   'TG',
   'TD',
+  'TN',
   'VU',
 ]);
 
-const IRAQ_TO_PALESTINE: ReadonlySet<CountryCode> = new Set(['IQ', 'SY', 'JO', 'PS']);
+const FRENCH_IS_RARE: ReadonlySet<CountryCode> = new Set(['IQ', 'SY', 'JO', 'PS', 'LY', 'SO']);
 /**
- * A label in French on a form in Iraq, Syria, Jordan or Palestine, where French is rare: read with Lebanon's rules, so a
+ * A label in French on a form in Iraq, Syria, Jordan, Palestine, Libya or Somalia, where French is rare: read with Lebanon's rules, so a
  * landline, a permanent address and a place that isn't the home are asked.
  */
 const asksOtherwiseInFrench = (
@@ -727,7 +752,7 @@ const asksOtherwiseInFrench = (
   label: string,
   jobCountry: CountryCode | null,
 ): boolean => {
-  if (key === null || jobCountry === null || !IRAQ_TO_PALESTINE.has(jobCountry)) return false;
+  if (key === null || jobCountry === null || !FRENCH_IS_RARE.has(jobCountry)) return false;
   if (labelKey(label, 'fr') !== key || labelKey(label, 'en') !== null) return false;
   const text = normalizeLabel(label);
   return (
@@ -822,6 +847,9 @@ export function countryKey(
   }
   if (jobCountry === 'CF' && PREFECTURE.test(normalizeLabel(label))) return 'region';
   if (jobCountry === 'KM' && HOME_ISLAND.test(normalizeLabel(label))) return 'region';
+  if (asksMaghrebRegion(normalizeLabel(label), jobCountry)) return 'region';
+  if (asksMaghrebMobile(normalizeLabel(label), jobCountry)) return 'phone';
+  if (jobCountry === 'MR' && asksMauritanianWilaya(normalizeLabel(label))) return 'region';
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
     if (
       (jobCountry === 'CM' || jobCountry === 'BI') &&
@@ -834,6 +862,8 @@ export function countryKey(
       HOME_PLACES_ONLY.has(jobCountry) &&
       !asksHomePlace(key, normalizeLabel(label))
     )
+      return null;
+    if ((key === 'authorized' || key === 'sponsorship') && asksWorkCondition(label, jobCountry))
       return null;
     return frenchAfricaKey(key, normalizeLabel(label));
   }

@@ -24,6 +24,8 @@ const NAMES_APART: ReadonlySet<CountryCode> = new Set([
   ...['IQ', 'SY'],
   // Jordan, Palestine and Lebanon.
   ...['JO', 'PS', 'LB'],
+  // Libya and Somalia, on forms in English.
+  ...['LY', 'SO'],
   ...['JM', 'BS', 'BZ', 'GY'],
   ...['TT', 'BB', 'GD', 'VC'],
   // Antigua and Barbuda, Dominica, Saint Kitts and Nevis, and Saint Lucia.

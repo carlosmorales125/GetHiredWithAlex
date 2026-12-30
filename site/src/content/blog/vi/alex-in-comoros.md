@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Comoros là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) và [Djibouti](/blog/alex-in-djibouti). Alex đã hỗ trợ [Pháp](/blog/alex-in-france) và [Chad](/blog/alex-in-chad), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) và [Djibouti](/blog/alex-in-djibouti). Alex đã hỗ trợ [Pháp](/blog/alex-in-france) và [Chad](/blog/alex-in-chad).
 
 ## Tóm lại
 

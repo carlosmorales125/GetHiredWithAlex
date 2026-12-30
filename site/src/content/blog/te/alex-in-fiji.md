@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex ఫిజియన్ లేదా ఫిజీ హిందీ భాష�
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [పాపువా న్యూ గినియా](/blog/alex-in-papua-new-guinea), [సోలమన్ దీవులు](/blog/alex-in-solomon-islands) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [పాపువా న్యూ గినియా](/blog/alex-in-papua-new-guinea), [సోలమన్ దీవులు](/blog/alex-in-solomon-islands) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

@@ -8,7 +8,7 @@ import { namesGulfZone, nameScript, withoutNameScript } from './sa-ye';
  * What forms for a job in Jordan, Palestine and Lebanon ask in ways of their own, in English and, in Lebanon, French;
  * those in Arabic are read by `arabic.ts`. Nothing here was checked by someone from one of the three.
  */
-const word = (list: string) =>
+export const word = (list: string) =>
   new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${list})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
 
 const HERE: ReadonlySet<CountryCode> = new Set(['JO', 'PS', 'LB']);
@@ -19,28 +19,28 @@ export const inJordanPalestineLebanon = (code: CountryCode | null | undefined): 
  * Parts of an address Your details keep no field for: the building, the floor, a camp, a village and the district inside
  * a governorate (liwa and qada in Jordan, caza in Lebanon), and in Palestine which of the areas A, B and C.
  */
-const UNKEPT_PARTS = word(
+export const UNKEPT_PARTS = word(
   '(?:building|bldg\\.?|block|villa|house|complex|tower|floor|immeuble|bloc|etage|étage|tour)(?: (?:name|no|number))?|name of (?:the )?building|cent(?:er|re)|compound|camps?|hamlet|villages?|localit(?:y|ies)|localite|localité|municipalit(?:y|ies)|municipalite|municipalité|liwa|qadaa?|kada|caza|kaza|sub-? ?(?:district|governorate)s?|districts?|area (?:a|b|c)|landmark|nearest|zone|code (?:de )?porte|casier postal|commune|quartier|region|région|province',
 );
 /** "Second name", "Father's and grandfather's": names of the person's ancestors. */
-const NAME_OF_ANCESTORS = word(
+export const NAME_OF_ANCESTORS = word(
   "(?:great[- ]?)?grand ?(?:father|mother)s?(?:'s)?|(?:second|third|fourth|fifth|2nd|3rd|4th|5th) name|(?:three|four|five|3|4|5)(?:th)? ?-?(?:parts?|names?|sections?)|(?:triple|quadruple|quadratic|quad|quartet) name|nom (?:triple|quadruple)|troisieme nom",
 );
 /** "Name as in passport", "Full name (as per ID)": written another way there than a person writes it. */
-const AS_ON_A_PAPER =
+export const AS_ON_A_PAPER =
   /(?<!\p{L})(?:names?|noms?|prenoms?|prénoms?)(?!\p{L}).*(?<!\p{L})(?:passport|passeport|id|identity|identité|identite|card|carte|certificates?|visa|extract|official documents?|documents?)(?!\p{L})|(?<!\p{L})passport name(?!\p{L})/u;
-const HIJRI = word('hijri|hejri|hijra|higri|islamic calendar');
+export const HIJRI = word('hijri|hejri|hijra|higri|islamic calendar');
 /** "GCC experience", "Years of experience in Lebanon": not all the years of a career. */
 const EXPERIENCE_THERE =
   /(?=.*(?<!\p{L})(?:experiences?|expérience|years|ans|années)(?!\p{L}))(?=.*(?<!\p{L})(?:gcc|gulf|levant|jordan(?:ian)?|palestin(?:e|ian)|leban(?:on|ese)|liban(?:ais|aise)?|west bank|gaza|jerusalem|amman|beirut|beyrouth|ramallah|middle east(?:ern)?|mena|arab\p{L}*|local|regional|international|overseas|abroad|ngos?|unrwa|humanitarian|étranger|etranger)(?!\p{L}))/u;
-const TWO_PARTS =
+export const TWO_PARTS =
   /(?<!\p{L})(?:city|town|region|province|governorate|district|country|area|ville|pays|caza)(?!\p{L})(?: ?\/ ?| or | and | & |, ?| et | ou )(?:city|town|village|region|province|governorate|district|postal code|zip code|area|camp|ville|pays|caza|code postal)(?!\p{L})/u;
 /** The same part by two names. */
 const ONE_PART_TWICE = word(
   '(?:governorate|province) ?(?:\\/|or) ?(?:governorate|province)|(?:city|town|ville) ?(?:\\/|or) ?(?:city|town|ville)|(?:area|neighbou?rhood) ?(?:\\/|or) ?(?:area|neighbou?rhood)|(?:pays|country) ?\\/ ?(?:country|pays)',
 );
 /** Somebody else's: an employer, a person who recommends, a relative. */
-const SOMEBODY_ELSE = word(
+export const SOMEBODY_ELSE = word(
   "sponsors?(?:'s)?|kafeels?(?:'s)?|employers?'s?|company(?:'s)? (?:address|city|phone|email|region)|recommended by|relatives?(?:'s)?|brothers?(?:'s)?|sisters?(?:'s)?|friends?(?:'s)?|managers?(?:'s)?|agent(?:'s)?|recruiters?(?:'s)?|refere(?:e|nce)s?(?:'s)?",
 );
 /** Phones Your details don't tell apart: the one at home, a second one, one for messages. */
@@ -49,7 +49,7 @@ const ANOTHER_PHONE =
 const HOME = '(?:your |my |current |present |home |residential |votre )*';
 const WHERE =
   '(?: (?:of|where you) (?:residence|live)| de (?:résidence|residence)| \\((?:residence|current)\\)| name)?';
-const part = (list: string) => new RegExp(`^${HOME}(?:${list})${WHERE}$`, 'u');
+export const part = (list: string) => new RegExp(`^${HOME}(?:${list})${WHERE}$`, 'u');
 const GOVERNORATE = part(
   'governorate|governate|mou?hafaza(?:t|h)?|mou?hafazat|muhafaza(?:t|h)?|gouvernorat|governorate ?(?:\\/|or) ?(?:province|muhafazah?|mou?hafazah?t?)|province ?(?:\\/|or) ?governorate',
 );
@@ -162,7 +162,7 @@ export function lebanesePayInEnglish(label: string, jobCountry: CountryCode | nu
 }
 
 /** A note on the script in French, as the shared rules read it in English: "Nom (en arabe)". */
-const inEnglishWords = (label: string): string =>
+export const inEnglishWords = (label: string): string =>
   label
     .normalize('NFC')
     .replace(

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: a1ee2667ba1f778a
+  hash: 80b77019d53cb3ea
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[フランス](/blog/alex-in-france)、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[ハイチ](/blog/alex-in-haiti)、[セネガル](/blog/alex-in-senegal)にも対応し、それぞれに記事があります。次は、ほかの国々です。
+今回のリリースでは、[フランス](/blog/alex-in-france)、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[ハイチ](/blog/alex-in-haiti)、[セネガル](/blog/alex-in-senegal)にも対応し、それぞれに記事があります。
 
 ## まとめ
 

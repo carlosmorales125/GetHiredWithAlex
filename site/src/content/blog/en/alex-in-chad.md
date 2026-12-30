@@ -56,7 +56,7 @@ That is why Your details shows a note when Chad is your home country, with a **R
 
 ## What's next
 
-This release also adds [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea) and [the Central African Republic](/blog/alex-in-central-african-republic). Alex already works in [Cameroon](/blog/alex-in-cameroon) and [Egypt](/blog/alex-in-egypt), and other countries come next.
+This release also adds [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea) and [the Central African Republic](/blog/alex-in-central-african-republic). Alex already works in [Cameroon](/blog/alex-in-cameroon) and [Egypt](/blog/alex-in-egypt).
 
 ## In short
 

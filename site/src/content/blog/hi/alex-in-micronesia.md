@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex चूकीज़, पोह्नपेइअन, कोसरेअन �
 
 ## आगे क्या
 
-इस रिलीज़ में [मार्शल द्वीपसमूह](/blog/alex-in-the-marshall-islands), [पलाऊ](/blog/alex-in-palau) और [नाउरु](/blog/alex-in-nauru) भी जुड़े हैं। Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूज़ीलैंड](/blog/alex-in-new-zealand) और [फ़िलिपींस](/blog/alex-in-the-philippines) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [मार्शल द्वीपसमूह](/blog/alex-in-the-marshall-islands), [पलाऊ](/blog/alex-in-palau) और [नाउरु](/blog/alex-in-nauru) भी जुड़े हैं। Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूज़ीलैंड](/blog/alex-in-new-zealand) और [फ़िलिपींस](/blog/alex-in-the-philippines) में पहले से काम करता है।
 
 ## संक्षेप में
 

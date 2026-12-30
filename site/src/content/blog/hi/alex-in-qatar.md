@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID नंबर [ग्यारह अंकों का होता है]
 
 ## आगे क्या
 
-इस रिलीज़ में [सऊदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमीरात](/blog/alex-in-the-uae), [कुवैत](/blog/alex-in-kuwait), [बहरीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) और [यमन](/blog/alex-in-yemen) भी जुड़े हैं। Alex [भारत](/blog/alex-in-india), [बांग्लादेश](/blog/alex-in-bangladesh), [फ़िलिपींस](/blog/alex-in-the-philippines) और [केन्या](/blog/alex-in-kenya) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [सऊदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमीरात](/blog/alex-in-the-uae), [कुवैत](/blog/alex-in-kuwait), [बहरीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) और [यमन](/blog/alex-in-yemen) भी जुड़े हैं। Alex [भारत](/blog/alex-in-india), [बांग्लादेश](/blog/alex-in-bangladesh), [फ़िलिपींस](/blog/alex-in-the-philippines) और [केन्या](/blog/alex-in-kenya) में पहले से काम करता है।
 
 ## संक्षेप में
 

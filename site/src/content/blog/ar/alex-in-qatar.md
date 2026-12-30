@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[الكويت](/blog/alex-in-kuwait) و[البحرين](/blog/alex-in-bahrain) و[سلطنة عُمان](/blog/alex-in-oman) و[اليمن](/blog/alex-in-yemen). ويعمل Alex من قبل في [الهند](/blog/alex-in-india) و[بنغلاديش](/blog/alex-in-bangladesh) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[الكويت](/blog/alex-in-kuwait) و[البحرين](/blog/alex-in-bahrain) و[سلطنة عُمان](/blog/alex-in-oman) و[اليمن](/blog/alex-in-yemen). ويعمل Alex من قبل في [الهند](/blog/alex-in-india) و[بنغلاديش](/blog/alex-in-bangladesh) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya).
 
 ## باختصار
 

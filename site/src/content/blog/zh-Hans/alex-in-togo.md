@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-togo
 translatedFrom:
   language: en
-  hash: 1c82cdc4422412fd
+  hash: 3ce646c0760105a9
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[贝宁](/blog/alex-in-benin)、[尼日尔](/blog/alex-in-niger)、[乍得](/blog/alex-in-chad)、[几内亚](/blog/alex-in-guinea)和[中非共和国](/blog/alex-in-central-african-republic)的支持。Alex 此前已经支持[布基纳法索](/blog/alex-in-burkina-faso)、[科特迪瓦](/blog/alex-in-ivory-coast)、[马里](/blog/alex-in-mali)和[塞内加尔](/blog/alex-in-senegal)，接下来是其他国家。
+这次更新还新增了对[贝宁](/blog/alex-in-benin)、[尼日尔](/blog/alex-in-niger)、[乍得](/blog/alex-in-chad)、[几内亚](/blog/alex-in-guinea)和[中非共和国](/blog/alex-in-central-african-republic)的支持。Alex 此前已经支持[布基纳法索](/blog/alex-in-burkina-faso)、[科特迪瓦](/blog/alex-in-ivory-coast)、[马里](/blog/alex-in-mali)和[塞内加尔](/blog/alex-in-senegal)。
 
 ## 简而言之
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: 27eebf8be42cc5fe
+  hash: be0427a73f59f41a
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Karena itulah Data Anda menampilkan catatan jika Australia adalah negara tempat 
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Selandia Baru](/blog/alex-in-new-zealand), [Inggris Raya](/blog/alex-in-the-uk), dan [Irlandia](/blog/alex-in-ireland). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Selandia Baru](/blog/alex-in-new-zealand), [Inggris Raya](/blog/alex-in-the-uk), dan [Irlandia](/blog/alex-in-ireland). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore).
 
 ## Singkatnya
 

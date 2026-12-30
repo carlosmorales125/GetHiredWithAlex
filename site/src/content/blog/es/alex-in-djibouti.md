@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Yibuti es tu país de residencia, con 
 
 ## Lo que viene
 
-Esta versión también añade [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) y [Comoras](/blog/alex-in-comoros). Alex ya funciona en [Chad](/blog/alex-in-chad) y [Egipto](/blog/alex-in-egypt), y después vendrán otros países.
+Esta versión también añade [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) y [Comoras](/blog/alex-in-comoros). Alex ya funciona en [Chad](/blog/alex-in-chad) y [Egipto](/blog/alex-in-egypt).
 
 ## En resumen
 

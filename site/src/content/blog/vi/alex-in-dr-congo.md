@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dr-congo
 translatedFrom:
   language: en
-  hash: e7f9bdd6c3898110
+  hash: 8ed0d01463c0bd23
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Vì vậy, khi Cộng hòa Dân chủ Congo là quốc gia bạn sống, Thông 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal).
 
 ## Tóm lại
 

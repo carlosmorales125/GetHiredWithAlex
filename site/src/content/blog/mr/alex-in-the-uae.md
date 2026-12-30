@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Emirates ID क्रमांकात [पंधरा अंक असता�
 
 ## पुढे काय
 
-या रिलीझमध्ये [सौदी अरब](/blog/alex-in-saudi-arabia), [कतार](/blog/alex-in-qatar), [कुवेत](/blog/alex-in-kuwait), [बहारीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) आणि [येमेन](/blog/alex-in-yemen) या देशांचीही भर पडली आहे. Alex [भारत](/blog/alex-in-india), [पाकिस्तान](/blog/alex-in-pakistan), [फिलिपिन्स](/blog/alex-in-the-philippines) आणि [इजिप्तमध्ये](/blog/alex-in-egypt) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [सौदी अरब](/blog/alex-in-saudi-arabia), [कतार](/blog/alex-in-qatar), [कुवेत](/blog/alex-in-kuwait), [बहारीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) आणि [येमेन](/blog/alex-in-yemen) या देशांचीही भर पडली आहे. Alex [भारत](/blog/alex-in-india), [पाकिस्तान](/blog/alex-in-pakistan), [फिलिपिन्स](/blog/alex-in-the-philippines) आणि [इजिप्तमध्ये](/blog/alex-in-egypt) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

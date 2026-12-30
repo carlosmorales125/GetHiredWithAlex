@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [مدغشقر](/blog/alex-in-madagascar) و[سيشل](/blog/alex-in-seychelles) و[فانواتو](/blog/alex-in-vanuatu) و[بوروندي](/blog/alex-in-burundi) و[رواندا](/blog/alex-in-rwanda) و[جزر القمر](/blog/alex-in-comoros). ويعمل Alex من قبل في [تشاد](/blog/alex-in-chad) و[مصر](/blog/alex-in-egypt)، وتأتي بعد ذلك بلدان أخرى.
+يضيف هذا الإصدار أيضًا [مدغشقر](/blog/alex-in-madagascar) و[سيشل](/blog/alex-in-seychelles) و[فانواتو](/blog/alex-in-vanuatu) و[بوروندي](/blog/alex-in-burundi) و[رواندا](/blog/alex-in-rwanda) و[جزر القمر](/blog/alex-in-comoros). ويعمل Alex من قبل في [تشاد](/blog/alex-in-chad) و[مصر](/blog/alex-in-egypt).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-lesotho
 translatedFrom:
   language: en
-  hash: e52646f24d07b230
+  hash: 2d70dacd5bc81f76
 draft: false
 ---
 
@@ -65,7 +65,7 @@ C’est pourquoi Vos informations affichent une note quand le Lesotho est votre 
 
 ## La suite
 
-Cette version ajoute aussi la [Zambie](/blog/alex-in-zambia), le [Zimbabwe](/blog/alex-in-zimbabwe), le [Malawi](/blog/alex-in-malawi), [Maurice](/blog/alex-in-mauritius), l’[Eswatini](/blog/alex-in-eswatini), le [Soudan du Sud](/blog/alex-in-south-sudan), le [Soudan](/blog/alex-in-sudan), le [Liberia](/blog/alex-in-liberia), la [Sierra Leone](/blog/alex-in-sierra-leone), la [Gambie](/blog/alex-in-the-gambia) et [Malte](/blog/alex-in-malta). Alex fonctionne déjà en [Afrique du Sud](/blog/alex-in-south-africa), au [Botswana](/blog/alex-in-botswana) et en [Namibie](/blog/alex-in-namibia), et d’autres pays sont prévus.
+Cette version ajoute aussi la [Zambie](/blog/alex-in-zambia), le [Zimbabwe](/blog/alex-in-zimbabwe), le [Malawi](/blog/alex-in-malawi), [Maurice](/blog/alex-in-mauritius), l’[Eswatini](/blog/alex-in-eswatini), le [Soudan du Sud](/blog/alex-in-south-sudan), le [Soudan](/blog/alex-in-sudan), le [Liberia](/blog/alex-in-liberia), la [Sierra Leone](/blog/alex-in-sierra-leone), la [Gambie](/blog/alex-in-the-gambia) et [Malte](/blog/alex-in-malta). Alex fonctionne déjà en [Afrique du Sud](/blog/alex-in-south-africa), au [Botswana](/blog/alex-in-botswana) et en [Namibie](/blog/alex-in-namibia).
 
 ## En bref
 

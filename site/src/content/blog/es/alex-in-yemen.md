@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Por eso Tus datos muestra una nota cuando Yemen es tu país de residencia, con u
 
 ## Lo que viene
 
-Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Baréin](/blog/alex-in-bahrain) y [Omán](/blog/alex-in-oman). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan) y [Yibuti](/blog/alex-in-djibouti), y hay más países previstos.
+Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Baréin](/blog/alex-in-bahrain) y [Omán](/blog/alex-in-oman). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan) y [Yibuti](/blog/alex-in-djibouti).
 
 ## En resumen
 

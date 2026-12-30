@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [భారతదేశం](/blog/alex-in-india), [పాకిస్తాన్](/blog/alex-in-pakistan), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [భారతదేశం](/blog/alex-in-india), [పాకిస్తాన్](/blog/alex-in-pakistan), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

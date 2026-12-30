@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: 495fec0d5ff2a45a
+  hash: bd8b8a71055b5332
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Bahamas là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Jamaica](/blog/alex-in-jamaica), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Jamaica](/blog/alex-in-jamaica), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius).
 
 ## Tóm lại
 

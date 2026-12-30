@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 40c166439a11c4e5
+  hash: 710a0098a60456ca
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Granada es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Trinidad y Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) y [San Vicente y las Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [el Reino Unido](/blog/alex-in-the-uk) y [Canadá](/blog/alex-in-canada), y hay más países previstos.
+Esta versión también añade [Trinidad y Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) y [San Vicente y las Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [el Reino Unido](/blog/alex-in-the-uk) y [Canadá](/blog/alex-in-canada).
 
 ## En resumen
 

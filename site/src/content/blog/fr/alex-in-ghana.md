@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand le Ghana est votre pa
 
 ## La suite
 
-Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), la [Namibie](/blog/alex-in-namibia), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Togo](/blog/alex-in-togo), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Afrique du Sud](/blog/alex-in-south-africa), la [Namibie](/blog/alex-in-namibia), le [Botswana](/blog/alex-in-botswana), le [Nigeria](/blog/alex-in-nigeria), les [Philippines](/blog/alex-in-the-philippines), le [Kenya](/blog/alex-in-kenya), l’[Ouganda](/blog/alex-in-uganda) et la [Tanzanie](/blog/alex-in-tanzania). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Togo](/blog/alex-in-togo).
 
 ## En bref
 

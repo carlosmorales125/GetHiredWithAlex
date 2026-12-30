@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex फ़िजियन या फ़िजी हिंदी के फ़�
 
 ## आगे क्या
 
-इस रिलीज़ में [पापुआ न्यू गिनी](/blog/alex-in-papua-new-guinea) और [सोलोमन द्वीपसमूह](/blog/alex-in-solomon-islands) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [पापुआ न्यू गिनी](/blog/alex-in-papua-new-guinea) और [सोलोमन द्वीपसमूह](/blog/alex-in-solomon-islands) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है।
 
 ## संक्षेप में
 

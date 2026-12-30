@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex গিলবার্টিজ ভাষার ফর্ম পড়ে �
 
 ## এরপর কী
 
-এই রিলিজে [সামোয়া](/blog/alex-in-samoa), [টোঙ্গা](/blog/alex-in-tonga) আর [টুভালু](/blog/alex-in-tuvalu)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সামোয়া](/blog/alex-in-samoa), [টোঙ্গা](/blog/alex-in-tonga) আর [টুভালু](/blog/alex-in-tuvalu)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে।
 
 ## সংক্ষেপে
 

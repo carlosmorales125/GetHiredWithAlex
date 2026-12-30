@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[南非](/blog/alex-in-south-africa)、[纳米比亚](/blog/alex-in-namibia)、[博茨瓦纳](/blog/alex-in-botswana)、[尼日利亚](/blog/alex-in-nigeria)、[菲律宾](/blog/alex-in-the-philippines)、[肯尼亚](/blog/alex-in-kenya)、[乌干达](/blog/alex-in-uganda)和[坦桑尼亚](/blog/alex-in-tanzania)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)和[多哥](/blog/alex-in-togo)，并计划支持更多国家。
+这次更新还新增了对[南非](/blog/alex-in-south-africa)、[纳米比亚](/blog/alex-in-namibia)、[博茨瓦纳](/blog/alex-in-botswana)、[尼日利亚](/blog/alex-in-nigeria)、[菲律宾](/blog/alex-in-the-philippines)、[肯尼亚](/blog/alex-in-kenya)、[乌干达](/blog/alex-in-uganda)和[坦桑尼亚](/blog/alex-in-tanzania)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)和[多哥](/blog/alex-in-togo)。
 
 ## 简而言之
 

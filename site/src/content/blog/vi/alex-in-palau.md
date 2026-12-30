@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Vì vậy, khi Palau là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Liên bang Micronesia](/blog/alex-in-micronesia), [Quần đảo Marshall](/blog/alex-in-the-marshall-islands) và [Nauru](/blog/alex-in-nauru). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Liên bang Micronesia](/blog/alex-in-micronesia), [Quần đảo Marshall](/blog/alex-in-the-marshall-islands) và [Nauru](/blog/alex-in-nauru). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines).
 
 ## Tóm lại
 

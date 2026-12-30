@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 9bb6ae508be60ab4
+  hash: 95fa7efd2f460a80
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [చాద్](/blog/alex-in-chad), [గినియా](/blog/alex-in-guinea), [సెంట్రల్ ఆఫ్రికన్ రిపబ్లిక్](/blog/alex-in-central-african-republic) కూడా చేరాయి. Alex ఇప్పటికే [బుర్కినా ఫాసో](/blog/alex-in-burkina-faso), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [మాలి](/blog/alex-in-mali), [సెనెగల్](/blog/alex-in-senegal) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [చాద్](/blog/alex-in-chad), [గినియా](/blog/alex-in-guinea), [సెంట్రల్ ఆఫ్రికన్ రిపబ్లిక్](/blog/alex-in-central-african-republic) కూడా చేరాయి. Alex ఇప్పటికే [బుర్కినా ఫాసో](/blog/alex-in-burkina-faso), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [మాలి](/blog/alex-in-mali), [సెనెగల్](/blog/alex-in-senegal) లలో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

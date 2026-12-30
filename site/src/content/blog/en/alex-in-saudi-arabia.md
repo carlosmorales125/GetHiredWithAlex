@@ -64,7 +64,7 @@ That is why Your details shows a note when Saudi Arabia is your home country, wi
 
 ## What's next
 
-This release also adds [the United Arab Emirates](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) and [Yemen](/blog/alex-in-yemen). Alex already works in [Egypt](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan) and [the Philippines](/blog/alex-in-the-philippines), and more countries are planned.
+This release also adds [the United Arab Emirates](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) and [Yemen](/blog/alex-in-yemen). Alex already works in [Egypt](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan) and [the Philippines](/blog/alex-in-the-philippines).
 
 ## In short
 

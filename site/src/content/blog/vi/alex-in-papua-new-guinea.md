@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Papua New Guinea là quốc gia bạn sống, Thông tin của b�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Fiji](/blog/alex-in-fiji) và [Quần đảo Solomon](/blog/alex-in-solomon-islands). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Fiji](/blog/alex-in-fiji) và [Quần đảo Solomon](/blog/alex-in-solomon-islands). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand).
 
 ## Tóm lại
 

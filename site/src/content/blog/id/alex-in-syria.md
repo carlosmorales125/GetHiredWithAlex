@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Karena itulah Data Anda menampilkan catatan jika Suriah adalah negara tempat tin
 
 ## Selanjutnya
 
-[Irak](/blog/alex-in-iraq) hadir dalam rilis yang sama. Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Jerman](/blog/alex-in-germany), dan lebih banyak negara sedang direncanakan.
+[Irak](/blog/alex-in-iraq) hadir dalam rilis yang sama. Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Jerman](/blog/alex-in-germany).
 
 ## Singkatnya
 

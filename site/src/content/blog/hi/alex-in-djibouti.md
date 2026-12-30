@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [मेडागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वनुआतू](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) और [कोमोरोस](/blog/alex-in-comoros) भी जुड़े हैं। Alex [चाड](/blog/alex-in-chad) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [मेडागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वनुआतू](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) और [कोमोरोस](/blog/alex-in-comoros) भी जुड़े हैं। Alex [चाड](/blog/alex-in-chad) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है।
 
 ## संक्षेप में
 

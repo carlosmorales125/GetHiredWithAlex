@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dr-congo
 translatedFrom:
   language: en
-  hash: e7f9bdd6c3898110
+  hash: 8ed0d01463c0bd23
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Este suporte foi construído a partir de fontes públicas, como as leis acima e 
 
 ## O que vem a seguir
 
-Esta versão acrescenta também os [Camarões](/blog/alex-in-cameroon), o [Gabão](/blog/alex-in-gabon), a [República do Congo](/blog/alex-in-republic-of-the-congo), o [Mali](/blog/alex-in-mali) e o [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e seguem-se outros países.
+Esta versão acrescenta também os [Camarões](/blog/alex-in-cameroon), o [Gabão](/blog/alex-in-gabon), a [República do Congo](/blog/alex-in-republic-of-the-congo), o [Mali](/blog/alex-in-mali) e o [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal).
 
 ## Em resumo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-republic-of-the-congo
 translatedFrom:
   language: en
-  hash: a7c9f6a3b974e3ad
+  hash: 576f6e498b27d411
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [कॅमेरून](/blog/alex-in-cameroon), [गॅबॉन](/blog/alex-in-gabon), [काँगो लोकशाही प्रजासत्ताक](/blog/alex-in-dr-congo), [माली](/blog/alex-in-mali) आणि [बुर्किना फासो](/blog/alex-in-burkina-faso) या देशांचीही भर पडली आहे. [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर देशांची पाळी आहे.
+या रिलीझमध्ये [कॅमेरून](/blog/alex-in-cameroon), [गॅबॉन](/blog/alex-in-gabon), [काँगो लोकशाही प्रजासत्ताक](/blog/alex-in-dr-congo), [माली](/blog/alex-in-mali) आणि [बुर्किना फासो](/blog/alex-in-burkina-faso) या देशांचीही भर पडली आहे. [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) आणि [सेनेगल](/blog/alex-in-senegal) मध्ये Alex आधीपासूनच काम करते.
 
 ## थोडक्यात
 

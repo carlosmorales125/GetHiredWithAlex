@@ -65,7 +65,7 @@ That is why Your details shows a note when Iraq is your home country, with a **R
 
 ## What's next
 
-[Syria](/blog/alex-in-syria) arrives in the same release. Alex already works in [Saudi Arabia](/blog/alex-in-saudi-arabia), [Kuwait](/blog/alex-in-kuwait), [the United Arab Emirates](/blog/alex-in-the-uae) and [Egypt](/blog/alex-in-egypt), and more countries are planned.
+[Syria](/blog/alex-in-syria) arrives in the same release. Alex already works in [Saudi Arabia](/blog/alex-in-saudi-arabia), [Kuwait](/blog/alex-in-kuwait), [the United Arab Emirates](/blog/alex-in-the-uae) and [Egypt](/blog/alex-in-egypt).
 
 ## In short
 

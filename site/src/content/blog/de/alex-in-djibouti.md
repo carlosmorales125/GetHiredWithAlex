@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Dschibuti Ihr Wohnland ist, mit 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Madagaskar](/blog/alex-in-madagascar), die [Seychellen](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) und die [Komoren](/blog/alex-in-comoros) hinzu. Im [Tschad](/blog/alex-in-chad) und in [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
+Mit dieser Version kommen außerdem [Madagaskar](/blog/alex-in-madagascar), die [Seychellen](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) und die [Komoren](/blog/alex-in-comoros) hinzu. Im [Tschad](/blog/alex-in-chad) und in [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

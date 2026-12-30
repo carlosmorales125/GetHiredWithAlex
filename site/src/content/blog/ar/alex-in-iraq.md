@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ draft: false
 
 ## ما التالي
 
-تصل [سوريا](/blog/alex-in-syria) في الإصدار نفسه. ويعمل Alex من قبل في [السعودية](/blog/alex-in-saudi-arabia) و[الكويت](/blog/alex-in-kuwait) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[مصر](/blog/alex-in-egypt)، ومن المخطط إضافة مزيد من البلدان.
+تصل [سوريا](/blog/alex-in-syria) في الإصدار نفسه. ويعمل Alex من قبل في [السعودية](/blog/alex-in-saudi-arabia) و[الكويت](/blog/alex-in-kuwait) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[مصر](/blog/alex-in-egypt).
 
 ## باختصار
 

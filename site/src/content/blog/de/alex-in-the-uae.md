@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn die VAE Ihr Wohnland sind, mit d
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Indien](/blog/alex-in-india) und [Pakistan](/blog/alex-in-pakistan), auf den [Philippinen](/blog/alex-in-the-philippines) und in [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Indien](/blog/alex-in-india) und [Pakistan](/blog/alex-in-pakistan), auf den [Philippinen](/blog/alex-in-the-philippines) und in [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

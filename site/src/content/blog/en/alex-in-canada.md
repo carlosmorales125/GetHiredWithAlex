@@ -54,7 +54,7 @@ That is why Your details shows a note when Canada is your home country, with a *
 
 ## What's next
 
-This release also adds [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal). Other countries come next.
+This release also adds [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal).
 
 ## In short
 

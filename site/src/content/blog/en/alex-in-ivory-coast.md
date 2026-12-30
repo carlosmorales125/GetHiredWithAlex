@@ -54,7 +54,7 @@ That is why Your details shows a note when Ivory Coast is your home country, wit
 
 ## What's next
 
-This release also adds [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) and [Senegal](/blog/alex-in-senegal), each with its own post. Other countries come next.
+This release also adds [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) and [Senegal](/blog/alex-in-senegal), each with its own post.
 
 ## In short
 

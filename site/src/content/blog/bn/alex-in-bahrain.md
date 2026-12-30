@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bahrain
 translatedFrom:
   language: en
-  hash: 2e26c4652f63f0ee
+  hash: 96740267df01c950
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [মিশর](/blog/alex-in-egypt), [সুদান](/blog/alex-in-sudan), [ভারত](/blog/alex-in-india) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [মিশর](/blog/alex-in-egypt), [সুদান](/blog/alex-in-sudan), [ভারত](/blog/alex-in-india) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে।
 
 ## সংক্ষেপে
 

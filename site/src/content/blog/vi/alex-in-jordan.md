@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Vì vậy, khi Jordan là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Palestine](/blog/alex-in-palestine) và [Li-băng](/blog/alex-in-lebanon). Alex đã hỗ trợ [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Ai Cập](/blog/alex-in-egypt), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Palestine](/blog/alex-in-palestine) và [Li-băng](/blog/alex-in-lebanon). Alex đã hỗ trợ [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Ai Cập](/blog/alex-in-egypt).
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Por isso, Seus dados mostra um aviso quando Tuvalu é seu país de residência, 
 
 ## O que vem por aí
 
-Esta versão também adiciona [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Quiribati](/blog/alex-in-kiribati). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e outros países estão planejados.
+Esta versão também adiciona [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Quiribati](/blog/alex-in-kiribati). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Resumindo
 

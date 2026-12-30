@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-[イラク](/blog/alex-in-iraq)にも、同じリリースで対応します。Alex は[エジプト](/blog/alex-in-egypt)、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[ドイツ](/blog/alex-in-germany)にもすでに対応しており、対応する国をさらに増やす予定です。
+[イラク](/blog/alex-in-iraq)にも、同じリリースで対応します。Alex は[エジプト](/blog/alex-in-egypt)、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[ドイツ](/blog/alex-in-germany)にもすでに対応しています。
 
 ## まとめ
 

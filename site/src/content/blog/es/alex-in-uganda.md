@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 616d3172e9afbf3d
+  hash: 2d5bb7c87e4323e3
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Por eso Tus datos muestra una nota cuando Uganda es tu país de residencia, con 
 
 ## Lo que viene
 
-Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [Ruanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) y [el Reino Unido](/blog/alex-in-the-uk), y hay más países previstos.
+Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [Ruanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) y [el Reino Unido](/blog/alex-in-the-uk).
 
 ## En resumen
 

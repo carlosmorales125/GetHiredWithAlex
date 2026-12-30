@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [فجی](/blog/alex-in-fiji) اور [پاپوآ نیو گنی](/blog/alex-in-papua-new-guinea) بھی شامل ہوئے ہیں۔ [وینوآٹو](/blog/alex-in-vanuatu)، [آسٹریلیا](/blog/alex-in-australia) اور [نیوزی لینڈ](/blog/alex-in-new-zealand) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [فجی](/blog/alex-in-fiji) اور [پاپوآ نیو گنی](/blog/alex-in-papua-new-guinea) بھی شامل ہوئے ہیں۔ [وینوآٹو](/blog/alex-in-vanuatu)، [آسٹریلیا](/blog/alex-in-australia) اور [نیوزی لینڈ](/blog/alex-in-new-zealand) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

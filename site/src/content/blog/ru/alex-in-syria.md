@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появился [Ирак](/blog/alex-in-iraq). Alex уже работает в [Египте](/blog/alex-in-egypt), [Саудовской Аравии](/blog/alex-in-saudi-arabia), [Объединённых Арабских Эмиратах](/blog/alex-in-the-uae) и [Германии](/blog/alex-in-germany), и в планах — другие страны.
+В этой же версии появился [Ирак](/blog/alex-in-iraq). Alex уже работает в [Египте](/blog/alex-in-egypt), [Саудовской Аравии](/blog/alex-in-saudi-arabia), [Объединённых Арабских Эмиратах](/blog/alex-in-the-uae) и [Германии](/blog/alex-in-germany).
 
 ## Коротко
 

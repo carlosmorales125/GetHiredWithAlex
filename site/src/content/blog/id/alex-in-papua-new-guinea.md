@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Papua Nugini adalah negara temp
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Fiji](/blog/alex-in-fiji) dan [Kepulauan Solomon](/blog/alex-in-solomon-islands). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Fiji](/blog/alex-in-fiji) dan [Kepulauan Solomon](/blog/alex-in-solomon-islands). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nigeria
 translatedFrom:
   language: en
-  hash: 81bd3fcd1dc4a8c6
+  hash: 428196d1189871da
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Vì vậy, khi Nigeria là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Cameroon](/blog/alex-in-cameroon) và [Vương quốc Anh](/blog/alex-in-the-uk), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Cameroon](/blog/alex-in-cameroon) và [Vương quốc Anh](/blog/alex-in-the-uk).
 
 ## Tóm lại
 

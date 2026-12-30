@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Jordanien Ihr Wohnland ist, mit 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [der Irak](/blog/alex-in-iraq), [Syrien](/blog/alex-in-syria), [Palästina](/blog/alex-in-palestine) und [der Libanon](/blog/alex-in-lebanon) hinzu. In [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [der Irak](/blog/alex-in-iraq), [Syrien](/blog/alex-in-syria), [Palästina](/blog/alex-in-palestine) und [der Libanon](/blog/alex-in-lebanon) hinzu. In [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

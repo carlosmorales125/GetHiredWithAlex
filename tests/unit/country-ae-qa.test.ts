@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS } from '@shared/apply';
-import { COUNTRY_PACKS, packFor } from '@shared/countries';
+import { BUILT_BY_LEVANT, COUNTRY_PACKS, packFor } from '@shared/countries';
 import { addressLayout, regionIn, regionOption } from '@shared/countries/address';
 import { addressLine } from '@shared/countries/address-line';
 import { ENGLISH_FORM_QUESTIONS } from '@shared/countries/en-questions';
@@ -34,7 +34,7 @@ const without = Object.fromEntries(
     ([code]) =>
       !['SA', 'YE', 'AE', 'QA', 'KW', 'BH', 'OM'].includes(code) &&
       // These hold the seven's questions too (`acrossTheGulf`).
-      !['IQ', 'SY', 'JO', 'PS', 'LB'].includes(code),
+      !BUILT_BY_LEVANT.has(code),
   ),
 );
 

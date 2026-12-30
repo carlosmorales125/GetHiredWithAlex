@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex మార్షలీస్ భాషలో ఉన్న ఫారమ్‌
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [మైక్రోనేషియా](/blog/alex-in-micronesia), [పాలావ్](/blog/alex-in-palau), [నౌరు](/blog/alex-in-nauru) కూడా చేరాయి. Alex ఇప్పటికే [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [మైక్రోనేషియా](/blog/alex-in-micronesia), [పాలావ్](/blog/alex-in-palau), [నౌరు](/blog/alex-in-nauru) కూడా చేరాయి. Alex ఇప్పటికే [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

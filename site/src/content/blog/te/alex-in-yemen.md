@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [జిబౌటి](/blog/alex-in-djibouti) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [జిబౌటి](/blog/alex-in-djibouti) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

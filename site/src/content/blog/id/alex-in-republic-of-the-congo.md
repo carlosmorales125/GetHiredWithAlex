@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-republic-of-the-congo
 translatedFrom:
   language: en
-  hash: a7c9f6a3b974e3ad
+  hash: 576f6e498b27d411
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Karena itulah Data Anda menampilkan catatan jika Republik Kongo adalah negara te
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Mali](/blog/alex-in-mali), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Mali](/blog/alex-in-mali), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal).
 
 ## Singkatnya
 

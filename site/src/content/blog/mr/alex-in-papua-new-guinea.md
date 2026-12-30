@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex टोक पिसिन किंवा हिरी मोटू भा�
 
 ## पुढे काय
 
-या रिलीझमध्ये [फिजी](/blog/alex-in-fiji) आणि [सोलोमन बेटे](/blog/alex-in-solomon-islands) या देशांचीही भर पडली आहे. Alex [वानुआतु](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [न्यूझीलंडमध्ये](/blog/alex-in-new-zealand) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [फिजी](/blog/alex-in-fiji) आणि [सोलोमन बेटे](/blog/alex-in-solomon-islands) या देशांचीही भर पडली आहे. Alex [वानुआतु](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [न्यूझीलंडमध्ये](/blog/alex-in-new-zealand) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

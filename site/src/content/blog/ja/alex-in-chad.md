@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[ベナン](/blog/alex-in-benin)、[トーゴ](/blog/alex-in-togo)、[ニジェール](/blog/alex-in-niger)、[ギニア](/blog/alex-in-guinea)、[中央アフリカ共和国](/blog/alex-in-central-african-republic)にも対応しました。[カメルーン](/blog/alex-in-cameroon)と[エジプト](/blog/alex-in-egypt)には、Alex はすでに対応しています。次は、ほかの国々です。
+今回のリリースでは、[ベナン](/blog/alex-in-benin)、[トーゴ](/blog/alex-in-togo)、[ニジェール](/blog/alex-in-niger)、[ギニア](/blog/alex-in-guinea)、[中央アフリカ共和国](/blog/alex-in-central-african-republic)にも対応しました。[カメルーン](/blog/alex-in-cameroon)と[エジプト](/blog/alex-in-egypt)には、Alex はすでに対応しています。
 
 ## まとめ
 

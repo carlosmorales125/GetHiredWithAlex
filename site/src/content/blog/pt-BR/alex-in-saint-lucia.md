@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: 0292b9e90772b008
+  hash: 7c6f684361f4356b
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando Santa Lúcia é seu país de residê
 
 ## O que vem por aí
 
-Esta versão também adiciona [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Dominica](/blog/alex-in-dominica) e [São Cristóvão e Névis](/blog/alex-in-saint-kitts-and-nevis), além de outros oito países de língua inglesa do Caribe. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic), e outros países estão planejados.
+Esta versão também adiciona [Antígua e Barbuda](/blog/alex-in-antigua-and-barbuda), a [Dominica](/blog/alex-in-dominica) e [São Cristóvão e Névis](/blog/alex-in-saint-kitts-and-nevis), além de outros oito países de língua inglesa do Caribe. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic).
 
 ## Resumindo
 

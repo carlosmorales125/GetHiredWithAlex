@@ -1,0 +1,473 @@
+# How people in Morocco, Algeria, Tunisia, Libya, Mauritania and Somalia write their numbers: "country drop|keep|resume line". \n is a line break. Every number is made up. "resume": kept on a resume, though refused as an answer to a question that asks no phone.
+MA drop CIN: AB123456
+MA drop CIN n° BK 654321
+MA drop C.I.N : J123456
+MA drop N° CIN AB-123456
+MA drop CNIE BE812345
+MA drop Titulaire de la CIN n° AB123456 délivrée à Fès
+MA drop Carte nationale d'identité n° D 123456
+MA drop Carte d'identité nationale : AB123456
+MA drop رقم البطاقة الوطنية: AB123456
+MA drop بطاقة التعريف الوطنية رقم AB123456
+MA drop ب.ت.و: BK123456
+MA drop رقم ب.ت.و BK123456
+MA drop الحامل لبطاقة التعريف الوطنية رقم AB 123456
+MA drop CNSS: 123456789
+MA drop N° CNSS 1234567
+MA drop Immatriculation CNSS n° 123 456 789
+MA drop رقم الضمان الاجتماعي: 123456789
+MA drop رقم الانخراط في الضمان الاجتماعي 123456789
+MA drop رقم التأجير: 1234567
+MA drop PPR : 1234567
+MA drop N° de SOM 1234567
+MA drop AMO n° 123456789
+MA drop RIB : 007 780 0001234567890123 45
+MA drop RIB 007780000123456789012345
+MA drop الهوية البنكية: 007780000123456789012345
+MA drop Compte n° 1234567890123456
+MA drop ICE: 001234567000089
+MA drop IF : 12345678
+MA drop Passeport n° AB1234567
+MA drop Permis de conduire n° 12/345678
+MA drop Orange Money : 06 61 23 45 67
+MA keep GSM : 06 61 23 45 67
+MA keep Tél. : +212 6 61 23 45 67
+MA keep Fixe : 05 22 12 34 56
+MA keep 0522123456
+MA keep 212661234567
+MA keep الهاتف: 0661234567
+MA keep 20370 Casablanca
+MA keep BP 1234, 10000 Rabat
+MA keep CNSS, Chargée de recouvrement, 2015 - 2019
+MA keep Stage à la CNSS, juillet 2018
+MA keep Déclarations CNSS et AMO pour 1200 salariés
+MA keep Paie de 2500 salariés, CNSS 2018-2022
+MA keep CIN7 (norme), CIN 2019
+MA keep Audit ICE et IF de 300 sociétés
+MA keep Marché n° 12/2021
+MA keep Loi 65-99
+MA keep Loi 09-08
+MA keep Certification PMP, ID No. 1234567
+MA keep ISO 9001:2015
+MA keep Chiffre d'affaires : 12 500 000 MAD
+MA keep Budget 3 500 000 DH
+MA keep AB InBev, 2016 - 2020
+MA keep RCAR, gestionnaire de portefeuille, 2012-2016
+MA keep ANAPEC, conseillère en emploi, 2014
+MA keep Barid Al-Maghrib, 2010 - 2015
+MA keep Orange Maroc, 2015-2019
+MA keep Promotion 2012
+DZ drop NIN : 109850612034567891
+DZ drop NIN 109 850 612 034 567 891
+DZ drop Numéro d'identification national : 209901234567890123
+DZ drop رقم التعريف الوطني: 109850612034567891
+DZ drop رقم التعريف الوطني الوحيد 109850612034567891
+DZ drop N° de sécurité sociale : 85 1234 5678 90
+DZ drop CNAS n° 851234567890
+DZ drop CASNOS: 123456789012
+DZ drop Carte Chifa n° 851234567890
+DZ drop Chifa 85 1234 5678 90
+DZ drop رقم الضمان الاجتماعي: 851234567890
+DZ drop رقم بطاقة الشفاء 851234567890
+DZ drop NIF : 198506120345678
+DZ drop رقم التعريف الجبائي: 198506120345678
+DZ drop CCP : 1234567 clé 89
+DZ drop CCP n° 0012345678 / 12
+DZ drop Compte CCP 12345678 Clé 90
+DZ drop الحساب الجاري البريدي: 1234567 المفتاح 89
+DZ drop RIP : 00799999000123456789
+DZ drop RIP 007 99999 0001234567 89
+DZ drop RIB: 00100123030012345678
+DZ drop الهوية البنكية: 00100123030012345678
+DZ drop BaridiMob : 00799999000123456789
+DZ drop Carte nationale biométrique n° 123456789
+DZ drop بطاقة التعريف الوطنية رقم 123456789 الصادرة بتاريخ 12/03/2019
+DZ drop Inscription ANEM n° 123456789
+DZ drop Passeport n° 123456789
+DZ keep Mobile : 0551 23 45 67
+DZ keep Tél : 05 51 23 45 67
+DZ keep +213 551 23 45 67
+DZ keep Fixe : 021 12 34 56
+DZ keep الهاتف: 0551234567
+DZ keep 16027 Alger
+DZ keep 16 - Alger
+DZ keep Wilaya 16
+DZ keep CNAS, agent de guichet, 2012 - 2016
+DZ keep CNAS Alger, 2015-2018
+DZ keep CASNOS, stage de 3 mois en 2019
+DZ keep Déclarations CNAS et NIF pour 350 sociétés
+DZ keep Développement de l'application BaridiMob, 2021
+DZ keep Algérie Poste, service CCP, 2010 - 2014
+DZ keep Projet Chifa, 7 000 000 de cartes distribuées
+DZ keep Loi 90-11
+DZ keep Loi 18-07 du 10 juin 2018
+DZ keep Décret exécutif n° 12-194
+DZ keep RIP protocol, OSPF, BGP 4
+DZ keep RIPv2, 2018
+DZ keep Budget : 12 000 000 DA
+DZ keep 90 000 DA
+DZ keep Classe 13, échelon 5
+DZ keep Service national accompli
+DZ keep ISO/IEC 27001:2013
+DZ keep PMP, ID No. 1234567
+TN drop CIN : 01234567
+TN drop CIN n° 12345678
+TN drop C.I.N. 01234567
+TN drop N° CIN: 0123 4567
+TN drop Carte d'identité nationale n° 01234567 délivrée à Tunis le 12/03/2015
+TN drop رقم بطاقة التعريف الوطنية: 01234567
+TN drop ب.ت.و 01234567
+TN drop رقم ب.ت.و: 01234567
+TN drop صاحب بطاقة التعريف الوطنية عدد 01234567
+TN drop CNSS : 12345678-90
+TN drop Matricule CNSS 12345678 90
+TN drop N° CNRPS 1234567890
+TN drop CNRPS: 1234567890
+TN drop CNAM n° 1234567890
+TN drop Carte CNAM : 12345678/01
+TN drop رقم الانخراط بالصندوق الوطني للضمان الاجتماعي: 12345678
+TN drop المعرف الاجتماعي: 1234567890
+TN drop المعرف الوحيد: 1234567890
+TN drop Matricule fiscal : 1234567/M/A/E/001
+TN drop MF 1234567MAE001
+TN drop المعرف الجبائي: 1234567M/A/E/001
+TN drop RIB : 08 006 0123456789012 34
+TN drop RIB 08006012345678901234
+TN drop الهوية البنكية: 08006012345678901234
+TN drop IBAN TN59 0800 6012 3456 7890 1234
+TN drop TN5908006012345678901234
+TN drop Compte e-Dinar 5359 4012 3456 7890
+TN drop D17 : 22 345 678
+TN drop Passeport n° A123456
+TN keep GSM : 22 345 678
+TN keep Tél. : 98 123 456
+TN keep 22345678
+TN keep +216 71 123 456
+TN keep الهاتف: 22345678
+TN keep 00216 22 345 678
+TN keep 1003 Tunis
+TN keep CP 1080 Tunis Cedex
+TN keep CNSS, 2012 - 2016
+TN keep CNRPS, chargée d'études, 2015
+TN keep CNAM Paris, Master 2, 2014
+TN keep CNAM, diplôme d'ingénieur, 2016
+TN keep Conservatoire national des arts et métiers (CNAM), 2010 - 2013
+TN keep Déclarations CNSS trimestrielles pour 120 salariés
+TN keep Développement de D17, 2020
+TN keep Matricules fiscaux : 1200 fiches vérifiées
+TN keep Bac 2009, moyenne 15.67
+TN keep 2 500,000 DT
+TN keep Budget de 1 250 000 TND
+TN keep عدد 12 سنة 2019
+TN keep قانون عدد 63 لسنة 2004
+TN keep Loi n° 2004-63
+TN keep Décret n° 2018-417
+TN keep TN visa, 2019
+TN keep ISO 14001:2015
+LY drop الرقم الوطني: 219870123456
+LY drop الرقم الوطني 219870123456
+LY drop الرقم الوطني : ٢١٩٨٧٠١٢٣٤٥٦
+LY drop الرقم الوطنى/ 219870123456
+LY drop رقمي الوطني هو 119850123456
+LY drop رقمي الوطني هوّ 119850123456
+LY drop National number: 219870123456
+LY drop National No. 2-1987-012345-6
+LY drop National ID 2 1987 012345 6
+LY drop Libyan ID No. 119850123456
+LY drop My national number is 119850123456
+LY drop رقم كتيب العائلة: 123456
+LY drop كتيب العائلة رقم 0012345
+LY drop رقم القيد: 12345
+LY drop رقم ورقة العائلة 1234
+LY drop Family booklet number: 123456
+LY drop Family book No. 123456
+LY drop رقم الجواز: AB123456
+LY drop Passport No. 123456
+LY drop Libyan passport H1234567
+LY drop رقم البطاقة الشخصية 123456789
+LY drop الرقم الضماني: 12345678
+LY drop رقم الضمان الاجتماعي 12345678
+LY drop رقم الرخصة: 123456
+LY drop IBAN: LY38021001000000123456789
+LY drop LY38 0210 0100 0000 1234 5678 9
+LY drop رقم الحساب: 001000000123456
+LY drop MobiCash: 0912345678
+LY drop موبي كاش 091-2345678
+LY drop سداد: 0921234567
+LY keep Mobile: 091 234 5678
+LY keep Phone: +218 91 234 5678
+LY keep هاتف: ٠٩١٢٣٤٥٦٧٨
+LY keep Tel. 00218 21 361 3142
+LY resume 218912345678
+LY keep Jumhouria Bank, phone 021 361 3142
+LY keep PMP, ID No. 1234567
+LY keep Scopus Author ID: 57212345678
+LY keep ORCID 0000-0002-1825-0097
+LY keep Engineers Syndicate, licence 12345
+LY keep سداد 120000 دينار من ديون المورد
+LY keep Processed 198701 invoices worth LYD 219,870,123
+LY keep Libyan Academy, 2011 to 2016
+LY keep قيد 1200 معاملة شهريا
+LY keep Managed a national number system for 7 million records
+LY keep Drilled 12 wells (block NC-174)
+LY keep Contract LNG-2019-0042
+MR drop NNI : 1234567890
+MR drop N° NNI 1234567890
+MR drop NNI: 12 34 56 78 90
+MR drop Mon NNI est le 1234567890
+MR drop Numéro national d'identification : 1234567890
+MR drop الرقم الوطني للتعريف: 1234567890
+MR drop الرقم الوطني للتعريف ١٢٣٤٥٦٧٨٩٠
+MR drop رقم التعريف الوطني 1234567890
+MR drop رقم بطاقة التعريف: 1234567890
+MR drop Carte d'identité n° 1234567890
+MR drop CNI N° 012345678
+MR drop Passeport n° BA1234567
+MR drop رقم جواز السفر: BA1234567
+MR drop N° CNSS 123456
+MR drop Matricule CNSS : 1234567
+MR drop N° CNAM : 123456
+MR drop NIF : 12345678
+MR drop Numéro fiscal 12345678
+MR drop الرقم الجبائي: 12345678
+MR drop RIB : 00020 00101 00001234567 53
+MR drop IBAN MR13 0002 0001 0100 0012 3456 753
+MR drop N° de compte 00001234567
+MR drop Bankily : 36 12 34 56
+MR drop Compte Masrvi 22123456
+MR drop Sedad: +222 46 12 34 56
+MR drop بنكيلي: 36123456
+MR drop Permis de conduire n° 123456
+MR drop Numéro d'enrôlement 1234567890
+MR keep Tél. : 36 12 34 56
+MR keep Téléphone : +222 36 12 34 56
+MR keep Mobile 00222 46123456
+MR keep هاتف: ٣٦١٢٣٤٥٦
+MR keep Banque Populaire de Mauritanie, tél. 45 25 12 34
+MR keep CNSS, Nouakchott, 2014-2019
+MR keep CNAM Paris, diplôme d'ingénieur, 2012
+MR keep مصرفي في البنك المركزي 2015-2020
+MR keep Budget : 12 000 000 MRU
+MR keep Budget 120 000 000 d'anciennes ouguiyas
+MR keep PMP, ID No. 1234567
+MR keep Identifiant Scopus 57212345678
+MR keep Formation de 1200 agents, 15 moughataas
+MR keep Port de Nouadhibou, 12 345 678 tonnes
+MR keep Licence de pilote 12345
+MR keep Projet GTA, bloc C8, 2 300 m
+MR keep السداد في 30 يوما
+MR keep Matricule fournisseur SNIM 4512
+SO drop NIN: 12345678901
+SO drop National Identification Number (NIN): 12345678901
+SO drop NIRA ID: 12345678901
+SO drop NIRA No. 123 4567 8901
+SO drop eAqoonsi: 12345678901
+SO drop Aqoonsi 12345678901
+SO drop Tirsi Aqoonsi: 12345678901
+SO drop Tirsiga Aqoonsiga 12345678901
+SO drop My NIN is 12345678901
+SO drop National ID number 12345678901
+SO drop Somali ID: 12345678
+SO drop Somaliland ID No. 1234567
+SO drop Passport No. P00123456
+SO drop Baasaboor: P00123456
+SO drop Lambarka Baasaboorka P00123456
+SO drop رقم التعريف الوطني: ١٢٣٤٥٦٧٨٩٠١
+SO drop EVC Plus: 0612345678
+SO drop EVC Plus number +252 61 234 5678
+SO drop EVC 61-2345678
+SO drop Zaad: 063 4123456
+SO drop ZAAD No. 634123456
+SO drop Sahal 090 7123456
+SO drop eDahab: 0621234567
+SO drop Premier Wallet: 0612345678
+SO drop Merchant: 612345
+SO drop Merchant number 612345
+SO drop Mobile money: 061 234 5678
+SO drop IBAN SO21 1000 0010 0100 0100 141
+SO drop Account No. 001001000141
+SO drop TIN: 1234567
+SO keep Mobile: 061 234 5678
+SO keep Tel: +252 61 234 5678
+SO keep Phone 00252 634 123456
+SO keep هاتف: ٠٦١٢٣٤٥٦٧٨
+SO keep Premier Bank, phone 061 555 0000
+SO keep Installed 120 EVC units (11 kW)
+SO keep Merchant onboarding for 61,234 shops
+SO keep Merchant Navy, 2009-2014
+SO keep NIRA, Mogadishu, 2023 to 2026
+SO keep Registered 12,345,678 people for NIRA
+SO keep PMP, ID No. 1234567
+SO keep Scopus Author ID 57212345678
+SO keep Budget USD 612,345 for 14 IDP sites
+SO keep Reached 63,412 households in Baidoa
+SO keep Nine Inch Nails tour, 2013
+SO keep Nursing licence 12345
+SO keep Grant SOM-2022-0612
+SO keep Sahal Mohamed, supervisor, 090 771 2345
+MA drop Mon numéro de CIN est le AB123456
+MA drop Je suis titulaire de la CIN n° AB123456
+MA drop Je soussigné, CIN n° J654321, certifie exact ce CV
+MA drop CIN\nAB123456
+MA drop CIN | AB123456
+MA drop CIN  : BK654321
+MA drop Nom: Alaoui, CIN: AB123456, Casablanca
+MA drop cin ab123456
+MA drop رقم بطاقتي الوطنية هو AB123456
+MA drop رقم البطاقة الوطنية\nAB123456
+MA drop GSM : 0661234567 / CIN : AB123456
+MA drop RIB: 007-780-0001234567890123-45
+DZ drop Mon NIN : 109850612034567891
+DZ drop NIN\n109850612034567891
+DZ drop Assuré social n° 851234567890
+DZ drop Mon CCP est le 1234567 clé 89
+DZ drop CCP 1234567-89
+DZ drop N° CCP: 0012345678 clé 12
+DZ drop رقم حسابي الجاري 1234567 المفتاح 89
+DZ drop NSS : 851234567890
+DZ drop Vous pouvez virer sur mon RIP 00799999000123456789
+TN drop Mon numéro CIN est 01234567
+TN drop CIN\n01234567
+TN drop CIN | 01234567
+TN drop CIN : 01234567 GSM : 22345678
+TN drop CIN 0 1 2 3 4 5 6 7
+TN drop إني الممضي أسفله صاحب بطاقة التعريف الوطنية عدد 01234567
+TN drop رقم بطاقة التعريف\n01234567
+TN drop Affilié à la CNRPS sous le matricule 1234567890
+TN drop Mon matricule fiscal est 1234567/M
+TN drop رقم الحساب البنكي: 08006012345678901234
+LY drop الرقم الوطني\n219870123456
+LY drop رقمي الوطنى: 219870123456
+LY drop National number | 219870123456
+LY drop Family paper No: 1234567
+MR drop Mon numéro NNI : 1234567890
+MR drop NNI\n1234567890
+MR drop NNI | 1234567890
+MR drop Je paie avec Bankily 36123456
+SO drop NIN (NIRA): 12345678901
+SO drop NIN\n12345678901
+SO drop NIN | 12345678901
+SO drop Send it to EVC Plus 0612345678
+SO drop Zaad account 0634123456
+MA keep AMO 2018-2020
+MA keep AMO sur 12 projets en 2019
+MA keep CNSS 2012-2016
+MA keep Projet CIN électronique, 2008 - 2011
+MA keep ICE 2019 à Berlin
+MA keep 12 rue Ibn Batouta, 20000 Casablanca
+MA keep Réduction des coûts de 1 200 000 MAD en 2021
+DZ keep NIF et NIS de 1200 entreprises
+DZ keep RIP 2, OSPF, EIGRP
+DZ keep Formation CNAS 2015
+DZ keep CCP ITIL 2011
+TN keep CNAM 2014-2016
+TN keep Projet D17 : 120000 utilisateurs en 2022
+TN keep Lot 1234567 livré en 2020
+LY keep Sadad project, 2015 to 2018
+LY keep Account manager for 1200 clients
+MR keep Sedad, chef de projet, 2019-2022
+MR keep Bankily : 120000 clients en 2022
+SO keep Zaad customer support, 2012 to 2016
+SO keep Sahal 2019 campaign, 45000 users
+SO keep EVC Plus, 2014-2018
+SO keep Merchant acquisition: 12000 shops
+TN drop CIN tunisienne 09876543
+MA drop Marocain | BK123456 | Marié
+DZ drop N° d'identification nationale unique 109876543210987654
+DZ drop Carte nationale biométrique n° 109876543210987654
+DZ drop الرقم الوطني الوحيد 109876543210987654
+DZ drop Libyan, 119901234567, single
+MR drop Carte d'identité mauritanienne 1234567890
+TN drop Passeport tunisien Z123456
+DZ drop Permis n° 16/123456
+SO drop Liisanka darawalnimada 123456
+SO drop Baasaboor lambar P00123456
+MA drop Titre de séjour marocain A123456B
+MA drop بطاقة الإقامة رقم A123456B
+MA drop Matricule militaire 1234567
+MA drop رقم البطاقة العسكرية 123456
+MA drop Livret de famille n° 123456
+MA drop الدفتر العائلي رقم 123456
+MA drop بطاقة الناخب رقم 12345678
+SO drop Kaarka codbixinta 12345678
+TN drop الكنام 1234567890
+TN drop رقم الكنام 1234567890
+TN drop بطاقة الشفاء 991234567890
+MA drop Id fiscal 12345678
+MA drop I.F. 12345678
+MA drop IF 12345678
+DZ drop CCP: 1234567 Clé: 89
+DZ drop Compte CCP : 1234567890
+DZ drop رقم CCP 1234567890
+LY drop رقم حسابي في مصرف الجمهورية 0123456789
+SO drop Salaam Bank 1234567890
+SO drop IBS Bank 1234567890
+SO drop Koontada bangiga 1234567890
+SO drop Lambarka koontada 1234567890
+MR drop Bankily au 22123456
+SO drop Zaad service 0634123456
+DZ drop Barid Cash 0661234567
+MR drop Bimbank 22123456
+MR drop بيم بنك 22123456
+MA drop Mon passeport porte le numéro AB1234567
+MA drop حسابي البنكي 007780000123456789012345
+LY drop حساب مصرفي رقم 0123456789012
+MA drop Relevé d'identité bancaire 007780000123456789012345
+MA drop Attijariwafa bank 007780000123456789012345
+MA drop BMCE compte 011780000123456789012345
+DZ drop N° de compte BNA 00100600030001234567
+LY drop Jumhouria Bank 012345678901234
+LY drop مصرف الجمهورية 012345678901234
+MA drop I.C.E 001234567000089
+DZ drop التعريف الجبائي 199012345678901
+DZ drop Nom | NIN\nAli | 109876543210987654
+SO drop Name | NIRA ID\nAli | 12345678901
+DZ drop Nom | CCP\nAli | 0012345678 45
+MA keep رقم التسجيل في هيئة المهندسين السعودية 123456
+DZ keep رقم الانخراط في نقابة المهندسين 12345
+MA keep رقم التسجيل المهني 12345678
+MA keep رقم التسجيل في الجامعة 12345678
+MA keep رقم التسجيل في الدورة 12345678
+MA keep رقم الرخصة 12345678
+TN resume CNAM 01 40 27 20 00
+TN resume CNAM : 01 40 27 20 00
+TN resume Le CNAM 0140272000
+TN resume Contact CNAM : 01 58 80 89 73
+MA resume CNSS 0522547054
+TN resume CNAM 71 123 456
+TN resume CNAM : 71 104 200
+MA resume CNAS 023 45 67 89
+MA resume ANEM : 021651234
+MA resume ANAPEC 0522 48 90 90
+LY resume سداد +966 11 234 5678
+LY resume مدير سداد +966 11 234 5678
+LY resume سداد: 0112345678
+SO resume أكاديمية زاد 0112345678
+SO resume زاد +966 11 234 5678
+SO resume سهل 0912345678
+MR resume مصرفي 0522123456
+SO resume Sahal 0615123456
+MA keep AMO 2 500 000 HT
+MA resume SOM 12500000
+MA keep MOE/AMO 1234567 m2
+MA resume Compte n° 41100000
+MA keep Merchant no. 45000
+MA keep Merchant #12345 onboarding
+MA keep Part no. 1234567 A P M 000
+MA resume Bon de commande 1234567 A/P/C/000
+MA drop رقم الانخراط 1234567
+TN drop رقم الترسيم 12345678
+MA drop Compte n° 007780001234567890123000
+DZ drop Compte bancaire n° 1234567890123000
+DZ drop Carte d'électeur n° 1234567
+DZ drop Carte d’électeur n° 1234567
+MA drop N° CNSS 012345678
+MA drop Matricule CNSS 012 345 678
+TN drop Affiliation à la CNRPS 12 345 678
+TN drop Immatriculation CNSS : 12345000
+MA drop N° AMO 123456000
+SO drop زاد 063 412 3456
+SO drop سهل: 90 712 3456
+MR drop بنكيلي 22 12 34 56
+MR drop بنكيلي 2212-3456
+MR drop مصرفي 221 234 56

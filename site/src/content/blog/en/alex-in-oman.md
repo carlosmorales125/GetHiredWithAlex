@@ -63,7 +63,7 @@ That is why Your details shows a note when Oman is your home country, with a **R
 
 ## What's next
 
-This release also adds [Saudi Arabia](/blog/alex-in-saudi-arabia), [the United Arab Emirates](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) and [Yemen](/blog/alex-in-yemen). Alex already works in [Egypt](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india) and [the Philippines](/blog/alex-in-the-philippines), and more countries are planned.
+This release also adds [Saudi Arabia](/blog/alex-in-saudi-arabia), [the United Arab Emirates](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) and [Yemen](/blog/alex-in-yemen). Alex already works in [Egypt](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india) and [the Philippines](/blog/alex-in-the-philippines).
 
 ## In short
 

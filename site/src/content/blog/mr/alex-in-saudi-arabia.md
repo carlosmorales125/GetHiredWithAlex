@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [संयुक्त अरब अमिराती](/blog/alex-in-the-uae), [कतार](/blog/alex-in-qatar), [कुवेत](/blog/alex-in-kuwait), [बहारीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) आणि [येमेन](/blog/alex-in-yemen) या देशांचीही भर पडली आहे. Alex [इजिप्त](/blog/alex-in-egypt), [सुदान](/blog/alex-in-sudan), [भारत](/blog/alex-in-india), [पाकिस्तान](/blog/alex-in-pakistan) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [संयुक्त अरब अमिराती](/blog/alex-in-the-uae), [कतार](/blog/alex-in-qatar), [कुवेत](/blog/alex-in-kuwait), [बहारीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) आणि [येमेन](/blog/alex-in-yemen) या देशांचीही भर पडली आहे. Alex [इजिप्त](/blog/alex-in-egypt), [सुदान](/blog/alex-in-sudan), [भारत](/blog/alex-in-india), [पाकिस्तान](/blog/alex-in-pakistan) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

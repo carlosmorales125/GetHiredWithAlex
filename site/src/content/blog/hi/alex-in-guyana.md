@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c7359018fefdc711
+  hash: dad2b89b2d722148
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-इस रिलीज़ में [जमैका](/blog/alex-in-jamaica), [बहामास](/blog/alex-in-the-bahamas) और [बेलीज़](/blog/alex-in-belize) भी जुड़े हैं, और कैरिबियाई इलाके के अंग्रेज़ी बोलने वाले आठ और देश भी। Alex अमेरिका, [कनाडा](/blog/alex-in-canada), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [मॉरीशस](/blog/alex-in-mauritius) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [जमैका](/blog/alex-in-jamaica), [बहामास](/blog/alex-in-the-bahamas) और [बेलीज़](/blog/alex-in-belize) भी जुड़े हैं, और कैरिबियाई इलाके के अंग्रेज़ी बोलने वाले आठ और देश भी। Alex अमेरिका, [कनाडा](/blog/alex-in-canada), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [मॉरीशस](/blog/alex-in-mauritius) में पहले से काम करता है।
 
 ## संक्षेप में
 

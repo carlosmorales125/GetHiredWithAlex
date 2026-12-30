@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: 2618536463cfea2b
+  hash: 4c8a4c7b6bc45b08
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Este suporte foi construído a partir de fontes públicas, como o formulário da
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Barbados](/blog/alex-in-barbados), [Granada](/blog/alex-in-grenada) e [São Vicente e Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Reino Unido](/blog/alex-in-the-uk) e no [Canadá](/blog/alex-in-canada), e estão previstos mais países.
+Esta versão acrescenta também [Barbados](/blog/alex-in-barbados), [Granada](/blog/alex-in-grenada) e [São Vicente e Granadinas](/blog/alex-in-saint-vincent-and-the-grenadines), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Reino Unido](/blog/alex-in-the-uk) e no [Canadá](/blog/alex-in-canada).
 
 ## Em resumo
 

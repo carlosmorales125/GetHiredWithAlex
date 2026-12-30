@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: 30345ef0e9cbd539
+  hash: f62b86f7496d1ab6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Ирландия](/blog/alex-in-ireland), [Австралия](/blog/alex-in-australia) и [Новая Зеландия](/blog/alex-in-new-zealand). Alex уже работает в [Канаде](/blog/alex-in-canada) и [Сингапуре](/blog/alex-in-singapore), и в планах — другие страны.
+В этой же версии появились [Ирландия](/blog/alex-in-ireland), [Австралия](/blog/alex-in-australia) и [Новая Зеландия](/blog/alex-in-new-zealand). Alex уже работает в [Канаде](/blog/alex-in-canada) и [Сингапуре](/blog/alex-in-singapore).
 
 ## Коротко
 

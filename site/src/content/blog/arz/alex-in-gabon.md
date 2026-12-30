@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: e976fad3e71d585b
+  hash: 1c055450ccd34d63
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [الكاميرون](/blog/alex-in-cameroon) و[جمهورية الكونغو الديمقراطية](/blog/alex-in-dr-congo) و[جمهورية الكونغو (برازافيل)](/blog/alex-in-republic-of-the-congo) و[مالي](/blog/alex-in-mali) و[بوركينا فاسو](/blog/alex-in-burkina-faso). وAlex شغال من قبل كده في [ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal)، وبعد كده جاية بلاد تانية.
+الإصدار ده بيضيف كمان [الكاميرون](/blog/alex-in-cameroon) و[جمهورية الكونغو الديمقراطية](/blog/alex-in-dr-congo) و[جمهورية الكونغو (برازافيل)](/blog/alex-in-republic-of-the-congo) و[مالي](/blog/alex-in-mali) و[بوركينا فاسو](/blog/alex-in-burkina-faso). وAlex شغال من قبل كده في [ساحل العاج](/blog/alex-in-ivory-coast) و[السنغال](/blog/alex-in-senegal).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kiribati Ihr Wohnland ist, mit d
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) und [Tuvalu](/blog/alex-in-tuvalu) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) und [Tuvalu](/blog/alex-in-tuvalu) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

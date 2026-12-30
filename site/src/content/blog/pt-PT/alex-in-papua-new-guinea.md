@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex não lê formulários em tok pisin nem em hiri motu. Pergunta-lhe pelos ró
 
 ## O que vem a seguir
 
-Esta versão acrescenta também as [Fiji](/blog/alex-in-fiji) e as [Ilhas Salomão](/blog/alex-in-solomon-islands). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e estão previstos mais países.
+Esta versão acrescenta também as [Fiji](/blog/alex-in-fiji) e as [Ilhas Salomão](/blog/alex-in-solomon-islands). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Em resumo
 

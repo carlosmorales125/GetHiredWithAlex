@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por eso Tus datos muestra una nota cuando Comoras es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) y [Yibuti](/blog/alex-in-djibouti). Alex ya funciona en [Francia](/blog/alex-in-france) y [Chad](/blog/alex-in-chad), y después vendrán otros países.
+Esta versión también añade [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) y [Yibuti](/blog/alex-in-djibouti). Alex ya funciona en [Francia](/blog/alex-in-france) y [Chad](/blog/alex-in-chad).
 
 ## En resumen
 

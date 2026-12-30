@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 5047cf0bc7cf8f1b
+  hash: d20099ddf7af844b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Frankreich Ihr Wohnland ist, mit
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Französische Formulare las Alex schon in der [Schweiz](/blog/alex-in-switzerland), in [Belgien](/blog/alex-in-belgium) und in [Luxemburg](/blog/alex-in-luxembourg). Als Nächstes folgen weitere Länder.
+Mit dieser Version kommen außerdem [Monaco](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Französische Formulare las Alex schon in der [Schweiz](/blog/alex-in-switzerland), in [Belgien](/blog/alex-in-belgium) und in [Luxemburg](/blog/alex-in-luxembourg).
 
 ## Kurz gesagt
 

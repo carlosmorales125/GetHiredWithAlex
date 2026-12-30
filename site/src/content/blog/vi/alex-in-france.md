@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 5047cf0bc7cf8f1b
+  hash: d20099ddf7af844b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Pháp là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal). Trước đó Alex đã đọc được biểu mẫu tiếng Pháp ở [Thụy Sĩ](/blog/alex-in-switzerland), [Bỉ](/blog/alex-in-belgium) và [Luxembourg](/blog/alex-in-luxembourg). Tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal). Trước đó Alex đã đọc được biểu mẫu tiếng Pháp ở [Thụy Sĩ](/blog/alex-in-switzerland), [Bỉ](/blog/alex-in-belgium) và [Luxembourg](/blog/alex-in-luxembourg).
 
 ## Tóm lại
 

@@ -991,7 +991,7 @@ const CURRENCY_WORD =
   '(?<!\\p{L})(?:COP|PEN|USD|EUR|BOB|DOP|BRL|MXN|CLP|ARS|CRC|GTQ|colones|quetzales|pesos|soles|euros?|d[óo]lares|dollars|reais|PYG|Gs|guaran[íi]es|VES|bol[íi]vares|HNL|lempiras|F ?CFA|XOF|XAF|HTG|gourdes|CAD)(?!\\p{L})';
 const ID_CURRENCY = `(?:[$€£₡₲]|S\\/\\.?|(?<!\\p{L})Bs\\.?(?!\\p{L})|${CURRENCY_WORD})`;
 const PHONE_WORD =
-  '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|t[ée]l(?:[ée]fono|[ée]phone|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)(?!\\p{L})';
+  '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|t[ée]l(?:[ée]fono|[ée]phone|f)?|tfno|tlfn?o?|whatsapp|phone|mobile|gsm)(?!\\p{L})';
 /**
  * What may stand between a name and its number and still be right beside it: signs, "n.º", "es el". No
  * character fits two of these ("$" is a sign only, "S/" an S and a sign), or a row of them takes forever.
@@ -1414,7 +1414,7 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         id.common === 'heading' &&
         !(own && place === 'line') &&
         ((!code && /^\d{4}[ -]\d{4}$/.test(line.slice(start, end))) ||
-          (place !== 'line' && !isAloneInCell(line, start, end)))
+          (place !== 'line' && !isAloneInCell(line, code ? from : start, end)))
       )
         return false;
       // Not "+55 11 91234 5678" or "1-404-555-0142", as long as a CUI or a DIMEX.

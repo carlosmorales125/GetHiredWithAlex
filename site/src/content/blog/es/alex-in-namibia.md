@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-namibia
 translatedFrom:
   language: en
-  hash: 137a519340241e97
+  hash: 053372d80407c5e1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Namibia es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [el Reino Unido](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia) y [Angola](/blog/alex-in-angola), y hay más países previstos.
+Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [el Reino Unido](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia) y [Angola](/blog/alex-in-angola).
 
 ## En resumen
 

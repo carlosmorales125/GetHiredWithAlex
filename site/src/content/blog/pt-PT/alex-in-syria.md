@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Convém dizer com clareza o que sabemos e o que não sabemos. Lemos os formulár
 
 ## O que vem a seguir
 
-O [Iraque](/blog/alex-in-iraq) chega na mesma versão. Alex já funciona no [Egito](/blog/alex-in-egypt), na [Arábia Saudita](/blog/alex-in-saudi-arabia), nos [Emirados Árabes Unidos](/blog/alex-in-the-uae) e na [Alemanha](/blog/alex-in-germany), e estão previstos mais países.
+O [Iraque](/blog/alex-in-iraq) chega na mesma versão. Alex já funciona no [Egito](/blog/alex-in-egypt), na [Arábia Saudita](/blog/alex-in-saudi-arabia), nos [Emirados Árabes Unidos](/blog/alex-in-the-uae) e na [Alemanha](/blog/alex-in-germany).
 
 ## Em resumo
 

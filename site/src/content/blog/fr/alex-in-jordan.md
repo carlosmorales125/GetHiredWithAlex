@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ C’est pourquoi Vos informations affichent une note quand la Jordanie est votre
 
 ## La suite
 
-Cette version ajoute aussi l’[Irak](/blog/alex-in-iraq), la [Syrie](/blog/alex-in-syria), la [Palestine](/blog/alex-in-palestine) et le [Liban](/blog/alex-in-lebanon). Alex fonctionne déjà en [Arabie saoudite](/blog/alex-in-saudi-arabia), aux [Émirats arabes unis](/blog/alex-in-the-uae) et en [Égypte](/blog/alex-in-egypt), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Irak](/blog/alex-in-iraq), la [Syrie](/blog/alex-in-syria), la [Palestine](/blog/alex-in-palestine) et le [Liban](/blog/alex-in-lebanon). Alex fonctionne déjà en [Arabie saoudite](/blog/alex-in-saudi-arabia), aux [Émirats arabes unis](/blog/alex-in-the-uae) et en [Égypte](/blog/alex-in-egypt).
 
 ## En bref
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 114875fd5fdee91b
+  hash: 7502c0e736ddc686
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex स्वाहिलीमधील फॉर्म वाचत नाह
 
 ## पुढे काय
 
-या रिलीझमध्ये [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [नामिबिया](/blog/alex-in-namibia), [बोट्सवाना](/blog/alex-in-botswana), [नायजेरिया](/blog/alex-in-nigeria), [घाना](/blog/alex-in-ghana), [फिलिपिन्स](/blog/alex-in-the-philippines), [केनिया](/blog/alex-in-kenya) आणि [युगांडा](/blog/alex-in-uganda) या देशांचीही भर पडली आहे. Alex [रवांडा](/blog/alex-in-rwanda), [बुरुंडी](/blog/alex-in-burundi) आणि [युनायटेड किंगडममध्ये](/blog/alex-in-the-uk) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [नामिबिया](/blog/alex-in-namibia), [बोट्सवाना](/blog/alex-in-botswana), [नायजेरिया](/blog/alex-in-nigeria), [घाना](/blog/alex-in-ghana), [फिलिपिन्स](/blog/alex-in-the-philippines), [केनिया](/blog/alex-in-kenya) आणि [युगांडा](/blog/alex-in-uganda) या देशांचीही भर पडली आहे. Alex [रवांडा](/blog/alex-in-rwanda), [बुरुंडी](/blog/alex-in-burundi) आणि [युनायटेड किंगडममध्ये](/blog/alex-in-the-uk) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

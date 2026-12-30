@@ -59,7 +59,7 @@ That is why Your details shows a note when the Solomon Islands is your home coun
 
 ## What's next
 
-This release also adds [Fiji](/blog/alex-in-fiji) and [Papua New Guinea](/blog/alex-in-papua-new-guinea). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand), and more countries are planned.
+This release also adds [Fiji](/blog/alex-in-fiji) and [Papua New Guinea](/blog/alex-in-papua-new-guinea). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand).
 
 ## In short
 

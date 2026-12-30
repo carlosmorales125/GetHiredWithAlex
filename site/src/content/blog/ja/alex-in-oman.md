@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[カタール](/blog/alex-in-qatar)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[エジプト](/blog/alex-in-egypt)、[スーダン](/blog/alex-in-sudan)、[インド](/blog/alex-in-india)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[カタール](/blog/alex-in-qatar)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[エジプト](/blog/alex-in-egypt)、[スーダン](/blog/alex-in-sudan)、[インド](/blog/alex-in-india)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

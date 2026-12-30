@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex चुकीज, पोह्नपियन, कोसरियन आण�
 
 ## पुढे काय
 
-या रिलीझमध्ये [मार्शल बेटे](/blog/alex-in-the-marshall-islands), [पलाऊ](/blog/alex-in-palau) आणि [नाउरू](/blog/alex-in-nauru) या देशांचीही भर पडली आहे. Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूझीलंड](/blog/alex-in-new-zealand) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [मार्शल बेटे](/blog/alex-in-the-marshall-islands), [पलाऊ](/blog/alex-in-palau) आणि [नाउरू](/blog/alex-in-nauru) या देशांचीही भर पडली आहे. Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूझीलंड](/blog/alex-in-new-zealand) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

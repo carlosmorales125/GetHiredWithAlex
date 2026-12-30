@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex یہ جواب کبھی نہیں بھرتی، کبھی کوئی جواب ت�
 
 ## آگے کیا ہے
 
-اس ریلیز میں [عراق](/blog/alex-in-iraq)، [ملکِ شام](/blog/alex-in-syria)، [فلسطین](/blog/alex-in-palestine) اور [لبنان](/blog/alex-in-lebanon) بھی شامل ہوئے ہیں۔ [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [عراق](/blog/alex-in-iraq)، [ملکِ شام](/blog/alex-in-syria)، [فلسطین](/blog/alex-in-palestine) اور [لبنان](/blog/alex-in-lebanon) بھی شامل ہوئے ہیں۔ [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Papúa Nueva Guinea es tu país de res
 
 ## Lo que viene
 
-Esta versión también añade [Fiyi](/blog/alex-in-fiji) y [las Islas Salomón](/blog/alex-in-solomon-islands). Alex ya funciona en [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand), y hay más países previstos.
+Esta versión también añade [Fiyi](/blog/alex-in-fiji) y [las Islas Salomón](/blog/alex-in-solomon-islands). Alex ya funciona en [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand).
 
 ## En resumen
 

@@ -59,7 +59,7 @@ That is why Your details shows a note when Saint Kitts and Nevis is your home co
 
 ## What's next
 
-This release also adds [Antigua and Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) and [Saint Lucia](/blog/alex-in-saint-lucia), and eight more English-speaking countries in the Caribbean. Alex already works in [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [the Dominican Republic](/blog/alex-in-dominican-republic), and more countries are planned.
+This release also adds [Antigua and Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) and [Saint Lucia](/blog/alex-in-saint-lucia), and eight more English-speaking countries in the Caribbean. Alex already works in [Canada](/blog/alex-in-canada), [the United Kingdom](/blog/alex-in-the-uk) and [the Dominican Republic](/blog/alex-in-dominican-republic).
 
 ## In short
 

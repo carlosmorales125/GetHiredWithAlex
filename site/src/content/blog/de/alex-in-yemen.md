@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn der Jemen Ihr Wohnland ist, mit 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) und [Oman](/blog/alex-in-oman) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan) und in [Dschibuti](/blog/alex-in-djibouti) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) und [Oman](/blog/alex-in-oman) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan) und in [Dschibuti](/blog/alex-in-djibouti) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Emirates ID 号码有[十五位数字，以 784 开头](https://www.meydanfz.ae/
 
 ## 接下来
 
-这次更新还新增了对[沙特阿拉伯](/blog/alex-in-saudi-arabia)、[卡塔尔](/blog/alex-in-qatar)、[科威特](/blog/alex-in-kuwait)、[巴林](/blog/alex-in-bahrain)、[阿曼](/blog/alex-in-oman)和[也门](/blog/alex-in-yemen)的支持。Alex 此前已经支持[印度](/blog/alex-in-india)、[巴基斯坦](/blog/alex-in-pakistan)、[菲律宾](/blog/alex-in-the-philippines)和[埃及](/blog/alex-in-egypt)，并计划支持更多国家。
+这次更新还新增了对[沙特阿拉伯](/blog/alex-in-saudi-arabia)、[卡塔尔](/blog/alex-in-qatar)、[科威特](/blog/alex-in-kuwait)、[巴林](/blog/alex-in-bahrain)、[阿曼](/blog/alex-in-oman)和[也门](/blog/alex-in-yemen)的支持。Alex 此前已经支持[印度](/blog/alex-in-india)、[巴基斯坦](/blog/alex-in-pakistan)、[菲律宾](/blog/alex-in-the-philippines)和[埃及](/blog/alex-in-egypt)。
 
 ## 简而言之
 

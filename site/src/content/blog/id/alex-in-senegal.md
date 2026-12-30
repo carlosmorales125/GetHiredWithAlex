@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Senegal adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), dan [Pantai Gading](/blog/alex-in-ivory-coast), masing-masing dengan artikelnya sendiri. Negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), dan [Pantai Gading](/blog/alex-in-ivory-coast), masing-masing dengan artikelnya sendiri.
 
 ## Singkatnya
 

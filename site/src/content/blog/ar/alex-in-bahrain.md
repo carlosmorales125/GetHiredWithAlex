@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bahrain
 translatedFrom:
   language: en
-  hash: 2e26c4652f63f0ee
+  hash: 96740267df01c950
 draft: false
 ---
 
@@ -65,7 +65,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[قطر](/blog/alex-in-qatar) و[الكويت](/blog/alex-in-kuwait) و[سلطنة عُمان](/blog/alex-in-oman) و[اليمن](/blog/alex-in-yemen). ويعمل Alex من قبل في [مصر](/blog/alex-in-egypt) و[السودان](/blog/alex-in-sudan) و[الهند](/blog/alex-in-india) و[الفلبين](/blog/alex-in-the-philippines)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[قطر](/blog/alex-in-qatar) و[الكويت](/blog/alex-in-kuwait) و[سلطنة عُمان](/blog/alex-in-oman) و[اليمن](/blog/alex-in-yemen). ويعمل Alex من قبل في [مصر](/blog/alex-in-egypt) و[السودان](/blog/alex-in-sudan) و[الهند](/blog/alex-in-india) و[الفلبين](/blog/alex-in-the-philippines).
 
 ## باختصار
 

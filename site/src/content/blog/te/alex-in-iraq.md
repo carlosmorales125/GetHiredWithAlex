@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Alex వీటిని ఎప్పుడూ నింపదు, సమాధ�
 
 ## తర్వాత ఏమిటి
 
-ఇదే విడుదలలో [సిరియా](/blog/alex-in-syria) కూడా వస్తోంది. Alex ఇప్పటికే [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [కువైట్](/blog/alex-in-kuwait), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఈజిప్ట్](/blog/alex-in-egypt) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఇదే విడుదలలో [సిరియా](/blog/alex-in-syria) కూడా వస్తోంది. Alex ఇప్పటికే [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [కువైట్](/blog/alex-in-kuwait), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఈజిప్ట్](/blog/alex-in-egypt) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

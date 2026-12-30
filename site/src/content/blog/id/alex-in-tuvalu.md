@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Karena itulah Data Anda menampilkan catatan jika Tuvalu adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga), dan [Kiribati](/blog/alex-in-kiribati). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga), dan [Kiribati](/blog/alex-in-kiribati). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

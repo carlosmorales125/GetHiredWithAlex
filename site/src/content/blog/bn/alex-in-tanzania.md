@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 114875fd5fdee91b
+  hash: 7502c0e736ddc686
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex সোয়াহিলি ভাষার ফর্ম পড়ে ন�
 
 ## এরপর কী
 
-এই রিলিজে [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [নামিবিয়া](/blog/alex-in-namibia), [বতসোয়ানা](/blog/alex-in-botswana), [নাইজেরিয়া](/blog/alex-in-nigeria), [ঘানা](/blog/alex-in-ghana), [ফিলিপাইন](/blog/alex-in-the-philippines), [কেনিয়া](/blog/alex-in-kenya) আর [উগান্ডা](/blog/alex-in-uganda)-ও যোগ হয়েছে। Alex আগে থেকেই [রুয়ান্ডা](/blog/alex-in-rwanda), [বুরুন্ডি](/blog/alex-in-burundi) আর [যুক্তরাজ্যে](/blog/alex-in-the-uk) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [নামিবিয়া](/blog/alex-in-namibia), [বতসোয়ানা](/blog/alex-in-botswana), [নাইজেরিয়া](/blog/alex-in-nigeria), [ঘানা](/blog/alex-in-ghana), [ফিলিপাইন](/blog/alex-in-the-philippines), [কেনিয়া](/blog/alex-in-kenya) আর [উগান্ডা](/blog/alex-in-uganda)-ও যোগ হয়েছে। Alex আগে থেকেই [রুয়ান্ডা](/blog/alex-in-rwanda), [বুরুন্ডি](/blog/alex-in-burundi) আর [যুক্তরাজ্যে](/blog/alex-in-the-uk) কাজ করে।
 
 ## সংক্ষেপে
 

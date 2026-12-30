@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: 30345ef0e9cbd539
+  hash: f62b86f7496d1ab6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Este suporte foi construído a partir de fontes públicas, como a lei, as orient
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Irlanda](/blog/alex-in-ireland), a [Austrália](/blog/alex-in-australia) e a [Nova Zelândia](/blog/alex-in-new-zealand). Alex já funciona no [Canadá](/blog/alex-in-canada) e em [Singapura](/blog/alex-in-singapore), e estão previstos mais países.
+Esta versão acrescenta também a [Irlanda](/blog/alex-in-ireland), a [Austrália](/blog/alex-in-australia) e a [Nova Zelândia](/blog/alex-in-new-zealand). Alex já funciona no [Canadá](/blog/alex-in-canada) e em [Singapura](/blog/alex-in-singapore).
 
 ## Em resumo
 

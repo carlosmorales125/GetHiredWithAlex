@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kuwait
 translatedFrom:
   language: en
-  hash: 0bf51bf6485d4d20
+  hash: 987d86aea551851d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Civil ID లో [పన్నెండు అంకెలు ఉంటాయి,
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [భారతదేశం](/blog/alex-in-india), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [భారతదేశం](/blog/alex-in-india), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

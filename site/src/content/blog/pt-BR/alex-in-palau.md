@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Por isso, Seus dados mostra um aviso quando Palau é seu país de residência, c
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Micronésia](/blog/alex-in-micronesia), as [Ilhas Marshall](/blog/alex-in-the-marshall-islands) e [Nauru](/blog/alex-in-nauru). Alex já funciona na [Austrália](/blog/alex-in-australia), na [Nova Zelândia](/blog/alex-in-new-zealand) e nas [Filipinas](/blog/alex-in-the-philippines), e outros países estão planejados.
+Esta versão também adiciona a [Micronésia](/blog/alex-in-micronesia), as [Ilhas Marshall](/blog/alex-in-the-marshall-islands) e [Nauru](/blog/alex-in-nauru). Alex já funciona na [Austrália](/blog/alex-in-australia), na [Nova Zelândia](/blog/alex-in-new-zealand) e nas [Filipinas](/blog/alex-in-the-philippines).
 
 ## Resumindo
 

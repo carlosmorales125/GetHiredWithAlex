@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 616d3172e9afbf3d
+  hash: 2d5bb7c87e4323e3
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[ガーナ](/blog/alex-in-ghana)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)、[タンザニア](/blog/alex-in-tanzania)にも対応しました。Alex は[ルワンダ](/blog/alex-in-rwanda)、[ブルンジ](/blog/alex-in-burundi)、[イギリス](/blog/alex-in-the-uk)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[ガーナ](/blog/alex-in-ghana)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)、[タンザニア](/blog/alex-in-tanzania)にも対応しました。Alex は[ルワンダ](/blog/alex-in-rwanda)、[ブルンジ](/blog/alex-in-burundi)、[イギリス](/blog/alex-in-the-uk)にもすでに対応しています。
 
 ## まとめ
 

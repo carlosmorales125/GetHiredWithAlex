@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex читает анкеты на французском и английско
 
 ## Что дальше
 
-В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Чад](/blog/alex-in-chad), [Гвинея](/blog/alex-in-guinea) и [Центрально-Африканская Республика](/blog/alex-in-central-african-republic). В [Мали](/blog/alex-in-mali) и [Буркина-Фасо](/blog/alex-in-burkina-faso) Alex уже работает, а следующими будут другие страны.
+В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Чад](/blog/alex-in-chad), [Гвинея](/blog/alex-in-guinea) и [Центрально-Африканская Республика](/blog/alex-in-central-african-republic). В [Мали](/blog/alex-in-mali) и [Буркина-Фасо](/blog/alex-in-burkina-faso) Alex уже работает.
 
 ## Коротко
 

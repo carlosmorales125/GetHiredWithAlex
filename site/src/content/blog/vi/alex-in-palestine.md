@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Vì vậy, khi Palestine là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Jordan](/blog/alex-in-jordan) và [Li-băng](/blog/alex-in-lebanon). Alex đã hỗ trợ [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Ai Cập](/blog/alex-in-egypt), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Jordan](/blog/alex-in-jordan) và [Li-băng](/blog/alex-in-lebanon). Alex đã hỗ trợ [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Ai Cập](/blog/alex-in-egypt).
 
 ## Tóm lại
 

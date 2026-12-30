@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn die Salomonen Ihr Wohnland sind,
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Fidschi](/blog/alex-in-fiji) und [Papua-Neuguinea](/blog/alex-in-papua-new-guinea) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Fidschi](/blog/alex-in-fiji) und [Papua-Neuguinea](/blog/alex-in-papua-new-guinea) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

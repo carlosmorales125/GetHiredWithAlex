@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Fiji là quốc gia bạn sống, Thông tin của bạn hiển t
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Papua New Guinea](/blog/alex-in-papua-new-guinea) và [Quần đảo Solomon](/blog/alex-in-solomon-islands). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Papua New Guinea](/blog/alex-in-papua-new-guinea) và [Quần đảo Solomon](/blog/alex-in-solomon-islands). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand).
 
 ## Tóm lại
 

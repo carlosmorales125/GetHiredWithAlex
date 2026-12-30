@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [मादागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वानुआतु](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) आणि [जिबौटी](/blog/alex-in-djibouti) या देशांचीही भर पडली आहे. [फ्रान्स](/blog/alex-in-france) आणि [चाड](/blog/alex-in-chad) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर देशांची पाळी आहे.
+या रिलीझमध्ये [मादागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वानुआतु](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) आणि [जिबौटी](/blog/alex-in-djibouti) या देशांचीही भर पडली आहे. [फ्रान्स](/blog/alex-in-france) आणि [चाड](/blog/alex-in-chad) मध्ये Alex आधीपासूनच काम करते.
 
 ## थोडक्यात
 

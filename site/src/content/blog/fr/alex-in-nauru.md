@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ C’est pourquoi Vos informations affichent une note quand Nauru est votre pays 
 
 ## La suite
 
-Cette version ajoute aussi les [îles Marshall](/blog/alex-in-the-marshall-islands), la [Micronésie](/blog/alex-in-micronesia) et les [Palaos](/blog/alex-in-palau). Alex fonctionne déjà en [Australie](/blog/alex-in-australia), en [Nouvelle-Zélande](/blog/alex-in-new-zealand) et aux [Philippines](/blog/alex-in-the-philippines), et d’autres pays sont prévus.
+Cette version ajoute aussi les [îles Marshall](/blog/alex-in-the-marshall-islands), la [Micronésie](/blog/alex-in-micronesia) et les [Palaos](/blog/alex-in-palau). Alex fonctionne déjà en [Australie](/blog/alex-in-australia), en [Nouvelle-Zélande](/blog/alex-in-new-zealand) et aux [Philippines](/blog/alex-in-the-philippines).
 
 ## En bref
 

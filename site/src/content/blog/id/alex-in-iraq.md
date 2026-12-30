@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Karena itulah Data Anda menampilkan catatan jika Irak adalah negara tempat tingg
 
 ## Selanjutnya
 
-[Suriah](/blog/alex-in-syria) hadir dalam rilis yang sama. Alex sudah berfungsi di [Arab Saudi](/blog/alex-in-saudi-arabia), [Kuwait](/blog/alex-in-kuwait), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Mesir](/blog/alex-in-egypt), dan lebih banyak negara sedang direncanakan.
+[Suriah](/blog/alex-in-syria) hadir dalam rilis yang sama. Alex sudah berfungsi di [Arab Saudi](/blog/alex-in-saudi-arabia), [Kuwait](/blog/alex-in-kuwait), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Mesir](/blog/alex-in-egypt).
 
 ## Singkatnya
 

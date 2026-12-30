@@ -103,10 +103,15 @@ export class WorkerHost {
    * as in the moment after the window opens. Rejects with `closed` when it takes too long.
    */
   callWhenReady: WorkerCall = async (method, input, options) => {
-    const { state } = this.status;
-    if (state === 'starting' || state === 'restarting') await this.settled();
+    await this.ready();
     return this.call(method, input, options);
   };
+
+  /** Resolves once a worker that is still starting runs, or took too long. Null when there is nothing to wait for. */
+  ready(): Promise<void> | null {
+    const { state } = this.status;
+    return state === 'starting' || state === 'restarting' ? this.settled() : null;
+  }
 
   /** Resolves once the worker runs, was stopped, or had long enough to start. */
   private settled(): Promise<void> {

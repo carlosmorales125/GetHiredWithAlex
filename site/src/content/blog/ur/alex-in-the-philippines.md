@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: 3c89887dc541cb7e
+  hash: 244066874dc5e90d
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [گھانا](/blog/alex-in-ghana)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [سنگاپور](/blog/alex-in-singapore) اور [ویتنام](/blog/alex-in-vietnam) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [گھانا](/blog/alex-in-ghana)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [سنگاپور](/blog/alex-in-singapore) اور [ویتنام](/blog/alex-in-vietnam) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

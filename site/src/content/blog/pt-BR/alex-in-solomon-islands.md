@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando as Ilhas Salomão são seu país de 
 
 ## O que vem por aí
 
-Esta versão também adiciona [Fiji](/blog/alex-in-fiji) e a [Papua-Nova Guiné](/blog/alex-in-papua-new-guinea). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e outros países estão planejados.
+Esta versão também adiciona [Fiji](/blog/alex-in-fiji) e a [Papua-Nova Guiné](/blog/alex-in-papua-new-guinea). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Resumindo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-zambia
 translatedFrom:
   language: en
-  hash: 37d4a099e9534898
+  hash: 397ece9e51633846
 draft: false
 ---
 
@@ -65,7 +65,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [زيمبابوي](/blog/alex-in-zimbabwe) و[مالاوي](/blog/alex-in-malawi) و[موريشيوس](/blog/alex-in-mauritius) و[ليسوتو](/blog/alex-in-lesotho) و[إسواتيني](/blog/alex-in-eswatini) و[جنوب السودان](/blog/alex-in-south-sudan) و[السودان](/blog/alex-in-sudan) و[ليبيريا](/blog/alex-in-liberia) و[سيراليون](/blog/alex-in-sierra-leone) و[جامبيا](/blog/alex-in-the-gambia) و[مالطا](/blog/alex-in-malta). وAlex شغال من قبل كده في [بوتسوانا](/blog/alex-in-botswana) و[جنوب أفريقيا](/blog/alex-in-south-africa) و[تنزانيا](/blog/alex-in-tanzania)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [زيمبابوي](/blog/alex-in-zimbabwe) و[مالاوي](/blog/alex-in-malawi) و[موريشيوس](/blog/alex-in-mauritius) و[ليسوتو](/blog/alex-in-lesotho) و[إسواتيني](/blog/alex-in-eswatini) و[جنوب السودان](/blog/alex-in-south-sudan) و[السودان](/blog/alex-in-sudan) و[ليبيريا](/blog/alex-in-liberia) و[سيراليون](/blog/alex-in-sierra-leone) و[جامبيا](/blog/alex-in-the-gambia) و[مالطا](/blog/alex-in-malta). وAlex شغال من قبل كده في [بوتسوانا](/blog/alex-in-botswana) و[جنوب أفريقيا](/blog/alex-in-south-africa) و[تنزانيا](/blog/alex-in-tanzania).
 
 ## باختصار
 

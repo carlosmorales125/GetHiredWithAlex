@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Por eso Tus datos muestra una nota cuando las Islas Marshall son tu país de res
 
 ## Lo que viene
 
-Esta versión también añade [Micronesia](/blog/alex-in-micronesia), [Palaos](/blog/alex-in-palau) y [Nauru](/blog/alex-in-nauru). Alex ya funciona en [Australia](/blog/alex-in-australia), [Nueva Zelanda](/blog/alex-in-new-zealand) y [Filipinas](/blog/alex-in-the-philippines), y hay más países previstos.
+Esta versión también añade [Micronesia](/blog/alex-in-micronesia), [Palaos](/blog/alex-in-palau) y [Nauru](/blog/alex-in-nauru). Alex ya funciona en [Australia](/blog/alex-in-australia), [Nueva Zelanda](/blog/alex-in-new-zealand) y [Filipinas](/blog/alex-in-the-philippines).
 
 ## En resumen
 

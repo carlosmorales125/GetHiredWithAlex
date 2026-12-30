@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [انٹیگوا اور باربودا](/blog/alex-in-antigua-and-barbuda)، [سینٹ کٹس اور نیویس](/blog/alex-in-saint-kitts-and-nevis) اور [سینٹ لوسیا](/blog/alex-in-saint-lucia) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ [کینیڈا](/blog/alex-in-canada)، [سلطنت متحدہ](/blog/alex-in-the-uk) اور [جمہوریہ ڈومینیکن](/blog/alex-in-dominican-republic) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [انٹیگوا اور باربودا](/blog/alex-in-antigua-and-barbuda)، [سینٹ کٹس اور نیویس](/blog/alex-in-saint-kitts-and-nevis) اور [سینٹ لوسیا](/blog/alex-in-saint-lucia) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ [کینیڈا](/blog/alex-in-canada)، [سلطنت متحدہ](/blog/alex-in-the-uk) اور [جمہوریہ ڈومینیکن](/blog/alex-in-dominican-republic) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

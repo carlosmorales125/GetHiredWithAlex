@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Ghana là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Togo](/blog/alex-in-togo), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Togo](/blog/alex-in-togo).
 
 ## Tóm lại
 

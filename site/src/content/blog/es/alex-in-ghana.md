@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Ghana es tu país de residencia, con u
 
 ## Lo que viene
 
-Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [Costa de Marfil](/blog/alex-in-ivory-coast) y [Togo](/blog/alex-in-togo), y hay más países previstos.
+Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [Costa de Marfil](/blog/alex-in-ivory-coast) y [Togo](/blog/alex-in-togo).
 
 ## En resumen
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ C’est pourquoi Vos informations affichent une note quand la Palestine est votr
 
 ## La suite
 
-Cette version ajoute aussi l’[Irak](/blog/alex-in-iraq), la [Syrie](/blog/alex-in-syria), la [Jordanie](/blog/alex-in-jordan) et le [Liban](/blog/alex-in-lebanon). Alex fonctionne déjà en [Arabie saoudite](/blog/alex-in-saudi-arabia), aux [Émirats arabes unis](/blog/alex-in-the-uae) et en [Égypte](/blog/alex-in-egypt), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Irak](/blog/alex-in-iraq), la [Syrie](/blog/alex-in-syria), la [Jordanie](/blog/alex-in-jordan) et le [Liban](/blog/alex-in-lebanon). Alex fonctionne déjà en [Arabie saoudite](/blog/alex-in-saudi-arabia), aux [Émirats arabes unis](/blog/alex-in-the-uae) et en [Égypte](/blog/alex-in-egypt).
 
 ## En bref
 

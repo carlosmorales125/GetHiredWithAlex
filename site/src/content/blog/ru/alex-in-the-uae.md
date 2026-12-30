@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Alex никогда не заполняет такие поля, никогда 
 
 ## Что дальше
 
-В этой же версии появились [Саудовская Аравия](/blog/alex-in-saudi-arabia), [Катар](/blog/alex-in-qatar), [Кувейт](/blog/alex-in-kuwait), [Бахрейн](/blog/alex-in-bahrain), [Оман](/blog/alex-in-oman) и [Йемен](/blog/alex-in-yemen). Alex уже работает в [Индии](/blog/alex-in-india), [Пакистане](/blog/alex-in-pakistan), на [Филиппинах](/blog/alex-in-the-philippines) и в [Египте](/blog/alex-in-egypt), и в планах — другие страны.
+В этой же версии появились [Саудовская Аравия](/blog/alex-in-saudi-arabia), [Катар](/blog/alex-in-qatar), [Кувейт](/blog/alex-in-kuwait), [Бахрейн](/blog/alex-in-bahrain), [Оман](/blog/alex-in-oman) и [Йемен](/blog/alex-in-yemen). Alex уже работает в [Индии](/blog/alex-in-india), [Пакистане](/blog/alex-in-pakistan), на [Филиппинах](/blog/alex-in-the-philippines) и в [Египте](/blog/alex-in-egypt).
 
 ## Коротко
 

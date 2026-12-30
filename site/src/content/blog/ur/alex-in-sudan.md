@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sudan
 translatedFrom:
   language: en
-  hash: 225af8ca02eaa8df
+  hash: c46cc0d68efc4e8c
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [زامبیا](/blog/alex-in-zambia)، [زمبابوے](/blog/alex-in-zimbabwe)، [ملاوی](/blog/alex-in-malawi)، [ماریشس](/blog/alex-in-mauritius)، [لیسوتھو](/blog/alex-in-lesotho)، [سواتنی](/blog/alex-in-eswatini)، [جنوبی سوڈان](/blog/alex-in-south-sudan)، [لائبیریا](/blog/alex-in-liberia)، [سیرالیون](/blog/alex-in-sierra-leone)، [گیمبیا](/blog/alex-in-the-gambia) اور [مالٹا](/blog/alex-in-malta) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [چاڈ](/blog/alex-in-chad) اور [کینیا](/blog/alex-in-kenya) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [زامبیا](/blog/alex-in-zambia)، [زمبابوے](/blog/alex-in-zimbabwe)، [ملاوی](/blog/alex-in-malawi)، [ماریشس](/blog/alex-in-mauritius)، [لیسوتھو](/blog/alex-in-lesotho)، [سواتنی](/blog/alex-in-eswatini)، [جنوبی سوڈان](/blog/alex-in-south-sudan)، [لائبیریا](/blog/alex-in-liberia)، [سیرالیون](/blog/alex-in-sierra-leone)، [گیمبیا](/blog/alex-in-the-gambia) اور [مالٹا](/blog/alex-in-malta) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [چاڈ](/blog/alex-in-chad) اور [کینیا](/blog/alex-in-kenya) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

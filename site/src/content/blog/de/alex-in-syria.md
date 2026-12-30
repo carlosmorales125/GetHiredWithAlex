@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Syrien Ihr Wohnland ist, mit dem
 
 ## Wie es weitergeht
 
-Der [Irak](/blog/alex-in-iraq) kommt mit derselben Version hinzu. In [Ägypten](/blog/alex-in-egypt), [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Deutschland](/blog/alex-in-germany) funktioniert Alex bereits, und weitere Länder sind geplant.
+Der [Irak](/blog/alex-in-iraq) kommt mit derselben Version hinzu. In [Ägypten](/blog/alex-in-egypt), [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Deutschland](/blog/alex-in-germany) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

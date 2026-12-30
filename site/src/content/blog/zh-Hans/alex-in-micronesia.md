@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex 不读当地各岛语言（例如丘克语、波纳佩语、科斯雷语和
 
 ## 接下来
 
-这次更新还新增了对[马绍尔群岛](/blog/alex-in-the-marshall-islands)、[帕劳](/blog/alex-in-palau)和[瑙鲁](/blog/alex-in-nauru)的支持。Alex 此前已经支持[澳大利亚](/blog/alex-in-australia)、[新西兰](/blog/alex-in-new-zealand)和[菲律宾](/blog/alex-in-the-philippines)，并计划支持更多国家。
+这次更新还新增了对[马绍尔群岛](/blog/alex-in-the-marshall-islands)、[帕劳](/blog/alex-in-palau)和[瑙鲁](/blog/alex-in-nauru)的支持。Alex 此前已经支持[澳大利亚](/blog/alex-in-australia)、[新西兰](/blog/alex-in-new-zealand)和[菲律宾](/blog/alex-in-the-philippines)。
 
 ## 简而言之
 

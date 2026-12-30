@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Vì vậy, khi Nauru là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Quần đảo Marshall](/blog/alex-in-the-marshall-islands), [Liên bang Micronesia](/blog/alex-in-micronesia) và [Palau](/blog/alex-in-palau). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Quần đảo Marshall](/blog/alex-in-the-marshall-islands), [Liên bang Micronesia](/blog/alex-in-micronesia) và [Palau](/blog/alex-in-palau). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines).
 
 ## Tóm lại
 

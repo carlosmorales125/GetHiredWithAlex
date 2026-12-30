@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mauritius
 translatedFrom:
   language: en
-  hash: c4812d2764a05c66
+  hash: 4916f0f68f06f5b4
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Karena itulah Data Anda menampilkan catatan jika Mauritius adalah negara tempat 
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Lesotho](/blog/alex-in-lesotho), [eSwatini](/blog/alex-in-eswatini), [Sudan Selatan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [Gambia](/blog/alex-in-the-gambia), dan [Malta](/blog/alex-in-malta). Alex sudah berfungsi di [Madagaskar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), dan [Afrika Selatan](/blog/alex-in-south-africa), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Lesotho](/blog/alex-in-lesotho), [eSwatini](/blog/alex-in-eswatini), [Sudan Selatan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [Gambia](/blog/alex-in-the-gambia), dan [Malta](/blog/alex-in-malta). Alex sudah berfungsi di [Madagaskar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), dan [Afrika Selatan](/blog/alex-in-south-africa).
 
 ## Singkatnya
 

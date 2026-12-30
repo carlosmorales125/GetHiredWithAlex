@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex मार्शलीज भाषेतील फॉर्म वाचत
 
 ## पुढे काय
 
-या रिलीझमध्ये [मायक्रोनेशिया](/blog/alex-in-micronesia), [पलाऊ](/blog/alex-in-palau) आणि [नाउरू](/blog/alex-in-nauru) या देशांचीही भर पडली आहे. Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूझीलंड](/blog/alex-in-new-zealand) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [मायक्रोनेशिया](/blog/alex-in-micronesia), [पलाऊ](/blog/alex-in-palau) आणि [नाउरू](/blog/alex-in-nauru) या देशांचीही भर पडली आहे. Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूझीलंड](/blog/alex-in-new-zealand) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

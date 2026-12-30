@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-lebanon
 translatedFrom:
   language: en
-  hash: 639086a35e01a060
+  hash: b0b9a9532311d6d9
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn der Libanon Ihr Wohnland ist, mi
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [der Irak](/blog/alex-in-iraq), [Syrien](/blog/alex-in-syria), [Jordanien](/blog/alex-in-jordan) und [Palästina](/blog/alex-in-palestine) hinzu. In [Frankreich](/blog/alex-in-france), [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [der Irak](/blog/alex-in-iraq), [Syrien](/blog/alex-in-syria), [Jordanien](/blog/alex-in-jordan) und [Palästina](/blog/alex-in-palestine) hinzu. In [Frankreich](/blog/alex-in-france), [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

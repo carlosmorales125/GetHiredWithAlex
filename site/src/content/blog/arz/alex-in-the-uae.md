@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [السعودية](/blog/alex-in-saudi-arabia) و[قطر](/blog/alex-in-qatar) و[الكويت](/blog/alex-in-kuwait) و[البحرين](/blog/alex-in-bahrain) و[سلطنة عُمان](/blog/alex-in-oman) و[اليمن](/blog/alex-in-yemen). وAlex شغال من قبل كده في [الهند](/blog/alex-in-india) و[باكستان](/blog/alex-in-pakistan) و[الفلبين](/blog/alex-in-the-philippines) و[مصر](/blog/alex-in-egypt)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [السعودية](/blog/alex-in-saudi-arabia) و[قطر](/blog/alex-in-qatar) و[الكويت](/blog/alex-in-kuwait) و[البحرين](/blog/alex-in-bahrain) و[سلطنة عُمان](/blog/alex-in-oman) و[اليمن](/blog/alex-in-yemen). وAlex شغال من قبل كده في [الهند](/blog/alex-in-india) و[باكستان](/blog/alex-in-pakistan) و[الفلبين](/blog/alex-in-the-philippines) و[مصر](/blog/alex-in-egypt).
 
 ## باختصار
 

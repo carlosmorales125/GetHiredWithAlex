@@ -1,4 +1,6 @@
+import { asksOfOneself } from './asked-of-you';
 import { asksLevantFacts, asksLevantLife } from './levant-life';
+import { asksLibyanToSomaliLife } from './ly-mr-so-life';
 
 /**
  * What the person may save and use again on a form, but no model writes about or reads: convictions
@@ -118,12 +120,15 @@ const OWN_LIFE_IN_ARABIC =
 /** Whether a question asks of the person's own life in one of these ways. */
 export const asksOwnLife = (text: string): boolean =>
   asksLevantLife(text) ||
+  asksLibyanToSomaliLife(text) ||
+  asksOfOneself(text, true) ||
   readings(text).some((one) => OWN_LIFE.test(one) || OWN_LIFE_IN_ARABIC.test(one));
 
 /** Whether a question or answer never goes into a request for a draft. */
 export const isPrivateTopic = (text: string): boolean =>
   namesConvictions(text) ||
   namesStatus(text) ||
+  asksOfOneself(text) ||
   asksOwnLife(text) ||
   asksLevantFacts(text) ||
   readings(text).some((one) => DISABILITY.test(one));

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bahrain
 translatedFrom:
   language: en
-  hash: 2e26c4652f63f0ee
+  hash: 96740267df01c950
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Por eso Tus datos muestra una nota cuando Baréin es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan), [India](/blog/alex-in-india) y [Filipinas](/blog/alex-in-the-philippines), y hay más países previstos.
+Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan), [India](/blog/alex-in-india) y [Filipinas](/blog/alex-in-the-philippines).
 
 ## En resumen
 

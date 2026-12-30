@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Oman Ihr Wohnland ist, mit dem L
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan), in [Indien](/blog/alex-in-india) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan), in [Indien](/blog/alex-in-india) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

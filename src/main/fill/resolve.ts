@@ -8,6 +8,24 @@ import {
   scriptOfName,
   withShekelsNamed,
 } from './jo-ps-lb';
+import {
+  asksNameOnPaperInMaghreb,
+  bareNameIsGiven,
+  inMoroccoAlgeriaTunisia,
+  maghrebPayFits,
+  maghrebPayOption,
+  namesMaghrebZone,
+  saysHome,
+  scriptOfNameInMaghreb,
+} from './ma-dz-tn';
+import {
+  asksNameOnPaperHere,
+  inLibyaMauritaniaSomalia,
+  mauritanianPayFits,
+  mauritanianPayOption,
+  namesZoneHere,
+  scriptOfNameHere,
+} from './ly-mr-so';
 import type { FormLanguage } from '@shared/languages';
 import { namesCaribbeanZone as namesEasternCaribbeanZone } from './antigua-dominica-kitts-lucia';
 import { namesPacificZone as namesMelanesianZone } from './fiji-png-solomons';
@@ -28,6 +46,7 @@ import {
 } from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
+import { northAfricanCityNames } from '@shared/countries/north-african-home';
 import { countryCodeOf, FRENCH_SPEAKING_AFRICA } from '@shared/countries/names';
 import {
   arabicFormHalf,
@@ -137,6 +156,10 @@ const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
   ...['IQ', 'SY'],
   // The governorates of Jordan, Palestine and Lebanon.
   ...['JO', 'PS', 'LB'],
+  // Morocco's régions, Algeria's wilayas and Tunisia's gouvernorats.
+  ...['MA', 'DZ', 'TN'],
+  // Libya's districts, Mauritania's wilayas and Somalia's regions.
+  ...['LY', 'MR', 'SO'],
   ...['TT', 'BB', 'GD', 'VC'],
   ...['AG', 'DM', 'KN', 'LC'],
   ...['FJ', 'PG', 'SB'],
@@ -149,9 +172,15 @@ const OWN_REGIONS_ONLY: ReadonlySet<string> = new Set([
 const ARABIC_AT_HOME: ReadonlySet<string> = new Set([
   ...['SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM', 'IQ', 'SY'],
   ...['JO', 'PS', 'LB'],
+  ...['MA', 'DZ', 'TN'],
+  ...['LY', 'MR', 'SO'],
 ]);
 /** Where a county or district beside the smaller places a family comes from may be the family's (`originParts`). */
-const ORIGIN_BESIDE: ReadonlySet<string> = new Set(['KE', 'SS', 'LR', 'SL', 'PG', 'SB']);
+const ORIGIN_BESIDE: ReadonlySet<string> = new Set([
+  ...['KE', 'SS', 'LR', 'SL', 'PG', 'SB'],
+  // "Wilaya" beside "Commune de naissance".
+  ...['MA', 'DZ', 'TN'],
+]);
 
 /** One field of an application form, as the page shows it. */
 export interface FormField {
@@ -251,8 +280,8 @@ export interface PageParts {
   /** The suburb in a field of its own: "City" beside it in Australia is the big city. */
   suburb?: boolean;
   /**
-   * The family name in a field of its own in Arabic ("اللقب"): on a form in Chad, Djibouti or the Comoros a bare "الاسم" beside it
-   * may be the given name alone, so it is asked. A page without the field reads it as false.
+   * The family name in a field of its own in Arabic ("اللقب"): on a form in Chad, Djibouti, the Comoros or Morocco a bare
+   * "الاسم" beside it may be the given name alone, so it is asked; in Algeria and Tunisia it is the given name. A page without the field reads it as false.
    */
   arabicSurname?: boolean;
   /**
@@ -275,6 +304,7 @@ export const ALL_PAGE_PARTS: readonly PageParts[] = [
     ),
   ),
   { streetNumber: false, unit: false, lastName: true },
+  { streetNumber: false, unit: false, arabicSurname: true },
 ];
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
@@ -386,7 +416,9 @@ function authorizationFor(
     namesNorthPacificZone(written, jobCountry) ||
     namesGulfZone(written, jobCountry) ||
     namesIraqiSyrianZone(written, jobCountry) ||
-    namesLevantZone(written, jobCountry)
+    namesLevantZone(written, jobCountry) ||
+    namesMaghrebZone(written, jobCountry) ||
+    namesZoneHere(written, jobCountry)
   )
     return undefined;
   if (EAST_AFRICAN_COMMUNITY.has(jobCountry ?? '') && EAST_AFRICAN_ZONE.test(written))
@@ -620,7 +652,9 @@ function lookUp(
   // So on Saudi, Yemeni, Iraqi and Syrian forms, and on Jordanian to Lebanese ones, for the name in Arabic too.
   const script =
     nameScript(written, nameRulesOf(profile.jobCountry)) ??
-    scriptOfName(written, profile.jobCountry ?? null);
+    scriptOfName(written, profile.jobCountry ?? null) ??
+    scriptOfNameInMaghreb(written, profile.jobCountry ?? null) ??
+    scriptOfNameHere(written, profile.jobCountry ?? null);
   const nameIn = (name: string | undefined) =>
     name &&
     (((asksLatinName(label) || asksEnglishName(written, profile.jobCountry)) &&
@@ -629,7 +663,9 @@ function lookUp(
       !isInScript(name, script) ||
       asksNameOnPaper(written, nameRulesOf(profile.jobCountry)) ||
       asksNameOfAncestors(written, profile.jobCountry ?? null) ||
-      asksNameOnPaperThere(written, profile.jobCountry ?? null))
+      asksNameOnPaperThere(written, profile.jobCountry ?? null) ||
+      asksNameOnPaperInMaghreb(written, profile.jobCountry ?? null) ||
+      asksNameOnPaperHere(written, profile.jobCountry ?? null))
       ? ''
       : nameInScript(name, written, profile.jobCountry ?? null);
   const besideSurname = givenNameBesideSurname(written, profile.jobCountry ?? null, profile.page);
@@ -719,7 +755,10 @@ function lookUp(
     case 'preferredName':
       // Often a laqab or a kunya there ("Abu Omar"), which nobody saved as the name they go by.
       if (
-        (inIraqOrSyria(profile.jobCountry) || inJordanPalestineLebanon(profile.jobCountry)) &&
+        (inIraqOrSyria(profile.jobCountry) ||
+          inJordanPalestineLebanon(profile.jobCountry) ||
+          inMoroccoAlgeriaTunisia(profile.jobCountry) ||
+          inLibyaMauritaniaSomalia(profile.jobCountry)) &&
         /(?<!\p{L})(?:nick ?names?|surnom|sobriquet)(?!\p{L})/iu.test(written)
       )
         return null;
@@ -788,7 +827,15 @@ function lookUp(
         !australianTownFits(label, address.data, profile.jobCountry, profile.page?.suburb === true)
       )
         return null;
-      return text(address?.data.city, address);
+      {
+        const found = text(address?.data.city, address);
+        // "Benghazi" in a list that has "بنغازي".
+        const others = northAfricanCityNames(
+          countryCodeOf(address?.data.country ?? '') ?? '',
+          address?.data.city ?? '',
+        );
+        return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
+      }
     case 'region': {
       // On a Russian form in Belarus or Kazakhstan, the region's Russian name; on a French one, a
       // Canadian province's French name.
@@ -798,7 +845,8 @@ function lookUp(
       if (
         ORIGIN_BESIDE.has(profile.jobCountry ?? '') &&
         profile.page?.originParts &&
-        !asksWhereTheyLive(label)
+        !asksWhereTheyLive(label) &&
+        !(inMoroccoAlgeriaTunisia(profile.jobCountry) && saysHome(label))
       )
         return null;
       // "District" beside "Village" or "T/A" is where the family is from.
@@ -927,6 +975,19 @@ function lookUp(
       if (asksPayNow(label, language)) return null;
       // "Salario mensual" from a yearly amount would be twelve times off: asked.
       if (availability && !payPeriodFits(label, language, availability.data)) return null;
+      // Morocco, Algeria and Tunisia: only in the money and for the period the label names.
+      if (availability && inMoroccoAlgeriaTunisia(profile.jobCountry)) {
+        const { salaryAmount: amount, salaryCurrency: currency } = availability.data;
+        if (!maghrebPayFits(written, availability.data, profile.jobCountry)) return null;
+        const found = text(String(amount), availability);
+        return found?.kind === 'text'
+          ? {
+              ...found,
+              option: (options) =>
+                maghrebPayOption(options, { amount: amount!, currency }, profile.jobCountry!),
+            }
+          : null;
+      }
       if (
         availability &&
         FRENCH_SPEAKING_AFRICA.has(profile.jobCountry ?? '') &&
@@ -937,6 +998,11 @@ function lookUp(
         availability &&
         profile.jobCountry &&
         !arabicPayFits(written, availability.data, profile.jobCountry)
+      )
+        return null;
+      if (
+        availability &&
+        !mauritanianPayFits(written, availability.data, profile.jobCountry ?? null)
       )
         return null;
       // "En K€": thousands, which Your details don't keep.
@@ -971,6 +1037,19 @@ function lookUp(
                 );
           return option && found?.kind === 'text' ? { ...found, option } : found;
         }
+      }
+      // Mauritania's lists: only the option that is that amount, in the money the label names.
+      if (availability?.data.salaryAmount && profile.jobCountry === 'MR') {
+        const { salaryAmount: amount, salaryCurrency: currency } = availability.data;
+        const found = text(String(amount), availability);
+        const option = payChoice(written, { amount, currency }, 'MR', matchingOption);
+        return found?.kind === 'text'
+          ? {
+              ...found,
+              option: (options) =>
+                mauritanianPayOption(options, { amount, currency }) ?? option?.(options) ?? null,
+            }
+          : found;
       }
       if (asksIslandPayOtherwise(written, profile.jobCountry ?? null)) return null;
       if (
@@ -1620,7 +1699,7 @@ function placedKey(
 }
 
 /**
- * "Country code" as a list of dialing codes in Iraq, Syria, Jordan, Palestine and Lebanon ("Jordan (+962)"): the one the saved
+ * "Country code" as a list of dialing codes in Iraq, Syria, Jordan to Lebanon, and Libya, Mauritania and Somalia ("Jordan (+962)"): the one the saved
  * phone starts with. A list of countries, or one with two such options ("United States (+1)", "Canada (+1)"), is asked.
  */
 function dialingCodeOption(
@@ -1628,7 +1707,13 @@ function dialingCodeOption(
   items: readonly PersonalItem[],
   jobCountry: CountryCode | null,
 ): Resolution | null {
-  if (!inIraqOrSyria(jobCountry) && !inJordanPalestineLebanon(jobCountry)) return null;
+  if (
+    !inIraqOrSyria(jobCountry) &&
+    !inJordanPalestineLebanon(jobCountry) &&
+    !inMoroccoAlgeriaTunisia(jobCountry) &&
+    !inLibyaMauritaniaSomalia(jobCountry)
+  )
+    return null;
   if (!CHOICES.has(field.type)) return null;
   if (
     !/^(?:(?:phone|mobile|telephone)(?: number)? )?country (?:calling |dialing |dialling )?code$/u.test(
@@ -1705,10 +1790,13 @@ export function resolveField(asked: FormField, profile: Profile, placed?: Placem
   );
   // The US answers are for US forms only, whatever let the label through (`yourselfReason` leaves these questions to
   // the person elsewhere, but not an essay about work with people with disabilities).
-  const key = readKey && EEO_KEYS.has(readKey) && profile.jobCountry !== 'US' ? null : readKey;
+  const known = readKey && EEO_KEYS.has(readKey) && profile.jobCountry !== 'US' ? null : readKey;
   // Chad, Djibouti, the Comoros, Sudan, the United Arab Emirates and Qatar.
   const both = hasArabicForms(profile.jobCountry) ? profile.jobCountry! : null;
-  if (key && !(both && profile.page?.arabicSurname && isBareArabicName(field.label, both))) {
+  // "الاسم" beside "اللقب": the given name in Algeria and Tunisia, asked elsewhere.
+  const bareName = !!both && !!profile.page?.arabicSurname && isBareArabicName(field.label, both);
+  const key = bareName && known && bareNameIsGiven(both) ? 'firstName' : known;
+  if (key && !(bareName && !bareNameIsGiven(both))) {
     // A label in French or English and Arabic is answered as its first half asks.
     const half =
       (both ? arabicFormHalf(field.label, both, key) : null) ??

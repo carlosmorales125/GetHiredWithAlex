@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ O shikomori não é uma língua que Alex leia em formulários. Alex pergunta-lhe
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Madagáscar](/blog/alex-in-madagascar), as [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), o [Ruanda](/blog/alex-in-rwanda) e o [Jibuti](/blog/alex-in-djibouti). Alex já funciona em [França](/blog/alex-in-france) e no [Chade](/blog/alex-in-chad), e seguem-se outros países.
+Esta versão acrescenta também [Madagáscar](/blog/alex-in-madagascar), as [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), o [Ruanda](/blog/alex-in-rwanda) e o [Jibuti](/blog/alex-in-djibouti). Alex já funciona em [França](/blog/alex-in-france) e no [Chade](/blog/alex-in-chad).
 
 ## Em resumo
 

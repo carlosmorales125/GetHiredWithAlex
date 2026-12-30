@@ -1,3 +1,5 @@
+import { asksMaghrebLife } from './maghreb-life';
+
 /**
  * Personal questions the forms of Iraq, Syria, Jordan, Palestine and Lebanon ask, read with the words around them:
  * "your roots" and "which camp do you live in" are the person's, "your roots in the industry" and "which camp programs"
@@ -186,6 +188,7 @@ const ILLNESS_IN_ARABIC = words(
 
 /** Whether a question asks of the person's life in one of these ways: never drafted, and no answer is kept. */
 export const asksLevantLife = (text: string): boolean => {
+  if (asksMaghrebLife(text)) return true;
   return foldedReadings(text).some((label) => LIFE.test(label) || LIFE_IN_ARABIC.test(label));
 };
 /** Whether a question asks what forms elsewhere ask too (an illness, a residency, children): never drafted. */

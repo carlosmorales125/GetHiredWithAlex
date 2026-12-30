@@ -64,7 +64,7 @@ That is why Your details shows a note when Qatar is your home country, with a **
 
 ## What's next
 
-This release also adds [Saudi Arabia](/blog/alex-in-saudi-arabia), [the United Arab Emirates](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) and [Yemen](/blog/alex-in-yemen). Alex already works in [India](/blog/alex-in-india), [Bangladesh](/blog/alex-in-bangladesh), [the Philippines](/blog/alex-in-the-philippines) and [Kenya](/blog/alex-in-kenya), and more countries are planned.
+This release also adds [Saudi Arabia](/blog/alex-in-saudi-arabia), [the United Arab Emirates](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) and [Yemen](/blog/alex-in-yemen). Alex already works in [India](/blog/alex-in-india), [Bangladesh](/blog/alex-in-bangladesh), [the Philippines](/blog/alex-in-the-philippines) and [Kenya](/blog/alex-in-kenya).
 
 ## In short
 

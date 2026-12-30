@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [संयुक्त अरब अमीरात](/blog/alex-in-the-uae), [क़तर](/blog/alex-in-qatar), [कुवैत](/blog/alex-in-kuwait), [बहरीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) और [यमन](/blog/alex-in-yemen) भी जुड़े हैं। Alex [मिस्र](/blog/alex-in-egypt), [सूडान](/blog/alex-in-sudan), [भारत](/blog/alex-in-india), [पाकिस्तान](/blog/alex-in-pakistan) और [फ़िलिपींस](/blog/alex-in-the-philippines) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [संयुक्त अरब अमीरात](/blog/alex-in-the-uae), [क़तर](/blog/alex-in-qatar), [कुवैत](/blog/alex-in-kuwait), [बहरीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) और [यमन](/blog/alex-in-yemen) भी जुड़े हैं। Alex [मिस्र](/blog/alex-in-egypt), [सूडान](/blog/alex-in-sudan), [भारत](/blog/alex-in-india), [पाकिस्तान](/blog/alex-in-pakistan) और [फ़िलिपींस](/blog/alex-in-the-philippines) में पहले से काम करता है।
 
 ## संक्षेप में
 

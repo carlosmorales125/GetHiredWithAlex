@@ -58,7 +58,7 @@ That is why Your details shows a note when the Comoros is your home country, wit
 
 ## What's next
 
-This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) and [Djibouti](/blog/alex-in-djibouti). Alex already works in [France](/blog/alex-in-france) and [Chad](/blog/alex-in-chad), and other countries come next.
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) and [Djibouti](/blog/alex-in-djibouti). Alex already works in [France](/blog/alex-in-france) and [Chad](/blog/alex-in-chad).
 
 ## In short
 

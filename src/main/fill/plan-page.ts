@@ -1,3 +1,4 @@
+import { asksMaghrebBirthPart, inMoroccoAlgeriaTunisia } from './ma-dz-tn';
 import type { AgentAction, FillEntry, FillSetup } from '@shared/apply';
 import type { PersonalItem, SavedAnswer } from '@shared/personal';
 import type { Fill } from '../harness/guards/fill';
@@ -286,7 +287,9 @@ export function planPage(input: {
             ? asksChiefdom
             : jobCountry === 'PG' || jobCountry === 'SB'
               ? asksMelanesianOriginPart
-              : asksKenyanOriginPart)(normalizeLabel(label)),
+              : inMoroccoAlgeriaTunisia(jobCountry)
+                ? asksMaghrebBirthPart
+                : asksKenyanOriginPart)(normalizeLabel(label)),
       ),
       villageParts: labels.some((label) => asksVillagePart(normalizeLabel(label))),
       homeTown:

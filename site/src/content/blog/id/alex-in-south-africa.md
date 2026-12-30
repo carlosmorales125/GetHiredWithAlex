@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-africa
 translatedFrom:
   language: en
-  hash: 4a7ff9be83892bbf
+  hash: 075d99356c63c698
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Afrika Selatan adalah negara te
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Inggris Raya](/blog/alex-in-the-uk), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

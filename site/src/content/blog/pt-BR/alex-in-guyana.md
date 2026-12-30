@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c7359018fefdc711
+  hash: dad2b89b2d722148
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando a Guiana é seu país de residência
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Jamaica](/blog/alex-in-jamaica), as [Bahamas](/blog/alex-in-the-bahamas) e [Belize](/blog/alex-in-belize), além de outros oito países de língua inglesa do Caribe. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e em [Maurício](/blog/alex-in-mauritius), e outros países estão planejados.
+Esta versão também adiciona a [Jamaica](/blog/alex-in-jamaica), as [Bahamas](/blog/alex-in-the-bahamas) e [Belize](/blog/alex-in-belize), além de outros oito países de língua inglesa do Caribe. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e em [Maurício](/blog/alex-in-mauritius).
 
 ## Resumindo
 

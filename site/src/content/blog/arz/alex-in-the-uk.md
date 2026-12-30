@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: 30345ef0e9cbd539
+  hash: f62b86f7496d1ab6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [أيرلندا](/blog/alex-in-ireland) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand). وAlex شغال من قبل كده في [كندا](/blog/alex-in-canada) و[سنغافورة](/blog/alex-in-singapore)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [أيرلندا](/blog/alex-in-ireland) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand). وAlex شغال من قبل كده في [كندا](/blog/alex-in-canada) و[سنغافورة](/blog/alex-in-singapore).
 
 ## باختصار
 

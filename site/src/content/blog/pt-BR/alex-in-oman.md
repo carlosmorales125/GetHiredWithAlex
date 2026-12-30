@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Por isso, Seus dados mostra um aviso quando Omã é seu país de residência, co
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Catar](/blog/alex-in-qatar), o [Kuwait](/blog/alex-in-kuwait), o [Barein](/blog/alex-in-bahrain) e o [Iêmen](/blog/alex-in-yemen). Alex já funciona no [Egito](/blog/alex-in-egypt), no [Sudão](/blog/alex-in-sudan), na [Índia](/blog/alex-in-india) e nas [Filipinas](/blog/alex-in-the-philippines), e outros países estão planejados.
+Esta versão também adiciona a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Catar](/blog/alex-in-qatar), o [Kuwait](/blog/alex-in-kuwait), o [Barein](/blog/alex-in-bahrain) e o [Iêmen](/blog/alex-in-yemen). Alex já funciona no [Egito](/blog/alex-in-egypt), no [Sudão](/blog/alex-in-sudan), na [Índia](/blog/alex-in-india) e nas [Filipinas](/blog/alex-in-the-philippines).
 
 ## Resumindo
 

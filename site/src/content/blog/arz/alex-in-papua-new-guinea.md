@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [فيجي](/blog/alex-in-fiji) و[جزر سليمان](/blog/alex-in-solomon-islands). وAlex شغال من قبل كده في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [فيجي](/blog/alex-in-fiji) و[جزر سليمان](/blog/alex-in-solomon-islands). وAlex شغال من قبل كده في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: af67914ad2f7fc6e
+  hash: c5ccf2c184581072
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [جزر البهاما](/blog/alex-in-the-bahamas) و[بليز](/blog/alex-in-belize) و[جيانا](/blog/alex-in-guyana)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في الولايات المتحدة و[كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[موريشيوس](/blog/alex-in-mauritius)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [جزر البهاما](/blog/alex-in-the-bahamas) و[بليز](/blog/alex-in-belize) و[جيانا](/blog/alex-in-guyana)، وتمن بلاد تانية بتتكلم إنجليزي في منطقة الكاريبي. وAlex شغال من قبل كده في الولايات المتحدة و[كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[موريشيوس](/blog/alex-in-mauritius).
 
 ## باختصار
 

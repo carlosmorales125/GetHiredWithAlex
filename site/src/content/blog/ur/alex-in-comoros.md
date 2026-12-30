@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [مڈغاسکر](/blog/alex-in-madagascar)، [سشلیز](/blog/alex-in-seychelles)، [وینوآٹو](/blog/alex-in-vanuatu)، [برونڈی](/blog/alex-in-burundi)، [روانڈا](/blog/alex-in-rwanda) اور [جبوتی](/blog/alex-in-djibouti) بھی شامل ہوئے ہیں۔ [فرانس](/blog/alex-in-france) اور [چاڈ](/blog/alex-in-chad) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [مڈغاسکر](/blog/alex-in-madagascar)، [سشلیز](/blog/alex-in-seychelles)، [وینوآٹو](/blog/alex-in-vanuatu)، [برونڈی](/blog/alex-in-burundi)، [روانڈا](/blog/alex-in-rwanda) اور [جبوتی](/blog/alex-in-djibouti) بھی شامل ہوئے ہیں۔ [فرانس](/blog/alex-in-france) اور [چاڈ](/blog/alex-in-chad) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

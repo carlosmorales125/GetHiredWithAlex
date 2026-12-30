@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-benin
 translatedFrom:
   language: en
-  hash: 9bb6ae508be60ab4
+  hash: 95fa7efd2f460a80
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [চাদ](/blog/alex-in-chad), [গিনি](/blog/alex-in-guinea) আর [মধ্য আফ্রিকান প্রজাতন্ত্র](/blog/alex-in-central-african-republic)-ও যোগ হয়েছে। Alex [বুরকিনা ফাসো](/blog/alex-in-burkina-faso), [আইভরি কোস্ট](/blog/alex-in-ivory-coast), [মালি](/blog/alex-in-mali) আর [সেনেগালে](/blog/alex-in-senegal) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
+এই রিলিজে [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [চাদ](/blog/alex-in-chad), [গিনি](/blog/alex-in-guinea) আর [মধ্য আফ্রিকান প্রজাতন্ত্র](/blog/alex-in-central-african-republic)-ও যোগ হয়েছে। Alex [বুরকিনা ফাসো](/blog/alex-in-burkina-faso), [আইভরি কোস্ট](/blog/alex-in-ivory-coast), [মালি](/blog/alex-in-mali) আর [সেনেগালে](/blog/alex-in-senegal) আগে থেকেই কাজ করে।
 
 ## সংক্ষেপে
 

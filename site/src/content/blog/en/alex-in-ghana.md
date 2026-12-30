@@ -59,7 +59,7 @@ That is why Your details shows a note when Ghana is your home country, with a **
 
 ## What's next
 
-This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Togo](/blog/alex-in-togo), and more countries are planned.
+This release also adds [South Africa](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [the Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) and [Tanzania](/blog/alex-in-tanzania). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Togo](/blog/alex-in-togo).
 
 ## In short
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [ساموا](/blog/alex-in-samoa) و[تونغا](/blog/alex-in-tonga) و[توفالو](/blog/alex-in-tuvalu). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [ساموا](/blog/alex-in-samoa) و[تونغا](/blog/alex-in-tonga) و[توفالو](/blog/alex-in-tuvalu). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand).
 
 ## باختصار
 

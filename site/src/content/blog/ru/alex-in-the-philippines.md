@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: 3c89887dc541cb7e
+  hash: 244066874dc5e90d
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [ЮАР](/blog/alex-in-south-africa), [Намибия](/blog/alex-in-namibia), [Ботсвана](/blog/alex-in-botswana), [Нигерия](/blog/alex-in-nigeria), [Гана](/blog/alex-in-ghana), [Кения](/blog/alex-in-kenya), [Уганда](/blog/alex-in-uganda) и [Танзания](/blog/alex-in-tanzania). Alex уже работает в [Сингапуре](/blog/alex-in-singapore) и [Вьетнаме](/blog/alex-in-vietnam), и в планах — другие страны.
+В этой же версии появились [ЮАР](/blog/alex-in-south-africa), [Намибия](/blog/alex-in-namibia), [Ботсвана](/blog/alex-in-botswana), [Нигерия](/blog/alex-in-nigeria), [Гана](/blog/alex-in-ghana), [Кения](/blog/alex-in-kenya), [Уганда](/blog/alex-in-uganda) и [Танзания](/blog/alex-in-tanzania). Alex уже работает в [Сингапуре](/blog/alex-in-singapore) и [Вьетнаме](/blog/alex-in-vietnam).
 
 ## Коротко
 

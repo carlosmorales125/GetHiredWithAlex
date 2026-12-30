@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: b11b4ecbc17f2473
+  hash: e773832f30b0d354
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Belize adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Jamaika](/blog/alex-in-jamaica), [Bahama](/blog/alex-in-the-bahamas), [Guyana](/blog/alex-in-guyana), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Jamaika](/blog/alex-in-jamaica), [Bahama](/blog/alex-in-the-bahamas), [Guyana](/blog/alex-in-guyana), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius).
 
 ## Singkatnya
 

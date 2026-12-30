@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando as Comores são seu país de residê
 
 ## O que vem por aí
 
-Esta versão também adiciona [Madagascar](/blog/alex-in-madagascar), [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) e o [Djibuti](/blog/alex-in-djibouti). Alex já funciona na [França](/blog/alex-in-france) e no [Chade](/blog/alex-in-chad), e outros países vêm em seguida.
+Esta versão também adiciona [Madagascar](/blog/alex-in-madagascar), [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) e o [Djibuti](/blog/alex-in-djibouti). Alex já funciona na [França](/blog/alex-in-france) e no [Chade](/blog/alex-in-chad).
 
 ## Resumindo
 

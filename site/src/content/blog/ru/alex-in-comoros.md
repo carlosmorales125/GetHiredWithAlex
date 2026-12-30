@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Мадагаскар](/blog/alex-in-madagascar), [Сейшельские Острова](/blog/alex-in-seychelles), [Вануату](/blog/alex-in-vanuatu), [Бурунди](/blog/alex-in-burundi), [Руанда](/blog/alex-in-rwanda) и [Джибути](/blog/alex-in-djibouti). Во [Франции](/blog/alex-in-france) и [Чаде](/blog/alex-in-chad) Alex уже работает, а следующими будут другие страны.
+В этой же версии появились [Мадагаскар](/blog/alex-in-madagascar), [Сейшельские Острова](/blog/alex-in-seychelles), [Вануату](/blog/alex-in-vanuatu), [Бурунди](/blog/alex-in-burundi), [Руанда](/blog/alex-in-rwanda) и [Джибути](/blog/alex-in-djibouti). Во [Франции](/blog/alex-in-france) и [Чаде](/blog/alex-in-chad) Alex уже работает.
 
 ## Коротко
 

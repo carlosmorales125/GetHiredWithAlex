@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-sudan
 translatedFrom:
   language: en
-  hash: a6893a89c076931d
+  hash: 6d6d4d79ad3837c4
 draft: false
 ---
 
@@ -59,7 +59,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Замбия](/blog/alex-in-zambia), [Зимбабве](/blog/alex-in-zimbabwe), [Малави](/blog/alex-in-malawi), [Маврикий](/blog/alex-in-mauritius), [Лесото](/blog/alex-in-lesotho), [Эсватини](/blog/alex-in-eswatini), [Судан](/blog/alex-in-sudan), [Либерия](/blog/alex-in-liberia), [Сьерра-Леоне](/blog/alex-in-sierra-leone), [Гамбия](/blog/alex-in-the-gambia) и [Мальта](/blog/alex-in-malta). Alex уже работает в [Уганде](/blog/alex-in-uganda), [Кении](/blog/alex-in-kenya) и [Центрально-Африканской Республике](/blog/alex-in-central-african-republic), и в планах — другие страны.
+В этой же версии появились [Замбия](/blog/alex-in-zambia), [Зимбабве](/blog/alex-in-zimbabwe), [Малави](/blog/alex-in-malawi), [Маврикий](/blog/alex-in-mauritius), [Лесото](/blog/alex-in-lesotho), [Эсватини](/blog/alex-in-eswatini), [Судан](/blog/alex-in-sudan), [Либерия](/blog/alex-in-liberia), [Сьерра-Леоне](/blog/alex-in-sierra-leone), [Гамбия](/blog/alex-in-the-gambia) и [Мальта](/blog/alex-in-malta). Alex уже работает в [Уганде](/blog/alex-in-uganda), [Кении](/blog/alex-in-kenya) и [Центрально-Африканской Республике](/blog/alex-in-central-african-republic).
 
 ## Коротко
 

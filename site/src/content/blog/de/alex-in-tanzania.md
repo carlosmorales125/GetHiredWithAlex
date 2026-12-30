@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 114875fd5fdee91b
+  hash: 7502c0e736ddc686
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Tansania Ihr Wohnland ist, mit d
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Südafrika](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [die Philippinen](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya) und [Uganda](/blog/alex-in-uganda) hinzu. In [Ruanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) und im [Vereinigten Königreich](/blog/alex-in-the-uk) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Südafrika](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [die Philippinen](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya) und [Uganda](/blog/alex-in-uganda) hinzu. In [Ruanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) und im [Vereinigten Königreich](/blog/alex-in-the-uk) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex పిజిన్ (Pijin) భాషలో ఉన్న ఫారమ్‌�
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఫిజీ](/blog/alex-in-fiji), [పాపువా న్యూ గినియా](/blog/alex-in-papua-new-guinea) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [ఫిజీ](/blog/alex-in-fiji), [పాపువా న్యూ గినియా](/blog/alex-in-papua-new-guinea) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

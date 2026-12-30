@@ -321,6 +321,7 @@ async function start(environment: Environment): Promise<void> {
     database,
     targets: () => models.targets(),
     call: (method, input, options) => worker.call(method, input, options),
+    ready: () => worker.ready(),
     onChange: () => {
       send('harness:changed', runs.list());
       resumes.runsChanged();

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kuwait
 translatedFrom:
   language: en
-  hash: 0bf51bf6485d4d20
+  hash: 987d86aea551851d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kuwait Ihr Wohnland ist, mit dem
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan), in [Indien](/blog/alex-in-india) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan), in [Indien](/blog/alex-in-india) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: 4a616a036673e4b6
+  hash: cd7c369f22ae05e9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [بنين](/blog/alex-in-benin) و[توجو](/blog/alex-in-togo) و[النيجر](/blog/alex-in-niger) و[تشاد](/blog/alex-in-chad) و[غينيا](/blog/alex-in-guinea). وAlex شغال من قبل كده في البلاد اللي جنبها: [الكاميرون](/blog/alex-in-cameroon) و[جمهورية الكونغو الديمقراطية](/blog/alex-in-dr-congo) و[جمهورية الكونغو (برازافيل)](/blog/alex-in-republic-of-the-congo)، وبعد كده جاية بلاد تانية.
+الإصدار ده بيضيف كمان [بنين](/blog/alex-in-benin) و[توجو](/blog/alex-in-togo) و[النيجر](/blog/alex-in-niger) و[تشاد](/blog/alex-in-chad) و[غينيا](/blog/alex-in-guinea). وAlex شغال من قبل كده في البلاد اللي جنبها: [الكاميرون](/blog/alex-in-cameroon) و[جمهورية الكونغو الديمقراطية](/blog/alex-in-dr-congo) و[جمهورية الكونغو (برازافيل)](/blog/alex-in-republic-of-the-congo).
 
 ## باختصار
 

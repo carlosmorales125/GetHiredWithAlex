@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 9129a4cf9e296b54
+  hash: 994ed066a41f9f2a
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Камерун](/blog/alex-in-cameroon), [Габон](/blog/alex-in-gabon), [Демократическая Республика Конго](/blog/alex-in-dr-congo), [Республика Конго](/blog/alex-in-republic-of-the-congo) и [Буркина-Фасо](/blog/alex-in-burkina-faso). В [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) и [Сенегале](/blog/alex-in-senegal) Alex уже работает, а следующими будут другие страны.
+В этой же версии появились [Камерун](/blog/alex-in-cameroon), [Габон](/blog/alex-in-gabon), [Демократическая Республика Конго](/blog/alex-in-dr-congo), [Республика Конго](/blog/alex-in-republic-of-the-congo) и [Буркина-Фасо](/blog/alex-in-burkina-faso). В [Кот-д’Ивуаре](/blog/alex-in-ivory-coast) и [Сенегале](/blog/alex-in-senegal) Alex уже работает.
 
 ## Коротко
 

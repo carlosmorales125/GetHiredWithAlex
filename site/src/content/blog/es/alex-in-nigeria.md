@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nigeria
 translatedFrom:
   language: en
-  hash: 81bd3fcd1dc4a8c6
+  hash: 428196d1189871da
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Por eso Tus datos muestra una nota cuando Nigeria es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [Camerún](/blog/alex-in-cameroon) y [el Reino Unido](/blog/alex-in-the-uk), y hay más países previstos.
+Esta versión también añade [Sudáfrica](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Ghana](/blog/alex-in-ghana), [Filipinas](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) y [Tanzania](/blog/alex-in-tanzania). Alex ya funciona en [Camerún](/blog/alex-in-cameroon) y [el Reino Unido](/blog/alex-in-the-uk).
 
 ## En resumen
 

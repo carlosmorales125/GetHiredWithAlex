@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Palau Ihr Wohnland ist, mit dem 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Mikronesien](/blog/alex-in-micronesia), die [Marshallinseln](/blog/alex-in-the-marshall-islands) und [Nauru](/blog/alex-in-nauru) hinzu. In [Australien](/blog/alex-in-australia), in [Neuseeland](/blog/alex-in-new-zealand) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Mikronesien](/blog/alex-in-micronesia), die [Marshallinseln](/blog/alex-in-the-marshall-islands) und [Nauru](/blog/alex-in-nauru) hinzu. In [Australien](/blog/alex-in-australia), in [Neuseeland](/blog/alex-in-new-zealand) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-new-zealand
 translatedFrom:
   language: en
-  hash: 88f7ba4812bffb7d
+  hash: 453fce108d39e951
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Selandia Baru adalah negara tem
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Australia](/blog/alex-in-australia), [Inggris Raya](/blog/alex-in-the-uk), dan [Irlandia](/blog/alex-in-ireland). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Australia](/blog/alex-in-australia), [Inggris Raya](/blog/alex-in-the-uk), dan [Irlandia](/blog/alex-in-ireland). Alex sudah berfungsi di [Kanada](/blog/alex-in-canada) dan [Singapura](/blog/alex-in-singapore).
 
 ## Singkatnya
 

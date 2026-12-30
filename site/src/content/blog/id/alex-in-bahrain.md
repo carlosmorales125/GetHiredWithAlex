@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bahrain
 translatedFrom:
   language: en
-  hash: 2e26c4652f63f0ee
+  hash: 96740267df01c950
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Karena itulah Data Anda menampilkan catatan jika Bahrain adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

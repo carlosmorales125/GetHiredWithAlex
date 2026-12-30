@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Emirates ID নম্বরে থাকে [পনেরোটি অঙ্ক,
 
 ## এরপর কী
 
-এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [ভারত](/blog/alex-in-india), [পাকিস্তান](/blog/alex-in-pakistan), [ফিলিপাইন](/blog/alex-in-the-philippines) আর [মিশরে](/blog/alex-in-egypt) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [ভারত](/blog/alex-in-india), [পাকিস্তান](/blog/alex-in-pakistan), [ফিলিপাইন](/blog/alex-in-the-philippines) আর [মিশরে](/blog/alex-in-egypt) কাজ করে।
 
 ## সংক্ষেপে
 

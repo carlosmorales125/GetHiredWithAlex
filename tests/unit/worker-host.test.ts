@@ -178,6 +178,18 @@ describe('WorkerHost', () => {
     await expect(reading).resolves.toEqual({ pid: 1 });
   });
 
+  it('says when a worker that is still starting runs, and has nothing to wait for otherwise', async () => {
+    expect(host.ready()).toBeNull();
+    latest().exit();
+    let runs = false;
+    void host.ready()!.then(() => (runs = true));
+    await vi.advanceTimersByTimeAsync(100);
+    expect(runs).toBe(false);
+    latest().ready();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(runs).toBe(true);
+  });
+
   it('does not wait for a worker that is stopped or never starts', async () => {
     latest().exit();
     const late = expect(host.callWhenReady('ping', undefined)).rejects.toMatchObject({

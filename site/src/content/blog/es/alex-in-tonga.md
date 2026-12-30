@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Por eso Tus datos muestra una nota cuando Tonga es tu país de residencia, con u
 
 ## Lo que viene
 
-Esta versión también añade [Samoa](/blog/alex-in-samoa), [Tuvalu](/blog/alex-in-tuvalu) y [Kiribati](/blog/alex-in-kiribati). Alex ya funciona en [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand), y hay más países previstos.
+Esta versión también añade [Samoa](/blog/alex-in-samoa), [Tuvalu](/blog/alex-in-tuvalu) y [Kiribati](/blog/alex-in-kiribati). Alex ya funciona en [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand).
 
 ## En resumen
 

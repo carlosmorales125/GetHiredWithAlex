@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Tuvalu Ihr Wohnland ist, mit dem
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) und [Kiribati](/blog/alex-in-kiribati) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) und [Kiribati](/blog/alex-in-kiribati) hinzu. In [Vanuatu](/blog/alex-in-vanuatu), [Australien](/blog/alex-in-australia) und [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

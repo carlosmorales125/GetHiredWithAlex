@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando o Djibuti é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona [Madagascar](/blog/alex-in-madagascar), [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) e as [Comores](/blog/alex-in-comoros). Alex já funciona no [Chade](/blog/alex-in-chad) e no [Egito](/blog/alex-in-egypt), e outros países vêm em seguida.
+Esta versão também adiciona [Madagascar](/blog/alex-in-madagascar), [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) e as [Comores](/blog/alex-in-comoros). Alex já funciona no [Chade](/blog/alex-in-chad) e no [Egito](/blog/alex-in-egypt).
 
 ## Resumindo
 

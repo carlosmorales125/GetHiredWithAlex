@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Фиджи](/blog/alex-in-fiji) и [Папуа — Новая Гвинея](/blog/alex-in-papua-new-guinea). Alex уже работает в [Вануату](/blog/alex-in-vanuatu), [Австралии](/blog/alex-in-australia) и [Новой Зеландии](/blog/alex-in-new-zealand), и в планах — другие страны.
+В этой же версии появились [Фиджи](/blog/alex-in-fiji) и [Папуа — Новая Гвинея](/blog/alex-in-papua-new-guinea). Alex уже работает в [Вануату](/blog/alex-in-vanuatu), [Австралии](/blog/alex-in-australia) и [Новой Зеландии](/blog/alex-in-new-zealand).
 
 ## Коротко
 

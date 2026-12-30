@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [মাদাগাস্কার](/blog/alex-in-madagascar), [সেশেলস](/blog/alex-in-seychelles), [ভানুয়াটু](/blog/alex-in-vanuatu), [বুরুন্ডি](/blog/alex-in-burundi), [রুয়ান্ডা](/blog/alex-in-rwanda) আর [জিবুতি](/blog/alex-in-djibouti)-ও যোগ হয়েছে। Alex [ফ্রান্স](/blog/alex-in-france) আর [চাদে](/blog/alex-in-chad) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
+এই রিলিজে [মাদাগাস্কার](/blog/alex-in-madagascar), [সেশেলস](/blog/alex-in-seychelles), [ভানুয়াটু](/blog/alex-in-vanuatu), [বুরুন্ডি](/blog/alex-in-burundi), [রুয়ান্ডা](/blog/alex-in-rwanda) আর [জিবুতি](/blog/alex-in-djibouti)-ও যোগ হয়েছে। Alex [ফ্রান্স](/blog/alex-in-france) আর [চাদে](/blog/alex-in-chad) আগে থেকেই কাজ করে।
 
 ## সংক্ষেপে
 

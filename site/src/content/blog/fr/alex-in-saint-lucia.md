@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: 0292b9e90772b008
+  hash: 7c6f684361f4356b
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand Sainte-Lucie est votr
 
 ## La suite
 
-Cette version ajoute aussi [Antigua-et-Barbuda](/blog/alex-in-antigua-and-barbuda), la [Dominique](/blog/alex-in-dominica) et [Saint-Christophe-et-Niévès](/blog/alex-in-saint-kitts-and-nevis), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic), et d’autres pays sont prévus.
+Cette version ajoute aussi [Antigua-et-Barbuda](/blog/alex-in-antigua-and-barbuda), la [Dominique](/blog/alex-in-dominica) et [Saint-Christophe-et-Niévès](/blog/alex-in-saint-kitts-and-nevis), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic).
 
 ## En bref
 

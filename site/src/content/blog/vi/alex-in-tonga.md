@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Vì vậy, khi Tonga là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Samoa](/blog/alex-in-samoa), [Tuvalu](/blog/alex-in-tuvalu) và [Kiribati](/blog/alex-in-kiribati). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Samoa](/blog/alex-in-samoa), [Tuvalu](/blog/alex-in-tuvalu) và [Kiribati](/blog/alex-in-kiribati). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand).
 
 ## Tóm lại
 

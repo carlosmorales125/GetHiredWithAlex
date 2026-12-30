@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Emirates ID నంబర్‌లో [పదిహేను అంకెలు �
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [భారతదేశం](/blog/alex-in-india), [పాకిస్తాన్](/blog/alex-in-pakistan), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [ఈజిప్ట్](/blog/alex-in-egypt) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [భారతదేశం](/blog/alex-in-india), [పాకిస్తాన్](/blog/alex-in-pakistan), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [ఈజిప్ట్](/blog/alex-in-egypt) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఇదే విడుదలలో [ఇరాక్](/blog/alex-in-iraq) కూడా వస్తోంది. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [జర్మనీ](/blog/alex-in-germany) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఇదే విడుదలలో [ఇరాక్](/blog/alex-in-iraq) కూడా వస్తోంది. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [జర్మనీ](/blog/alex-in-germany) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 7f1ab89f4a503880
+  hash: 228d2e57fe8a1099
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[カメルーン](/blog/alex-in-cameroon)、[ガボン](/blog/alex-in-gabon)、[コンゴ民主共和国](/blog/alex-in-dr-congo)、[コンゴ共和国](/blog/alex-in-republic-of-the-congo)、[マリ](/blog/alex-in-mali)にも対応しました。[コートジボワール](/blog/alex-in-ivory-coast)と[セネガル](/blog/alex-in-senegal)には、Alex はすでに対応しています。次は、ほかの国々です。
+今回のリリースでは、[カメルーン](/blog/alex-in-cameroon)、[ガボン](/blog/alex-in-gabon)、[コンゴ民主共和国](/blog/alex-in-dr-congo)、[コンゴ共和国](/blog/alex-in-republic-of-the-congo)、[マリ](/blog/alex-in-mali)にも対応しました。[コートジボワール](/blog/alex-in-ivory-coast)と[セネガル](/blog/alex-in-senegal)には、Alex はすでに対応しています。
 
 ## まとめ
 

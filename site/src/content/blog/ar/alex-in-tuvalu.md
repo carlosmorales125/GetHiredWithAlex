@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [ساموا](/blog/alex-in-samoa) و[تونغا](/blog/alex-in-tonga) و[كيريباتي](/blog/alex-in-kiribati). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [ساموا](/blog/alex-in-samoa) و[تونغا](/blog/alex-in-tonga) و[كيريباتي](/blog/alex-in-kiribati). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Vì vậy, khi UAE là quốc gia bạn sống, Thông tin của bạn hiển th
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) và [Yemen](/blog/alex-in-yemen). Alex đã hỗ trợ [Ấn Độ](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), [Philippines](/blog/alex-in-the-philippines) và [Ai Cập](/blog/alex-in-egypt), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) và [Yemen](/blog/alex-in-yemen). Alex đã hỗ trợ [Ấn Độ](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), [Philippines](/blog/alex-in-the-philippines) và [Ai Cập](/blog/alex-in-egypt).
 
 ## Tóm lại
 

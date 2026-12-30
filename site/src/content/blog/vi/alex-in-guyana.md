@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guyana
 translatedFrom:
   language: en
-  hash: c7359018fefdc711
+  hash: dad2b89b2d722148
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Guyana là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Jamaica](/blog/alex-in-jamaica), [Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Jamaica](/blog/alex-in-jamaica), [Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ Hoa Kỳ, [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Mauritius](/blog/alex-in-mauritius).
 
 ## Tóm lại
 

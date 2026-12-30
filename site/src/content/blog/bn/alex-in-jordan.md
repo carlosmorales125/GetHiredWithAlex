@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [ইরাক](/blog/alex-in-iraq), [সিরিয়া](/blog/alex-in-syria), [প্যালেস্টাইন](/blog/alex-in-palestine) আর [লেবানন](/blog/alex-in-lebanon)-ও যোগ হয়েছে। Alex আগে থেকেই [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae) আর [মিশরে](/blog/alex-in-egypt) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [ইরাক](/blog/alex-in-iraq), [সিরিয়া](/blog/alex-in-syria), [প্যালেস্টাইন](/blog/alex-in-palestine) আর [লেবানন](/blog/alex-in-lebanon)-ও যোগ হয়েছে। Alex আগে থেকেই [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae) আর [মিশরে](/blog/alex-in-egypt) কাজ করে।
 
 ## সংক্ষেপে
 

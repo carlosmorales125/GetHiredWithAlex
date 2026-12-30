@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [مائکرونیشیا](/blog/alex-in-micronesia)، [مارشل آئلینڈز](/blog/alex-in-the-marshall-islands) اور [نؤرو](/blog/alex-in-nauru) بھی شامل ہوئے ہیں۔ [آسٹریلیا](/blog/alex-in-australia)، [نیوزی لینڈ](/blog/alex-in-new-zealand) اور [فلپائن](/blog/alex-in-the-philippines) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [مائکرونیشیا](/blog/alex-in-micronesia)، [مارشل آئلینڈز](/blog/alex-in-the-marshall-islands) اور [نؤرو](/blog/alex-in-nauru) بھی شامل ہوئے ہیں۔ [آسٹریلیا](/blog/alex-in-australia)، [نیوزی لینڈ](/blog/alex-in-new-zealand) اور [فلپائن](/blog/alex-in-the-philippines) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

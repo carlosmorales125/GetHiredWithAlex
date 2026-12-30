@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-samoa
 translatedFrom:
   language: en
-  hash: 3a334e89ea826c77
+  hash: a41ac6167c0044e7
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex समोआई भाषा के फ़ॉर्म नहीं पढ�
 
 ## आगे क्या
 
-इस रिलीज़ में [टोंगा](/blog/alex-in-tonga), [तुवालू](/blog/alex-in-tuvalu) और [किरिबाती](/blog/alex-in-kiribati) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [टोंगा](/blog/alex-in-tonga), [तुवालू](/blog/alex-in-tuvalu) और [किरिबाती](/blog/alex-in-kiribati) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है।
 
 ## संक्षेप में
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex गिल्बर्टीजमधील (किरीबाटीची 
 
 ## पुढे काय
 
-या रिलीझमध्ये [सामोआ](/blog/alex-in-samoa), [टोंगा](/blog/alex-in-tonga) आणि [टुवालु](/blog/alex-in-tuvalu) या देशांचीही भर पडली आहे. Alex [वानुआतु](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [न्यूझीलंडमध्ये](/blog/alex-in-new-zealand) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [सामोआ](/blog/alex-in-samoa), [टोंगा](/blog/alex-in-tonga) आणि [टुवालु](/blog/alex-in-tuvalu) या देशांचीही भर पडली आहे. Alex [वानुआतु](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [न्यूझीलंडमध्ये](/blog/alex-in-new-zealand) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mauritius
 translatedFrom:
   language: en
-  hash: c4812d2764a05c66
+  hash: 4916f0f68f06f5b4
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Mauritius Ihr Wohnland ist, mit 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Sambia](/blog/alex-in-zambia), [Simbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [der Südsudan](/blog/alex-in-south-sudan), [der Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [Gambia](/blog/alex-in-the-gambia) und [Malta](/blog/alex-in-malta) hinzu. In [Madagaskar](/blog/alex-in-madagascar), auf den [Seychellen](/blog/alex-in-seychelles) und in [Südafrika](/blog/alex-in-south-africa) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Sambia](/blog/alex-in-zambia), [Simbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [der Südsudan](/blog/alex-in-south-sudan), [der Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone), [Gambia](/blog/alex-in-the-gambia) und [Malta](/blog/alex-in-malta) hinzu. In [Madagaskar](/blog/alex-in-madagascar), auf den [Seychellen](/blog/alex-in-seychelles) und in [Südafrika](/blog/alex-in-south-africa) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

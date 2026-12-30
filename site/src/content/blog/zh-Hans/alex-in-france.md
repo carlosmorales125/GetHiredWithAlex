@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 5047cf0bc7cf8f1b
+  hash: d20099ddf7af844b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex 目前还没有对瓜德罗普、马提尼克、法属圭亚那、留尼汪
 
 ## 接下来
 
-这次更新还新增了对[摩纳哥](/blog/alex-in-monaco)、[加拿大](/blog/alex-in-canada)、[海地](/blog/alex-in-haiti)、[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)的支持。Alex 此前已经能读[瑞士](/blog/alex-in-switzerland)、[比利时](/blog/alex-in-belgium)和[卢森堡](/blog/alex-in-luxembourg)的法语表格。接下来是其他国家。
+这次更新还新增了对[摩纳哥](/blog/alex-in-monaco)、[加拿大](/blog/alex-in-canada)、[海地](/blog/alex-in-haiti)、[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)的支持。Alex 此前已经能读[瑞士](/blog/alex-in-switzerland)、[比利时](/blog/alex-in-belgium)和[卢森堡](/blog/alex-in-luxembourg)的法语表格。
 
 ## 简而言之
 

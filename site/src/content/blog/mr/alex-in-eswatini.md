@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-eswatini
 translatedFrom:
   language: en
-  hash: 5692c76d6461ed3a
+  hash: cf20f594fe927c51
 draft: false
 ---
 
@@ -65,7 +65,7 @@ PIN का? तो तुमचा राष्ट्रीय ओळख क्�
 
 ## पुढे काय
 
-या रिलीझमध्ये [झाम्बिया](/blog/alex-in-zambia), [झिम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [मॉरिशस](/blog/alex-in-mauritius), [लेसोथो](/blog/alex-in-lesotho), [दक्षिण सुदान](/blog/alex-in-south-sudan), [सुदान](/blog/alex-in-sudan), [लायबेरिया](/blog/alex-in-liberia), [सिएरा लिओन](/blog/alex-in-sierra-leone), [गाम्बिया](/blog/alex-in-the-gambia) आणि [माल्टा](/blog/alex-in-malta) या देशांचीही भर पडली आहे. Alex [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [बोट्सवाना](/blog/alex-in-botswana) आणि [मोझाम्बिकमध्ये](/blog/alex-in-mozambique) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [झाम्बिया](/blog/alex-in-zambia), [झिम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [मॉरिशस](/blog/alex-in-mauritius), [लेसोथो](/blog/alex-in-lesotho), [दक्षिण सुदान](/blog/alex-in-south-sudan), [सुदान](/blog/alex-in-sudan), [लायबेरिया](/blog/alex-in-liberia), [सिएरा लिओन](/blog/alex-in-sierra-leone), [गाम्बिया](/blog/alex-in-the-gambia) आणि [माल्टा](/blog/alex-in-malta) या देशांचीही भर पडली आहे. Alex [दक्षिण आफ्रिका](/blog/alex-in-south-africa), [बोट्सवाना](/blog/alex-in-botswana) आणि [मोझाम्बिकमध्ये](/blog/alex-in-mozambique) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

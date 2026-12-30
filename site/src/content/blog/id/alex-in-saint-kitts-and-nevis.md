@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 0885bc79ef91b0eb
+  hash: df25afe760059660
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Saint Kitts dan Nevis adalah ne
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Antigua dan Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominika](/blog/alex-in-dominica), [Saint Lucia](/blog/alex-in-saint-lucia), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Antigua dan Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominika](/blog/alex-in-dominica), [Saint Lucia](/blog/alex-in-saint-lucia), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic).
 
 ## Singkatnya
 

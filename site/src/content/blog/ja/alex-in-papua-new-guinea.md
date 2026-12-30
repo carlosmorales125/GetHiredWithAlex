@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex はトク・ピシン語やヒリモツ語のフォームを読み取りま
 
 ## 今後の予定
 
-今回のリリースでは、[フィジー](/blog/alex-in-fiji)、[ソロモン諸島](/blog/alex-in-solomon-islands)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[フィジー](/blog/alex-in-fiji)、[ソロモン諸島](/blog/alex-in-solomon-islands)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しています。
 
 ## まとめ
 

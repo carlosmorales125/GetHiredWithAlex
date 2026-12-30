@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[马达加斯加](/blog/alex-in-madagascar)、[塞舌尔](/blog/alex-in-seychelles)、[瓦努阿图](/blog/alex-in-vanuatu)、[布隆迪](/blog/alex-in-burundi)、[卢旺达](/blog/alex-in-rwanda)和[科摩罗](/blog/alex-in-comoros)的支持。Alex 此前已经支持[乍得](/blog/alex-in-chad)和[埃及](/blog/alex-in-egypt)，接下来是其他国家。
+这次更新还新增了对[马达加斯加](/blog/alex-in-madagascar)、[塞舌尔](/blog/alex-in-seychelles)、[瓦努阿图](/blog/alex-in-vanuatu)、[布隆迪](/blog/alex-in-burundi)、[卢旺达](/blog/alex-in-rwanda)和[科摩罗](/blog/alex-in-comoros)的支持。Alex 此前已经支持[乍得](/blog/alex-in-chad)和[埃及](/blog/alex-in-egypt)。
 
 ## 简而言之
 

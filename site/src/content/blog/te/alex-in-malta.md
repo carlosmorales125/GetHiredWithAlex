@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-malta
 translatedFrom:
   language: en
-  hash: f51201d9a0d71631
+  hash: 2dbe354e32a3749b
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex మాల్టీస్‌లో ఉన్న ఫారమ్‌లను 
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [జాంబియా](/blog/alex-in-zambia), [జింబాబ్వే](/blog/alex-in-zimbabwe), [మలావీ](/blog/alex-in-malawi), [మారిషస్](/blog/alex-in-mauritius), [లెసోతో](/blog/alex-in-lesotho), [ఈస్వాటిని](/blog/alex-in-eswatini), [దక్షిణ సూడాన్](/blog/alex-in-south-sudan), [సూడాన్](/blog/alex-in-sudan), [లైబీరియా](/blog/alex-in-liberia), [సియెర్రా లియాన్](/blog/alex-in-sierra-leone), [గాంబియా](/blog/alex-in-the-gambia) కూడా చేరాయి. Alex ఇప్పటికే [ఐర్లాండ్](/blog/alex-in-ireland), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [స్పెయిన్](/blog/alex-in-spain) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [జాంబియా](/blog/alex-in-zambia), [జింబాబ్వే](/blog/alex-in-zimbabwe), [మలావీ](/blog/alex-in-malawi), [మారిషస్](/blog/alex-in-mauritius), [లెసోతో](/blog/alex-in-lesotho), [ఈస్వాటిని](/blog/alex-in-eswatini), [దక్షిణ సూడాన్](/blog/alex-in-south-sudan), [సూడాన్](/blog/alex-in-sudan), [లైబీరియా](/blog/alex-in-liberia), [సియెర్రా లియాన్](/blog/alex-in-sierra-leone), [గాంబియా](/blog/alex-in-the-gambia) కూడా చేరాయి. Alex ఇప్పటికే [ఐర్లాండ్](/blog/alex-in-ireland), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [స్పెయిన్](/blog/alex-in-spain) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

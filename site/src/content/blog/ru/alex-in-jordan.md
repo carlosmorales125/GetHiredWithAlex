@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex никогда не заполняет такие поля, никогда 
 
 ## Что дальше
 
-В этой же версии появились [Ирак](/blog/alex-in-iraq), [Сирия](/blog/alex-in-syria), [Палестина](/blog/alex-in-palestine) и [Ливан](/blog/alex-in-lebanon). Alex уже работает в [Саудовской Аравии](/blog/alex-in-saudi-arabia), [Объединённых Арабских Эмиратах](/blog/alex-in-the-uae) и [Египте](/blog/alex-in-egypt), и в планах — другие страны.
+В этой же версии появились [Ирак](/blog/alex-in-iraq), [Сирия](/blog/alex-in-syria), [Палестина](/blog/alex-in-palestine) и [Ливан](/blog/alex-in-lebanon). Alex уже работает в [Саудовской Аравии](/blog/alex-in-saudi-arabia), [Объединённых Арабских Эмиратах](/blog/alex-in-the-uae) и [Египте](/blog/alex-in-egypt).
 
 ## Коротко
 

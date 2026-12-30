@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Vì vậy, khi Tuvalu là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) và [Kiribati](/blog/alex-in-kiribati). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) và [Kiribati](/blog/alex-in-kiribati). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand).
 
 ## Tóm lại
 

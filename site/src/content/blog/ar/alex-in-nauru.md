@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [جزر مارشال](/blog/alex-in-the-marshall-islands) و[ميكرونيزيا](/blog/alex-in-micronesia) و[بالاو](/blog/alex-in-palau). ويعمل Alex من قبل في [أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand) و[الفلبين](/blog/alex-in-the-philippines)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [جزر مارشال](/blog/alex-in-the-marshall-islands) و[ميكرونيزيا](/blog/alex-in-micronesia) و[بالاو](/blog/alex-in-palau). ويعمل Alex من قبل في [أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand) و[الفلبين](/blog/alex-in-the-philippines).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: 1e2212c0144400fe
+  hash: e0e16568218eefc6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [بنين](/blog/alex-in-benin) و[توجو](/blog/alex-in-togo) و[النيجر](/blog/alex-in-niger) و[تشاد](/blog/alex-in-chad) و[جمهورية أفريقيا الوسطى](/blog/alex-in-central-african-republic). وAlex شغال من قبل كده في البلاد اللي جنب غينيا: [غينيا بيساو](/blog/alex-in-guinea-bissau) و[السنغال](/blog/alex-in-senegal) و[مالي](/blog/alex-in-mali) و[ساحل العاج](/blog/alex-in-ivory-coast)، وبعد كده جاية بلاد تانية.
+الإصدار ده بيضيف كمان [بنين](/blog/alex-in-benin) و[توجو](/blog/alex-in-togo) و[النيجر](/blog/alex-in-niger) و[تشاد](/blog/alex-in-chad) و[جمهورية أفريقيا الوسطى](/blog/alex-in-central-african-republic). وAlex شغال من قبل كده في البلاد اللي جنب غينيا: [غينيا بيساو](/blog/alex-in-guinea-bissau) و[السنغال](/blog/alex-in-senegal) و[مالي](/blog/alex-in-mali) و[ساحل العاج](/blog/alex-in-ivory-coast).
 
 ## باختصار
 

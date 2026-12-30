@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[伊拉克](/blog/alex-in-iraq)的支持。Alex 此前已经支持[埃及](/blog/alex-in-egypt)、[沙特阿拉伯](/blog/alex-in-saudi-arabia)、[阿拉伯联合酋长国](/blog/alex-in-the-uae)和[德国](/blog/alex-in-germany)，并计划支持更多国家。
+这次更新还新增了对[伊拉克](/blog/alex-in-iraq)的支持。Alex 此前已经支持[埃及](/blog/alex-in-egypt)、[沙特阿拉伯](/blog/alex-in-saudi-arabia)、[阿拉伯联合酋长国](/blog/alex-in-the-uae)和[德国](/blog/alex-in-germany)。
 
 ## 简而言之
 

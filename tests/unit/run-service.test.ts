@@ -17,9 +17,14 @@ let questions: Record<string, unknown>;
 let targets: Promise<Targets>;
 
 const connect = () => openDatabase({ file: join(folder, 'alex.db'), migrationsFolder });
-const create = (onChange = () => {}, chargeTo?: (runId: string) => string | null) =>
+const create = (
+  onChange = () => {},
+  chargeTo?: (runId: string) => string | null,
+  ready?: () => Promise<void> | null,
+) =>
   new RunService({
     ...(chargeTo ? { chargeTo } : {}),
+    ...(ready ? { ready } : {}),
     database,
     targets: () => targets,
     call: (method, value) => {
@@ -379,6 +384,39 @@ describe('RunService', () => {
     expect(service.list()).toEqual([]);
     says('harness:done', { runId, result: { structured: 'json', tools: false } });
     expect(await result).toEqual({ structured: 'json', tools: false });
+  });
+
+  it('starts a test only once a worker that is still starting runs', async () => {
+    const { promise, resolve: runs } = Promise.withResolvers<void>();
+    service = create(
+      () => {},
+      undefined,
+      () => promise,
+    );
+    const result = service.runToEnd('probe', {}, {});
+    await Promise.resolve();
+    expect(calls).toEqual([]);
+    expect(service.busy).toBe(true);
+    runs();
+    await vi.waitFor(() => expect(calls.map(([method]) => method)).toEqual(['harness:start']));
+    says('harness:done', { runId: calls[0]![1].runId, result: { tools: true } });
+    expect(await result).toEqual({ tools: true });
+  });
+
+  it('can stop a test that waits for the worker, and never starts it', async () => {
+    const { promise, resolve: runs } = Promise.withResolvers<void>();
+    service = create(
+      () => {},
+      undefined,
+      () => promise,
+    );
+    const result = service.runToEnd('probe', {}, {});
+    await service.cancelBackground();
+    expect(await result).toBeNull();
+    expect(service.busy).toBe(false);
+    runs();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(calls).toEqual([]);
   });
 
   it('hands back nothing when the test fails or the worker goes away', async () => {

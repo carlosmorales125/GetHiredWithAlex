@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Fiyi es tu país de residencia, con un
 
 ## Lo que viene
 
-Esta versión también añade [Papúa Nueva Guinea](/blog/alex-in-papua-new-guinea) y [las Islas Salomón](/blog/alex-in-solomon-islands). Alex ya funciona en [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand), y hay más países previstos.
+Esta versión también añade [Papúa Nueva Guinea](/blog/alex-in-papua-new-guinea) y [las Islas Salomón](/blog/alex-in-solomon-islands). Alex ya funciona en [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) y [Nueva Zelanda](/blog/alex-in-new-zealand).
 
 ## En resumen
 

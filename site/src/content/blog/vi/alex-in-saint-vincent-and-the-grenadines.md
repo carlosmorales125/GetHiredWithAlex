@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-vincent-and-the-grenadines
 translatedFrom:
   language: en
-  hash: ea45c25282c0b4d3
+  hash: e57409e8a35b6ceb
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi St. Vincent và Grenadines là quốc gia bạn sống, Thông ti
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Trinidad và Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Trinidad và Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados), [Grenada](/blog/alex-in-grenada) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk) và [Canada](/blog/alex-in-canada).
 
 ## Tóm lại
 

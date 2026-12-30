@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: 4a616a036673e4b6
+  hash: cd7c369f22ae05e9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Este suporte foi construído a partir de fontes públicas, como as leis acima e 
 
 ## O que vem a seguir
 
-Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [Guiné (Conacri)](/blog/alex-in-guinea). Alex já funciona em países vizinhos: os [Camarões](/blog/alex-in-cameroon), a [República Democrática do Congo](/blog/alex-in-dr-congo) e a [República do Congo](/blog/alex-in-republic-of-the-congo). Seguem-se outros países.
+Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [Guiné (Conacri)](/blog/alex-in-guinea). Alex já funciona em países vizinhos: os [Camarões](/blog/alex-in-cameroon), a [República Democrática do Congo](/blog/alex-in-dr-congo) e a [República do Congo](/blog/alex-in-republic-of-the-congo).
 
 ## Em resumo
 

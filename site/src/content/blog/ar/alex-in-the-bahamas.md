@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: 495fec0d5ff2a45a
+  hash: bd8b8a71055b5332
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [جامايكا](/blog/alex-in-jamaica) و[بليز](/blog/alex-in-belize) و[غيانا](/blog/alex-in-guyana)، إضافة إلى ثمانية بلدان أخرى ناطقة بالإنجليزية في منطقة الكاريبي. ويعمل Alex من قبل في الولايات المتحدة و[كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[موريشيوس](/blog/alex-in-mauritius)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [جامايكا](/blog/alex-in-jamaica) و[بليز](/blog/alex-in-belize) و[غيانا](/blog/alex-in-guyana)، إضافة إلى ثمانية بلدان أخرى ناطقة بالإنجليزية في منطقة الكاريبي. ويعمل Alex من قبل في الولايات المتحدة و[كندا](/blog/alex-in-canada) و[المملكة المتحدة](/blog/alex-in-the-uk) و[موريشيوس](/blog/alex-in-mauritius).
 
 ## باختصار
 

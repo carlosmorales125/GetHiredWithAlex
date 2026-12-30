@@ -54,7 +54,7 @@ That is why Your details shows a note when it is your home country, with a **Rep
 
 ## What's next
 
-This release also adds [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [Mali](/blog/alex-in-mali) and [Burkina Faso](/blog/alex-in-burkina-faso). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal), and other countries come next.
+This release also adds [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [Mali](/blog/alex-in-mali) and [Burkina Faso](/blog/alex-in-burkina-faso). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal).
 
 ## In short
 

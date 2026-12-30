@@ -109,6 +109,12 @@ import { SY_PACK } from './sy';
 import { JO_PACK } from './jo';
 import { PS_PACK } from './ps';
 import { LB_PACK } from './lb';
+import { MA_PACK } from './ma';
+import { DZ_PACK } from './dz';
+import { TN_PACK } from './tn';
+import { LY_PACK } from './ly';
+import { MR_PACK } from './mr';
+import { SO_PACK } from './so';
 import { SG_PACK } from './sg';
 import { SN_PACK } from './sn';
 import { SS_PACK } from './ss';
@@ -142,8 +148,13 @@ const GULF_PACKS = [SA_PACK, YE_PACK, AE_PACK, QA_PACK, KW_PACK, BH_PACK, OM_PAC
 /** Iraq to Lebanon hold the Gulf's number names and each other's, never the reverse. */
 const LEVANT_PACKS = [IQ_PACK, SY_PACK, JO_PACK, PS_PACK, LB_PACK];
 const LEVANT_NUMBERS = [...LEVANT_PACKS, ...GULF_PACKS];
-const levant = (pack: CountryPack): CountryPack =>
-  countryPackSchema.parse(withLevantQuestions(withGulfNumbers(pack, LEVANT_NUMBERS), LEVANT_PACKS));
+const builtByLevant = new Set<CountryCode>();
+const levant = (pack: CountryPack): CountryPack => {
+  builtByLevant.add(pack.code);
+  return countryPackSchema.parse(
+    withLevantQuestions(withGulfNumbers(pack, LEVANT_NUMBERS), LEVANT_PACKS),
+  );
+};
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
   AE: countryPackSchema.parse(withGulfNumbers(AE_PACK, GULF_PACKS)),
   AO: countryPackSchema.parse(AO_PACK),
@@ -277,7 +288,28 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   JO: levant(JO_PACK),
   PS: levant(PS_PACK),
   LB: levant(LB_PACK),
+  MA: levant(MA_PACK),
+  DZ: levant(DZ_PACK),
+  TN: levant(TN_PACK),
+  LY: levant(LY_PACK),
+  MR: levant(MR_PACK),
+  SO: levant(SO_PACK),
 });
+
+/**
+ * The countries whose packs `levant` builds, and the ids of the entries only they hold.
+ * What keeps, reuses and drafts an answer (`fill/yourself.ts`) reads these, so a new country needs no list of its own.
+ */
+export const BUILT_BY_LEVANT: ReadonlySet<CountryCode> = builtByLevant;
+const entryIds = (built: boolean): string[] =>
+  Object.values(COUNTRY_PACKS)
+    .filter(({ code }) => builtByLevant.has(code) === built)
+    .flatMap(({ idFields, sensitiveQuestions }) => [...idFields, ...sensitiveQuestions])
+    .map(({ id }) => id);
+const elsewhere = new Set(entryIds(false));
+export const LEVANT_ENTRIES: ReadonlySet<string> = new Set(
+  entryIds(true).filter((id) => !elsewhere.has(id)),
+);
 
 export function packFor(code: CountryCode): CountryPack | null {
   return Object.hasOwn(COUNTRY_PACKS, code) ? COUNTRY_PACKS[code]! : null;

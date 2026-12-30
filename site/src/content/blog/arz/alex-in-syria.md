@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## الخطوة الجاية
 
-[العراق](/blog/alex-in-iraq) جاية في نفس الإصدار. وAlex شغال من قبل كده في [مصر](/blog/alex-in-egypt) و[السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[ألمانيا](/blog/alex-in-germany)، ومخططين نضيف بلاد تانية.
+[العراق](/blog/alex-in-iraq) جاية في نفس الإصدار. وAlex شغال من قبل كده في [مصر](/blog/alex-in-egypt) و[السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[ألمانيا](/blog/alex-in-germany).
 
 ## باختصار
 

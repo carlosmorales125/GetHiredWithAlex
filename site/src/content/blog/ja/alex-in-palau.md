@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex はパラオ語のフォームを読み取りません。読み取れない
 
 ## 今後の予定
 
-今回のリリースでは、[ミクロネシア連邦](/blog/alex-in-micronesia)、[マーシャル諸島](/blog/alex-in-the-marshall-islands)、[ナウル](/blog/alex-in-nauru)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[ミクロネシア連邦](/blog/alex-in-micronesia)、[マーシャル諸島](/blog/alex-in-the-marshall-islands)、[ナウル](/blog/alex-in-nauru)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

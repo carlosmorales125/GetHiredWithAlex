@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: 27eebf8be42cc5fe
+  hash: be0427a73f59f41a
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Australien Ihr Wohnland ist, mit
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Neuseeland](/blog/alex-in-new-zealand), [das Vereinigte Königreich](/blog/alex-in-the-uk) und [Irland](/blog/alex-in-ireland) hinzu. In [Kanada](/blog/alex-in-canada) und [Singapur](/blog/alex-in-singapore) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Neuseeland](/blog/alex-in-new-zealand), [das Vereinigte Königreich](/blog/alex-in-the-uk) und [Irland](/blog/alex-in-ireland) hinzu. In [Kanada](/blog/alex-in-canada) und [Singapur](/blog/alex-in-singapore) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

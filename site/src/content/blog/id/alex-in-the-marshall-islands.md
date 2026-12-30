@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Kepulauan Marshall adalah negar
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Mikronesia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau), dan [Nauru](/blog/alex-in-nauru). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Mikronesia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau), dan [Nauru](/blog/alex-in-nauru). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

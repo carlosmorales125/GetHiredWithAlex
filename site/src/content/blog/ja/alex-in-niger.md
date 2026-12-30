@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[ベナン](/blog/alex-in-benin)、[トーゴ](/blog/alex-in-togo)、[チャド](/blog/alex-in-chad)、[ギニア](/blog/alex-in-guinea)、[中央アフリカ共和国](/blog/alex-in-central-african-republic)にも対応しました。[マリ](/blog/alex-in-mali)と[ブルキナファソ](/blog/alex-in-burkina-faso)には、Alex はすでに対応しています。次は、ほかの国々です。
+今回のリリースでは、[ベナン](/blog/alex-in-benin)、[トーゴ](/blog/alex-in-togo)、[チャド](/blog/alex-in-chad)、[ギニア](/blog/alex-in-guinea)、[中央アフリカ共和国](/blog/alex-in-central-african-republic)にも対応しました。[マリ](/blog/alex-in-mali)と[ブルキナファソ](/blog/alex-in-burkina-faso)には、Alex はすでに対応しています。
 
 ## まとめ
 

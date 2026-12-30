@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Convém dizer com clareza o que sabemos e o que não sabemos. Lemos um modelo de
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Catar](/blog/alex-in-qatar), o [Koweit](/blog/alex-in-kuwait), o [Barém](/blog/alex-in-bahrain) e [Omã](/blog/alex-in-oman). Alex já funciona no [Egito](/blog/alex-in-egypt), no [Sudão](/blog/alex-in-sudan) e no [Jibuti](/blog/alex-in-djibouti), e estão previstos mais países.
+Esta versão acrescenta também a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Catar](/blog/alex-in-qatar), o [Koweit](/blog/alex-in-kuwait), o [Barém](/blog/alex-in-bahrain) e [Omã](/blog/alex-in-oman). Alex já funciona no [Egito](/blog/alex-in-egypt), no [Sudão](/blog/alex-in-sudan) e no [Jibuti](/blog/alex-in-djibouti).
 
 ## Em resumo
 

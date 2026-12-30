@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: af67914ad2f7fc6e
+  hash: c5ccf2c184581072
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Jamaika adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Bahama](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Bahama](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize), [Guyana](/blog/alex-in-guyana), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di Amerika Serikat, [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Mauritius](/blog/alex-in-mauritius).
 
 ## Singkatnya
 

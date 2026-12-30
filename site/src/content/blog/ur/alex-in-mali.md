@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 9129a4cf9e296b54
+  hash: 994ed066a41f9f2a
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [کیمرون](/blog/alex-in-cameroon)، [گیبون](/blog/alex-in-gabon)، [جمہوری جمہوریہ کانگو (کنشاسا)](/blog/alex-in-dr-congo)، [جمہوریہ کانگو (برازاویلے)](/blog/alex-in-republic-of-the-congo) اور [برکینا فاسو](/blog/alex-in-burkina-faso) بھی شامل ہوئے ہیں۔ [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [سینیگال](/blog/alex-in-senegal) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [کیمرون](/blog/alex-in-cameroon)، [گیبون](/blog/alex-in-gabon)، [جمہوری جمہوریہ کانگو (کنشاسا)](/blog/alex-in-dr-congo)، [جمہوریہ کانگو (برازاویلے)](/blog/alex-in-republic-of-the-congo) اور [برکینا فاسو](/blog/alex-in-burkina-faso) بھی شامل ہوئے ہیں۔ [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [سینیگال](/blog/alex-in-senegal) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

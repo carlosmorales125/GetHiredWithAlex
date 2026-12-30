@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain) আর [ওমান](/blog/alex-in-oman)-ও যোগ হয়েছে। Alex আগে থেকেই [মিশর](/blog/alex-in-egypt), [সুদান](/blog/alex-in-sudan) আর [জিবুতিতে](/blog/alex-in-djibouti) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain) আর [ওমান](/blog/alex-in-oman)-ও যোগ হয়েছে। Alex আগে থেকেই [মিশর](/blog/alex-in-egypt), [সুদান](/blog/alex-in-sudan) আর [জিবুতিতে](/blog/alex-in-djibouti) কাজ করে।
 
 ## সংক্ষেপে
 

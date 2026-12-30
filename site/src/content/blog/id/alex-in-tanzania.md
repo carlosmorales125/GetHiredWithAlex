@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 114875fd5fdee91b
+  hash: 7502c0e736ddc686
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Tanzania adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), dan [Uganda](/blog/alex-in-uganda). Alex sudah berfungsi di [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi), dan [Inggris Raya](/blog/alex-in-the-uk), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), dan [Uganda](/blog/alex-in-uganda). Alex sudah berfungsi di [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi), dan [Inggris Raya](/blog/alex-in-the-uk).
 
 ## Singkatnya
 

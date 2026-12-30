@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఫ్రాన్స్](/blog/alex-in-france), [మొనాకో](/blog/alex-in-monaco), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast) కూడా చేరాయి, ప్రతి దేశానికీ సొంత పోస్ట్ ఉంది. తర్వాత ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [ఫ్రాన్స్](/blog/alex-in-france), [మొనాకో](/blog/alex-in-monaco), [కెనడా](/blog/alex-in-canada), [హైతీ](/blog/alex-in-haiti), [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast) కూడా చేరాయి, ప్రతి దేశానికీ సొంత పోస్ట్ ఉంది.
 
 ## సంక్షిప్తంగా
 

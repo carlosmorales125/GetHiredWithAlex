@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-barbados
 translatedFrom:
   language: en
-  hash: f78adde70e366861
+  hash: 813cfe5b91848df7
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [ترينيداد وتوباغو](/blog/alex-in-trinidad-and-tobago) و[غرينادا](/blog/alex-in-grenada) و[سانت فنسنت وجزر غرينادين](/blog/alex-in-saint-vincent-and-the-grenadines)، إضافة إلى ثمانية بلدان أخرى ناطقة بالإنجليزية في منطقة الكاريبي. ويعمل Alex من قبل في [المملكة المتحدة](/blog/alex-in-the-uk) و[كندا](/blog/alex-in-canada)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [ترينيداد وتوباغو](/blog/alex-in-trinidad-and-tobago) و[غرينادا](/blog/alex-in-grenada) و[سانت فنسنت وجزر غرينادين](/blog/alex-in-saint-vincent-and-the-grenadines)، إضافة إلى ثمانية بلدان أخرى ناطقة بالإنجليزية في منطقة الكاريبي. ويعمل Alex من قبل في [المملكة المتحدة](/blog/alex-in-the-uk) و[كندا](/blog/alex-in-canada).
 
 ## باختصار
 

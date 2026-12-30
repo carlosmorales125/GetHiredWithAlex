@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [بنين](/blog/alex-in-benin) و[توغو](/blog/alex-in-togo) و[تشاد](/blog/alex-in-chad) و[غينيا](/blog/alex-in-guinea) و[جمهورية أفريقيا الوسطى](/blog/alex-in-central-african-republic). ويعمل Alex من قبل في [مالي](/blog/alex-in-mali) و[بوركينا فاسو](/blog/alex-in-burkina-faso)، وتأتي بعد ذلك بلدان أخرى.
+يضيف هذا الإصدار أيضًا [بنين](/blog/alex-in-benin) و[توغو](/blog/alex-in-togo) و[تشاد](/blog/alex-in-chad) و[غينيا](/blog/alex-in-guinea) و[جمهورية أفريقيا الوسطى](/blog/alex-in-central-african-republic). ويعمل Alex من قبل في [مالي](/blog/alex-in-mali) و[بوركينا فاسو](/blog/alex-in-burkina-faso).
 
 ## باختصار
 

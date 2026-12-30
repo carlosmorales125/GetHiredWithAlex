@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-africa
 translatedFrom:
   language: en
-  hash: 4a7ff9be83892bbf
+  hash: 075d99356c63c698
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Nam Phi là quốc gia bạn sống, Thông tin của bạn hiể
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Vương quốc Anh](/blog/alex-in-the-uk), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand).
 
 ## Tóm lại
 

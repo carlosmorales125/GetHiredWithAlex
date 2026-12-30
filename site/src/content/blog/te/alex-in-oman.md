@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex వీటిని ఎప్పుడూ నింపదు, సమాధ�
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [భారతదేశం](/blog/alex-in-india), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఖతార్](/blog/alex-in-qatar), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [ఈజిప్ట్](/blog/alex-in-egypt), [సూడాన్](/blog/alex-in-sudan), [భారతదేశం](/blog/alex-in-india), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

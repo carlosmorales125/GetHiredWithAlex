@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-lucia
 translatedFrom:
   language: en
-  hash: 0292b9e90772b008
+  hash: 7c6f684361f4356b
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex क्वेयोल (Kwéyòl) के फ़ॉर्म नहीं प
 
 ## आगे क्या
 
-इस रिलीज़ में [एंटिगुआ और बरबुडा](/blog/alex-in-antigua-and-barbuda), [डोमिनिका](/blog/alex-in-dominica) और [सेंट किट्स और नेविस](/blog/alex-in-saint-kitts-and-nevis) भी जुड़े हैं, और कैरिबियाई इलाके के अंग्रेज़ी बोलने वाले आठ और देश भी। Alex [कनाडा](/blog/alex-in-canada), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [डोमिनिकन गणराज्य](/blog/alex-in-dominican-republic) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [एंटिगुआ और बरबुडा](/blog/alex-in-antigua-and-barbuda), [डोमिनिका](/blog/alex-in-dominica) और [सेंट किट्स और नेविस](/blog/alex-in-saint-kitts-and-nevis) भी जुड़े हैं, और कैरिबियाई इलाके के अंग्रेज़ी बोलने वाले आठ और देश भी। Alex [कनाडा](/blog/alex-in-canada), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [डोमिनिकन गणराज्य](/blog/alex-in-dominican-republic) में पहले से काम करता है।
 
 ## संक्षेप में
 

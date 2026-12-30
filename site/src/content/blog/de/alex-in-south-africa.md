@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-africa
 translatedFrom:
   language: en
-  hash: 4a7ff9be83892bbf
+  hash: 075d99356c63c698
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Südafrika Ihr Wohnland ist, mit
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [die Philippinen](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) und [Tansania](/blog/alex-in-tanzania) hinzu. Im [Vereinigten Königreich](/blog/alex-in-the-uk), in [Australien](/blog/alex-in-australia) und in [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Namibia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [die Philippinen](/blog/alex-in-the-philippines), [Kenia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) und [Tansania](/blog/alex-in-tanzania) hinzu. Im [Vereinigten Königreich](/blog/alex-in-the-uk), in [Australien](/blog/alex-in-australia) und in [Neuseeland](/blog/alex-in-new-zealand) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

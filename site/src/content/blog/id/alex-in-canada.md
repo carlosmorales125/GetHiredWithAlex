@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 307216ae8c051f30
+  hash: '41795581312e4200'
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Karena itulah Data Anda menampilkan catatan jika Kanada adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal). Negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal).
 
 ## Singkatnya
 

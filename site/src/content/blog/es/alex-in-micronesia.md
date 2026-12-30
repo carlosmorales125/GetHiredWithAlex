@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Por eso Tus datos muestra una nota cuando Micronesia es tu país de residencia, 
 
 ## Lo que viene
 
-Esta versión también añade [las Islas Marshall](/blog/alex-in-the-marshall-islands), [Palaos](/blog/alex-in-palau) y [Nauru](/blog/alex-in-nauru). Alex ya funciona en [Australia](/blog/alex-in-australia), [Nueva Zelanda](/blog/alex-in-new-zealand) y [Filipinas](/blog/alex-in-the-philippines), y hay más países previstos.
+Esta versión también añade [las Islas Marshall](/blog/alex-in-the-marshall-islands), [Palaos](/blog/alex-in-palau) y [Nauru](/blog/alex-in-nauru). Alex ya funciona en [Australia](/blog/alex-in-australia), [Nueva Zelanda](/blog/alex-in-new-zealand) y [Filipinas](/blog/alex-in-the-philippines).
 
 ## En resumen
 

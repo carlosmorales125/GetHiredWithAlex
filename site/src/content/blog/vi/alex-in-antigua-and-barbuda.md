@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 0d5303ccc6eeef66
+  hash: db40b67429d6f697
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Vì vậy, khi Antigua và Barbuda là quốc gia bạn sống, Thông tin của
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Dominica](/blog/alex-in-dominica), [St. Kitts và Nevis](/blog/alex-in-saint-kitts-and-nevis), [St. Lucia](/blog/alex-in-saint-lucia) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Dominica](/blog/alex-in-dominica), [St. Kitts và Nevis](/blog/alex-in-saint-kitts-and-nevis), [St. Lucia](/blog/alex-in-saint-lucia) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic).
 
 ## Tóm lại
 

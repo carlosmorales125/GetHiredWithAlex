@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Vì vậy, khi Chad là quốc gia bạn sống, Thông tin của bạn hiển t
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Cameroon](/blog/alex-in-cameroon) và [Ai Cập](/blog/alex-in-egypt), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Cameroon](/blog/alex-in-cameroon) và [Ai Cập](/blog/alex-in-egypt).
 
 ## Tóm lại
 

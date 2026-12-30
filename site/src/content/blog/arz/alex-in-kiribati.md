@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [ساموا](/blog/alex-in-samoa) و[تونجا](/blog/alex-in-tonga) و[توفالو](/blog/alex-in-tuvalu). وAlex شغال من قبل كده في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [ساموا](/blog/alex-in-samoa) و[تونجا](/blog/alex-in-tonga) و[توفالو](/blog/alex-in-tuvalu). وAlex شغال من قبل كده في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand).
 
 ## باختصار
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex はクウェヨル語（Kwéyòl）のフォームを読み取りません�
 
 ## 今後の予定
 
-今回のリリースでは、[アンティグア・バーブーダ](/blog/alex-in-antigua-and-barbuda)、[セントクリストファー・ネーヴィス](/blog/alex-in-saint-kitts-and-nevis)、[セントルシア](/blog/alex-in-saint-lucia)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex は[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[ドミニカ共和国](/blog/alex-in-dominican-republic)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[アンティグア・バーブーダ](/blog/alex-in-antigua-and-barbuda)、[セントクリストファー・ネーヴィス](/blog/alex-in-saint-kitts-and-nevis)、[セントルシア](/blog/alex-in-saint-lucia)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex は[カナダ](/blog/alex-in-canada)、[イギリス](/blog/alex-in-the-uk)、[ドミニカ共和国](/blog/alex-in-dominican-republic)にもすでに対応しています。
 
 ## まとめ
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 7f1ab89f4a503880
+  hash: 228d2e57fe8a1099
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando Burquina Faso é seu país de resid�
 
 ## O que vem por aí
 
-Esta versão também adiciona [Camarões](/blog/alex-in-cameroon), o [Gabão](/blog/alex-in-gabon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo) e o [Mali](/blog/alex-in-mali). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e outros países vêm em seguida.
+Esta versão também adiciona [Camarões](/blog/alex-in-cameroon), o [Gabão](/blog/alex-in-gabon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo) e o [Mali](/blog/alex-in-mali). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal).
 
 ## Resumindo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex టోక్ పిసిన్ లేదా హిరి మోటు భ�
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఫిజీ](/blog/alex-in-fiji), [సోలమన్ దీవులు](/blog/alex-in-solomon-islands) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [ఫిజీ](/blog/alex-in-fiji), [సోలమన్ దీవులు](/blog/alex-in-solomon-islands) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

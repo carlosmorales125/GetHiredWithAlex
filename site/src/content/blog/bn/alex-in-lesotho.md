@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-lesotho
 translatedFrom:
   language: en
-  hash: e52646f24d07b230
+  hash: 2d70dacd5bc81f76
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [জাম্বিয়া](/blog/alex-in-zambia), [জিম্বাবোয়ে](/blog/alex-in-zimbabwe), [মালাউই](/blog/alex-in-malawi), [মরিশাস](/blog/alex-in-mauritius), [ইসওয়াতিনি](/blog/alex-in-eswatini), [দক্ষিণ সুদান](/blog/alex-in-south-sudan), [সুদান](/blog/alex-in-sudan), [লাইবেরিয়া](/blog/alex-in-liberia), [সিয়েরা লিওন](/blog/alex-in-sierra-leone), [গাম্বিয়া](/blog/alex-in-the-gambia) আর [মাল্টা](/blog/alex-in-malta)-ও যোগ হয়েছে। Alex আগে থেকেই [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [বতসোয়ানা](/blog/alex-in-botswana) আর [নামিবিয়ায়](/blog/alex-in-namibia) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [জাম্বিয়া](/blog/alex-in-zambia), [জিম্বাবোয়ে](/blog/alex-in-zimbabwe), [মালাউই](/blog/alex-in-malawi), [মরিশাস](/blog/alex-in-mauritius), [ইসওয়াতিনি](/blog/alex-in-eswatini), [দক্ষিণ সুদান](/blog/alex-in-south-sudan), [সুদান](/blog/alex-in-sudan), [লাইবেরিয়া](/blog/alex-in-liberia), [সিয়েরা লিওন](/blog/alex-in-sierra-leone), [গাম্বিয়া](/blog/alex-in-the-gambia) আর [মাল্টা](/blog/alex-in-malta)-ও যোগ হয়েছে। Alex আগে থেকেই [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [বতসোয়ানা](/blog/alex-in-botswana) আর [নামিবিয়ায়](/blog/alex-in-namibia) কাজ করে।
 
 ## সংক্ষেপে
 

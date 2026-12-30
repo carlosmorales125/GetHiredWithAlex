@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sierra-leone
 translatedFrom:
   language: en
-  hash: 94a9641ad0b4001b
+  hash: a60ebb4bcc65c0e2
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando Serra Leoa é seu país de residênc
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Zâmbia](/blog/alex-in-zambia), o [Zimbábue](/blog/alex-in-zimbabwe), o [Malaui](/blog/alex-in-malawi), [Maurício](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), a [Libéria](/blog/alex-in-liberia), a [Gâmbia](/blog/alex-in-the-gambia) e [Malta](/blog/alex-in-malta). Alex já funciona na [Guiné](/blog/alex-in-guinea), em [Gana](/blog/alex-in-ghana) e na [Nigéria](/blog/alex-in-nigeria), e outros países estão planejados.
+Esta versão também adiciona a [Zâmbia](/blog/alex-in-zambia), o [Zimbábue](/blog/alex-in-zimbabwe), o [Malaui](/blog/alex-in-malawi), [Maurício](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), a [Libéria](/blog/alex-in-liberia), a [Gâmbia](/blog/alex-in-the-gambia) e [Malta](/blog/alex-in-malta). Alex já funciona na [Guiné](/blog/alex-in-guinea), em [Gana](/blog/alex-in-ghana) e na [Nigéria](/blog/alex-in-nigeria).
 
 ## Resumindo
 

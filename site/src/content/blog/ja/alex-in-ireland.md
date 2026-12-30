@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ireland
 translatedFrom:
   language: en
-  hash: 7745f4161d821eda
+  hash: 9e997a19d1e9b123
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[イギリス](/blog/alex-in-the-uk)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にも対応しました。Alex は[カナダ](/blog/alex-in-canada)と[シンガポール](/blog/alex-in-singapore)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[イギリス](/blog/alex-in-the-uk)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にも対応しました。Alex は[カナダ](/blog/alex-in-canada)と[シンガポール](/blog/alex-in-singapore)にもすでに対応しています。
 
 ## まとめ
 

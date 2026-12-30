@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Karena itulah Data Anda menampilkan catatan jika Qatar adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [India](/blog/alex-in-india), [Bangladesh](/blog/alex-in-bangladesh), [Filipina](/blog/alex-in-the-philippines), dan [Kenya](/blog/alex-in-kenya), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [India](/blog/alex-in-india), [Bangladesh](/blog/alex-in-bangladesh), [Filipina](/blog/alex-in-the-philippines), dan [Kenya](/blog/alex-in-kenya).
 
 ## Singkatnya
 

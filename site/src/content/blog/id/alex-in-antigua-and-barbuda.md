@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 0d5303ccc6eeef66
+  hash: db40b67429d6f697
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Karena itulah Data Anda menampilkan catatan jika Antigua dan Barbuda adalah nega
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Dominika](/blog/alex-in-dominica), [Saint Kitts dan Nevis](/blog/alex-in-saint-kitts-and-nevis), [Saint Lucia](/blog/alex-in-saint-lucia), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Dominika](/blog/alex-in-dominica), [Saint Kitts dan Nevis](/blog/alex-in-saint-kitts-and-nevis), [Saint Lucia](/blog/alex-in-saint-lucia), dan delapan negara berbahasa Inggris lainnya di Karibia. Alex sudah berfungsi di [Kanada](/blog/alex-in-canada), [Inggris Raya](/blog/alex-in-the-uk), dan [Republik Dominika](/blog/alex-in-dominican-republic).
 
 ## Singkatnya
 

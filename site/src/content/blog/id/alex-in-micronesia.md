@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Mikronesia adalah negara tempat
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Kepulauan Marshall](/blog/alex-in-the-marshall-islands), [Palau](/blog/alex-in-palau), dan [Nauru](/blog/alex-in-nauru). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Kepulauan Marshall](/blog/alex-in-the-marshall-islands), [Palau](/blog/alex-in-palau), dan [Nauru](/blog/alex-in-nauru). Alex sudah berfungsi di [Australia](/blog/alex-in-australia), [Selandia Baru](/blog/alex-in-new-zealand), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

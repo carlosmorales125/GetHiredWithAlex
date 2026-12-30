@@ -1443,6 +1443,60 @@ const lebaneseProfile = [
   ),
   { kind: 'authorization', data: { country: 'LB', authorized: 'yes', needsSponsorship: 'no' } },
 ];
+const libyanProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Salma', lastName: 'Zwai' },
+    '+218 91 234 5678',
+    {
+      street: '14 Dubai Street',
+      area: 'Al-Fuwayhat',
+      city: 'Benghazi',
+      region: 'Benghazi',
+      postalCode: '',
+      country: 'LY',
+    },
+    'LYD',
+    4200,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'LY', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const mauritanianProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Mariem', lastName: 'Salem' },
+    '+222 36 12 34 56',
+    {
+      street: '25 rue de l’Ambassade du Sénégal',
+      area: 'Ilot K',
+      city: 'Nouakchott',
+      region: 'Nouakchott Ouest',
+      postalCode: '',
+      country: 'MR',
+    },
+    'MRU',
+    18000,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'MR', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const somaliProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Hodan', lastName: 'Warsame' },
+    '+252 61 234 5678',
+    {
+      street: 'Maka al-Mukarama Road',
+      area: 'Hodan',
+      city: 'Mogadishu',
+      region: 'Banadir',
+      postalCode: '',
+      country: 'SO',
+    },
+    'USD',
+    1100,
+    'month',
+  ),
+  { kind: 'authorization', data: { country: 'SO', authorized: 'yes', needsSponsorship: 'no' } },
+];
 const liberianProfile = lusophoneProfile(
   { firstName: 'Hawa', lastName: 'Kollie' },
   '+231 770 554 538',
@@ -1854,6 +1908,69 @@ const chadianProfile = lusophoneProfile(
   'XAF',
   9000000,
 );
+const moroccanProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Salma', lastName: 'Bennani' },
+    '+212 661 23 45 67',
+    {
+      street: '23 boulevard Zerktouni',
+      area: 'Maârif',
+      city: 'Casablanca',
+      region: 'Casablanca-Settat',
+      postalCode: '20370',
+      country: 'MA',
+    },
+    'MAD',
+    12000,
+    'month',
+  ),
+  {
+    kind: 'authorization',
+    data: { country: 'MA', authorized: 'yes', needsSponsorship: 'no', atLeast18: 'yes' },
+  },
+];
+const algerianProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Amel', lastName: 'Kaci' },
+    '+213 551 23 45 67',
+    {
+      street: "2 rue de l'Indépendance",
+      area: 'Hydra',
+      city: 'Alger',
+      region: 'Alger',
+      postalCode: '16027',
+      country: 'DZ',
+    },
+    'DZD',
+    90000,
+    'month',
+  ),
+  {
+    kind: 'authorization',
+    data: { country: 'DZ', authorized: 'yes', needsSponsorship: 'no', atLeast18: 'yes' },
+  },
+];
+const tunisianProfile = [
+  ...lusophoneProfile(
+    { firstName: 'Ines', lastName: 'Trabelsi' },
+    '+216 22 345 678',
+    {
+      street: '15 avenue Bourguiba',
+      area: 'El Khadra',
+      city: 'Tunis',
+      region: 'Tunis',
+      postalCode: '1003',
+      country: 'TN',
+    },
+    'TND',
+    2500,
+    'month',
+  ),
+  {
+    kind: 'authorization',
+    data: { country: 'TN', authorized: 'yes', needsSponsorship: 'no', atLeast18: 'yes' },
+  },
+];
 const djiboutianProfile = lusophoneProfile(
   { firstName: 'Hodan', lastName: 'Abdillahi' },
   '+253 77 81 29 04',
@@ -2539,6 +2656,31 @@ const frenchLebanon = {
   job: jobIn('Acme Beyrouth', 'Beyrouth, Liban'),
   code: 'lbfr',
 };
+const libya = {
+  profile: libyanProfile,
+  job: jobIn('Acme Benghazi', 'Benghazi, Libya'),
+  code: 'ly',
+};
+const arabicLibya = {
+  profile: libyanProfile,
+  job: jobIn('Acme Tripoli', 'طرابلس، ليبيا'),
+  code: 'lyar',
+};
+const mauritania = {
+  profile: mauritanianProfile,
+  job: jobIn('Acme Nouakchott', 'Nouakchott, Mauritanie'),
+  code: 'mr',
+};
+const arabicMauritania = {
+  profile: mauritanianProfile,
+  job: jobIn('Acme Nouadhibou', 'نواذيبو، موريتانيا'),
+  code: 'mrar',
+};
+const somalia = {
+  profile: somaliProfile,
+  job: jobIn('Acme Mogadishu', 'Mogadishu, Somalia'),
+  code: 'so',
+};
 const liberia = {
   profile: liberianProfile,
   job: jobIn('Acme Liberia', 'Monrovia, Liberia'),
@@ -2674,6 +2816,21 @@ const arabicDjibouti = {
   profile: djiboutianProfile,
   job: jobIn('Acme Djibouti', 'Ali Sabieh'),
   code: 'djar',
+};
+const morocco = {
+  profile: moroccanProfile,
+  job: jobIn('Acme Maroc', 'Casablanca, Maroc'),
+  code: 'ma',
+};
+const algeria = {
+  profile: algerianProfile,
+  job: jobIn('Acme Algérie', 'Alger, Algérie'),
+  code: 'dz',
+};
+const tunisia = {
+  profile: tunisianProfile,
+  job: jobIn('Acme Tunisie', 'Tunis, Tunisie'),
+  code: 'tn',
 };
 const comoros = { profile: comorianProfile, job: jobIn('Acme Comores', 'Moroni'), code: 'km' };
 const spain = {
@@ -7719,6 +7876,216 @@ test.describe('Lebanon', () => {
   });
 });
 
+test.describe('Libya', () => {
+  test('fills a form in English with the district and the pay in dinars, asks the municipality and pay with no currency, and leaves the national number, the family booklet, the tribe and armed groups', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: libya,
+      shows: ['Salma', 'Zwai', '14 Dubai Street', 'Al-Fuwayhat', '4200'],
+      yourself: [
+        'Full Name (as in your Passport/I.D.)',
+        "Grandfather's Name",
+        'National Number',
+        'Family Booklet Number',
+        'Date of Birth',
+        'Place of Birth',
+        'Marital Status',
+        'Present Nationality',
+        'Tribe',
+        'Have you ever been a member of an armed group?',
+      ],
+      form: {
+        firstName: 'Salma',
+        lastName: 'Zwai',
+        email: 'salma.zwai@example.com',
+        street: '14 Dubai Street',
+        neighborhood: 'Al-Fuwayhat',
+        city: 'Benghazi',
+        district: 'Benghazi',
+        authorized: 'Yes',
+        expected: '4200',
+        municipality: '',
+        payAny: '',
+        fullName: '',
+        grandfather: '',
+        nationalNumber: '',
+        booklet: '',
+        dob: '',
+        birthplace: '',
+        marital: '',
+        nationality: '',
+        tribe: '',
+        armed: '',
+      },
+      note: null,
+      rtlProbe: 'Tribe',
+    });
+    expect(site.state.forms.ly.mobile?.replace(/\D/g, '')).toContain('912345678');
+  });
+
+  test('fills an Arabic form with the district in Arabic and the pay in dinars, and leaves the four-part name, the national number, the tribe and whether the person was displaced', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicLibya,
+      shows: ['Salma Zwai', '14 Dubai Street', 'بنغازي', '4200'],
+      yourself: [
+        'الاسم الرباعي',
+        'الرقم الوطني',
+        'مكان وتاريخ الميلاد',
+        'الجنسية',
+        'رقم كتيب العائلة',
+        'القبيلة',
+        'هل أنت نازح؟',
+      ],
+      form: {
+        fullName: 'Salma Zwai',
+        email: 'salma.zwai@example.com',
+        street: '14 Dubai Street',
+        city: 'Benghazi',
+        district: 'بنغازي',
+        pay: '4200',
+        municipality: '',
+        payAny: '',
+        fourNames: '',
+        nationalNumber: '',
+        birth: '',
+        nationality: '',
+        booklet: '',
+        tribe: '',
+        displaced: '',
+      },
+      note: null,
+      rtlProbe: 'القبيلة',
+    });
+    expect(site.state.forms.lyar.phone?.replace(/\D/g, '')).toContain('912345678');
+  });
+});
+
+test.describe('Mauritania', () => {
+  test('fills a form in French with the wilaya, the country, never Mauritius, and the pay in ouguiyas, asks the moughataa and pay with no currency, and leaves the NNI, the tribe and the wilaya of birth', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: mauritania,
+      shows: ['Salem Mariem', 'Ilot K', 'Nouakchott Ouest', 'Mauritanie', '18000'],
+      yourself: [
+        'NNI',
+        'Date de naissance',
+        'Genre',
+        'Situation familiale',
+        'Nationalité',
+        'Tribu',
+        'Wilaya de naissance',
+      ],
+      form: {
+        fullName: 'Salem Mariem',
+        email: 'mariem.salem@example.com',
+        street: '25 rue de l’Ambassade du Sénégal',
+        area: 'Ilot K',
+        city: 'Nouakchott',
+        wilaya: 'Nouakchott Ouest',
+        country: 'Mauritanie',
+        authorized: 'Oui',
+        expected: '18000',
+        moughataa: '',
+        payAny: '',
+        nni: '',
+        dob: '',
+        gender: '',
+        family: '',
+        nationality: '',
+        tribe: '',
+        wilayaBirth: '',
+      },
+      note: null,
+      rtlProbe: 'Situation familiale',
+    });
+    expect(site.state.forms.mr.phone?.replace(/\D/g, '')).toContain('36123456');
+  });
+
+  test('fills a form in Arabic, some labels in French too, with the wilaya in Arabic and the pay in new ouguiyas, asks pay in ouguiyas alone, and leaves the NNI and the tribe', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: arabicMauritania,
+      shows: ['Mariem', 'Salem', 'نواكشوط الغربية', '18000'],
+      yourself: ['الرقم الوطني للتعريف', 'تاريخ الميلاد', 'القبيلة'],
+      form: {
+        lastName: 'Salem',
+        firstName: 'Mariem',
+        email: 'mariem.salem@example.com',
+        city: 'Nouakchott',
+        wilaya: 'نواكشوط الغربية',
+        expected: '18000',
+        moughataa: '',
+        pay: '',
+        nni: '',
+        dob: '',
+        tribe: '',
+      },
+      note: null,
+      rtlProbe: 'القبيلة',
+    });
+    expect(site.state.forms.mrar.phone?.replace(/\D/g, '')).toContain('36123456');
+  });
+});
+
+test.describe('Somalia', () => {
+  test('fills the region and the pay in US dollars, asks the district, the member state and pay with no currency, and leaves the clan, the sub-clan, the NIN and whether the person is displaced', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: somalia,
+      shows: ['Hodan Warsame', 'Maka al-Mukarama Road', 'Banadir', '1100'],
+      yourself: [
+        "Mother's Name",
+        'National Identification Number (NIN)',
+        'Date of Birth',
+        'Nationality',
+        'Clan',
+        'Sub-clan',
+        'Are you an IDP or a returnee?',
+        'EVC Plus Number',
+      ],
+      form: {
+        fullName: 'Hodan Warsame',
+        email: 'hodan.warsame@example.com',
+        street: 'Maka al-Mukarama Road',
+        city: 'Mogadishu',
+        region: 'Banadir',
+        authorized: 'Yes',
+        expected: '1100',
+        degmo: '',
+        state: '',
+        payAny: '',
+        mother: '',
+        nin: '',
+        dob: '',
+        nationality: '',
+        clan: '',
+        subclan: '',
+        idp: '',
+        evc: '',
+      },
+      note: null,
+      rtlProbe: 'EVC Plus Number',
+    });
+    expect(site.state.forms.so.phone?.replace(/\D/g, '')).toContain('612345678');
+  });
+});
+
 test.describe('Liberia', () => {
   test('fills the county in a list and the pay in US dollars, asks the community and pay with no currency, and leaves the county of origin, the tribe and the NIN', async ({
     launch,
@@ -9403,6 +9770,144 @@ test.describe('Djibouti', () => {
       rtlProbe: 'رقم بطاقة الهوية',
     });
     expect(site.state.forms.djar.phone?.replace(/\D/g, '')).toContain('77812904');
+  });
+});
+
+test.describe('Morocco', () => {
+  test('fills the quartier, postcode and région, asks the province, landline and current pay, and leaves the CIN, CNSS, RIB and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: morocco,
+      shows: ['Salma', 'Bennani', '23 boulevard Zerktouni', 'Maârif', 'Casablanca-Settat', '12000'],
+      yourself: [
+        'N° CIN',
+        'N° CNSS',
+        'Date de naissance',
+        'Lieu de naissance',
+        'Nationalité',
+        'Situation familiale',
+        "Nombre d'enfants",
+        'RIB',
+      ],
+      form: {
+        nom: 'Bennani',
+        prenom: 'Salma',
+        email: 'salma.bennani@example.com',
+        fixe: '',
+        adresse: '23 boulevard Zerktouni',
+        quartier: 'Maârif',
+        codePostal: '20370',
+        ville: 'Casablanca',
+        province: '',
+        region: 'Casablanca-Settat',
+        autorise: 'Oui',
+        actuel: '',
+        pretentions: '12000',
+        cin: '',
+        cnss: '',
+        dob: '',
+        lieu: '',
+        nationalite: '',
+        familiale: '',
+        enfants: '',
+        rib: '',
+      },
+      note: GERMAN_NOTE('Morocco'),
+      rtlProbe: 'N° CIN',
+    });
+    expect(site.state.forms.ma.telephone?.replace(/\D/g, '')).toContain('661234567');
+  });
+});
+
+test.describe('Algeria', () => {
+  test('fills the town and the wilaya of residence, asks the commune, daïra and current pay, and leaves the NIN, wilaya of birth, service national and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: algeria,
+      shows: ['Amel', 'Kaci', "2 rue de l'Indépendance", '16 - Alger', '90000'],
+      yourself: [
+        'Prénom du père',
+        "Numéro d'identification national (NIN)",
+        'N° de sécurité sociale',
+        'Date de naissance',
+        'Wilaya de naissance',
+        'Nationalité',
+        'Situation familiale',
+        'Situation vis-à-vis du service national',
+      ],
+      form: {
+        nom: 'Kaci',
+        prenom: 'Amel',
+        email: 'amel.kaci@example.com',
+        fixe: '',
+        adresse: "2 rue de l'Indépendance",
+        ville: 'Alger',
+        commune: '',
+        daira: '',
+        wilaya: '16 - Alger',
+        actuel: '',
+        pretentions: '90000',
+        pere: '',
+        nin: '',
+        securite: '',
+        dob: '',
+        wilayaNaissance: '',
+        nationalite: '',
+        familiale: '',
+        service: '',
+      },
+      note: GERMAN_NOTE('Algeria'),
+      rtlProbe: 'N° de sécurité sociale',
+    });
+    expect(site.state.forms.dz.telephone?.replace(/\D/g, '')).toContain('551234567');
+  });
+});
+
+test.describe('Tunisia', () => {
+  test('fills a form in Arabic and French with the gouvernorat in Arabic, asks the délégation and current pay, and leaves the CIN, national service and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: tunisia,
+      shows: ['Ines', 'Trabelsi', '15 avenue Bourguiba', '1003', 'تونس', '2500'],
+      yourself: [
+        'رقم بطاقة التعريف الوطنية',
+        'تاريخ الولادة',
+        'مكان الولادة',
+        'الجنسية / Nationalité',
+        'الحالة المدنية',
+        'الوضعية تجاه الخدمة الوطنية',
+      ],
+      form: {
+        nom: 'Trabelsi',
+        prenom: 'Ines',
+        email: 'ines.trabelsi@example.com',
+        address: '15 avenue Bourguiba',
+        postcode: '1003',
+        city: 'Tunis',
+        delegation: '',
+        governorate: 'تونس',
+        currentPay: '',
+        pay: '2500',
+        cin: '',
+        dob: '',
+        lieu: '',
+        nationality: '',
+        marital: '',
+        service: '',
+      },
+      note: GERMAN_NOTE('Tunisia'),
+      rtlProbe: 'رقم بطاقة التعريف الوطنية',
+    });
+    expect(site.state.forms.tn.phone?.replace(/\D/g, '')).toContain('22345678');
   });
 });
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand les Comores sont votr
 
 ## La suite
 
-Cette version ajoute aussi [Madagascar](/blog/alex-in-madagascar), les [Seychelles](/blog/alex-in-seychelles), le [Vanuatu](/blog/alex-in-vanuatu), le [Burundi](/blog/alex-in-burundi), le [Rwanda](/blog/alex-in-rwanda) et [Djibouti](/blog/alex-in-djibouti). Alex fonctionne déjà en [France](/blog/alex-in-france) et au [Tchad](/blog/alex-in-chad), et d’autres pays viendront ensuite.
+Cette version ajoute aussi [Madagascar](/blog/alex-in-madagascar), les [Seychelles](/blog/alex-in-seychelles), le [Vanuatu](/blog/alex-in-vanuatu), le [Burundi](/blog/alex-in-burundi), le [Rwanda](/blog/alex-in-rwanda) et [Djibouti](/blog/alex-in-djibouti). Alex fonctionne déjà en [France](/blog/alex-in-france) et au [Tchad](/blog/alex-in-chad).
 
 ## En bref
 

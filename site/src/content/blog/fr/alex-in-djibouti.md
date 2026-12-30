@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand Djibouti est votre pa
 
 ## La suite
 
-Cette version ajoute aussi [Madagascar](/blog/alex-in-madagascar), les [Seychelles](/blog/alex-in-seychelles), le [Vanuatu](/blog/alex-in-vanuatu), le [Burundi](/blog/alex-in-burundi), le [Rwanda](/blog/alex-in-rwanda) et les [Comores](/blog/alex-in-comoros). Alex fonctionne déjà au [Tchad](/blog/alex-in-chad) et en [Égypte](/blog/alex-in-egypt), et d’autres pays viendront ensuite.
+Cette version ajoute aussi [Madagascar](/blog/alex-in-madagascar), les [Seychelles](/blog/alex-in-seychelles), le [Vanuatu](/blog/alex-in-vanuatu), le [Burundi](/blog/alex-in-burundi), le [Rwanda](/blog/alex-in-rwanda) et les [Comores](/blog/alex-in-comoros). Alex fonctionne déjà au [Tchad](/blog/alex-in-chad) et en [Égypte](/blog/alex-in-egypt).
 
 ## En bref
 

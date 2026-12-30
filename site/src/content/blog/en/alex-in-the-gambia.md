@@ -61,7 +61,7 @@ That is why Your details shows a note when The Gambia is your home country, with
 
 ## What's next
 
-This release also adds [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone) and [Malta](/blog/alex-in-malta). Alex already works in [Senegal](/blog/alex-in-senegal), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Ghana](/blog/alex-in-ghana) and [Nigeria](/blog/alex-in-nigeria), and more countries are planned.
+This release also adds [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [South Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone) and [Malta](/blog/alex-in-malta). Alex already works in [Senegal](/blog/alex-in-senegal), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Ghana](/blog/alex-in-ghana) and [Nigeria](/blog/alex-in-nigeria).
 
 ## In short
 

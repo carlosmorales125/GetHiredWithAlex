@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: 4a616a036673e4b6
+  hash: cd7c369f22ae05e9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [বেনিন](/blog/alex-in-benin), [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [চাদ](/blog/alex-in-chad) আর [গিনি](/blog/alex-in-guinea)-ও যোগ হয়েছে। Alex প্রতিবেশী দেশ [ক্যামেরুন](/blog/alex-in-cameroon), [গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র](/blog/alex-in-dr-congo) আর [কঙ্গো প্রজাতন্ত্রে](/blog/alex-in-republic-of-the-congo) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
+এই রিলিজে [বেনিন](/blog/alex-in-benin), [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [চাদ](/blog/alex-in-chad) আর [গিনি](/blog/alex-in-guinea)-ও যোগ হয়েছে। Alex প্রতিবেশী দেশ [ক্যামেরুন](/blog/alex-in-cameroon), [গণতান্ত্রিক কঙ্গো প্রজাতন্ত্র](/blog/alex-in-dr-congo) আর [কঙ্গো প্রজাতন্ত্রে](/blog/alex-in-republic-of-the-congo) আগে থেকেই কাজ করে।
 
 ## সংক্ষেপে
 

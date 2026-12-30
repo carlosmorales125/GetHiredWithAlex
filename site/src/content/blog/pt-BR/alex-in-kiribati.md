@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Por isso, Seus dados mostra um aviso quando Quiribati é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Tuvalu](/blog/alex-in-tuvalu). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e outros países estão planejados.
+Esta versão também adiciona [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Tuvalu](/blog/alex-in-tuvalu). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Resumindo
 

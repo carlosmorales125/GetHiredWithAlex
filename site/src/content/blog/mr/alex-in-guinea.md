@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: 1e2212c0144400fe
+  hash: e0e16568218eefc6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [चाड](/blog/alex-in-chad) आणि [केंद्रीय अफ्रिकी प्रजासत्ताक](/blog/alex-in-central-african-republic) या देशांचीही भर पडली आहे. गिनीचे शेजारी असलेल्या [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [सेनेगल](/blog/alex-in-senegal), [माली](/blog/alex-in-mali) आणि [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर देशांची पाळी आहे.
+या रिलीझमध्ये [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [चाड](/blog/alex-in-chad) आणि [केंद्रीय अफ्रिकी प्रजासत्ताक](/blog/alex-in-central-african-republic) या देशांचीही भर पडली आहे. गिनीचे शेजारी असलेल्या [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [सेनेगल](/blog/alex-in-senegal), [माली](/blog/alex-in-mali) आणि [आयव्हरी कोस्ट](/blog/alex-in-ivory-coast) मध्ये Alex आधीपासूनच काम करते.
 
 ## थोडक्यात
 

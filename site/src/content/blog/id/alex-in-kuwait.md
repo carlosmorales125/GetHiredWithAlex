@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kuwait
 translatedFrom:
   language: en
-  hash: 0bf51bf6485d4d20
+  hash: 987d86aea551851d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Karena itulah Data Anda menampilkan catatan jika Kuwait adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), dan [Filipina](/blog/alex-in-the-philippines), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [India](/blog/alex-in-india), dan [Filipina](/blog/alex-in-the-philippines).
 
 ## Singkatnya
 

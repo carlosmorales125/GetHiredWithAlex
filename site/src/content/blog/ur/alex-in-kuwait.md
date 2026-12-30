@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kuwait
 translatedFrom:
   language: en
-  hash: 0bf51bf6485d4d20
+  hash: 987d86aea551851d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Civil ID میں [بارہ ہندسے ہوتے ہیں، جن میں آپ کی ت�
 
 ## آگے کیا ہے
 
-اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [قطر](/blog/alex-in-qatar)، [بحرین](/blog/alex-in-bahrain)، [سلطنتِ عمان](/blog/alex-in-oman) اور [یمن](/blog/alex-in-yemen) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [سوڈان](/blog/alex-in-sudan)، [بھارت](/blog/alex-in-india) اور [فلپائن](/blog/alex-in-the-philippines) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [قطر](/blog/alex-in-qatar)، [بحرین](/blog/alex-in-bahrain)، [سلطنتِ عمان](/blog/alex-in-oman) اور [یمن](/blog/alex-in-yemen) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [سوڈان](/blog/alex-in-sudan)، [بھارت](/blog/alex-in-india) اور [فلپائن](/blog/alex-in-the-philippines) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

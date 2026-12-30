@@ -217,7 +217,7 @@ export const LEVANT_ID_NAMES: readonly IdNaming[] = [
     /^(?!0[1-9]\d{8}$)\d{9,12}$/,
   ),
   label(`national id(?: ${NUMBER_WORD})?`, /^(?:19|20)\d{10}$/),
-  label(`national ${NUMBER_WORD}`, /^(?!020[378]|07)(?:[259]\d{9}|0\d{10})$/),
+  label(`national ${NUMBER_WORD}`, /^(?!020[378]|07)(?:[259]\d{9}|0\d{10}|[12](?:19|20)\d{9})$/),
   label(`(?:unrwa|unhcr)(?: ${NUMBER_WORD})?`, /^\d{8,11}$/, /^\d{3}-?\d{2}[A-Z]\d{5}$/),
   label(
     `(?<!(?:${WORK_ID})[ .]{1,2})(?:(?:my|your|personal|own|palestine|palestinian|jerusalem|israeli|applicant'?s?|passport (?:and|or|\\/)) )?id ${NUMBER_WORD}`,
@@ -228,6 +228,8 @@ export const LEVANT_ID_NAMES: readonly IdNaming[] = [
     name: '(?:رقم )?(?:ال)?بطاق[ةه] (?:ال)?(?:وطني[ةه]|موحد[ةه])|(?:ال)?رقم (?:ال)?وطني|رقم (?:ال)?هوي[ةه]',
     flags: 'gu',
     digits: /^(?!0[1-9]\d{8}$|07\d{9}$)(?:[489]\d{8}|\d{10,12})$/,
+    // Morocco's card.
+    letters: /^[A-Z]{1,3}\d{5,7}$/,
     beside: /(?!)/,
     common: 'heading',
   },

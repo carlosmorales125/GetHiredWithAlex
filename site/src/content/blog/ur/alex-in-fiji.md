@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [پاپوآ نیو گنی](/blog/alex-in-papua-new-guinea) اور [سولومن آئلینڈز](/blog/alex-in-solomon-islands) بھی شامل ہوئے ہیں۔ [وینوآٹو](/blog/alex-in-vanuatu)، [آسٹریلیا](/blog/alex-in-australia) اور [نیوزی لینڈ](/blog/alex-in-new-zealand) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [پاپوآ نیو گنی](/blog/alex-in-papua-new-guinea) اور [سولومن آئلینڈز](/blog/alex-in-solomon-islands) بھی شامل ہوئے ہیں۔ [وینوآٹو](/blog/alex-in-vanuatu)، [آسٹریلیا](/blog/alex-in-australia) اور [نیوزی لینڈ](/blog/alex-in-new-zealand) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

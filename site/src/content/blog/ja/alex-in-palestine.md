@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[イラク](/blog/alex-in-iraq)、[シリア](/blog/alex-in-syria)、[ヨルダン](/blog/alex-in-jordan)、[レバノン](/blog/alex-in-lebanon)にも対応しました。Alex は[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[エジプト](/blog/alex-in-egypt)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[イラク](/blog/alex-in-iraq)、[シリア](/blog/alex-in-syria)、[ヨルダン](/blog/alex-in-jordan)、[レバノン](/blog/alex-in-lebanon)にも対応しました。Alex は[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[エジプト](/blog/alex-in-egypt)にもすでに対応しています。
 
 ## まとめ
 

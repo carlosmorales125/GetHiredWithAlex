@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex गिल्बर्टीज़ (किरिबाती की भा�
 
 ## आगे क्या
 
-इस रिलीज़ में [समोआ](/blog/alex-in-samoa), [टोंगा](/blog/alex-in-tonga) और [तुवालू](/blog/alex-in-tuvalu) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [समोआ](/blog/alex-in-samoa), [टोंगा](/blog/alex-in-tonga) और [तुवालू](/blog/alex-in-tuvalu) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है।
 
 ## संक्षेप में
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-togo
 translatedFrom:
   language: en
-  hash: 1c82cdc4422412fd
+  hash: 3ce646c0760105a9
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Togo là quốc gia bạn sống, Thông tin của bạn hiển t
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Burkina Faso](/blog/alex-in-burkina-faso), [Bờ Biển Ngà](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Niger](/blog/alex-in-niger), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Burkina Faso](/blog/alex-in-burkina-faso), [Bờ Biển Ngà](/blog/alex-in-ivory-coast), [Mali](/blog/alex-in-mali) và [Senegal](/blog/alex-in-senegal).
 
 ## Tóm lại
 

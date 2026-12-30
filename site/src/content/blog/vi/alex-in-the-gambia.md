@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-gambia
 translatedFrom:
   language: en
-  hash: 195e89485fdc5fda
+  hash: ed44d36fc1adbe35
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Vì vậy, khi Gambia là quốc gia bạn sống, Thông tin của bạn hiển
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [Nam Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone) và [Malta](/blog/alex-in-malta). Alex đã hỗ trợ [Senegal](/blog/alex-in-senegal), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Ghana](/blog/alex-in-ghana) và [Nigeria](/blog/alex-in-nigeria), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Zambia](/blog/alex-in-zambia), [Zimbabwe](/blog/alex-in-zimbabwe), [Malawi](/blog/alex-in-malawi), [Mauritius](/blog/alex-in-mauritius), [Lesotho](/blog/alex-in-lesotho), [Eswatini](/blog/alex-in-eswatini), [Nam Sudan](/blog/alex-in-south-sudan), [Sudan](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Sierra Leone](/blog/alex-in-sierra-leone) và [Malta](/blog/alex-in-malta). Alex đã hỗ trợ [Senegal](/blog/alex-in-senegal), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Ghana](/blog/alex-in-ghana) và [Nigeria](/blog/alex-in-nigeria).
 
 ## Tóm lại
 

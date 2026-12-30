@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Alex یہ جواب کبھی نہیں بھرتی، کبھی کوئی جواب ت�
 
 ## آگے کیا ہے
 
-[ملکِ شام](/blog/alex-in-syria) اسی ریلیز میں آ رہا ہے۔ [سعودی عرب](/blog/alex-in-saudi-arabia)، [کویت](/blog/alex-in-kuwait)، [متحدہ عرب امارات](/blog/alex-in-the-uae) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+[ملکِ شام](/blog/alex-in-syria) اسی ریلیز میں آ رہا ہے۔ [سعودی عرب](/blog/alex-in-saudi-arabia)، [کویت](/blog/alex-in-kuwait)، [متحدہ عرب امارات](/blog/alex-in-the-uae) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

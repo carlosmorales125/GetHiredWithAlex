@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-vincent-and-the-grenadines
 translatedFrom:
   language: en
-  hash: ea45c25282c0b4d3
+  hash: e57409e8a35b6ceb
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [त्रिनिदाद आणि टोबॅगो](/blog/alex-in-trinidad-and-tobago), [बार्बाडोस](/blog/alex-in-barbados) आणि [ग्रेनेडा](/blog/alex-in-grenada) या देशांचीही भर पडली आहे, आणि कॅरिबियनमधील आणखी आठ इंग्रजी भाषिक देशांचीही. Alex [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [कॅनडामध्ये](/blog/alex-in-canada) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [त्रिनिदाद आणि टोबॅगो](/blog/alex-in-trinidad-and-tobago), [बार्बाडोस](/blog/alex-in-barbados) आणि [ग्रेनेडा](/blog/alex-in-grenada) या देशांचीही भर पडली आहे, आणि कॅरिबियनमधील आणखी आठ इंग्रजी भाषिक देशांचीही. Alex [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [कॅनडामध्ये](/blog/alex-in-canada) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mauritius
 translatedFrom:
   language: en
-  hash: c4812d2764a05c66
+  hash: 4916f0f68f06f5b4
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [झाम्बिया](/blog/alex-in-zambia), [झिम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [लेसोथो](/blog/alex-in-lesotho), [इस्वातिनी](/blog/alex-in-eswatini), [दक्षिण सुदान](/blog/alex-in-south-sudan), [सुदान](/blog/alex-in-sudan), [लायबेरिया](/blog/alex-in-liberia), [सिएरा लिओन](/blog/alex-in-sierra-leone), [गाम्बिया](/blog/alex-in-the-gambia) आणि [माल्टा](/blog/alex-in-malta) या देशांचीही भर पडली आहे. Alex [मादागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles) आणि [दक्षिण आफ्रिकेमध्ये](/blog/alex-in-south-africa) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [झाम्बिया](/blog/alex-in-zambia), [झिम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [लेसोथो](/blog/alex-in-lesotho), [इस्वातिनी](/blog/alex-in-eswatini), [दक्षिण सुदान](/blog/alex-in-south-sudan), [सुदान](/blog/alex-in-sudan), [लायबेरिया](/blog/alex-in-liberia), [सिएरा लिओन](/blog/alex-in-sierra-leone), [गाम्बिया](/blog/alex-in-the-gambia) आणि [माल्टा](/blog/alex-in-malta) या देशांचीही भर पडली आहे. Alex [मादागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles) आणि [दक्षिण आफ्रिकेमध्ये](/blog/alex-in-south-africa) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

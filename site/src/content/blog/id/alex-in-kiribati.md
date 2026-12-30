@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Karena itulah Data Anda menampilkan catatan jika Kiribati adalah negara tempat t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga), dan [Tuvalu](/blog/alex-in-tuvalu). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga), dan [Tuvalu](/blog/alex-in-tuvalu). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

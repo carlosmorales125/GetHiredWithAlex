@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando Fiji é seu país de residência, co
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Papua-Nova Guiné](/blog/alex-in-papua-new-guinea) e as [Ilhas Salomão](/blog/alex-in-solomon-islands). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e outros países estão planejados.
+Esta versão também adiciona a [Papua-Nova Guiné](/blog/alex-in-papua-new-guinea) e as [Ilhas Salomão](/blog/alex-in-solomon-islands). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Resumindo
 

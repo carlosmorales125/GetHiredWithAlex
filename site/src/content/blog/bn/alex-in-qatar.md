@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID নম্বরে থাকে [এগারোটি অঙ্ক](https:/
 
 ## এরপর কী
 
-এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [ভারত](/blog/alex-in-india), [বাংলাদেশ](/blog/alex-in-bangladesh), [ফিলিপাইন](/blog/alex-in-the-philippines) আর [কেনিয়ায়](/blog/alex-in-kenya) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সৌদি আরব](/blog/alex-in-saudi-arabia), [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [ভারত](/blog/alex-in-india), [বাংলাদেশ](/blog/alex-in-bangladesh), [ফিলিপাইন](/blog/alex-in-the-philippines) আর [কেনিয়ায়](/blog/alex-in-kenya) কাজ করে।
 
 ## সংক্ষেপে
 

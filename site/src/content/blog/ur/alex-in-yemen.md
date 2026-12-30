@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [قطر](/blog/alex-in-qatar)، [کویت](/blog/alex-in-kuwait)، [بحرین](/blog/alex-in-bahrain) اور [سلطنتِ عمان](/blog/alex-in-oman) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [سوڈان](/blog/alex-in-sudan) اور [جبوتی](/blog/alex-in-djibouti) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [قطر](/blog/alex-in-qatar)، [کویت](/blog/alex-in-kuwait)، [بحرین](/blog/alex-in-bahrain) اور [سلطنتِ عمان](/blog/alex-in-oman) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [سوڈان](/blog/alex-in-sudan) اور [جبوتی](/blog/alex-in-djibouti) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

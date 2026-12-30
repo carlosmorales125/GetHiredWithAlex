@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ C’est pourquoi Vos informations affichent une note quand le Qatar est votre pa
 
 ## La suite
 
-Cette version ajoute aussi l’[Arabie saoudite](/blog/alex-in-saudi-arabia), les [Émirats arabes unis](/blog/alex-in-the-uae), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) et le [Yémen](/blog/alex-in-yemen). Alex fonctionne déjà en [Inde](/blog/alex-in-india), au [Bangladesh](/blog/alex-in-bangladesh), aux [Philippines](/blog/alex-in-the-philippines) et au [Kenya](/blog/alex-in-kenya), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Arabie saoudite](/blog/alex-in-saudi-arabia), les [Émirats arabes unis](/blog/alex-in-the-uae), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) et le [Yémen](/blog/alex-in-yemen). Alex fonctionne déjà en [Inde](/blog/alex-in-india), au [Bangladesh](/blog/alex-in-bangladesh), aux [Philippines](/blog/alex-in-the-philippines) et au [Kenya](/blog/alex-in-kenya).
 
 ## En bref
 

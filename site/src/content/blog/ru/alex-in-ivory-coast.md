@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: a1ee2667ba1f778a
+  hash: 80b77019d53cb3ea
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Франция](/blog/alex-in-france), [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Гаити](/blog/alex-in-haiti) и [Сенегал](/blog/alex-in-senegal), и о каждой стране есть отдельная статья. Следующими будут другие страны.
+В этой же версии появились [Франция](/blog/alex-in-france), [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Гаити](/blog/alex-in-haiti) и [Сенегал](/blog/alex-in-senegal), и о каждой стране есть отдельная статья.
 
 ## Коротко
 

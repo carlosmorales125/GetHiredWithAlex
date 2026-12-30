@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [فرنسا](/blog/alex-in-france) و[موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast)، وكل بلد فيهم ليها مقال لوحدها. وبعد كده جاية بلاد تانية.
+الإصدار ده بيضيف كمان [فرنسا](/blog/alex-in-france) و[موناكو](/blog/alex-in-monaco) و[كندا](/blog/alex-in-canada) و[هايتي](/blog/alex-in-haiti) و[ساحل العاج](/blog/alex-in-ivory-coast)، وكل بلد فيهم ليها مقال لوحدها.
 
 ## باختصار
 

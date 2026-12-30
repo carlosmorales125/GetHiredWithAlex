@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kenya
 translatedFrom:
   language: en
-  hash: 9114ab36f4b96c95
+  hash: 0ea1a69b796a37d4
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Vì vậy, khi Kenya là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) và [Vương quốc Anh](/blog/alex-in-the-uk), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Nam Phi](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Philippines](/blog/alex-in-the-philippines), [Uganda](/blog/alex-in-uganda) và [Tanzania](/blog/alex-in-tanzania). Alex đã hỗ trợ [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi) và [Vương quốc Anh](/blog/alex-in-the-uk).
 
 ## Tóm lại
 

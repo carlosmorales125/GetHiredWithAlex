@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [మడగాస్కర్](/blog/alex-in-madagascar), [సీషెల్స్](/blog/alex-in-seychelles), [వనాటు](/blog/alex-in-vanuatu), [బురుండి](/blog/alex-in-burundi), [రువాండా](/blog/alex-in-rwanda), [జిబౌటి](/blog/alex-in-djibouti) కూడా చేరాయి. Alex ఇప్పటికే [ఫ్రాన్స్](/blog/alex-in-france), [చాద్](/blog/alex-in-chad) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [మడగాస్కర్](/blog/alex-in-madagascar), [సీషెల్స్](/blog/alex-in-seychelles), [వనాటు](/blog/alex-in-vanuatu), [బురుండి](/blog/alex-in-burundi), [రువాండా](/blog/alex-in-rwanda), [జిబౌటి](/blog/alex-in-djibouti) కూడా చేరాయి. Alex ఇప్పటికే [ఫ్రాన్స్](/blog/alex-in-france), [చాద్](/blog/alex-in-chad) లలో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Антигуа и Барбуда](/blog/alex-in-antigua-and-barbuda), [Сент-Китс и Невис](/blog/alex-in-saint-kitts-and-nevis) и [Сент-Люсия](/blog/alex-in-saint-lucia), а также ещё восемь англоязычных стран Карибского региона. Alex уже работает в [Канаде](/blog/alex-in-canada), [Великобритании](/blog/alex-in-the-uk) и [Доминиканской Республике](/blog/alex-in-dominican-republic), и в планах — другие страны.
+В этой же версии появились [Антигуа и Барбуда](/blog/alex-in-antigua-and-barbuda), [Сент-Китс и Невис](/blog/alex-in-saint-kitts-and-nevis) и [Сент-Люсия](/blog/alex-in-saint-lucia), а также ещё восемь англоязычных стран Карибского региона. Alex уже работает в [Канаде](/blog/alex-in-canada), [Великобритании](/blog/alex-in-the-uk) и [Доминиканской Республике](/blog/alex-in-dominican-republic).
 
 ## Коротко
 

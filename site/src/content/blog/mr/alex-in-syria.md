@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ draft: false
 
 ## पुढे काय
 
-[इराक](/blog/alex-in-iraq) याच रिलीझमध्ये येत आहे. Alex [इजिप्त](/blog/alex-in-egypt), [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae) आणि [जर्मनीमध्ये](/blog/alex-in-germany) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+[इराक](/blog/alex-in-iraq) याच रिलीझमध्ये येत आहे. Alex [इजिप्त](/blog/alex-in-egypt), [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae) आणि [जर्मनीमध्ये](/blog/alex-in-germany) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

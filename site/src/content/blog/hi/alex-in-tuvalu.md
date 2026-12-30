@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex तुवालुअन भाषा के फ़ॉर्म नही�
 
 ## आगे क्या
 
-इस रिलीज़ में [समोआ](/blog/alex-in-samoa), [टोंगा](/blog/alex-in-tonga) और [किरिबाती](/blog/alex-in-kiribati) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [समोआ](/blog/alex-in-samoa), [टोंगा](/blog/alex-in-tonga) और [किरिबाती](/blog/alex-in-kiribati) भी जुड़े हैं। Alex [वनुआतू](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) और [न्यूज़ीलैंड](/blog/alex-in-new-zealand) में पहले से काम करता है।
 
 ## संक्षेप में
 

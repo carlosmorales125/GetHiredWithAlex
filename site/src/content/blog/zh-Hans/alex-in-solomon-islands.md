@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 不读皮金语（Pijin）的表格。遇到读不懂的标签，Alex 会�
 
 ## 接下来
 
-这次更新还新增了对[斐济](/blog/alex-in-fiji)和[巴布亚新几内亚](/blog/alex-in-papua-new-guinea)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)，并计划支持更多国家。
+这次更新还新增了对[斐济](/blog/alex-in-fiji)和[巴布亚新几内亚](/blog/alex-in-papua-new-guinea)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)。
 
 ## 简而言之
 

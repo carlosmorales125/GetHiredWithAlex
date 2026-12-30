@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-sierra-leone
 translatedFrom:
   language: en
-  hash: 94a9641ad0b4001b
+  hash: a60ebb4bcc65c0e2
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Sierra Leona es tu país de residencia
 
 ## Lo que viene
 
-Esta versión también añade [Zambia](/blog/alex-in-zambia), [Zimbabue](/blog/alex-in-zimbabwe), [Malaui](/blog/alex-in-malawi), [Mauricio](/blog/alex-in-mauritius), [Lesoto](/blog/alex-in-lesotho), [Esuatini](/blog/alex-in-eswatini), [Sudán del Sur](/blog/alex-in-south-sudan), [Sudán](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Gambia](/blog/alex-in-the-gambia) y [Malta](/blog/alex-in-malta). Alex ya funciona en [Guinea](/blog/alex-in-guinea), [Ghana](/blog/alex-in-ghana) y [Nigeria](/blog/alex-in-nigeria), y hay más países previstos.
+Esta versión también añade [Zambia](/blog/alex-in-zambia), [Zimbabue](/blog/alex-in-zimbabwe), [Malaui](/blog/alex-in-malawi), [Mauricio](/blog/alex-in-mauritius), [Lesoto](/blog/alex-in-lesotho), [Esuatini](/blog/alex-in-eswatini), [Sudán del Sur](/blog/alex-in-south-sudan), [Sudán](/blog/alex-in-sudan), [Liberia](/blog/alex-in-liberia), [Gambia](/blog/alex-in-the-gambia) y [Malta](/blog/alex-in-malta). Alex ya funciona en [Guinea](/blog/alex-in-guinea), [Ghana](/blog/alex-in-ghana) y [Nigeria](/blog/alex-in-nigeria).
 
 ## En resumen
 

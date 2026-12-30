@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [বেনিন](/blog/alex-in-benin), [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [গিনি](/blog/alex-in-guinea) আর [মধ্য আফ্রিকান প্রজাতন্ত্র](/blog/alex-in-central-african-republic)-ও যোগ হয়েছে। Alex [ক্যামেরুন](/blog/alex-in-cameroon) আর [মিশরে](/blog/alex-in-egypt) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
+এই রিলিজে [বেনিন](/blog/alex-in-benin), [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [গিনি](/blog/alex-in-guinea) আর [মধ্য আফ্রিকান প্রজাতন্ত্র](/blog/alex-in-central-african-republic)-ও যোগ হয়েছে। Alex [ক্যামেরুন](/blog/alex-in-cameroon) আর [মিশরে](/blog/alex-in-egypt) আগে থেকেই কাজ করে।
 
 ## সংক্ষেপে
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Самоа](/blog/alex-in-samoa), [Тонга](/blog/alex-in-tonga) и [Тувалу](/blog/alex-in-tuvalu). Alex уже работает в [Вануату](/blog/alex-in-vanuatu), [Австралии](/blog/alex-in-australia) и [Новой Зеландии](/blog/alex-in-new-zealand), и в планах — другие страны.
+В этой же версии появились [Самоа](/blog/alex-in-samoa), [Тонга](/blog/alex-in-tonga) и [Тувалу](/blog/alex-in-tuvalu). Alex уже работает в [Вануату](/blog/alex-in-vanuatu), [Австралии](/blog/alex-in-australia) и [Новой Зеландии](/blog/alex-in-new-zealand).
 
 ## Коротко
 

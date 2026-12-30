@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Vì vậy, khi Qatar là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) và [Yemen](/blog/alex-in-yemen). Alex đã hỗ trợ [Ấn Độ](/blog/alex-in-india), [Bangladesh](/blog/alex-in-bangladesh), [Philippines](/blog/alex-in-the-philippines) và [Kenya](/blog/alex-in-kenya), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) và [Yemen](/blog/alex-in-yemen). Alex đã hỗ trợ [Ấn Độ](/blog/alex-in-india), [Bangladesh](/blog/alex-in-bangladesh), [Philippines](/blog/alex-in-the-philippines) và [Kenya](/blog/alex-in-kenya).
 
 ## Tóm lại
 

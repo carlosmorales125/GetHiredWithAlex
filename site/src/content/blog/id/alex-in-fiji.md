@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Fiji adalah negara tempat tingg
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Papua Nugini](/blog/alex-in-papua-new-guinea) dan [Kepulauan Solomon](/blog/alex-in-solomon-islands). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Papua Nugini](/blog/alex-in-papua-new-guinea) dan [Kepulauan Solomon](/blog/alex-in-solomon-islands). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

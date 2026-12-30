@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex não lê formulários em tuvaluano. Pergunta-lhe pelos rótulos que não co
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Quiribáti](/blog/alex-in-kiribati). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e estão previstos mais países.
+Esta versão acrescenta também [Samoa](/blog/alex-in-samoa), [Tonga](/blog/alex-in-tonga) e [Quiribáti](/blog/alex-in-kiribati). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Em resumo
 

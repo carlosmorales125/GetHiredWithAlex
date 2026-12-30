@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: e976fad3e71d585b
+  hash: 1c055450ccd34d63
 draft: false
 ---
 
@@ -60,7 +60,7 @@ O suporte para o Gabão foi construído a partir de fontes públicas, como as le
 
 ## O que vem a seguir
 
-Esta versão acrescenta também os [Camarões](/blog/alex-in-cameroon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo), o [Mali](/blog/alex-in-mali) e o [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal), e seguem-se outros países.
+Esta versão acrescenta também os [Camarões](/blog/alex-in-cameroon), a [República Democrática do Congo](/blog/alex-in-dr-congo), a [República do Congo](/blog/alex-in-republic-of-the-congo), o [Mali](/blog/alex-in-mali) e o [Burquina Faso](/blog/alex-in-burkina-faso). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Senegal](/blog/alex-in-senegal).
 
 ## Em resumo
 

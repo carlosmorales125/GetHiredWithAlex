@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn die Komoren Ihr Wohnland sind, m
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Madagaskar](/blog/alex-in-madagascar), die [Seychellen](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) und [Dschibuti](/blog/alex-in-djibouti) hinzu. In [Frankreich](/blog/alex-in-france) und im [Tschad](/blog/alex-in-chad) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
+Mit dieser Version kommen außerdem [Madagaskar](/blog/alex-in-madagascar), die [Seychellen](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Ruanda](/blog/alex-in-rwanda) und [Dschibuti](/blog/alex-in-djibouti) hinzu. In [Frankreich](/blog/alex-in-france) und im [Tschad](/blog/alex-in-chad) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

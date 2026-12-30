@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 114875fd5fdee91b
+  hash: 7502c0e736ddc686
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Por isso, Seus dados mostra um aviso quando a Tanzânia é seu país de residên
 
 ## O que vem por aí
 
-Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya) e [Uganda](/blog/alex-in-uganda). Alex já funciona em [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e outros países estão planejados.
+Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya) e [Uganda](/blog/alex-in-uganda). Alex já funciona em [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk).
 
 ## Resumindo
 

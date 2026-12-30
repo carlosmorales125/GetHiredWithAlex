@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 307216ae8c051f30
+  hash: '41795581312e4200'
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [ফ্রান্স](/blog/alex-in-france), [মোনাকো](/blog/alex-in-monaco), [হাইতি](/blog/alex-in-haiti), [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে। এরপর আসবে অন্য দেশগুলো।
+এই রিলিজে [ফ্রান্স](/blog/alex-in-france), [মোনাকো](/blog/alex-in-monaco), [হাইতি](/blog/alex-in-haiti), [আইভরি কোস্ট](/blog/alex-in-ivory-coast) আর [সেনেগাল](/blog/alex-in-senegal)-ও যোগ হয়েছে।
 
 ## সংক্ষেপে
 

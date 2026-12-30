@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-samoa
 translatedFrom:
   language: en
-  hash: 3a334e89ea826c77
+  hash: a41ac6167c0044e7
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex সামোয়ান ভাষার ফর্ম পড়ে না�
 
 ## এরপর কী
 
-এই রিলিজে [টোঙ্গা](/blog/alex-in-tonga), [টুভালু](/blog/alex-in-tuvalu) আর [কিরিবাতি](/blog/alex-in-kiribati)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [টোঙ্গা](/blog/alex-in-tonga), [টুভালু](/blog/alex-in-tuvalu) আর [কিরিবাতি](/blog/alex-in-kiribati)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে।
 
 ## সংক্ষেপে
 

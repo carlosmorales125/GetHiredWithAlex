@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Chad adalah negara tempat tingg
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di [Kamerun](/blog/alex-in-cameroon) dan [Mesir](/blog/alex-in-egypt), dan negara lainnya menyusul.
+Rilis ini juga menambahkan [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea), dan [Republik Afrika Tengah](/blog/alex-in-central-african-republic). Alex sudah berfungsi di [Kamerun](/blog/alex-in-cameroon) dan [Mesir](/blog/alex-in-egypt).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jordan
 translatedFrom:
   language: en
-  hash: fd730ffbdebceb1f
+  hash: c2397dac5306bcc4
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex हे कधीच भरत नाही, कधीच उत्तर �
 
 ## पुढे काय
 
-या रिलीझमध्ये [इराक](/blog/alex-in-iraq), [सीरिया](/blog/alex-in-syria), [पॅलेस्टाईन](/blog/alex-in-palestine) आणि [लेबनॉन](/blog/alex-in-lebanon) या देशांचीही भर पडली आहे. Alex [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae) आणि [इजिप्तमध्ये](/blog/alex-in-egypt) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [इराक](/blog/alex-in-iraq), [सीरिया](/blog/alex-in-syria), [पॅलेस्टाईन](/blog/alex-in-palestine) आणि [लेबनॉन](/blog/alex-in-lebanon) या देशांचीही भर पडली आहे. Alex [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae) आणि [इजिप्तमध्ये](/blog/alex-in-egypt) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

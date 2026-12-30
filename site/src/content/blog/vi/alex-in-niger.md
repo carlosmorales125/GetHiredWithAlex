@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Vì vậy, khi Niger là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Chad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) và [Cộng hòa Trung Phi](/blog/alex-in-central-african-republic). Alex đã hỗ trợ [Mali](/blog/alex-in-mali) và [Burkina Faso](/blog/alex-in-burkina-faso).
 
 ## Tóm lại
 

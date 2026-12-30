@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liberia
 translatedFrom:
   language: en
-  hash: fb8b9dc2a6c7c082
+  hash: f3328a91bb49a69a
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[赞比亚](/blog/alex-in-zambia)、[津巴布韦](/blog/alex-in-zimbabwe)、[马拉维](/blog/alex-in-malawi)、[毛里求斯](/blog/alex-in-mauritius)、[莱索托](/blog/alex-in-lesotho)、[斯威士兰](/blog/alex-in-eswatini)、[南苏丹](/blog/alex-in-south-sudan)、[苏丹](/blog/alex-in-sudan)、[塞拉利昂](/blog/alex-in-sierra-leone)、[冈比亚](/blog/alex-in-the-gambia)和[马耳他](/blog/alex-in-malta)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)、[几内亚](/blog/alex-in-guinea)、[加纳](/blog/alex-in-ghana)和[尼日利亚](/blog/alex-in-nigeria)，并计划支持更多国家。
+这次更新还新增了对[赞比亚](/blog/alex-in-zambia)、[津巴布韦](/blog/alex-in-zimbabwe)、[马拉维](/blog/alex-in-malawi)、[毛里求斯](/blog/alex-in-mauritius)、[莱索托](/blog/alex-in-lesotho)、[斯威士兰](/blog/alex-in-eswatini)、[南苏丹](/blog/alex-in-south-sudan)、[苏丹](/blog/alex-in-sudan)、[塞拉利昂](/blog/alex-in-sierra-leone)、[冈比亚](/blog/alex-in-the-gambia)和[马耳他](/blog/alex-in-malta)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)、[几内亚](/blog/alex-in-guinea)、[加纳](/blog/alex-in-ghana)和[尼日利亚](/blog/alex-in-nigeria)。
 
 ## 简而言之
 

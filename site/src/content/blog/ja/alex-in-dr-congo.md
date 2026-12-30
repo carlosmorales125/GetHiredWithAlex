@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dr-congo
 translatedFrom:
   language: en
-  hash: e7f9bdd6c3898110
+  hash: 8ed0d01463c0bd23
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[カメルーン](/blog/alex-in-cameroon)、[ガボン](/blog/alex-in-gabon)、[コンゴ共和国](/blog/alex-in-republic-of-the-congo)、[マリ](/blog/alex-in-mali)、[ブルキナファソ](/blog/alex-in-burkina-faso)にも対応しました。[コートジボワール](/blog/alex-in-ivory-coast)と[セネガル](/blog/alex-in-senegal)には、Alex はすでに対応しています。次は、ほかの国々です。
+今回のリリースでは、[カメルーン](/blog/alex-in-cameroon)、[ガボン](/blog/alex-in-gabon)、[コンゴ共和国](/blog/alex-in-republic-of-the-congo)、[マリ](/blog/alex-in-mali)、[ブルキナファソ](/blog/alex-in-burkina-faso)にも対応しました。[コートジボワール](/blog/alex-in-ivory-coast)と[セネガル](/blog/alex-in-senegal)には、Alex はすでに対応しています。
 
 ## まとめ
 

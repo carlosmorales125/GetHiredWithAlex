@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 5047cf0bc7cf8f1b
+  hash: d20099ddf7af844b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Гаити](/blog/alex-in-haiti), [Кот-д’Ивуар](/blog/alex-in-ivory-coast) и [Сенегал](/blog/alex-in-senegal). Анкеты на французском Alex читает ещё с более ранних версий в [Швейцарии](/blog/alex-in-switzerland), [Бельгии](/blog/alex-in-belgium) и [Люксембурге](/blog/alex-in-luxembourg). Следующими будут другие страны.
+В этой же версии появились [Монако](/blog/alex-in-monaco), [Канада](/blog/alex-in-canada), [Гаити](/blog/alex-in-haiti), [Кот-д’Ивуар](/blog/alex-in-ivory-coast) и [Сенегал](/blog/alex-in-senegal). Анкеты на французском Alex читает ещё с более ранних версий в [Швейцарии](/blog/alex-in-switzerland), [Бельгии](/blog/alex-in-belgium) и [Люксембурге](/blog/alex-in-luxembourg).
 
 ## Коротко
 

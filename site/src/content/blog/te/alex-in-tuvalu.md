@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex టువాలువన్ భాషలో ఉన్న ఫారమ్‌
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సమోవా](/blog/alex-in-samoa), [టోంగా](/blog/alex-in-tonga), [కిరిబాటి](/blog/alex-in-kiribati) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సమోవా](/blog/alex-in-samoa), [టోంగా](/blog/alex-in-tonga), [కిరిబాటి](/blog/alex-in-kiribati) కూడా చేరాయి. Alex ఇప్పటికే [వనాటు](/blog/alex-in-vanuatu), [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

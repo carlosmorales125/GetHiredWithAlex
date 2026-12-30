@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 40c166439a11c4e5
+  hash: 710a0098a60456ca
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [ترینیداد اور ٹوباگو](/blog/alex-in-trinidad-and-tobago)، [بارباڈوس](/blog/alex-in-barbados) اور [سینٹ ونسنٹ اور گرینیڈائنز](/blog/alex-in-saint-vincent-and-the-grenadines) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ [سلطنت متحدہ](/blog/alex-in-the-uk) اور [کینیڈا](/blog/alex-in-canada) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [ترینیداد اور ٹوباگو](/blog/alex-in-trinidad-and-tobago)، [بارباڈوس](/blog/alex-in-barbados) اور [سینٹ ونسنٹ اور گرینیڈائنز](/blog/alex-in-saint-vincent-and-the-grenadines) بھی شامل ہوئے ہیں، اور کیریبین کے انگریزی بولنے والے آٹھ اور ممالک بھی۔ [سلطنت متحدہ](/blog/alex-in-the-uk) اور [کینیڈا](/blog/alex-in-canada) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [गिनी](/blog/alex-in-guinea) आणि [केंद्रीय अफ्रिकी प्रजासत्ताक](/blog/alex-in-central-african-republic) या देशांचीही भर पडली आहे. [कॅमेरून](/blog/alex-in-cameroon) आणि [इजिप्त](/blog/alex-in-egypt) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर देशांची पाळी आहे.
+या रिलीझमध्ये [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [गिनी](/blog/alex-in-guinea) आणि [केंद्रीय अफ्रिकी प्रजासत्ताक](/blog/alex-in-central-african-republic) या देशांचीही भर पडली आहे. [कॅमेरून](/blog/alex-in-cameroon) आणि [इजिप्त](/blog/alex-in-egypt) मध्ये Alex आधीपासूनच काम करते.
 
 ## थोडक्यात
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID నంబర్‌లో [పదకొండు అంకెలు](https://
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [భారతదేశం](/blog/alex-in-india), [బంగ్లాదేశ్](/blog/alex-in-bangladesh), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [కువైట్](/blog/alex-in-kuwait), [బహ్రెయిన్](/blog/alex-in-bahrain), [ఓమన్](/blog/alex-in-oman), [యెమెన్](/blog/alex-in-yemen) కూడా చేరాయి. Alex ఇప్పటికే [భారతదేశం](/blog/alex-in-india), [బంగ్లాదేశ్](/blog/alex-in-bangladesh), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

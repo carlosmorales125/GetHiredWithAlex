@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-new-zealand
 translatedFrom:
   language: en
-  hash: 88f7ba4812bffb7d
+  hash: 453fce108d39e951
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi New Zealand là quốc gia bạn sống, Thông tin của bạn h
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Úc](/blog/alex-in-australia), [Vương quốc Anh](/blog/alex-in-the-uk) và [Ireland](/blog/alex-in-ireland). Alex đã hỗ trợ [Canada](/blog/alex-in-canada) và [Singapore](/blog/alex-in-singapore), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Úc](/blog/alex-in-australia), [Vương quốc Anh](/blog/alex-in-the-uk) và [Ireland](/blog/alex-in-ireland). Alex đã hỗ trợ [Canada](/blog/alex-in-canada) và [Singapore](/blog/alex-in-singapore).
 
 ## Tóm lại
 

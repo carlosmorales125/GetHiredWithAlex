@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti) और [आइवरी कोस्ट](/blog/alex-in-ivory-coast) भी जुड़े हैं, और हर देश की अपनी पोस्ट है। इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti) और [आइवरी कोस्ट](/blog/alex-in-ivory-coast) भी जुड़े हैं, और हर देश की अपनी पोस्ट है।
 
 ## संक्षेप में
 

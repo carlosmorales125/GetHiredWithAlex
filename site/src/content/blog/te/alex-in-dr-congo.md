@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dr-congo
 translatedFrom:
   language: en
-  hash: e7f9bdd6c3898110
+  hash: 8ed0d01463c0bd23
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [కామెరూన్](/blog/alex-in-cameroon), [గేబన్](/blog/alex-in-gabon), [కాంగో గణతంత్రం](/blog/alex-in-republic-of-the-congo), [మాలి](/blog/alex-in-mali), [బుర్కినా ఫాసో](/blog/alex-in-burkina-faso) కూడా చేరాయి. Alex ఇప్పటికే [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [కామెరూన్](/blog/alex-in-cameroon), [గేబన్](/blog/alex-in-gabon), [కాంగో గణతంత్రం](/blog/alex-in-republic-of-the-congo), [మాలి](/blog/alex-in-mali), [బుర్కినా ఫాసో](/blog/alex-in-burkina-faso) కూడా చేరాయి. Alex ఇప్పటికే [ఐవరీ కోస్ట్](/blog/alex-in-ivory-coast), [సెనెగల్](/blog/alex-in-senegal) లలో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 40c166439a11c4e5
+  hash: 710a0098a60456ca
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[トリニダード・トバゴ](/blog/alex-in-trinidad-and-tobago)、[バルバドス](/blog/alex-in-barbados)、[セントビンセント及びグレナディーン諸島](/blog/alex-in-saint-vincent-and-the-grenadines)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex は[イギリス](/blog/alex-in-the-uk)、[カナダ](/blog/alex-in-canada)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[トリニダード・トバゴ](/blog/alex-in-trinidad-and-tobago)、[バルバドス](/blog/alex-in-barbados)、[セントビンセント及びグレナディーン諸島](/blog/alex-in-saint-vincent-and-the-grenadines)に加えて、カリブ海地域で英語を使うあと八つの国にも対応しました。Alex は[イギリス](/blog/alex-in-the-uk)、[カナダ](/blog/alex-in-canada)にもすでに対応しています。
 
 ## まとめ
 

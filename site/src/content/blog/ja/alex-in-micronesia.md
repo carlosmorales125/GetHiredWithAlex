@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex はチューク語、ポンペイ語、コスラエ語、ヤップ語など
 
 ## 今後の予定
 
-今回のリリースでは、[マーシャル諸島](/blog/alex-in-the-marshall-islands)、[パラオ](/blog/alex-in-palau)、[ナウル](/blog/alex-in-nauru)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[マーシャル諸島](/blog/alex-in-the-marshall-islands)、[パラオ](/blog/alex-in-palau)、[ナウル](/blog/alex-in-nauru)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

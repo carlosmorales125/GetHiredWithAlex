@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex 不读托克皮辛语或希里莫图语的表格。遇到读不懂的标签
 
 ## 接下来
 
-这次更新还新增了对[斐济](/blog/alex-in-fiji)和[所罗门群岛](/blog/alex-in-solomon-islands)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)，并计划支持更多国家。
+这次更新还新增了对[斐济](/blog/alex-in-fiji)和[所罗门群岛](/blog/alex-in-solomon-islands)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)。
 
 ## 简而言之
 

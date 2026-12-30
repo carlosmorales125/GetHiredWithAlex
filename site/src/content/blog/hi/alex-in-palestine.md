@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [इराक](/blog/alex-in-iraq), [सीरिया](/blog/alex-in-syria), [जॉर्डन](/blog/alex-in-jordan) और [लेबनान](/blog/alex-in-lebanon) भी जुड़े हैं। Alex [सऊदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमीरात](/blog/alex-in-the-uae) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [इराक](/blog/alex-in-iraq), [सीरिया](/blog/alex-in-syria), [जॉर्डन](/blog/alex-in-jordan) और [लेबनान](/blog/alex-in-lebanon) भी जुड़े हैं। Alex [सऊदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमीरात](/blog/alex-in-the-uae) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है।
 
 ## संक्षेप में
 

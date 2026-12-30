@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: a1ee2667ba1f778a
+  hash: 80b77019d53cb3ea
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Por isso, Seus dados mostra um aviso quando a Costa do Marfim é seu país de re
 
 ## O que vem por aí
 
-Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e o [Senegal](/blog/alex-in-senegal), cada país com seu próprio post. Outros países vêm em seguida.
+Esta versão também adiciona a [França](/blog/alex-in-france), [Mônaco](/blog/alex-in-monaco), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti) e o [Senegal](/blog/alex-in-senegal), cada país com seu próprio post.
 
 ## Resumindo
 

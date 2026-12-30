@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: 14a71ee2cdf3c13e
+  hash: 7922b155c54ff06a
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[加蓬](/blog/alex-in-gabon)、[刚果民主共和国](/blog/alex-in-dr-congo)、[刚果共和国](/blog/alex-in-republic-of-the-congo)、[马里](/blog/alex-in-mali)和[布基纳法索](/blog/alex-in-burkina-faso)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)，接下来是其他国家。
+这次更新还新增了对[加蓬](/blog/alex-in-gabon)、[刚果民主共和国](/blog/alex-in-dr-congo)、[刚果共和国](/blog/alex-in-republic-of-the-congo)、[马里](/blog/alex-in-mali)和[布基纳法索](/blog/alex-in-burkina-faso)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)。
 
 ## 简而言之
 

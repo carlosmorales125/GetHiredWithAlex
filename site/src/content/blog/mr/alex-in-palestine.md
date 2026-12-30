@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [इराक](/blog/alex-in-iraq), [सीरिया](/blog/alex-in-syria), [जॉर्डन](/blog/alex-in-jordan) आणि [लेबनॉन](/blog/alex-in-lebanon) या देशांचीही भर पडली आहे. Alex [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae) आणि [इजिप्तमध्ये](/blog/alex-in-egypt) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [इराक](/blog/alex-in-iraq), [सीरिया](/blog/alex-in-syria), [जॉर्डन](/blog/alex-in-jordan) आणि [लेबनॉन](/blog/alex-in-lebanon) या देशांचीही भर पडली आहे. Alex [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae) आणि [इजिप्तमध्ये](/blog/alex-in-egypt) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

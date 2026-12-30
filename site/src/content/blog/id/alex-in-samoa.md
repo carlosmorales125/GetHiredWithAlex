@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-samoa
 translatedFrom:
   language: en
-  hash: 3a334e89ea826c77
+  hash: a41ac6167c0044e7
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Karena itulah Data Anda menampilkan catatan jika Samoa adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Tonga](/blog/alex-in-tonga), [Tuvalu](/blog/alex-in-tuvalu), dan [Kiribati](/blog/alex-in-kiribati). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Tonga](/blog/alex-in-tonga), [Tuvalu](/blog/alex-in-tuvalu), dan [Kiribati](/blog/alex-in-kiribati). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ C’est pourquoi Vos informations affichent une note quand l’Irak est votre pa
 
 ## La suite
 
-La [Syrie](/blog/alex-in-syria) arrive dans la même version. Alex fonctionne déjà en [Arabie saoudite](/blog/alex-in-saudi-arabia), au [Koweït](/blog/alex-in-kuwait), aux [Émirats arabes unis](/blog/alex-in-the-uae) et en [Égypte](/blog/alex-in-egypt), et d’autres pays sont prévus.
+La [Syrie](/blog/alex-in-syria) arrive dans la même version. Alex fonctionne déjà en [Arabie saoudite](/blog/alex-in-saudi-arabia), au [Koweït](/blog/alex-in-kuwait), aux [Émirats arabes unis](/blog/alex-in-the-uae) et en [Égypte](/blog/alex-in-egypt).
 
 ## En bref
 

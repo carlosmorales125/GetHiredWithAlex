@@ -332,7 +332,7 @@ export const citizensOf = (id: string, person: string, country: string): Questio
 const PREFIXES = ['', 'و', 'ف', 'ب', 'ل', 'ك'];
 const YOURS = ['ك', 'كم', 'ه', 'ها', 'ي'];
 /** A noun in the ways a label writes it: قيد، القيد، والقيد، بالقيد، للقيد، قيدك، وقيدكم. */
-const noun = (...words: readonly string[]): string[] =>
+export const noun = (...words: readonly string[]): string[] =>
   words.flatMap((word) => {
     const stem = word.endsWith('ة') ? `${word.slice(0, -1)}ت` : word;
     return [
@@ -342,7 +342,7 @@ const noun = (...words: readonly string[]): string[] =>
     ];
   });
 /** What a person is, of a man or a woman: لاجئ، لاجئة، واللاجئ، كلاجئة. */
-const trait = (...words: readonly string[]): string[] =>
+export const trait = (...words: readonly string[]): string[] =>
   words.flatMap((word) =>
     [word, `${word}ة`].flatMap((form) =>
       ['', 'و', 'ف', 'ك', 'ال', 'وال', 'بال', 'كال', 'لل'].map((prefix) => `${prefix}${form}`),
@@ -353,7 +353,7 @@ const ARE_YOU = [
   ...['أنا', 'أنت'],
 ];
 /** Words that mean something else too ("طابق علوي", an upper floor): only where the person is asked. */
-const asked = (...words: readonly string[]): string[] => [
+export const asked = (...words: readonly string[]): string[] => [
   ...joined(
     ARE_YOU,
     words.flatMap((word) => [word, `${word}ة`]),

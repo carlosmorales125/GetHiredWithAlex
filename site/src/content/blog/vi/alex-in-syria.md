@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-syria
 translatedFrom:
   language: en
-  hash: 7edc598cbef3b408
+  hash: 4dc2051a604e1e5a
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Vì vậy, khi Syria là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-[Iraq](/blog/alex-in-iraq) cũng có trong bản phát hành này. Alex đã hỗ trợ [Ai Cập](/blog/alex-in-egypt), [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Đức](/blog/alex-in-germany), và chúng tôi dự định thêm nhiều nước nữa.
+[Iraq](/blog/alex-in-iraq) cũng có trong bản phát hành này. Alex đã hỗ trợ [Ai Cập](/blog/alex-in-egypt), [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Đức](/blog/alex-in-germany).
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kuwait
 translatedFrom:
   language: en
-  hash: 0bf51bf6485d4d20
+  hash: 987d86aea551851d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Civil ID は [12 桁で、その中に生年月日が含まれています](http
 
 ## 今後の予定
 
-今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[カタール](/blog/alex-in-qatar)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[エジプト](/blog/alex-in-egypt)、[スーダン](/blog/alex-in-sudan)、[インド](/blog/alex-in-india)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[カタール](/blog/alex-in-qatar)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[エジプト](/blog/alex-in-egypt)、[スーダン](/blog/alex-in-sudan)、[インド](/blog/alex-in-india)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

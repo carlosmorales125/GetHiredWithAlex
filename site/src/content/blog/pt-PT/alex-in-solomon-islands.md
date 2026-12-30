@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex não lê formulários em pijin (o crioulo das ilhas). Pergunta-lhe pelos r�
 
 ## O que vem a seguir
 
-Esta versão acrescenta também as [Fiji](/blog/alex-in-fiji) e a [Papua-Nova Guiné](/blog/alex-in-papua-new-guinea). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e estão previstos mais países.
+Esta versão acrescenta também as [Fiji](/blog/alex-in-fiji) e a [Papua-Nova Guiné](/blog/alex-in-papua-new-guinea). Alex já funciona em [Vanuatu](/blog/alex-in-vanuatu), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Em resumo
 

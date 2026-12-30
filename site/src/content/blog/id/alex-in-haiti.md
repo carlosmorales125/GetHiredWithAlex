@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: 0ec43d321958211c
+  hash: ec1db437956a58f9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Haiti adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal). Negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Monako](/blog/alex-in-monaco), [Kanada](/blog/alex-in-canada), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal).
 
 ## Singkatnya
 

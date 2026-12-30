@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kuwait
 translatedFrom:
   language: en
-  hash: 0bf51bf6485d4d20
+  hash: 987d86aea551851d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Por eso Tus datos muestra una nota cuando Kuwait es tu país de residencia, con 
 
 ## Lo que viene
 
-Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Baréin](/blog/alex-in-bahrain), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan), [India](/blog/alex-in-india) y [Filipinas](/blog/alex-in-the-philippines), y hay más países previstos.
+Esta versión también añade [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Baréin](/blog/alex-in-bahrain), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan), [India](/blog/alex-in-india) y [Filipinas](/blog/alex-in-the-philippines).
 
 ## En resumen
 

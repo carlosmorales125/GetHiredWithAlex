@@ -62,7 +62,7 @@ That is why Your details shows a note when the Marshall Islands is your home cou
 
 ## What's next
 
-This release also adds [Micronesia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) and [Nauru](/blog/alex-in-nauru). Alex already works in [Australia](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) and [the Philippines](/blog/alex-in-the-philippines), and more countries are planned.
+This release also adds [Micronesia](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) and [Nauru](/blog/alex-in-nauru). Alex already works in [Australia](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) and [the Philippines](/blog/alex-in-the-philippines).
 
 ## In short
 

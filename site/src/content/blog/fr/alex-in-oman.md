@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ C’est pourquoi Vos informations affichent une note quand Oman est votre pays d
 
 ## La suite
 
-Cette version ajoute aussi l’[Arabie saoudite](/blog/alex-in-saudi-arabia), les [Émirats arabes unis](/blog/alex-in-the-uae), le [Qatar](/blog/alex-in-qatar), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain) et le [Yémen](/blog/alex-in-yemen). Alex fonctionne déjà en [Égypte](/blog/alex-in-egypt), au [Soudan](/blog/alex-in-sudan), en [Inde](/blog/alex-in-india) et aux [Philippines](/blog/alex-in-the-philippines), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Arabie saoudite](/blog/alex-in-saudi-arabia), les [Émirats arabes unis](/blog/alex-in-the-uae), le [Qatar](/blog/alex-in-qatar), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain) et le [Yémen](/blog/alex-in-yemen). Alex fonctionne déjà en [Égypte](/blog/alex-in-egypt), au [Soudan](/blog/alex-in-sudan), en [Inde](/blog/alex-in-india) et aux [Philippines](/blog/alex-in-the-philippines).
 
 ## En bref
 

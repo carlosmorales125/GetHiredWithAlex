@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-samoa
 translatedFrom:
   language: en
-  hash: 3a334e89ea826c77
+  hash: a41ac6167c0044e7
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex सामोअन भाषेतील फॉर्म वाचत न�
 
 ## पुढे काय
 
-या रिलीझमध्ये [टोंगा](/blog/alex-in-tonga), [टुवालु](/blog/alex-in-tuvalu) आणि [किरीबाटी](/blog/alex-in-kiribati) या देशांचीही भर पडली आहे. Alex [वानुआतु](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [न्यूझीलंडमध्ये](/blog/alex-in-new-zealand) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [टोंगा](/blog/alex-in-tonga), [टुवालु](/blog/alex-in-tuvalu) आणि [किरीबाटी](/blog/alex-in-kiribati) या देशांचीही भर पडली आहे. Alex [वानुआतु](/blog/alex-in-vanuatu), [ऑस्ट्रेलिया](/blog/alex-in-australia) आणि [न्यूझीलंडमध्ये](/blog/alex-in-new-zealand) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

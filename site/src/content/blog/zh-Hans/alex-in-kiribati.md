@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kiribati
 translatedFrom:
   language: en
-  hash: aca2a56ed0dd950c
+  hash: b58915ccb4ba17e5
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex 不读基里巴斯语的表格。遇到读不懂的标签，Alex 会问你�
 
 ## 接下来
 
-这次更新还新增了对[萨摩亚](/blog/alex-in-samoa)、[汤加](/blog/alex-in-tonga)和[图瓦卢](/blog/alex-in-tuvalu)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)，并计划支持更多国家。
+这次更新还新增了对[萨摩亚](/blog/alex-in-samoa)、[汤加](/blog/alex-in-tonga)和[图瓦卢](/blog/alex-in-tuvalu)的支持。Alex 此前已经支持[瓦努阿图](/blog/alex-in-vanuatu)、[澳大利亚](/blog/alex-in-australia)和[新西兰](/blog/alex-in-new-zealand)。
 
 ## 简而言之
 

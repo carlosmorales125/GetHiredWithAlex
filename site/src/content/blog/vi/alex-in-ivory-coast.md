@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: a1ee2667ba1f778a
+  hash: 80b77019d53cb3ea
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Vì vậy, khi Bờ Biển Ngà là quốc gia bạn sống, Thông tin của b�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Pháp](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) và [Senegal](/blog/alex-in-senegal), mỗi nước có một bài viết riêng. Tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Pháp](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Canada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti) và [Senegal](/blog/alex-in-senegal), mỗi nước có một bài viết riêng.
 
 ## Tóm lại
 

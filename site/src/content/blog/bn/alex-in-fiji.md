@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex ফিজিয়ান বা ফিজি হিন্দি ভাষ�
 
 ## এরপর কী
 
-এই রিলিজে [পাপুয়া নিউ গিনি](/blog/alex-in-papua-new-guinea) আর [সলোমন দ্বীপপুঞ্জ](/blog/alex-in-solomon-islands)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [পাপুয়া নিউ গিনি](/blog/alex-in-papua-new-guinea) আর [সলোমন দ্বীপপুঞ্জ](/blog/alex-in-solomon-islands)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে।
 
 ## সংক্ষেপে
 

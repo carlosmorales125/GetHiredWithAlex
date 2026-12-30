@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex はフィジー語やフィジー・ヒンディー語のフォームを読
 
 ## 今後の予定
 
-今回のリリースでは、[パプアニューギニア](/blog/alex-in-papua-new-guinea)、[ソロモン諸島](/blog/alex-in-solomon-islands)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[パプアニューギニア](/blog/alex-in-papua-new-guinea)、[ソロモン諸島](/blog/alex-in-solomon-islands)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しています。
 
 ## まとめ
 

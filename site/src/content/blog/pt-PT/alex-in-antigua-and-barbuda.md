@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 0d5303ccc6eeef66
+  hash: db40b67429d6f697
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Este suporte foi construído a partir de fontes públicas: o Labour Code, a fich
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Domínica](/blog/alex-in-dominica), [São Cristóvão e Neves](/blog/alex-in-saint-kitts-and-nevis) e [Santa Lúcia](/blog/alex-in-saint-lucia), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic), e estão previstos mais países.
+Esta versão acrescenta também a [Domínica](/blog/alex-in-dominica), [São Cristóvão e Neves](/blog/alex-in-saint-kitts-and-nevis) e [Santa Lúcia](/blog/alex-in-saint-lucia), e mais oito países de língua inglesa nas Caraíbas. Alex já funciona no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e na [República Dominicana](/blog/alex-in-dominican-republic).
 
 ## Em resumo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex নাউরুয়ান ভাষার ফর্ম পড়ে ন�
 
 ## এরপর কী
 
-এই রিলিজে [মার্শাল দ্বীপপুঞ্জ](/blog/alex-in-the-marshall-islands), [মাইক্রোনেশিয়া](/blog/alex-in-micronesia) আর [পালাউ](/blog/alex-in-palau)-ও যোগ হয়েছে। Alex আগে থেকেই [অস্ট্রেলিয়া](/blog/alex-in-australia), [নিউজিল্যান্ড](/blog/alex-in-new-zealand) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [মার্শাল দ্বীপপুঞ্জ](/blog/alex-in-the-marshall-islands), [মাইক্রোনেশিয়া](/blog/alex-in-micronesia) আর [পালাউ](/blog/alex-in-palau)-ও যোগ হয়েছে। Alex আগে থেকেই [অস্ট্রেলিয়া](/blog/alex-in-australia), [নিউজিল্যান্ড](/blog/alex-in-new-zealand) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে।
 
 ## সংক্ষেপে
 

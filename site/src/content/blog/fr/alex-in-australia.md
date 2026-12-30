@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-australia
 translatedFrom:
   language: en
-  hash: 27eebf8be42cc5fe
+  hash: be0427a73f59f41a
 draft: false
 ---
 
@@ -61,7 +61,7 @@ C’est pourquoi Vos informations affichent une note quand l’Australie est vot
 
 ## La suite
 
-Cette version ajoute aussi la [Nouvelle-Zélande](/blog/alex-in-new-zealand), le [Royaume-Uni](/blog/alex-in-the-uk) et l’[Irlande](/blog/alex-in-ireland). Alex fonctionne déjà au [Canada](/blog/alex-in-canada) et à [Singapour](/blog/alex-in-singapore), et d’autres pays sont prévus.
+Cette version ajoute aussi la [Nouvelle-Zélande](/blog/alex-in-new-zealand), le [Royaume-Uni](/blog/alex-in-the-uk) et l’[Irlande](/blog/alex-in-ireland). Alex fonctionne déjà au [Canada](/blog/alex-in-canada) et à [Singapour](/blog/alex-in-singapore).
 
 ## En bref
 

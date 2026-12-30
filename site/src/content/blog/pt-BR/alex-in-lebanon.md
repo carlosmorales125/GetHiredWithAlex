@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-lebanon
 translatedFrom:
   language: en
-  hash: 639086a35e01a060
+  hash: b0b9a9532311d6d9
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Por isso, Seus dados mostra um aviso quando o Líbano é seu país, com o link *
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Iraque](/blog/alex-in-iraq), a [Síria](/blog/alex-in-syria), a [Jordânia](/blog/alex-in-jordan) e a [Palestina](/blog/alex-in-palestine). Alex já funciona na [França](/blog/alex-in-france), na [Arábia Saudita](/blog/alex-in-saudi-arabia), nos [Emirados Árabes Unidos](/blog/alex-in-the-uae) e no [Egito](/blog/alex-in-egypt), e outros países estão planejados.
+Esta versão também adiciona o [Iraque](/blog/alex-in-iraq), a [Síria](/blog/alex-in-syria), a [Jordânia](/blog/alex-in-jordan) e a [Palestina](/blog/alex-in-palestine). Alex já funciona na [França](/blog/alex-in-france), na [Arábia Saudita](/blog/alex-in-saudi-arabia), nos [Emirados Árabes Unidos](/blog/alex-in-the-uae) e no [Egito](/blog/alex-in-egypt).
 
 ## Resumindo
 

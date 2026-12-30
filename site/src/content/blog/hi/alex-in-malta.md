@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-malta
 translatedFrom:
   language: en
-  hash: f51201d9a0d71631
+  hash: 2dbe354e32a3749b
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex माल्टीज़ के फ़ॉर्म नहीं पढ़�
 
 ## आगे क्या
 
-इस रिलीज़ में [ज़ाम्बिया](/blog/alex-in-zambia), [ज़िम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [मॉरीशस](/blog/alex-in-mauritius), [लेसोथो](/blog/alex-in-lesotho), [एस्वाटिनी](/blog/alex-in-eswatini), [दक्षिण सूडान](/blog/alex-in-south-sudan), [सूडान](/blog/alex-in-sudan), [लाइबेरिया](/blog/alex-in-liberia), [सिएरा लियोन](/blog/alex-in-sierra-leone) और [गाम्बिया](/blog/alex-in-the-gambia) भी जुड़े हैं। Alex [आयरलैंड](/blog/alex-in-ireland), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [स्पेन](/blog/alex-in-spain) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [ज़ाम्बिया](/blog/alex-in-zambia), [ज़िम्बाब्वे](/blog/alex-in-zimbabwe), [मलावी](/blog/alex-in-malawi), [मॉरीशस](/blog/alex-in-mauritius), [लेसोथो](/blog/alex-in-lesotho), [एस्वाटिनी](/blog/alex-in-eswatini), [दक्षिण सूडान](/blog/alex-in-south-sudan), [सूडान](/blog/alex-in-sudan), [लाइबेरिया](/blog/alex-in-liberia), [सिएरा लियोन](/blog/alex-in-sierra-leone) और [गाम्बिया](/blog/alex-in-the-gambia) भी जुड़े हैं। Alex [आयरलैंड](/blog/alex-in-ireland), [यूनाइटेड किंगडम](/blog/alex-in-the-uk) और [स्पेन](/blog/alex-in-spain) में पहले से काम करता है।
 
 ## संक्षेप में
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: d999d9a43a03b8b7
+  hash: 78d73f336827c309
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando Mônaco é seu país de residência,
 
 ## O que vem por aí
 
-Esta versão também adiciona a [França](/blog/alex-in-france), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal). Outros países vêm em seguida.
+Esta versão também adiciona a [França](/blog/alex-in-france), o [Canadá](/blog/alex-in-canada), o [Haiti](/blog/alex-in-haiti), a [Costa do Marfim](/blog/alex-in-ivory-coast) e o [Senegal](/blog/alex-in-senegal).
 
 ## Resumindo
 

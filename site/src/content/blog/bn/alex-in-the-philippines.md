@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: 3c89887dc541cb7e
+  hash: 244066874dc5e90d
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [নামিবিয়া](/blog/alex-in-namibia), [বতসোয়ানা](/blog/alex-in-botswana), [নাইজেরিয়া](/blog/alex-in-nigeria), [ঘানা](/blog/alex-in-ghana), [কেনিয়া](/blog/alex-in-kenya), [উগান্ডা](/blog/alex-in-uganda) আর [তাঞ্জানিয়া](/blog/alex-in-tanzania)-ও যোগ হয়েছে। Alex আগে থেকেই [সিঙ্গাপুর](/blog/alex-in-singapore) আর [ভিয়েতনামে](/blog/alex-in-vietnam) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [দক্ষিণ আফ্রিকা](/blog/alex-in-south-africa), [নামিবিয়া](/blog/alex-in-namibia), [বতসোয়ানা](/blog/alex-in-botswana), [নাইজেরিয়া](/blog/alex-in-nigeria), [ঘানা](/blog/alex-in-ghana), [কেনিয়া](/blog/alex-in-kenya), [উগান্ডা](/blog/alex-in-uganda) আর [তাঞ্জানিয়া](/blog/alex-in-tanzania)-ও যোগ হয়েছে। Alex আগে থেকেই [সিঙ্গাপুর](/blog/alex-in-singapore) আর [ভিয়েতনামে](/blog/alex-in-vietnam) কাজ করে।
 
 ## সংক্ষেপে
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Komoro adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Madagaskar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), dan [Jibuti](/blog/alex-in-djibouti). Alex sudah berfungsi di [Prancis](/blog/alex-in-france) dan [Chad](/blog/alex-in-chad), dan negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Madagaskar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), dan [Jibuti](/blog/alex-in-djibouti). Alex sudah berfungsi di [Prancis](/blog/alex-in-france) dan [Chad](/blog/alex-in-chad).
 
 ## Singkatnya
 

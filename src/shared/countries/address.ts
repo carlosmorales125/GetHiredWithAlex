@@ -27,6 +27,8 @@ import {
   lebaneseGovernorateInFrench,
   PALESTINIAN_GOVERNORATES,
 } from './jo-ps-lb-places';
+import { ALGERIAN_WILAYAS, MOROCCAN_REGIONS, TUNISIAN_GOVERNORATES } from './ma-dz-tn-places';
+import { LIBYAN_DISTRICTS, MAURITANIAN_WILAYAS, SOMALI_REGIONS } from './ly-mr-so-places';
 import { SAUDI_REGIONS, YEMENI_GOVERNORATES } from './sa-ye-places';
 
 export type AddressField = 'street' | 'area' | 'city' | 'region' | 'postalCode';
@@ -843,6 +845,9 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   JO: JORDANIAN_GOVERNORATES,
   PS: PALESTINIAN_GOVERNORATES,
   LB: LEBANESE_GOVERNORATES,
+  MA: MOROCCAN_REGIONS,
+  DZ: ALGERIAN_WILAYAS,
+  TN: TUNISIAN_GOVERNORATES,
   CM: CAMEROONIAN_REGIONS,
   GA: GABONESE_PROVINCES,
   GN: GUINEAN_REGIONS,
@@ -854,6 +859,9 @@ const CENTRAL_AFRICAN_REGIONS: Readonly<Record<string, readonly (readonly string
   VU: VANUATU_PROVINCES,
   // `foldRegion` takes "région" and "région de" away, but not the "d'" of "Région d'Arta".
   DJ: withWords(DJIBOUTIAN_REGIONS, ["d'", 'd’', 'إقليم ', 'منطقة ']),
+  LY: LIBYAN_DISTRICTS,
+  MR: MAURITANIAN_WILAYAS,
+  SO: SOMALI_REGIONS,
   KM: withWords(COMORIAN_ISLANDS, [
     ...['Île ', 'Île autonome '].flatMap((ile) =>
       ['', 'de ', 'de la ', "d'", 'd’'].map((de) => `${ile}${de}`),
@@ -906,6 +914,13 @@ const PART_WORDS: Readonly<Record<string, RegExp>> = {
   JO: GOVERNORATE,
   PS: GOVERNORATE,
   LB: /^(?:governorate|governate|gouvernorat|mou?hafazat?) (?:of |de |du |d')?(?:the |la |l')?|^محافظه | (?:governorate|governate|gov\.?|mou?hafazat?)$/,
+  // "جهة" as `foldRegion` writes it, which takes "région de" and "ولاية" away itself.
+  MA: /^(?:region d['’]|جهه )|^region of (?:the )?/,
+  DZ: /^wilaya (?:of |de la |de l['’]|de |du |d['’])?|^province d['’]| wilaya$/,
+  TN: /^(?:governorate|gouvernorat) (?:of |de la |de l['’]|de |du |d['’])?| (?:governorate|gouvernorat)$/,
+  LY: /^district of (?:the )?| district$|^(?:شعبيه|منطقه) /,
+  MR: /^(?:la )?wil+aya (?:de l['’] ?|de la |de |du |d['’] ?|of )?| wil+aya$/,
+  SO: /^region of | gobol$|^gobolka |^(?:اقليم|محافظه) /,
   LR: /^county of | county$/,
   SL: /^district of | district$/,
   JM: /^parish of | parish$/,
@@ -941,6 +956,8 @@ const NUMBERED_NAMES: ReadonlySet<string> = new Set([
   'IQ',
   'SY',
   ...['JO', 'PS', 'LB'],
+  ...['MA', 'DZ', 'TN'],
+  ...['LY', 'MR', 'SO'],
   'LR',
   'SL',
   'JM',
@@ -999,14 +1016,23 @@ export function regionOption(
     options.some((option) => OLD_BURUNDIAN_PROVINCES.has(foldRegion(option)))
   )
     return null;
+  // A list of wilayas by their numbers alone ("16", "31"): the table is in their order.
+  if (country === 'DZ' && known && options.some((option) => /^\s*\d/u.test(option))) {
+    const numbers = options.filter((option) => /\p{L}|\d/u.test(option));
+    if (numbers.every((option) => /^\s*0?\d{1,2}\s*$/u.test(option))) {
+      const own = CENTRAL_AFRICAN_REGIONS.DZ!.indexOf(known) + 1;
+      const same = numbers.filter((option) => Number(option) === own);
+      return same.length === 1 ? same[0]! : null;
+    }
+  }
   const wanted = new Set((known ?? [region]).map((name) => foldName(country, name)));
   const found = options.filter((option) => {
     // "Western Area (Urban)" is one name, which the parts below would cut in two.
     if (country === 'SL' && wanted.has(foldName(country, option))) return true;
     const names = option
       .split(/[/(),;|]/)
-      // "Nairobi (047)": a county's code.
-      .filter((part) => country !== 'KE' || !/^\s*\d{1,3}\s*$/u.test(part))
+      // "Nairobi (047)", "Alger (16)": a county's or wilaya's number.
+      .filter((part) => !['KE', 'DZ'].includes(country) || !/^\s*\d{1,3}\s*$/u.test(part))
       .map((part) => foldName(country, part))
       .filter(Boolean);
     return names.length > 0 && names.every((name) => wanted.has(name));
@@ -1236,6 +1262,52 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
     s: 'region',
     r: 'AC',
     k: LEBANESE_GOVERNORATES.map((names) => [...names]),
+  },
+  // Morocco, Algeria and Tunisia: the bundled layout (the postcode before the town, UPU) with the neighborhood
+  // (quartier, الحي) and the region (région, الجهة), the wilaya (الولاية) or the gouvernorat (الولاية), which forms ask.
+  MA: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: MOROCCAN_REGIONS.map((names) => [...names]),
+  },
+  DZ: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: ALGERIAN_WILAYAS.map((names) => [...names]),
+  },
+  TN: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: TUNISIAN_GOVERNORATES.map((names) => [...names]),
+  },
+  // Libya and Mauritania: no bundled layout and no postcode (UPU). The part of town and the district (شعبية) or the
+  // wilaya (الولاية). Somalia: the bundled layout with the part of town, and the postcode with its two letters.
+  LY: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'district',
+    r: 'AC',
+    k: LIBYAN_DISTRICTS.map((names) => [...names]),
+  },
+  MR: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: MAURITANIAN_WILAYAS.map((names) => [...names]),
+  },
+  SO: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'neighborhood',
+    s: 'region',
+    r: 'AC',
+    k: SOMALI_REGIONS.map((names) => [...names]),
   },
   // Liberia: the county, which the bundled layout leaves out, but forms and CV guides ask it. The
   // community ("Sinkor") goes under the street. Neither is needed.
@@ -2113,6 +2185,8 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 const IN_TWO_SCRIPTS: ReadonlySet<string> = new Set([
   ...['TD', 'DJ', 'KM', 'SD', 'SA', 'YE', 'AE', 'KW', 'BH', 'OM', 'IQ', 'SY'],
   ...['JO', 'PS', 'LB'],
+  ...['MA', 'DZ', 'TN'],
+  ...['LY', 'MR', 'SO'],
 ]);
 
 /**
@@ -2120,8 +2194,9 @@ const IN_TWO_SCRIPTS: ReadonlySet<string> = new Set([
  * bundled data holds it in another language (Belarus, Kazakhstan), a Canadian province's French
  * name on a French form, a Cameroonian région's or Rwandan province's French or English name, and the
  * Arabic name of a Chadian province, a Djiboutian région, a Comorian island, a Sudanese state, a Saudi region, an
- * emirate or a Yemeni, Kuwaiti, Bahraini, Omani, Iraqi, Syrian, Jordanian, Palestinian or Lebanese governorate on an
- * Arabic form;
+ * emirate, a Yemeni, Kuwaiti, Bahraini, Omani, Iraqi, Syrian, Jordanian, Palestinian or Lebanese governorate, a
+ * Moroccan région, an Algerian or Mauritanian wilaya, a Tunisian gouvernorat, a Libyan district or a Somali region on
+ * an Arabic form;
  * otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {

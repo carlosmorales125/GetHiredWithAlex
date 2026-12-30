@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: 1e2212c0144400fe
+  hash: e0e16568218eefc6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [বেনিন](/blog/alex-in-benin), [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [চাদ](/blog/alex-in-chad) আর [মধ্য আফ্রিকান প্রজাতন্ত্র](/blog/alex-in-central-african-republic)-ও যোগ হয়েছে। Alex গিনির প্রতিবেশী [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [সেনেগাল](/blog/alex-in-senegal), [মালি](/blog/alex-in-mali) আর [আইভরি কোস্টে](/blog/alex-in-ivory-coast) আগে থেকেই কাজ করে, আর এরপর আসবে অন্য দেশগুলো।
+এই রিলিজে [বেনিন](/blog/alex-in-benin), [টোগো](/blog/alex-in-togo), [নাইজার](/blog/alex-in-niger), [চাদ](/blog/alex-in-chad) আর [মধ্য আফ্রিকান প্রজাতন্ত্র](/blog/alex-in-central-african-republic)-ও যোগ হয়েছে। Alex গিনির প্রতিবেশী [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [সেনেগাল](/blog/alex-in-senegal), [মালি](/blog/alex-in-mali) আর [আইভরি কোস্টে](/blog/alex-in-ivory-coast) আগে থেকেই কাজ করে।
 
 ## সংক্ষেপে
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: b11b4ecbc17f2473
+  hash: e773832f30b0d354
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex 以英语读取伯利兹的求职表格。我们没有找到当地雇主的
 
 ## 接下来
 
-这次更新还新增了对[牙买加](/blog/alex-in-jamaica)、[巴哈马](/blog/alex-in-the-bahamas)和[圭亚那](/blog/alex-in-guyana)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持美国、[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[毛里求斯](/blog/alex-in-mauritius)，并计划支持更多国家。
+这次更新还新增了对[牙买加](/blog/alex-in-jamaica)、[巴哈马](/blog/alex-in-the-bahamas)和[圭亚那](/blog/alex-in-guyana)，以及加勒比地区另外八个英语国家的支持。Alex 此前已经支持美国、[加拿大](/blog/alex-in-canada)、[英国](/blog/alex-in-the-uk)和[毛里求斯](/blog/alex-in-mauritius)。
 
 ## 简而言之
 

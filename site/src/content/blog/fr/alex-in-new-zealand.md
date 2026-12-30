@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-new-zealand
 translatedFrom:
   language: en
-  hash: 88f7ba4812bffb7d
+  hash: 453fce108d39e951
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand la Nouvelle-Zélande 
 
 ## La suite
 
-Cette version ajoute aussi l’[Australie](/blog/alex-in-australia), le [Royaume-Uni](/blog/alex-in-the-uk) et l’[Irlande](/blog/alex-in-ireland). Alex fonctionne déjà au [Canada](/blog/alex-in-canada) et à [Singapour](/blog/alex-in-singapore), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Australie](/blog/alex-in-australia), le [Royaume-Uni](/blog/alex-in-the-uk) et l’[Irlande](/blog/alex-in-ireland). Alex fonctionne déjà au [Canada](/blog/alex-in-canada) et à [Singapour](/blog/alex-in-singapore).
 
 ## En bref
 

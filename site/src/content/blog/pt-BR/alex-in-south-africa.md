@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-south-africa
 translatedFrom:
   language: en
-  hash: 4a7ff9be83892bbf
+  hash: 075d99356c63c698
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando a África do Sul é seu país de res
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona no [Reino Unido](/blog/alex-in-the-uk), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand), e outros países estão planejados.
+Esta versão também adiciona a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona no [Reino Unido](/blog/alex-in-the-uk), na [Austrália](/blog/alex-in-australia) e na [Nova Zelândia](/blog/alex-in-new-zealand).
 
 ## Resumindo
 

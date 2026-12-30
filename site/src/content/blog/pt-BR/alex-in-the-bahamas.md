@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: 495fec0d5ff2a45a
+  hash: bd8b8a71055b5332
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando as Bahamas são seu país de residê
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Jamaica](/blog/alex-in-jamaica), [Belize](/blog/alex-in-belize) e a [Guiana](/blog/alex-in-guyana), além de outros oito países de língua inglesa do Caribe. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e em [Maurício](/blog/alex-in-mauritius), e outros países estão planejados.
+Esta versão também adiciona a [Jamaica](/blog/alex-in-jamaica), [Belize](/blog/alex-in-belize) e a [Guiana](/blog/alex-in-guyana), além de outros oito países de língua inglesa do Caribe. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e em [Maurício](/blog/alex-in-mauritius).
 
 ## Resumindo
 

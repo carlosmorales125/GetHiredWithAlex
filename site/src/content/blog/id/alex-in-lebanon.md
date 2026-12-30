@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-lebanon
 translatedFrom:
   language: en
-  hash: 639086a35e01a060
+  hash: b0b9a9532311d6d9
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Karena itulah Data Anda menampilkan catatan jika Lebanon adalah negara tempat ti
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Irak](/blog/alex-in-iraq), [Suriah](/blog/alex-in-syria), [Yordania](/blog/alex-in-jordan), dan [Palestina](/blog/alex-in-palestine). Alex sudah berfungsi di [Prancis](/blog/alex-in-france), [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Mesir](/blog/alex-in-egypt), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Irak](/blog/alex-in-iraq), [Suriah](/blog/alex-in-syria), [Yordania](/blog/alex-in-jordan), dan [Palestina](/blog/alex-in-palestine). Alex sudah berfungsi di [Prancis](/blog/alex-in-france), [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Mesir](/blog/alex-in-egypt).
 
 ## Singkatnya
 

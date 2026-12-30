@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-botswana
 translatedFrom:
   language: en
-  hash: f9d67fa13b20feb1
+  hash: efd0353e9b9ad8ce
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-इस रिलीज़ में [दक्षिण अफ़्रीका](/blog/alex-in-south-africa), [नामीबिया](/blog/alex-in-namibia), [नाइजीरिया](/blog/alex-in-nigeria), [घाना](/blog/alex-in-ghana), [फ़िलिपींस](/blog/alex-in-the-philippines), [केन्या](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) और [तंज़ानिया](/blog/alex-in-tanzania) भी जुड़े हैं। Alex [यूनाइटेड किंगडम](/blog/alex-in-the-uk), [रवांडा](/blog/alex-in-rwanda) और [ऑस्ट्रेलिया](/blog/alex-in-australia) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+इस रिलीज़ में [दक्षिण अफ़्रीका](/blog/alex-in-south-africa), [नामीबिया](/blog/alex-in-namibia), [नाइजीरिया](/blog/alex-in-nigeria), [घाना](/blog/alex-in-ghana), [फ़िलिपींस](/blog/alex-in-the-philippines), [केन्या](/blog/alex-in-kenya), [युगांडा](/blog/alex-in-uganda) और [तंज़ानिया](/blog/alex-in-tanzania) भी जुड़े हैं। Alex [यूनाइटेड किंगडम](/blog/alex-in-the-uk), [रवांडा](/blog/alex-in-rwanda) और [ऑस्ट्रेलिया](/blog/alex-in-australia) में पहले से काम करता है।
 
 ## संक्षेप में
 

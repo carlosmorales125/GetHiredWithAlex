@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 0d5303ccc6eeef66
+  hash: db40b67429d6f697
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [ডোমিনিকা](/blog/alex-in-dominica), [সেন্ট কিটস ও নেভিস](/blog/alex-in-saint-kitts-and-nevis) আর [সেন্ট লুসিয়া](/blog/alex-in-saint-lucia)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই [কানাডা](/blog/alex-in-canada), [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [ডোমেনিকান প্রজাতন্ত্রে](/blog/alex-in-dominican-republic) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [ডোমিনিকা](/blog/alex-in-dominica), [সেন্ট কিটস ও নেভিস](/blog/alex-in-saint-kitts-and-nevis) আর [সেন্ট লুসিয়া](/blog/alex-in-saint-lucia)-ও যোগ হয়েছে, সঙ্গে ক্যারিবীয় অঞ্চলের আরও আটটি ইংরেজিভাষী দেশ। Alex আগে থেকেই [কানাডা](/blog/alex-in-canada), [যুক্তরাজ্য](/blog/alex-in-the-uk) আর [ডোমেনিকান প্রজাতন্ত্রে](/blog/alex-in-dominican-republic) কাজ করে।
 
 ## সংক্ষেপে
 

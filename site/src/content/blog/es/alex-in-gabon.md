@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-gabon
 translatedFrom:
   language: en
-  hash: e976fad3e71d585b
+  hash: 1c055450ccd34d63
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por eso Tus datos muestra una nota cuando Gabón es tu país de residencia, con 
 
 ## Lo que viene
 
-Esta versión también añade [Camerún](/blog/alex-in-cameroon), la [República Democrática del Congo](/blog/alex-in-dr-congo), la [República del Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) y [Burkina Faso](/blog/alex-in-burkina-faso). Alex ya funciona en [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal), y después vendrán otros países.
+Esta versión también añade [Camerún](/blog/alex-in-cameroon), la [República Democrática del Congo](/blog/alex-in-dr-congo), la [República del Congo](/blog/alex-in-republic-of-the-congo), [Mali](/blog/alex-in-mali) y [Burkina Faso](/blog/alex-in-burkina-faso). Alex ya funciona en [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal).
 
 ## En resumen
 

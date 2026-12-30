@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 307216ae8c051f30
+  hash: '41795581312e4200'
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Por eso Tus datos muestra una nota cuando Canadá es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Francia](/blog/alex-in-france), [Mónaco](/blog/alex-in-monaco), [Haití](/blog/alex-in-haiti), [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal). Después vendrán otros países.
+Esta versión también añade [Francia](/blog/alex-in-france), [Mónaco](/blog/alex-in-monaco), [Haití](/blog/alex-in-haiti), [Costa de Marfil](/blog/alex-in-ivory-coast) y [Senegal](/blog/alex-in-senegal).
 
 ## En resumen
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఇరాక్](/blog/alex-in-iraq), [సిరియా](/blog/alex-in-syria), [జోర్డాన్](/blog/alex-in-jordan), [లెబనాన్](/blog/alex-in-lebanon) కూడా చేరాయి. Alex ఇప్పటికే [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఈజిప్ట్](/blog/alex-in-egypt) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [ఇరాక్](/blog/alex-in-iraq), [సిరియా](/blog/alex-in-syria), [జోర్డాన్](/blog/alex-in-jordan), [లెబనాన్](/blog/alex-in-lebanon) కూడా చేరాయి. Alex ఇప్పటికే [సౌదీ అరేబియా](/blog/alex-in-saudi-arabia), [యునైటెడ్ అరబ్ ఎమిరేట్స్](/blog/alex-in-the-uae), [ఈజిప్ట్](/blog/alex-in-egypt) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

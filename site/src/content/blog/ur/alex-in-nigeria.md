@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nigeria
 translatedFrom:
   language: en
-  hash: 81bd3fcd1dc4a8c6
+  hash: 428196d1189871da
 draft: false
 ---
 
@@ -65,7 +65,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [گھانا](/blog/alex-in-ghana)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [کیمرون](/blog/alex-in-cameroon) اور [سلطنت متحدہ](/blog/alex-in-the-uk) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [گھانا](/blog/alex-in-ghana)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [کیمرون](/blog/alex-in-cameroon) اور [سلطنت متحدہ](/blog/alex-in-the-uk) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

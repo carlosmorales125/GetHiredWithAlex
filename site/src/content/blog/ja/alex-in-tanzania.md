@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tanzania
 translatedFrom:
   language: en
-  hash: 114875fd5fdee91b
+  hash: 7502c0e736ddc686
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex はスワヒリ語のフォームを読み取りません。「Kabila」（
 
 ## 今後の予定
 
-今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[ガーナ](/blog/alex-in-ghana)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)、[ウガンダ](/blog/alex-in-uganda)にも対応しました。Alex は[ルワンダ](/blog/alex-in-rwanda)、[ブルンジ](/blog/alex-in-burundi)、[イギリス](/blog/alex-in-the-uk)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[南アフリカ](/blog/alex-in-south-africa)、[ナミビア](/blog/alex-in-namibia)、[ボツワナ](/blog/alex-in-botswana)、[ナイジェリア](/blog/alex-in-nigeria)、[ガーナ](/blog/alex-in-ghana)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)、[ウガンダ](/blog/alex-in-uganda)にも対応しました。Alex は[ルワンダ](/blog/alex-in-rwanda)、[ブルンジ](/blog/alex-in-burundi)、[イギリス](/blog/alex-in-the-uk)にもすでに対応しています。
 
 ## まとめ
 

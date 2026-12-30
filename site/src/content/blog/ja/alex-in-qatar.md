@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID の番号は [11 桁の数字](https://learn.microsoft.com/en-us/purview/sit
 
 ## 今後の予定
 
-今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[インド](/blog/alex-in-india)、[バングラデシュ](/blog/alex-in-bangladesh)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[アラブ首長国連邦](/blog/alex-in-the-uae)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[インド](/blog/alex-in-india)、[バングラデシュ](/blog/alex-in-bangladesh)、[フィリピン](/blog/alex-in-the-philippines)、[ケニア](/blog/alex-in-kenya)にもすでに対応しています。
 
 ## まとめ
 

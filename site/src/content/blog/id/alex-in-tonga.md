@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Karena itulah Data Anda menampilkan catatan jika Tonga adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Samoa](/blog/alex-in-samoa), [Tuvalu](/blog/alex-in-tuvalu), dan [Kiribati](/blog/alex-in-kiribati). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Samoa](/blog/alex-in-samoa), [Tuvalu](/blog/alex-in-tuvalu), dan [Kiribati](/blog/alex-in-kiribati). Alex sudah berfungsi di [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia), dan [Selandia Baru](/blog/alex-in-new-zealand).
 
 ## Singkatnya
 

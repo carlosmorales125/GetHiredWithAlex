@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tonga
 translatedFrom:
   language: en
-  hash: f48ca22e6f9d8f37
+  hash: d53f787e90dc974f
 draft: false
 ---
 
@@ -64,7 +64,7 @@ C’est pourquoi Vos informations affichent une note quand les Tonga sont votre 
 
 ## La suite
 
-Cette version ajoute aussi les [Samoa](/blog/alex-in-samoa), les [Tuvalu](/blog/alex-in-tuvalu) et [Kiribati](/blog/alex-in-kiribati). Alex fonctionne déjà au [Vanuatu](/blog/alex-in-vanuatu), en [Australie](/blog/alex-in-australia) et en [Nouvelle-Zélande](/blog/alex-in-new-zealand), et d’autres pays sont prévus.
+Cette version ajoute aussi les [Samoa](/blog/alex-in-samoa), les [Tuvalu](/blog/alex-in-tuvalu) et [Kiribati](/blog/alex-in-kiribati). Alex fonctionne déjà au [Vanuatu](/blog/alex-in-vanuatu), en [Australie](/blog/alex-in-australia) et en [Nouvelle-Zélande](/blog/alex-in-new-zealand).
 
 ## En bref
 

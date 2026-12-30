@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bahrain
 translatedFrom:
   language: en
-  hash: 2e26c4652f63f0ee
+  hash: 96740267df01c950
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Bahrain Ihr Wohnland ist, mit de
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Oman](/blog/alex-in-oman) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan), in [Indien](/blog/alex-in-india) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Saudi-Arabien](/blog/alex-in-saudi-arabia), [die Vereinigten Arabischen Emirate](/blog/alex-in-the-uae), [Katar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Oman](/blog/alex-in-oman) und [der Jemen](/blog/alex-in-yemen) hinzu. In [Ägypten](/blog/alex-in-egypt), im [Sudan](/blog/alex-in-sudan), in [Indien](/blog/alex-in-india) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

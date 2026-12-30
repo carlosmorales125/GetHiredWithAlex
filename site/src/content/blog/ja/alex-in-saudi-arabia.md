@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[アラブ首長国連邦](/blog/alex-in-the-uae)、[カタール](/blog/alex-in-qatar)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[エジプト](/blog/alex-in-egypt)、[スーダン](/blog/alex-in-sudan)、[インド](/blog/alex-in-india)、[パキスタン](/blog/alex-in-pakistan)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[アラブ首長国連邦](/blog/alex-in-the-uae)、[カタール](/blog/alex-in-qatar)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[エジプト](/blog/alex-in-egypt)、[スーダン](/blog/alex-in-sudan)、[インド](/blog/alex-in-india)、[パキスタン](/blog/alex-in-pakistan)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

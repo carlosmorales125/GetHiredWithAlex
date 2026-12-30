@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[法国](/blog/alex-in-france)、[摩纳哥](/blog/alex-in-monaco)、[加拿大](/blog/alex-in-canada)、[海地](/blog/alex-in-haiti)和[科特迪瓦](/blog/alex-in-ivory-coast)的支持，每个国家都有单独的文章。接下来是其他国家。
+这次更新还新增了对[法国](/blog/alex-in-france)、[摩纳哥](/blog/alex-in-monaco)、[加拿大](/blog/alex-in-canada)、[海地](/blog/alex-in-haiti)和[科特迪瓦](/blog/alex-in-ivory-coast)的支持，每个国家都有单独的文章。
 
 ## 简而言之
 

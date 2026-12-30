@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [মিশর](/blog/alex-in-egypt), [সুদান](/blog/alex-in-sudan), [ভারত](/blog/alex-in-india), [পাকিস্তান](/blog/alex-in-pakistan) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সংযুক্ত আরব আমিরাত](/blog/alex-in-the-uae), [কাতার](/blog/alex-in-qatar), [কুয়েত](/blog/alex-in-kuwait), [বাহারিন](/blog/alex-in-bahrain), [ওমান](/blog/alex-in-oman) আর [ইয়েমেন](/blog/alex-in-yemen)-ও যোগ হয়েছে। Alex আগে থেকেই [মিশর](/blog/alex-in-egypt), [সুদান](/blog/alex-in-sudan), [ভারত](/blog/alex-in-india), [পাকিস্তান](/blog/alex-in-pakistan) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে।
 
 ## সংক্ষেপে
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [العراق](/blog/alex-in-iraq) و[سوريا](/blog/alex-in-syria) و[الأردن](/blog/alex-in-jordan) و[لبنان](/blog/alex-in-lebanon). ويعمل Alex من قبل في [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[مصر](/blog/alex-in-egypt)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [العراق](/blog/alex-in-iraq) و[سوريا](/blog/alex-in-syria) و[الأردن](/blog/alex-in-jordan) و[لبنان](/blog/alex-in-lebanon). ويعمل Alex من قبل في [السعودية](/blog/alex-in-saudi-arabia) و[الإمارات العربية المتحدة](/blog/alex-in-the-uae) و[مصر](/blog/alex-in-egypt).
 
 ## باختصار
 

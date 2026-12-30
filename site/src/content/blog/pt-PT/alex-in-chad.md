@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Este suporte foi construído a partir de fontes públicas, como as leis acima, o
 
 ## O que vem a seguir
 
-Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), a [Guiné (Conacri)](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona nos [Camarões](/blog/alex-in-cameroon) e no [Egito](/blog/alex-in-egypt), e seguem-se outros países.
+Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), a [Guiné (Conacri)](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona nos [Camarões](/blog/alex-in-cameroon) e no [Egito](/blog/alex-in-egypt).
 
 ## Em resumo
 

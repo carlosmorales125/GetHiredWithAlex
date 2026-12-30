@@ -59,7 +59,7 @@ That is why Your details shows a note when Fiji is your home country, with a **R
 
 ## What's next
 
-This release also adds [Papua New Guinea](/blog/alex-in-papua-new-guinea) and [the Solomon Islands](/blog/alex-in-solomon-islands). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand), and more countries are planned.
+This release also adds [Papua New Guinea](/blog/alex-in-papua-new-guinea) and [the Solomon Islands](/blog/alex-in-solomon-islands). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand).
 
 ## In short
 

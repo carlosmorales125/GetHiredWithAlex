@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex はツバル語のフォームを読み取りません。読み取れない
 
 ## 今後の予定
 
-今回のリリースでは、[サモア](/blog/alex-in-samoa)、[トンガ](/blog/alex-in-tonga)、[キリバス](/blog/alex-in-kiribati)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サモア](/blog/alex-in-samoa)、[トンガ](/blog/alex-in-tonga)、[キリバス](/blog/alex-in-kiribati)にも対応しました。Alex は[バヌアツ](/blog/alex-in-vanuatu)、[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)にもすでに対応しています。
 
 ## まとめ
 

@@ -64,6 +64,15 @@ const OWN_FORMATS: Readonly<Record<CountryCode, string>> = {
   JO: '%A%n%D%n%C %Z',
   PS: '%A%n%D%n%C %Z',
   LB: '%A%n%D%n%C',
+  // Morocco, Algeria and Tunisia: the quartier above the postcode and the town (UPU: "QUARTIER ANFA / 20370
+  // CASABLANCA").
+  MA: '%A%n%D%n%Z %C',
+  DZ: '%A%n%D%n%Z %C',
+  TN: '%A%n%D%n%Z %C',
+  // Libya and Mauritania: no postcode. Somalia: the postcode holds the region's letters (UPU: "KISMAYU, JH 09010").
+  LY: '%A%n%D%n%C',
+  MR: '%A%n%D%n%C',
+  SO: '%A%n%D%n%C, %Z',
   // Sierra Leone and The Gambia: no bundled format and no postcode (UPU: "7A Ross Road Cline", then the town).
   SL: '%A%n%D%n%C',
   GM: '%A%n%D%n%C',

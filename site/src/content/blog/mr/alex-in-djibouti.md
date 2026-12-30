@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## पुढे काय
 
-या रिलीझमध्ये [मादागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वानुआतु](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) आणि [कोमोरोज](/blog/alex-in-comoros) या देशांचीही भर पडली आहे. [चाड](/blog/alex-in-chad) आणि [इजिप्त](/blog/alex-in-egypt) मध्ये Alex आधीपासूनच काम करते, आणि यानंतर इतर देशांची पाळी आहे.
+या रिलीझमध्ये [मादागास्कर](/blog/alex-in-madagascar), [सेशेल्स](/blog/alex-in-seychelles), [वानुआतु](/blog/alex-in-vanuatu), [बुरुंडी](/blog/alex-in-burundi), [रवांडा](/blog/alex-in-rwanda) आणि [कोमोरोज](/blog/alex-in-comoros) या देशांचीही भर पडली आहे. [चाड](/blog/alex-in-chad) आणि [इजिप्त](/blog/alex-in-egypt) मध्ये Alex आधीपासूनच काम करते.
 
 ## थोडक्यात
 

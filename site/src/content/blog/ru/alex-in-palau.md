@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Микронезия](/blog/alex-in-micronesia), [Маршалловы Острова](/blog/alex-in-the-marshall-islands) и [Науру](/blog/alex-in-nauru). Alex уже работает в [Австралии](/blog/alex-in-australia), [Новой Зеландии](/blog/alex-in-new-zealand) и на [Филиппинах](/blog/alex-in-the-philippines), и в планах — другие страны.
+В этой же версии появились [Микронезия](/blog/alex-in-micronesia), [Маршалловы Острова](/blog/alex-in-the-marshall-islands) и [Науру](/blog/alex-in-nauru). Alex уже работает в [Австралии](/blog/alex-in-australia), [Новой Зеландии](/blog/alex-in-new-zealand) и на [Филиппинах](/blog/alex-in-the-philippines).
 
 ## Коротко
 

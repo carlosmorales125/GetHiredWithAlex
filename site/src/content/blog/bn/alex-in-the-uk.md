@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: 30345ef0e9cbd539
+  hash: f62b86f7496d1ab6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex এমনভাবে তৈরি যেন সরকারি পরি�
 
 ## এরপর কী
 
-এই রিলিজে [আয়ারল্যান্ড](/blog/alex-in-ireland), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ড](/blog/alex-in-new-zealand)-ও যোগ হয়েছে। Alex আগে থেকেই [কানাডা](/blog/alex-in-canada) আর [সিঙ্গাপুরে](/blog/alex-in-singapore) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [আয়ারল্যান্ড](/blog/alex-in-ireland), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ড](/blog/alex-in-new-zealand)-ও যোগ হয়েছে। Alex আগে থেকেই [কানাডা](/blog/alex-in-canada) আর [সিঙ্গাপুরে](/blog/alex-in-singapore) কাজ করে।
 
 ## সংক্ষেপে
 

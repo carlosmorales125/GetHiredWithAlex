@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [బెనిన్](/blog/alex-in-benin), [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [గినియా](/blog/alex-in-guinea), [సెంట్రల్ ఆఫ్రికన్ రిపబ్లిక్](/blog/alex-in-central-african-republic) కూడా చేరాయి. Alex ఇప్పటికే [కామెరూన్](/blog/alex-in-cameroon), [ఈజిప్ట్](/blog/alex-in-egypt) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [బెనిన్](/blog/alex-in-benin), [టోగో](/blog/alex-in-togo), [నైజర్](/blog/alex-in-niger), [గినియా](/blog/alex-in-guinea), [సెంట్రల్ ఆఫ్రికన్ రిపబ్లిక్](/blog/alex-in-central-african-republic) కూడా చేరాయి. Alex ఇప్పటికే [కామెరూన్](/blog/alex-in-cameroon), [ఈజిప్ట్](/blog/alex-in-egypt) లలో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

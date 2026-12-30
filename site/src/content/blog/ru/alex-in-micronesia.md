@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Маршалловы Острова](/blog/alex-in-the-marshall-islands), [Палау](/blog/alex-in-palau) и [Науру](/blog/alex-in-nauru). Alex уже работает в [Австралии](/blog/alex-in-australia), [Новой Зеландии](/blog/alex-in-new-zealand) и на [Филиппинах](/blog/alex-in-the-philippines), и в планах — другие страны.
+В этой же версии появились [Маршалловы Острова](/blog/alex-in-the-marshall-islands), [Палау](/blog/alex-in-palau) и [Науру](/blog/alex-in-nauru). Alex уже работает в [Австралии](/blog/alex-in-australia), [Новой Зеландии](/blog/alex-in-new-zealand) и на [Филиппинах](/blog/alex-in-the-philippines).
 
 ## Коротко
 

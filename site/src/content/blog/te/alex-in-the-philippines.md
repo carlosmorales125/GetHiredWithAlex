@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-philippines
 translatedFrom:
   language: en
-  hash: 3c89887dc541cb7e
+  hash: 244066874dc5e90d
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [బోట్స్వానా](/blog/alex-in-botswana), [నైజీరియా](/blog/alex-in-nigeria), [ఘనా](/blog/alex-in-ghana), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [సింగపూర్](/blog/alex-in-singapore), [వియత్నాం](/blog/alex-in-vietnam) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [బోట్స్వానా](/blog/alex-in-botswana), [నైజీరియా](/blog/alex-in-nigeria), [ఘనా](/blog/alex-in-ghana), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [సింగపూర్](/blog/alex-in-singapore), [వియత్నాం](/blog/alex-in-vietnam) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

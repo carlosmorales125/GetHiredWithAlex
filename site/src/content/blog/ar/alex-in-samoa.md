@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-samoa
 translatedFrom:
   language: en
-  hash: 3a334e89ea826c77
+  hash: a41ac6167c0044e7
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [تونغا](/blog/alex-in-tonga) و[توفالو](/blog/alex-in-tuvalu) و[كيريباتي](/blog/alex-in-kiribati). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [تونغا](/blog/alex-in-tonga) و[توفالو](/blog/alex-in-tuvalu) و[كيريباتي](/blog/alex-in-kiribati). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand).
 
 ## باختصار
 

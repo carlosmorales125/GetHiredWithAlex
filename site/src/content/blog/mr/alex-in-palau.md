@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex पलाउअन भाषेतील फॉर्म वाचत न�
 
 ## पुढे काय
 
-या रिलीझमध्ये [मायक्रोनेशिया](/blog/alex-in-micronesia), [मार्शल बेटे](/blog/alex-in-the-marshall-islands) आणि [नाउरू](/blog/alex-in-nauru) या देशांचीही भर पडली आहे. Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूझीलंड](/blog/alex-in-new-zealand) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [मायक्रोनेशिया](/blog/alex-in-micronesia), [मार्शल बेटे](/blog/alex-in-the-marshall-islands) आणि [नाउरू](/blog/alex-in-nauru) या देशांचीही भर पडली आहे. Alex [ऑस्ट्रेलिया](/blog/alex-in-australia), [न्यूझीलंड](/blog/alex-in-new-zealand) आणि [फिलिपिन्समध्ये](/blog/alex-in-the-philippines) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

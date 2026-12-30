@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Por isso, Seus dados mostra um aviso quando o Iraque é seu país, com o link **
 
 ## O que vem por aí
 
-A [Síria](/blog/alex-in-syria) chega na mesma versão. Alex já funciona na [Arábia Saudita](/blog/alex-in-saudi-arabia), no [Kuwait](/blog/alex-in-kuwait), nos [Emirados Árabes Unidos](/blog/alex-in-the-uae) e no [Egito](/blog/alex-in-egypt), e outros países estão planejados.
+A [Síria](/blog/alex-in-syria) chega na mesma versão. Alex já funciona na [Arábia Saudita](/blog/alex-in-saudi-arabia), no [Kuwait](/blog/alex-in-kuwait), nos [Emirados Árabes Unidos](/blog/alex-in-the-uae) e no [Egito](/blog/alex-in-egypt).
 
 ## Resumindo
 

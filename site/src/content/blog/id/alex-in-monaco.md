@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: d999d9a43a03b8b7
+  hash: 78d73f336827c309
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Monako adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal). Negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Prancis](/blog/alex-in-france), [Kanada](/blog/alex-in-canada), [Haiti](/blog/alex-in-haiti), [Pantai Gading](/blog/alex-in-ivory-coast), dan [Senegal](/blog/alex-in-senegal).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-botswana
 translatedFrom:
   language: en
-  hash: f9d67fa13b20feb1
+  hash: efd0353e9b9ad8ce
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[نيجيريا](/blog/alex-in-nigeria) و[غانا](/blog/alex-in-ghana) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya) و[أوغندا](/blog/alex-in-uganda) و[تنزانيا](/blog/alex-in-tanzania). ويعمل Alex من قبل في [المملكة المتحدة](/blog/alex-in-the-uk) و[رواندا](/blog/alex-in-rwanda) و[أستراليا](/blog/alex-in-australia)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [جنوب أفريقيا](/blog/alex-in-south-africa) و[ناميبيا](/blog/alex-in-namibia) و[نيجيريا](/blog/alex-in-nigeria) و[غانا](/blog/alex-in-ghana) و[الفلبين](/blog/alex-in-the-philippines) و[كينيا](/blog/alex-in-kenya) و[أوغندا](/blog/alex-in-uganda) و[تنزانيا](/blog/alex-in-tanzania). ويعمل Alex من قبل في [المملكة المتحدة](/blog/alex-in-the-uk) و[رواندا](/blog/alex-in-rwanda) و[أستراليا](/blog/alex-in-australia).
 
 ## باختصار
 

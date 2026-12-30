@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex はナウル語のフォームを読み取りません。読み取れない
 
 ## 今後の予定
 
-今回のリリースでは、[マーシャル諸島](/blog/alex-in-the-marshall-islands)、[ミクロネシア連邦](/blog/alex-in-micronesia)、[パラオ](/blog/alex-in-palau)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[マーシャル諸島](/blog/alex-in-the-marshall-islands)、[ミクロネシア連邦](/blog/alex-in-micronesia)、[パラオ](/blog/alex-in-palau)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

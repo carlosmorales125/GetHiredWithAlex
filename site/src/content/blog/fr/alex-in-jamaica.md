@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: af67914ad2f7fc6e
+  hash: c5ccf2c184581072
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand la Jamaïque est votr
 
 ## La suite
 
-Cette version ajoute aussi les [Bahamas](/blog/alex-in-the-bahamas), le [Belize](/blog/alex-in-belize) et le [Guyana](/blog/alex-in-guyana), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà aux États-Unis, au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et à [Maurice](/blog/alex-in-mauritius), et d’autres pays sont prévus.
+Cette version ajoute aussi les [Bahamas](/blog/alex-in-the-bahamas), le [Belize](/blog/alex-in-belize) et le [Guyana](/blog/alex-in-guyana), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà aux États-Unis, au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et à [Maurice](/blog/alex-in-mauritius).
 
 ## En bref
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-fiji
 translatedFrom:
   language: en
-  hash: 5a8d2d92963bab8d
+  hash: 2f9ffbfdbccd6d62
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [بابوا غينيا الجديدة](/blog/alex-in-papua-new-guinea) و[جزر سليمان](/blog/alex-in-solomon-islands). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [بابوا غينيا الجديدة](/blog/alex-in-papua-new-guinea) و[جزر سليمان](/blog/alex-in-solomon-islands). ويعمل Alex من قبل في [فانواتو](/blog/alex-in-vanuatu) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand).
 
 ## باختصار
 

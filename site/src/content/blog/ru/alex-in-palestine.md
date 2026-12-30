@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Ирак](/blog/alex-in-iraq), [Сирия](/blog/alex-in-syria), [Иордания](/blog/alex-in-jordan) и [Ливан](/blog/alex-in-lebanon). Alex уже работает в [Саудовской Аравии](/blog/alex-in-saudi-arabia), [Объединённых Арабских Эмиратах](/blog/alex-in-the-uae) и [Египте](/blog/alex-in-egypt), и в планах — другие страны.
+В этой же версии появились [Ирак](/blog/alex-in-iraq), [Сирия](/blog/alex-in-syria), [Иордания](/blog/alex-in-jordan) и [Ливан](/blog/alex-in-lebanon). Alex уже работает в [Саудовской Аравии](/blog/alex-in-saudi-arabia), [Объединённых Арабских Эмиратах](/blog/alex-in-the-uae) и [Египте](/blog/alex-in-egypt).
 
 ## Коротко
 

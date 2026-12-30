@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ C’est pourquoi Vos informations affichent une note quand le Yémen est votre p
 
 ## La suite
 
-Cette version ajoute aussi l’[Arabie saoudite](/blog/alex-in-saudi-arabia), les [Émirats arabes unis](/blog/alex-in-the-uae), le [Qatar](/blog/alex-in-qatar), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain) et [Oman](/blog/alex-in-oman). Alex fonctionne déjà en [Égypte](/blog/alex-in-egypt), au [Soudan](/blog/alex-in-sudan) et à [Djibouti](/blog/alex-in-djibouti), et d’autres pays sont prévus.
+Cette version ajoute aussi l’[Arabie saoudite](/blog/alex-in-saudi-arabia), les [Émirats arabes unis](/blog/alex-in-the-uae), le [Qatar](/blog/alex-in-qatar), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain) et [Oman](/blog/alex-in-oman). Alex fonctionne déjà en [Égypte](/blog/alex-in-egypt), au [Soudan](/blog/alex-in-sudan) et à [Djibouti](/blog/alex-in-djibouti).
 
 ## En bref
 

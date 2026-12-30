@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn der Tschad Ihr Wohnland ist, mit
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea) und die [Zentralafrikanische Republik](/blog/alex-in-central-african-republic) hinzu. In [Kamerun](/blog/alex-in-cameroon) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
+Mit dieser Version kommen außerdem [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), [Niger](/blog/alex-in-niger), [Guinea](/blog/alex-in-guinea) und die [Zentralafrikanische Republik](/blog/alex-in-central-african-republic) hinzu. In [Kamerun](/blog/alex-in-cameroon) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

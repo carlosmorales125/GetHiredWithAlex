@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 9129a4cf9e296b54
+  hash: 994ed066a41f9f2a
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Karena itulah Data Anda menampilkan catatan jika Mali adalah negara tempat tingg
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal), dan negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Kamerun](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Republik Demokratik Kongo](/blog/alex-in-dr-congo), [Republik Kongo](/blog/alex-in-republic-of-the-congo), dan [Burkina Faso](/blog/alex-in-burkina-faso). Alex sudah berfungsi di [Pantai Gading](/blog/alex-in-ivory-coast) dan [Senegal](/blog/alex-in-senegal).
 
 ## Singkatnya
 

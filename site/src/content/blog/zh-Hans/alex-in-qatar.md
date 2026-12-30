@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID 号码有[十一位数字](https://learn.microsoft.com/en-us/purview/sit-def
 
 ## 接下来
 
-这次更新还新增了对[沙特阿拉伯](/blog/alex-in-saudi-arabia)、[阿拉伯联合酋长国](/blog/alex-in-the-uae)、[科威特](/blog/alex-in-kuwait)、[巴林](/blog/alex-in-bahrain)、[阿曼](/blog/alex-in-oman)和[也门](/blog/alex-in-yemen)的支持。Alex 此前已经支持[印度](/blog/alex-in-india)、[孟加拉国](/blog/alex-in-bangladesh)、[菲律宾](/blog/alex-in-the-philippines)和[肯尼亚](/blog/alex-in-kenya)，并计划支持更多国家。
+这次更新还新增了对[沙特阿拉伯](/blog/alex-in-saudi-arabia)、[阿拉伯联合酋长国](/blog/alex-in-the-uae)、[科威特](/blog/alex-in-kuwait)、[巴林](/blog/alex-in-bahrain)、[阿曼](/blog/alex-in-oman)和[也门](/blog/alex-in-yemen)的支持。Alex 此前已经支持[印度](/blog/alex-in-india)、[孟加拉国](/blog/alex-in-bangladesh)、[菲律宾](/blog/alex-in-the-philippines)和[肯尼亚](/blog/alex-in-kenya)。
 
 ## 简而言之
 

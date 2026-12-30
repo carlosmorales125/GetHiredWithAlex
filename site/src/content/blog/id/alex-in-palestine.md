@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Karena itulah Data Anda menampilkan catatan jika Palestina adalah negara tempat 
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Irak](/blog/alex-in-iraq), [Suriah](/blog/alex-in-syria), [Yordania](/blog/alex-in-jordan), dan [Lebanon](/blog/alex-in-lebanon). Alex sudah berfungsi di [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Mesir](/blog/alex-in-egypt), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Irak](/blog/alex-in-iraq), [Suriah](/blog/alex-in-syria), [Yordania](/blog/alex-in-jordan), dan [Lebanon](/blog/alex-in-lebanon). Alex sudah berfungsi di [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), dan [Mesir](/blog/alex-in-egypt).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Vì vậy, khi Yemen là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) và [Oman](/blog/alex-in-oman). Alex đã hỗ trợ [Ai Cập](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan) và [Djibouti](/blog/alex-in-djibouti), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain) và [Oman](/blog/alex-in-oman). Alex đã hỗ trợ [Ai Cập](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan) và [Djibouti](/blog/alex-in-djibouti).
 
 ## Tóm lại
 

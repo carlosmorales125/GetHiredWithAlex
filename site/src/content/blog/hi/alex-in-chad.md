@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [गिनी](/blog/alex-in-guinea) और [मध्य अफ़्रीकी गणराज्य](/blog/alex-in-central-african-republic) भी जुड़े हैं। Alex [कैमरून](/blog/alex-in-cameroon) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [नाइजर](/blog/alex-in-niger), [गिनी](/blog/alex-in-guinea) और [मध्य अफ़्रीकी गणराज्य](/blog/alex-in-central-african-republic) भी जुड़े हैं। Alex [कैमरून](/blog/alex-in-cameroon) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है।
 
 ## संक्षेप में
 

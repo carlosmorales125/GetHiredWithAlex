@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Jibuti adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Madagaskar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), dan [Komoro](/blog/alex-in-comoros). Alex sudah berfungsi di [Chad](/blog/alex-in-chad) dan [Mesir](/blog/alex-in-egypt), dan negara lainnya akan menyusul.
+Rilis ini juga menambahkan [Madagaskar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda), dan [Komoro](/blog/alex-in-comoros). Alex sudah berfungsi di [Chad](/blog/alex-in-chad) dan [Mesir](/blog/alex-in-egypt).
 
 ## Singkatnya
 

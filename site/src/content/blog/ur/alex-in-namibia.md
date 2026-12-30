@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-namibia
 translatedFrom:
   language: en
-  hash: 137a519340241e97
+  hash: 053372d80407c5e1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [گھانا](/blog/alex-in-ghana)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [سلطنت متحدہ](/blog/alex-in-the-uk)، [آسٹریلیا](/blog/alex-in-australia) اور [انگولا](/blog/alex-in-angola) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [گھانا](/blog/alex-in-ghana)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [سلطنت متحدہ](/blog/alex-in-the-uk)، [آسٹریلیا](/blog/alex-in-australia) اور [انگولا](/blog/alex-in-angola) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

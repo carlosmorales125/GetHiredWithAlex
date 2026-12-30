@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ C’est pourquoi Vos informations affichent une note quand l’Arabie saoudite e
 
 ## La suite
 
-Cette version ajoute aussi les [Émirats arabes unis](/blog/alex-in-the-uae), le [Qatar](/blog/alex-in-qatar), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) et le [Yémen](/blog/alex-in-yemen). Alex fonctionne déjà en [Égypte](/blog/alex-in-egypt), au [Soudan](/blog/alex-in-sudan), en [Inde](/blog/alex-in-india), au [Pakistan](/blog/alex-in-pakistan) et aux [Philippines](/blog/alex-in-the-philippines), et d’autres pays sont prévus.
+Cette version ajoute aussi les [Émirats arabes unis](/blog/alex-in-the-uae), le [Qatar](/blog/alex-in-qatar), le [Koweït](/blog/alex-in-kuwait), [Bahreïn](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) et le [Yémen](/blog/alex-in-yemen). Alex fonctionne déjà en [Égypte](/blog/alex-in-egypt), au [Soudan](/blog/alex-in-sudan), en [Inde](/blog/alex-in-india), au [Pakistan](/blog/alex-in-pakistan) et aux [Philippines](/blog/alex-in-the-philippines).
 
 ## En bref
 

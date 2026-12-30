@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-trinidad-and-tobago
 translatedFrom:
   language: en
-  hash: 2618536463cfea2b
+  hash: 4c8a4c7b6bc45b08
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [బార్బడోస్](/blog/alex-in-barbados), [గ్రెనడా](/blog/alex-in-grenada), [సెయింట్ విన్సెంట్ మరియు గ్రెనడీన్స్](/blog/alex-in-saint-vincent-and-the-grenadines), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [కెనడా](/blog/alex-in-canada) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [బార్బడోస్](/blog/alex-in-barbados), [గ్రెనడా](/blog/alex-in-grenada), [సెయింట్ విన్సెంట్ మరియు గ్రెనడీన్స్](/blog/alex-in-saint-vincent-and-the-grenadines), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [కెనడా](/blog/alex-in-canada) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

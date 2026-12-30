@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-comoros
 translatedFrom:
   language: en
-  hash: 7b6dde732e4fa4c3
+  hash: 56b2118ca18adf1e
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [مدغشقر](/blog/alex-in-madagascar) و[سيشل](/blog/alex-in-seychelles) و[فانواتو](/blog/alex-in-vanuatu) و[بوروندي](/blog/alex-in-burundi) و[رواندا](/blog/alex-in-rwanda) و[جيبوتي](/blog/alex-in-djibouti). ويعمل Alex من قبل في [فرنسا](/blog/alex-in-france) و[تشاد](/blog/alex-in-chad)، وتأتي بعد ذلك بلدان أخرى.
+يضيف هذا الإصدار أيضًا [مدغشقر](/blog/alex-in-madagascar) و[سيشل](/blog/alex-in-seychelles) و[فانواتو](/blog/alex-in-vanuatu) و[بوروندي](/blog/alex-in-burundi) و[رواندا](/blog/alex-in-rwanda) و[جيبوتي](/blog/alex-in-djibouti). ويعمل Alex من قبل في [فرنسا](/blog/alex-in-france) و[تشاد](/blog/alex-in-chad).
 
 ## باختصار
 

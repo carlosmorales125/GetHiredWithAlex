@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Por isso, Seus dados mostra um aviso quando o Catar é seu país de residência,
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Kuwait](/blog/alex-in-kuwait), o [Barein](/blog/alex-in-bahrain), [Omã](/blog/alex-in-oman) e o [Iêmen](/blog/alex-in-yemen). Alex já funciona na [Índia](/blog/alex-in-india), em [Bangladesh](/blog/alex-in-bangladesh), nas [Filipinas](/blog/alex-in-the-philippines) e no [Quênia](/blog/alex-in-kenya), e outros países estão planejados.
+Esta versão também adiciona a [Arábia Saudita](/blog/alex-in-saudi-arabia), os [Emirados Árabes Unidos](/blog/alex-in-the-uae), o [Kuwait](/blog/alex-in-kuwait), o [Barein](/blog/alex-in-bahrain), [Omã](/blog/alex-in-oman) e o [Iêmen](/blog/alex-in-yemen). Alex já funciona na [Índia](/blog/alex-in-india), em [Bangladesh](/blog/alex-in-bangladesh), nas [Filipinas](/blog/alex-in-the-philippines) e no [Quênia](/blog/alex-in-kenya).
 
 ## Resumindo
 

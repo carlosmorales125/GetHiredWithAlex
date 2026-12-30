@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Dominica là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Antigua và Barbuda](/blog/alex-in-antigua-and-barbuda), [St. Kitts và Nevis](/blog/alex-in-saint-kitts-and-nevis), [St. Lucia](/blog/alex-in-saint-lucia) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Antigua và Barbuda](/blog/alex-in-antigua-and-barbuda), [St. Kitts và Nevis](/blog/alex-in-saint-kitts-and-nevis), [St. Lucia](/blog/alex-in-saint-lucia) và tám nước nói tiếng Anh khác ở vùng Caribe. Alex đã hỗ trợ [Canada](/blog/alex-in-canada), [Vương quốc Anh](/blog/alex-in-the-uk) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic).
 
 ## Tóm lại
 

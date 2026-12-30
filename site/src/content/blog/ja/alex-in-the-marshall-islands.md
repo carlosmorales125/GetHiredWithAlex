@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex はマーシャル語のフォームを読み取りません。読み取れ
 
 ## 今後の予定
 
-今回のリリースでは、[ミクロネシア連邦](/blog/alex-in-micronesia)、[パラオ](/blog/alex-in-palau)、[ナウル](/blog/alex-in-nauru)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[ミクロネシア連邦](/blog/alex-in-micronesia)、[パラオ](/blog/alex-in-palau)、[ナウル](/blog/alex-in-nauru)にも対応しました。Alex は[オーストラリア](/blog/alex-in-australia)、[ニュージーランド](/blog/alex-in-new-zealand)、[フィリピン](/blog/alex-in-the-philippines)にもすでに対応しています。
 
 ## まとめ
 

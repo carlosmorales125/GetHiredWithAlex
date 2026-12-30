@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Djibouti là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) và [Comoros](/blog/alex-in-comoros). Alex đã hỗ trợ [Chad](/blog/alex-in-chad) và [Ai Cập](/blog/alex-in-egypt), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) và [Comoros](/blog/alex-in-comoros). Alex đã hỗ trợ [Chad](/blog/alex-in-chad) và [Ai Cập](/blog/alex-in-egypt).
 
 ## Tóm lại
 

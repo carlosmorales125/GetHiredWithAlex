@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-solomon-islands
 translatedFrom:
   language: en
-  hash: 3f73beba6469a6f0
+  hash: a1d61e7c37b73048
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Vì vậy, khi Quần đảo Solomon là quốc gia bạn sống, Thông tin c�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Fiji](/blog/alex-in-fiji) và [Papua New Guinea](/blog/alex-in-papua-new-guinea). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Fiji](/blog/alex-in-fiji) và [Papua New Guinea](/blog/alex-in-papua-new-guinea). Alex đã hỗ trợ [Vanuatu](/blog/alex-in-vanuatu), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand).
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: 4a616a036673e4b6
+  hash: cd7c369f22ae05e9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Нигер](/blog/alex-in-niger), [Чад](/blog/alex-in-chad) и [Гвинея](/blog/alex-in-guinea). В соседних странах — [Камеруне](/blog/alex-in-cameroon), [Демократической Республике Конго](/blog/alex-in-dr-congo) и [Республике Конго](/blog/alex-in-republic-of-the-congo) — Alex уже работает, а следующими будут другие страны.
+В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Нигер](/blog/alex-in-niger), [Чад](/blog/alex-in-chad) и [Гвинея](/blog/alex-in-guinea). В соседних странах — [Камеруне](/blog/alex-in-cameroon), [Демократической Республике Конго](/blog/alex-in-dr-congo) и [Республике Конго](/blog/alex-in-republic-of-the-congo) — Alex уже работает.
 
 ## Коротко
 

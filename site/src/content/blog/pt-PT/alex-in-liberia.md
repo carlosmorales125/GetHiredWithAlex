@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liberia
 translatedFrom:
   language: en
-  hash: fb8b9dc2a6c7c082
+  hash: f3328a91bb49a69a
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Este suporte foi construído a partir de fontes públicas, como a Decent Work Ac
 
 ## O que vem a seguir
 
-Esta versão acrescenta também a [Zâmbia](/blog/alex-in-zambia), o [Zimbabué](/blog/alex-in-zimbabwe), o [Maláui](/blog/alex-in-malawi), a [Maurícia](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), o [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), a [Serra Leoa](/blog/alex-in-sierra-leone), a [Gâmbia](/blog/alex-in-the-gambia) e [Malta](/blog/alex-in-malta). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast), na [Guiné](/blog/alex-in-guinea), no [Gana](/blog/alex-in-ghana) e na [Nigéria](/blog/alex-in-nigeria), e estão previstos mais países.
+Esta versão acrescenta também a [Zâmbia](/blog/alex-in-zambia), o [Zimbabué](/blog/alex-in-zimbabwe), o [Maláui](/blog/alex-in-malawi), a [Maurícia](/blog/alex-in-mauritius), o [Lesoto](/blog/alex-in-lesotho), o [Essuatíni](/blog/alex-in-eswatini), o [Sudão do Sul](/blog/alex-in-south-sudan), o [Sudão](/blog/alex-in-sudan), a [Serra Leoa](/blog/alex-in-sierra-leone), a [Gâmbia](/blog/alex-in-the-gambia) e [Malta](/blog/alex-in-malta). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast), na [Guiné](/blog/alex-in-guinea), no [Gana](/blog/alex-in-ghana) e na [Nigéria](/blog/alex-in-nigeria).
 
 ## Em resumo
 

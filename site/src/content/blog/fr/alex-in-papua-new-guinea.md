@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-papua-new-guinea
 translatedFrom:
   language: en
-  hash: 590b583fa56e0120
+  hash: 81600c8f3dd97252
 draft: false
 ---
 
@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand la Papouasie-Nouvelle
 
 ## La suite
 
-Cette version ajoute aussi les [Fidji](/blog/alex-in-fiji) et les [îles Salomon](/blog/alex-in-solomon-islands). Alex fonctionne déjà au [Vanuatu](/blog/alex-in-vanuatu), en [Australie](/blog/alex-in-australia) et en [Nouvelle-Zélande](/blog/alex-in-new-zealand), et d’autres pays sont prévus.
+Cette version ajoute aussi les [Fidji](/blog/alex-in-fiji) et les [îles Salomon](/blog/alex-in-solomon-islands). Alex fonctionne déjà au [Vanuatu](/blog/alex-in-vanuatu), en [Australie](/blog/alex-in-australia) et en [Nouvelle-Zélande](/blog/alex-in-new-zealand).
 
 ## En bref
 

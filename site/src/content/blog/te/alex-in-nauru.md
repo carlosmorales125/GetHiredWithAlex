@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nauru
 translatedFrom:
   language: en
-  hash: 9d2cf54ef7f44acf
+  hash: d39075b70257cd19
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex నౌరువన్ భాషలో ఉన్న ఫారమ్‌లన
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [మార్షల్ దీవులు](/blog/alex-in-the-marshall-islands), [మైక్రోనేషియా](/blog/alex-in-micronesia), [పాలావ్](/blog/alex-in-palau) కూడా చేరాయి. Alex ఇప్పటికే [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [మార్షల్ దీవులు](/blog/alex-in-the-marshall-islands), [మైక్రోనేషియా](/blog/alex-in-micronesia), [పాలావ్](/blog/alex-in-palau) కూడా చేరాయి. Alex ఇప్పటికే [ఆస్ట్రేలియా](/blog/alex-in-australia), [న్యూజిలాండ్](/blog/alex-in-new-zealand), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID क्रमांकात [अकरा अंक](https://learn.microsoft
 
 ## पुढे काय
 
-या रिलीझमध्ये [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae), [कुवेत](/blog/alex-in-kuwait), [बहारीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) आणि [येमेन](/blog/alex-in-yemen) या देशांचीही भर पडली आहे. Alex [भारत](/blog/alex-in-india), [बांगलादेश](/blog/alex-in-bangladesh), [फिलिपिन्स](/blog/alex-in-the-philippines) आणि [केनियामध्ये](/blog/alex-in-kenya) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [सौदी अरब](/blog/alex-in-saudi-arabia), [संयुक्त अरब अमिराती](/blog/alex-in-the-uae), [कुवेत](/blog/alex-in-kuwait), [बहारीन](/blog/alex-in-bahrain), [ओमान](/blog/alex-in-oman) आणि [येमेन](/blog/alex-in-yemen) या देशांचीही भर पडली आहे. Alex [भारत](/blog/alex-in-india), [बांगलादेश](/blog/alex-in-bangladesh), [फिलिपिन्स](/blog/alex-in-the-philippines) आणि [केनियामध्ये](/blog/alex-in-kenya) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

@@ -59,7 +59,7 @@ That is why Your details shows a note when Papua New Guinea is your home country
 
 ## What's next
 
-This release also adds [Fiji](/blog/alex-in-fiji) and [the Solomon Islands](/blog/alex-in-solomon-islands). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand), and more countries are planned.
+This release also adds [Fiji](/blog/alex-in-fiji) and [the Solomon Islands](/blog/alex-in-solomon-islands). Alex already works in [Vanuatu](/blog/alex-in-vanuatu), [Australia](/blog/alex-in-australia) and [New Zealand](/blog/alex-in-new-zealand).
 
 ## In short
 

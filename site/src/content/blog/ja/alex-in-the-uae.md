@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Emirates ID の番号は [15 桁で、784 から始まり](https://www.meydanfz.
 
 ## 今後の予定
 
-今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[カタール](/blog/alex-in-qatar)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[インド](/blog/alex-in-india)、[パキスタン](/blog/alex-in-pakistan)、[フィリピン](/blog/alex-in-the-philippines)、[エジプト](/blog/alex-in-egypt)にもすでに対応しており、対応する国をさらに増やす予定です。
+今回のリリースでは、[サウジアラビア](/blog/alex-in-saudi-arabia)、[カタール](/blog/alex-in-qatar)、[クウェート](/blog/alex-in-kuwait)、[バーレーン](/blog/alex-in-bahrain)、[オマーン](/blog/alex-in-oman)、[イエメン](/blog/alex-in-yemen)にも対応しました。Alex は[インド](/blog/alex-in-india)、[パキスタン](/blog/alex-in-pakistan)、[フィリピン](/blog/alex-in-the-philippines)、[エジプト](/blog/alex-in-egypt)にもすでに対応しています。
 
 ## まとめ
 

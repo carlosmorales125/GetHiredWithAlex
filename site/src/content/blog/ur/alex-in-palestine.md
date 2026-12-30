@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [عراق](/blog/alex-in-iraq)، [ملکِ شام](/blog/alex-in-syria)، [اردن](/blog/alex-in-jordan) اور [لبنان](/blog/alex-in-lebanon) بھی شامل ہوئے ہیں۔ [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [عراق](/blog/alex-in-iraq)، [ملکِ شام](/blog/alex-in-syria)، [اردن](/blog/alex-in-jordan) اور [لبنان](/blog/alex-in-lebanon) بھی شامل ہوئے ہیں۔ [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

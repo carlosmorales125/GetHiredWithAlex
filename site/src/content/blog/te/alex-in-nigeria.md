@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-nigeria
 translatedFrom:
   language: en
-  hash: 81bd3fcd1dc4a8c6
+  hash: 428196d1189871da
 draft: false
 ---
 
@@ -65,7 +65,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [బోట్స్వానా](/blog/alex-in-botswana), [ఘనా](/blog/alex-in-ghana), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [కామెరూన్](/blog/alex-in-cameroon), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [దక్షిణ ఆఫ్రికా](/blog/alex-in-south-africa), [నమీబియా](/blog/alex-in-namibia), [బోట్స్వానా](/blog/alex-in-botswana), [ఘనా](/blog/alex-in-ghana), [ఫిలిప్పైన్స్](/blog/alex-in-the-philippines), [కెన్యా](/blog/alex-in-kenya), [ఉగాండా](/blog/alex-in-uganda), [టాంజానియా](/blog/alex-in-tanzania) కూడా చేరాయి. Alex ఇప్పటికే [కామెరూన్](/blog/alex-in-cameroon), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

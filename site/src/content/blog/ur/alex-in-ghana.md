@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [ٹوگو](/blog/alex-in-togo) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [جنوبی افریقہ](/blog/alex-in-south-africa)، [نامیبیا](/blog/alex-in-namibia)، [بوتسوانا](/blog/alex-in-botswana)، [نائجیریا](/blog/alex-in-nigeria)، [فلپائن](/blog/alex-in-the-philippines)، [کینیا](/blog/alex-in-kenya)، [یوگنڈا](/blog/alex-in-uganda) اور [تنزانیہ](/blog/alex-in-tanzania) بھی شامل ہوئے ہیں۔ [آئیوری کوسٹ](/blog/alex-in-ivory-coast) اور [ٹوگو](/blog/alex-in-togo) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

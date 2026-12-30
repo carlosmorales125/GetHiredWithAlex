@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Мадагаскар](/blog/alex-in-madagascar), [Сейшельские Острова](/blog/alex-in-seychelles), [Вануату](/blog/alex-in-vanuatu), [Бурунди](/blog/alex-in-burundi), [Руанда](/blog/alex-in-rwanda) и [Коморы](/blog/alex-in-comoros). В [Чаде](/blog/alex-in-chad) и [Египте](/blog/alex-in-egypt) Alex уже работает, а следующими будут другие страны.
+В этой же версии появились [Мадагаскар](/blog/alex-in-madagascar), [Сейшельские Острова](/blog/alex-in-seychelles), [Вануату](/blog/alex-in-vanuatu), [Бурунди](/blog/alex-in-burundi), [Руанда](/blog/alex-in-rwanda) и [Коморы](/blog/alex-in-comoros). В [Чаде](/blog/alex-in-chad) и [Египте](/blog/alex-in-egypt) Alex уже работает.
 
 ## Коротко
 

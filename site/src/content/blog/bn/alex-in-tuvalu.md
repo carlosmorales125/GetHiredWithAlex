@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-tuvalu
 translatedFrom:
   language: en
-  hash: 5c07069c4fb3acb0
+  hash: af3ee58d27d3222c
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Alex টুভালুয়ান ভাষার ফর্ম পড়ে �
 
 ## এরপর কী
 
-এই রিলিজে [সামোয়া](/blog/alex-in-samoa), [টোঙ্গা](/blog/alex-in-tonga) আর [কিরিবাতি](/blog/alex-in-kiribati)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [সামোয়া](/blog/alex-in-samoa), [টোঙ্গা](/blog/alex-in-tonga) আর [কিরিবাতি](/blog/alex-in-kiribati)-ও যোগ হয়েছে। Alex আগে থেকেই [ভানুয়াটু](/blog/alex-in-vanuatu), [অস্ট্রেলিয়া](/blog/alex-in-australia) আর [নিউজিল্যান্ডে](/blog/alex-in-new-zealand) কাজ করে।
 
 ## সংক্ষেপে
 

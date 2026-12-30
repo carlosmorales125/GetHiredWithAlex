@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kenya
 translatedFrom:
   language: en
-  hash: 9114ab36f4b96c95
+  hash: 0ea1a69b796a37d4
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Por isso, Seus dados mostra um aviso quando o Quênia é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona em [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk), e outros países estão planejados.
+Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), [Gana](/blog/alex-in-ghana), as [Filipinas](/blog/alex-in-the-philippines), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona em [Ruanda](/blog/alex-in-rwanda), no [Burundi](/blog/alex-in-burundi) e no [Reino Unido](/blog/alex-in-the-uk).
 
 ## Resumindo
 

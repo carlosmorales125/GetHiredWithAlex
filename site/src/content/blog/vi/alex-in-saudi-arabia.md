@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Vì vậy, khi Ả Rập Xê-út là quốc gia bạn sống, Thông tin của b
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) và [Yemen](/blog/alex-in-yemen). Alex đã hỗ trợ [Ai Cập](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [Ấn Độ](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan) và [Philippines](/blog/alex-in-the-philippines), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) và [Yemen](/blog/alex-in-yemen). Alex đã hỗ trợ [Ai Cập](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), [Ấn Độ](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan) và [Philippines](/blog/alex-in-the-philippines).
 
 ## Tóm lại
 

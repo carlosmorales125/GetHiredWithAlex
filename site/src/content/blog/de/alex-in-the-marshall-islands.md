@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn die Marshallinseln Ihr Wohnland 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Mikronesien](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) und [Nauru](/blog/alex-in-nauru) hinzu. In [Australien](/blog/alex-in-australia), in [Neuseeland](/blog/alex-in-new-zealand) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Mikronesien](/blog/alex-in-micronesia), [Palau](/blog/alex-in-palau) und [Nauru](/blog/alex-in-nauru) hinzu. In [Australien](/blog/alex-in-australia), in [Neuseeland](/blog/alex-in-new-zealand) und auf den [Philippinen](/blog/alex-in-the-philippines) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

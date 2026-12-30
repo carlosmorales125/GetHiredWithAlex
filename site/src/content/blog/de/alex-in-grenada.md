@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-grenada
 translatedFrom:
   language: en
-  hash: 40c166439a11c4e5
+  hash: 710a0098a60456ca
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Grenada Ihr Wohnland ist, mit de
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Trinidad und Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) und [St. Vincent und die Grenadinen](/blog/alex-in-saint-vincent-and-the-grenadines) sowie acht weitere englischsprachige Länder in der Karibik hinzu. Im [Vereinigten Königreich](/blog/alex-in-the-uk) und in [Kanada](/blog/alex-in-canada) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Trinidad und Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) und [St. Vincent und die Grenadinen](/blog/alex-in-saint-vincent-and-the-grenadines) sowie acht weitere englischsprachige Länder in der Karibik hinzu. Im [Vereinigten Königreich](/blog/alex-in-the-uk) und in [Kanada](/blog/alex-in-canada) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

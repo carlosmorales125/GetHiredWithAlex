@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-qatar
 translatedFrom:
   language: en
-  hash: afe188dfc9bfb271
+  hash: 76a3309c3f8bb9d8
 draft: false
 ---
 
@@ -68,7 +68,7 @@ QID نمبر میں [گیارہ ہندسے ہوتے ہیں](https://learn.micros
 
 ## آگے کیا ہے
 
-اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [کویت](/blog/alex-in-kuwait)، [بحرین](/blog/alex-in-bahrain)، [سلطنتِ عمان](/blog/alex-in-oman) اور [یمن](/blog/alex-in-yemen) بھی شامل ہوئے ہیں۔ [بھارت](/blog/alex-in-india)، [بنگلہ دیش](/blog/alex-in-bangladesh)، [فلپائن](/blog/alex-in-the-philippines) اور [کینیا](/blog/alex-in-kenya) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [کویت](/blog/alex-in-kuwait)، [بحرین](/blog/alex-in-bahrain)، [سلطنتِ عمان](/blog/alex-in-oman) اور [یمن](/blog/alex-in-yemen) بھی شامل ہوئے ہیں۔ [بھارت](/blog/alex-in-india)، [بنگلہ دیش](/blog/alex-in-bangladesh)، [فلپائن](/blog/alex-in-the-philippines) اور [کینیا](/blog/alex-in-kenya) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

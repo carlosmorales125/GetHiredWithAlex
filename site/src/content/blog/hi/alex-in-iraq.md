@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-iraq
 translatedFrom:
   language: en
-  hash: b22b2c584dbd7585
+  hash: ff35190067c9aa2e
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-[सीरिया](/blog/alex-in-syria) इसी रिलीज़ में आ रहा है। Alex [सऊदी अरब](/blog/alex-in-saudi-arabia), [कुवैत](/blog/alex-in-kuwait), [संयुक्त अरब अमीरात](/blog/alex-in-the-uae) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है, साथ ही और भी देश जोड़ने की योजना है।
+[सीरिया](/blog/alex-in-syria) इसी रिलीज़ में आ रहा है। Alex [सऊदी अरब](/blog/alex-in-saudi-arabia), [कुवैत](/blog/alex-in-kuwait), [संयुक्त अरब अमीरात](/blog/alex-in-the-uae) और [मिस्र](/blog/alex-in-egypt) में पहले से काम करता है।
 
 ## संक्षेप में
 

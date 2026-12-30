@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guinea
 translatedFrom:
   language: en
-  hash: 1e2212c0144400fe
+  hash: e0e16568218eefc6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ O suporte para a Guiné foi construído a partir de fontes públicas, como as le
 
 ## O que vem a seguir
 
-Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona em países vizinhos da Guiné: a [Guiné-Bissau](/blog/alex-in-guinea-bissau), o [Senegal](/blog/alex-in-senegal), o [Mali](/blog/alex-in-mali) e a [Costa do Marfim](/blog/alex-in-ivory-coast). Seguem-se outros países.
+Esta versão acrescenta também o [Benim](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), o [Chade](/blog/alex-in-chad) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona em países vizinhos da Guiné: a [Guiné-Bissau](/blog/alex-in-guinea-bissau), o [Senegal](/blog/alex-in-senegal), o [Mali](/blog/alex-in-mali) e a [Costa do Marfim](/blog/alex-in-ivory-coast).
 
 ## Em resumo
 

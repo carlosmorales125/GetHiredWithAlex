@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mali
 translatedFrom:
   language: en
-  hash: 9129a4cf9e296b54
+  hash: 994ed066a41f9f2a
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-这次更新还新增了对[喀麦隆](/blog/alex-in-cameroon)、[加蓬](/blog/alex-in-gabon)、[刚果民主共和国](/blog/alex-in-dr-congo)、[刚果共和国](/blog/alex-in-republic-of-the-congo)和[布基纳法索](/blog/alex-in-burkina-faso)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)，接下来是其他国家。
+这次更新还新增了对[喀麦隆](/blog/alex-in-cameroon)、[加蓬](/blog/alex-in-gabon)、[刚果民主共和国](/blog/alex-in-dr-congo)、[刚果共和国](/blog/alex-in-republic-of-the-congo)和[布基纳法索](/blog/alex-in-burkina-faso)的支持。Alex 此前已经支持[科特迪瓦](/blog/alex-in-ivory-coast)和[塞内加尔](/blog/alex-in-senegal)。
 
 ## 简而言之
 

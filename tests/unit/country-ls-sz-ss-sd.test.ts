@@ -854,8 +854,10 @@ describe('the country of a job', () => {
       ...['Lesotho, Botswana, South Africa', 'Chad and Sudan', 'Ethiopia, Sudan', 'Egypt/Sudan'],
       ...['San Diego (SD)', 'Remote - SD', 'SD', 'SS', 'LS', 'SZ', 'Leeds, LS'],
       ...['Berea', 'Bor', 'Wau', 'Unity', 'Lakes', 'Northern', 'Red Sea', 'Blue Nile', 'Abyei'],
-      ...['Upper Nile', 'Big Bend', 'Kismayo, Lower Juba', 'Singa'],
+      ...['Upper Nile', 'Big Bend', 'Singa'],
     ]);
+    // Somalia's region, not a part of Juba.
+    all('SO', ['Kismayo, Lower Juba']);
   });
 
   it('takes a shared name on the country’s own site, and a remote job by site or tag', () => {

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Vì vậy, khi Liên bang Micronesia là quốc gia bạn sống, Thông tin c�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Quần đảo Marshall](/blog/alex-in-the-marshall-islands), [Palau](/blog/alex-in-palau) và [Nauru](/blog/alex-in-nauru). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Quần đảo Marshall](/blog/alex-in-the-marshall-islands), [Palau](/blog/alex-in-palau) và [Nauru](/blog/alex-in-nauru). Alex đã hỗ trợ [Úc](/blog/alex-in-australia), [New Zealand](/blog/alex-in-new-zealand) và [Philippines](/blog/alex-in-the-philippines).
 
 ## Tóm lại
 

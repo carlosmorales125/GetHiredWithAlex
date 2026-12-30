@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-malta
 translatedFrom:
   language: en
-  hash: f51201d9a0d71631
+  hash: 2dbe354e32a3749b
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex 不读马耳他语的表格。遇到读不懂的标签，Alex 会问你，�
 
 ## 接下来
 
-这次更新还新增了对[赞比亚](/blog/alex-in-zambia)、[津巴布韦](/blog/alex-in-zimbabwe)、[马拉维](/blog/alex-in-malawi)、[毛里求斯](/blog/alex-in-mauritius)、[莱索托](/blog/alex-in-lesotho)、[斯威士兰](/blog/alex-in-eswatini)、[南苏丹](/blog/alex-in-south-sudan)、[苏丹](/blog/alex-in-sudan)、[利比里亚](/blog/alex-in-liberia)、[塞拉利昂](/blog/alex-in-sierra-leone)和[冈比亚](/blog/alex-in-the-gambia)的支持。Alex 此前已经支持[爱尔兰](/blog/alex-in-ireland)、[英国](/blog/alex-in-the-uk)和[西班牙](/blog/alex-in-spain)，并计划支持更多国家。
+这次更新还新增了对[赞比亚](/blog/alex-in-zambia)、[津巴布韦](/blog/alex-in-zimbabwe)、[马拉维](/blog/alex-in-malawi)、[毛里求斯](/blog/alex-in-mauritius)、[莱索托](/blog/alex-in-lesotho)、[斯威士兰](/blog/alex-in-eswatini)、[南苏丹](/blog/alex-in-south-sudan)、[苏丹](/blog/alex-in-sudan)、[利比里亚](/blog/alex-in-liberia)、[塞拉利昂](/blog/alex-in-sierra-leone)和[冈比亚](/blog/alex-in-the-gambia)的支持。Alex 此前已经支持[爱尔兰](/blog/alex-in-ireland)、[英国](/blog/alex-in-the-uk)和[西班牙](/blog/alex-in-spain)。
 
 ## 简而言之
 

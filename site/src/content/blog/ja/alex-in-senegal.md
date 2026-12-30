@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[フランス](/blog/alex-in-france)、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[ハイチ](/blog/alex-in-haiti)、[コートジボワール](/blog/alex-in-ivory-coast)にも対応し、それぞれに記事があります。次は、ほかの国々です。
+今回のリリースでは、[フランス](/blog/alex-in-france)、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[ハイチ](/blog/alex-in-haiti)、[コートジボワール](/blog/alex-in-ivory-coast)にも対応し、それぞれに記事があります。
 
 ## まとめ
 

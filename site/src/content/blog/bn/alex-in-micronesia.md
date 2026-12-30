@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-micronesia
 translatedFrom:
   language: en
-  hash: dc62016a332fbfc2
+  hash: 3ce76bbef2c497a9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex দ্বীপগুলোর নিজস্ব ভাষার ফর্
 
 ## এরপর কী
 
-এই রিলিজে [মার্শাল দ্বীপপুঞ্জ](/blog/alex-in-the-marshall-islands), [পালাউ](/blog/alex-in-palau) আর [নাউরু](/blog/alex-in-nauru)-ও যোগ হয়েছে। Alex আগে থেকেই [অস্ট্রেলিয়া](/blog/alex-in-australia), [নিউজিল্যান্ড](/blog/alex-in-new-zealand) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে, আর আরও দেশ যোগ করার পরিকল্পনা আছে।
+এই রিলিজে [মার্শাল দ্বীপপুঞ্জ](/blog/alex-in-the-marshall-islands), [পালাউ](/blog/alex-in-palau) আর [নাউরু](/blog/alex-in-nauru)-ও যোগ হয়েছে। Alex আগে থেকেই [অস্ট্রেলিয়া](/blog/alex-in-australia), [নিউজিল্যান্ড](/blog/alex-in-new-zealand) আর [ফিলিপাইনে](/blog/alex-in-the-philippines) কাজ করে।
 
 ## সংক্ষেপে
 

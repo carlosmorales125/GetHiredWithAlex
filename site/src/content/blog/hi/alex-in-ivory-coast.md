@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: a1ee2667ba1f778a
+  hash: 80b77019d53cb3ea
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं, और हर देश की अपनी पोस्ट है। इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [मोनाको](/blog/alex-in-monaco), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं, और हर देश की अपनी पोस्ट है।
 
 ## संक्षेप में
 

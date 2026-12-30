@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ Karena itulah Data Anda menampilkan catatan jika Yaman adalah negara tempat ting
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), dan [Oman](/blog/alex-in-oman). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), dan [Jibuti](/blog/alex-in-djibouti), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Uni Emirat Arab](/blog/alex-in-the-uae), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), dan [Oman](/blog/alex-in-oman). Alex sudah berfungsi di [Mesir](/blog/alex-in-egypt), [Sudan](/blog/alex-in-sudan), dan [Jibuti](/blog/alex-in-djibouti).
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 7f1ab89f4a503880
+  hash: 228d2e57fe8a1099
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand le Burkina Faso est v
 
 ## La suite
 
-Cette version ajoute aussi le [Cameroun](/blog/alex-in-cameroon), le [Gabon](/blog/alex-in-gabon), la [République démocratique du Congo](/blog/alex-in-dr-congo), la [République du Congo](/blog/alex-in-republic-of-the-congo) et le [Mali](/blog/alex-in-mali). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Sénégal](/blog/alex-in-senegal), et d’autres pays viendront ensuite.
+Cette version ajoute aussi le [Cameroun](/blog/alex-in-cameroon), le [Gabon](/blog/alex-in-gabon), la [République démocratique du Congo](/blog/alex-in-dr-congo), la [République du Congo](/blog/alex-in-republic-of-the-congo) et le [Mali](/blog/alex-in-mali). Alex fonctionne déjà en [Côte d’Ivoire](/blog/alex-in-ivory-coast) et au [Sénégal](/blog/alex-in-senegal).
 
 ## En bref
 

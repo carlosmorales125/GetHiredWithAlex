@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uk
 translatedFrom:
   language: en
-  hash: 30345ef0e9cbd539
+  hash: f62b86f7496d1ab6
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Vương quốc Anh là quốc gia bạn sống, Thông tin của 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Ireland](/blog/alex-in-ireland), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand). Alex đã hỗ trợ [Canada](/blog/alex-in-canada) và [Singapore](/blog/alex-in-singapore), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Ireland](/blog/alex-in-ireland), [Úc](/blog/alex-in-australia) và [New Zealand](/blog/alex-in-new-zealand). Alex đã hỗ trợ [Canada](/blog/alex-in-canada) và [Singapore](/blog/alex-in-singapore).
 
 ## Tóm lại
 

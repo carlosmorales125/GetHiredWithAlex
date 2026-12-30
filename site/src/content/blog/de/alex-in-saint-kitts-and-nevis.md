@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-kitts-and-nevis
 translatedFrom:
   language: en
-  hash: 0885bc79ef91b0eb
+  hash: df25afe760059660
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn St. Kitts und Nevis Ihr Wohnland
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Antigua und Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) und [St. Lucia](/blog/alex-in-saint-lucia) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und in der [Dominikanischen Republik](/blog/alex-in-dominican-republic) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [Antigua und Barbuda](/blog/alex-in-antigua-and-barbuda), [Dominica](/blog/alex-in-dominica) und [St. Lucia](/blog/alex-in-saint-lucia) sowie acht weitere englischsprachige Länder in der Karibik hinzu. In [Kanada](/blog/alex-in-canada), im [Vereinigten Königreich](/blog/alex-in-the-uk) und in der [Dominikanischen Republik](/blog/alex-in-dominican-republic) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

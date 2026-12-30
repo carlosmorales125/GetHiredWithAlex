@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Por eso Tus datos muestra una nota cuando Palestina es tu país, con un enlace *
 
 ## Lo que viene
 
-Esta versión también añade [Irak](/blog/alex-in-iraq), [Siria](/blog/alex-in-syria), [Jordania](/blog/alex-in-jordan) y [Líbano](/blog/alex-in-lebanon). Alex ya funciona en [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae) y [Egipto](/blog/alex-in-egypt), y hay más países previstos.
+Esta versión también añade [Irak](/blog/alex-in-iraq), [Siria](/blog/alex-in-syria), [Jordania](/blog/alex-in-jordan) y [Líbano](/blog/alex-in-lebanon). Alex ya funciona en [Arabia Saudí](/blog/alex-in-saudi-arabia), [los Emiratos Árabes Unidos](/blog/alex-in-the-uae) y [Egipto](/blog/alex-in-egypt).
 
 ## En resumen
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-marshall-islands
 translatedFrom:
   language: en
-  hash: 408f01a58be002e1
+  hash: a5c551819a1d6600
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex 不读马绍尔语的表格。遇到读不懂的标签，Alex 会问你，�
 
 ## 接下来
 
-这次更新还新增了对[密克罗尼西亚联邦](/blog/alex-in-micronesia)、[帕劳](/blog/alex-in-palau)和[瑙鲁](/blog/alex-in-nauru)的支持。Alex 此前已经支持[澳大利亚](/blog/alex-in-australia)、[新西兰](/blog/alex-in-new-zealand)和[菲律宾](/blog/alex-in-the-philippines)，并计划支持更多国家。
+这次更新还新增了对[密克罗尼西亚联邦](/blog/alex-in-micronesia)、[帕劳](/blog/alex-in-palau)和[瑙鲁](/blog/alex-in-nauru)的支持。Alex 此前已经支持[澳大利亚](/blog/alex-in-australia)、[新西兰](/blog/alex-in-new-zealand)和[菲律宾](/blog/alex-in-the-philippines)。
 
 ## 简而言之
 

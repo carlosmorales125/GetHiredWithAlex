@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saint-vincent-and-the-grenadines
 translatedFrom:
   language: en
-  hash: ea45c25282c0b4d3
+  hash: e57409e8a35b6ceb
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por eso Tus datos muestra una nota cuando San Vicente y las Granadinas es tu pa�
 
 ## Lo que viene
 
-Esta versión también añade [Trinidad y Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) y [Granada](/blog/alex-in-grenada), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [el Reino Unido](/blog/alex-in-the-uk) y [Canadá](/blog/alex-in-canada), y hay más países previstos.
+Esta versión también añade [Trinidad y Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) y [Granada](/blog/alex-in-grenada), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [el Reino Unido](/blog/alex-in-the-uk) y [Canadá](/blog/alex-in-canada).
 
 ## En resumen
 

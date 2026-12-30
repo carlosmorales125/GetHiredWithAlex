@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Por isso, Seus dados mostra um aviso quando o Chade é seu país de residência,
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Benin](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), a [Guiné](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona em [Camarões](/blog/alex-in-cameroon) e no [Egito](/blog/alex-in-egypt), e outros países vêm em seguida.
+Esta versão também adiciona o [Benin](/blog/alex-in-benin), o [Togo](/blog/alex-in-togo), o [Níger](/blog/alex-in-niger), a [Guiné](/blog/alex-in-guinea) e a [República Centro-Africana](/blog/alex-in-central-african-republic). Alex já funciona em [Camarões](/blog/alex-in-cameroon) e no [Egito](/blog/alex-in-egypt).
 
 ## Resumindo
 

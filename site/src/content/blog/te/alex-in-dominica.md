@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Alex క్వేయోల్ (Kwéyòl) భాషలో ఉన్న ఫార�
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఆంటిగ్వా మరియు బార్బుడా](/blog/alex-in-antigua-and-barbuda), [సెయింట్ కిట్స్ మరియు నెవిస్](/blog/alex-in-saint-kitts-and-nevis), [సెయింట్ లూసియా](/blog/alex-in-saint-lucia), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) దేశాల్లో పనిచేస్తుంది, మరిన్ని దేశాలను చేర్చాలనే ప్రణాళిక ఉంది.
+ఈ విడుదలలో [ఆంటిగ్వా మరియు బార్బుడా](/blog/alex-in-antigua-and-barbuda), [సెయింట్ కిట్స్ మరియు నెవిస్](/blog/alex-in-saint-kitts-and-nevis), [సెయింట్ లూసియా](/blog/alex-in-saint-lucia), కరేబియన్‌లోని ఇంగ్లీష్ మాట్లాడే మరో ఎనిమిది దేశాలు కూడా చేరాయి. Alex ఇప్పటికే [కెనడా](/blog/alex-in-canada), [యునైటెడ్ కింగ్‌డమ్](/blog/alex-in-the-uk), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) దేశాల్లో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

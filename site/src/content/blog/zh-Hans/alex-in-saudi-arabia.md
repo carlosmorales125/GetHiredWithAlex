@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[阿拉伯联合酋长国](/blog/alex-in-the-uae)、[卡塔尔](/blog/alex-in-qatar)、[科威特](/blog/alex-in-kuwait)、[巴林](/blog/alex-in-bahrain)、[阿曼](/blog/alex-in-oman)和[也门](/blog/alex-in-yemen)的支持。Alex 此前已经支持[埃及](/blog/alex-in-egypt)、[苏丹](/blog/alex-in-sudan)、[印度](/blog/alex-in-india)、[巴基斯坦](/blog/alex-in-pakistan)和[菲律宾](/blog/alex-in-the-philippines)，并计划支持更多国家。
+这次更新还新增了对[阿拉伯联合酋长国](/blog/alex-in-the-uae)、[卡塔尔](/blog/alex-in-qatar)、[科威特](/blog/alex-in-kuwait)、[巴林](/blog/alex-in-bahrain)、[阿曼](/blog/alex-in-oman)和[也门](/blog/alex-in-yemen)的支持。Alex 此前已经支持[埃及](/blog/alex-in-egypt)、[苏丹](/blog/alex-in-sudan)、[印度](/blog/alex-in-india)、[巴基斯坦](/blog/alex-in-pakistan)和[菲律宾](/blog/alex-in-the-philippines)。
 
 ## 简而言之
 

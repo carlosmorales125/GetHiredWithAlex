@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palestine
 translatedFrom:
   language: en
-  hash: 52bf18d5fbbb9b8e
+  hash: c5dbe62ea0dc5d8f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Palästina Ihr Wohnland ist, mit
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [der Irak](/blog/alex-in-iraq), [Syrien](/blog/alex-in-syria), [Jordanien](/blog/alex-in-jordan) und [der Libanon](/blog/alex-in-lebanon) hinzu. In [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits, und weitere Länder sind geplant.
+Mit dieser Version kommen außerdem [der Irak](/blog/alex-in-iraq), [Syrien](/blog/alex-in-syria), [Jordanien](/blog/alex-in-jordan) und [der Libanon](/blog/alex-in-lebanon) hinzu. In [Saudi-Arabien](/blog/alex-in-saudi-arabia), [den Vereinigten Arabischen Emiraten](/blog/alex-in-the-uae) und [Ägypten](/blog/alex-in-egypt) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

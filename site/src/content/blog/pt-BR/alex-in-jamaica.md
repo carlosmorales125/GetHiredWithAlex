@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-jamaica
 translatedFrom:
   language: en
-  hash: af67914ad2f7fc6e
+  hash: c5ccf2c184581072
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando a Jamaica é seu país de residênci
 
 ## O que vem por aí
 
-Esta versão também adiciona as [Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize) e a [Guiana](/blog/alex-in-guyana), além de outros oito países de língua inglesa do Caribe. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e em [Maurício](/blog/alex-in-mauritius), e outros países estão planejados.
+Esta versão também adiciona as [Bahamas](/blog/alex-in-the-bahamas), [Belize](/blog/alex-in-belize) e a [Guiana](/blog/alex-in-guyana), além de outros oito países de língua inglesa do Caribe. Alex já funciona nos Estados Unidos, no [Canadá](/blog/alex-in-canada), no [Reino Unido](/blog/alex-in-the-uk) e em [Maurício](/blog/alex-in-mauritius).
 
 ## Resumindo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-palau
 translatedFrom:
   language: en
-  hash: d5d1eee802d1e528
+  hash: eb4940c11dcef2ff
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [ميكرونيزيا](/blog/alex-in-micronesia) و[جزر مارشال](/blog/alex-in-the-marshall-islands) و[ناورو](/blog/alex-in-nauru). وAlex شغال من قبل كده في [أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand) و[الفلبين](/blog/alex-in-the-philippines)، ومخططين نضيف بلاد تانية.
+الإصدار ده بيضيف كمان [ميكرونيزيا](/blog/alex-in-micronesia) و[جزر مارشال](/blog/alex-in-the-marshall-islands) و[ناورو](/blog/alex-in-nauru). وAlex شغال من قبل كده في [أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand) و[الفلبين](/blog/alex-in-the-philippines).
 
 ## باختصار
 

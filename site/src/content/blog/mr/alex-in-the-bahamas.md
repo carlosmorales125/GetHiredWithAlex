@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-bahamas
 translatedFrom:
   language: en
-  hash: 495fec0d5ff2a45a
+  hash: bd8b8a71055b5332
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [जमैका](/blog/alex-in-jamaica), [बेलिझे](/blog/alex-in-belize) आणि [गयाना](/blog/alex-in-guyana) या देशांचीही भर पडली आहे, आणि कॅरिबियनमधील आणखी आठ इंग्रजी भाषिक देशांचीही. Alex अमेरिका, [कॅनडा](/blog/alex-in-canada), [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [मॉरिशसमध्ये](/blog/alex-in-mauritius) आधीपासूनच काम करते, आणि आणखी देश जोडण्याची योजना आहे.
+या रिलीझमध्ये [जमैका](/blog/alex-in-jamaica), [बेलिझे](/blog/alex-in-belize) आणि [गयाना](/blog/alex-in-guyana) या देशांचीही भर पडली आहे, आणि कॅरिबियनमधील आणखी आठ इंग्रजी भाषिक देशांचीही. Alex अमेरिका, [कॅनडा](/blog/alex-in-canada), [युनायटेड किंगडम](/blog/alex-in-the-uk) आणि [मॉरिशसमध्ये](/blog/alex-in-mauritius) आधीपासूनच काम करते.
 
 ## थोडक्यात
 

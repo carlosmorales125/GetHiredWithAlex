@@ -3510,6 +3510,123 @@ const LEBANESE_FRENCH_FIELDS = [
 ];
 
 /**
+ * Libya, in English: the full name as on a paper, the grandfather's name, birth, marital status and nationality as the EU
+ * mission's form of 2026 asks them; the district, the national number and the rest are ordinary labels.
+ */
+const LIBYAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('fullName', 'Full Name (as in your Passport/I.D.)'),
+  text('grandfather', "Grandfather's Name"),
+  text('nationalNumber', 'National Number'),
+  text('booklet', 'Family Booklet Number'),
+  text('dob', 'Date of Birth', 'date'),
+  text('birthplace', 'Place of Birth'),
+  select('marital', 'Marital Status', ['Single', 'Married']),
+  text('nationality', 'Present Nationality'),
+  text('tribe', 'Tribe'),
+  text('mobile', 'Mobile Number', 'tel', true),
+  text('email', 'E-mail', 'email', true),
+  text('street', 'Street Address'),
+  text('neighborhood', 'Neighborhood'),
+  text('city', 'City'),
+  select('district', 'Shabiya', ['Benghazi', 'Misrata', 'Tripoli']),
+  text('municipality', 'Municipality'),
+  select('authorized', 'Are you legally authorized to work in Libya?', ['Yes', 'No']),
+  text('armed', 'Have you ever been a member of an armed group?'),
+  text('payAny', 'Expected monthly salary'),
+  text('expected', 'Expected monthly salary (LYD)'),
+];
+
+/** Libya, in Arabic: the name, the national number, birth and the rest as the Libyan Academy's staff form asks them. */
+const LIBYAN_ARABIC_FIELDS = [
+  text('fullName', 'الاسم واللقب', 'text', true),
+  text('fourNames', 'الاسم الرباعي'),
+  text('nationalNumber', 'الرقم الوطني'),
+  text('birth', 'مكان وتاريخ الميلاد'),
+  text('nationality', 'الجنسية'),
+  text('booklet', 'رقم كتيب العائلة'),
+  text('tribe', 'القبيلة'),
+  text('displaced', 'هل أنت نازح؟'),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('street', 'العنوان'),
+  text('city', 'المدينة'),
+  select('district', 'الشعبية', ['بنغازي', 'طرابلس', 'مصراتة']),
+  text('municipality', 'البلدية'),
+  text('payAny', 'الراتب الشهري المتوقع'),
+  text('pay', 'الراتب الشهري المتوقع بالدينار الليبي'),
+];
+
+/**
+ * Mauritania, in French: the name in one field, the NNI, the birth date and the family status as the job portal Techghil is
+ * said to ask them; the wilaya, the moughataa and the rest are ordinary labels.
+ */
+const MAURITANIAN_FIELDS = [
+  text('fullName', 'Nom et prénom', 'text', true),
+  text('nni', 'NNI'),
+  text('dob', 'Date de naissance', 'date'),
+  select('gender', 'Genre', ['H', 'F']),
+  select('family', 'Situation familiale', ['Célibataire', 'Marié(e)']),
+  text('nationality', 'Nationalité'),
+  text('tribe', 'Tribu'),
+  text('wilayaBirth', 'Wilaya de naissance'),
+  text('phone', 'Téléphone', 'tel'),
+  text('email', 'Adresse e-mail', 'email', true),
+  text('street', 'Adresse'),
+  text('area', 'Quartier'),
+  text('city', 'Ville'),
+  text('moughataa', 'Moughataa'),
+  select('wilaya', 'Wilaya de résidence', ['Nouakchott Nord', 'Nouakchott Ouest', 'Trarza']),
+  select('country', 'Pays de résidence', ['Maurice', 'Mauritanie', 'Sénégal']),
+  select('authorized', 'Êtes-vous autorisé à travailler en Mauritanie ?', ['Oui', 'Non']),
+  text('payAny', 'Prétentions salariales mensuelles'),
+  text('expected', 'Prétentions salariales mensuelles (MRU)'),
+];
+
+/** Mauritania, in Arabic, some labels in French too: the wilaya (الولاية) and the moughataa (المقاطعة) as official lists say. */
+const MAURITANIAN_ARABIC_FIELDS = [
+  text('lastName', 'Nom / الاسم العائلي', 'text', true),
+  text('firstName', 'Prénom / الاسم الشخصي', 'text', true),
+  text('nni', 'الرقم الوطني للتعريف'),
+  text('dob', 'تاريخ الميلاد', 'date'),
+  text('tribe', 'القبيلة'),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('city', 'المدينة'),
+  select('wilaya', 'الولاية', ['الترارزة', 'نواكشوط الشمالية', 'نواكشوط الغربية']),
+  text('moughataa', 'المقاطعة'),
+  text('pay', 'الراتب الشهري المتوقع بالأوقية'),
+  text('expected', 'الراتب الشهري المتوقع بالأوقية الجديدة'),
+];
+
+/**
+ * Somalia, in English: the full name, email, phone and education are what the one short form read asks (an aid
+ * organization's); the region, the clan and the rest are ordinary labels.
+ */
+const SOMALI_FIELDS = [
+  text('fullName', 'Full Name', 'text', true),
+  text('mother', "Mother's Name"),
+  text('nin', 'National Identification Number (NIN)'),
+  text('dob', 'Date of Birth', 'date'),
+  text('nationality', 'Nationality'),
+  text('clan', 'Clan'),
+  text('subclan', 'Sub-clan'),
+  select('idp', 'Are you an IDP or a returnee?', ['Yes', 'No']),
+  text('phone', 'Phone Number', 'tel'),
+  text('evc', 'EVC Plus Number'),
+  text('email', 'Email', 'email', true),
+  text('street', 'Street'),
+  text('city', 'City'),
+  text('degmo', 'District (Degmo)'),
+  select('region', 'Region', ['Banadir', 'Bay', 'Gedo']),
+  text('state', 'Federal Member State'),
+  select('authorized', 'Are you legally authorized to work in Somalia?', ['Yes', 'No']),
+  text('payAny', 'Expected monthly salary'),
+  text('expected', 'Expected monthly salary (USD)'),
+];
+
+/**
  * Chad, in Arabic (right to left), some labels in French too. No real one was found: the places are the
  * factfile's words (ولاية the province, محافظة the département, بلدية the commune), the rest ordinary
  * Modern Standard Arabic.
@@ -3562,6 +3679,104 @@ const DJIBOUTIAN_FIELDS = [
   text('actuel', 'Salaire actuel'),
   text('pretentions', 'Prétentions salariales (FDJ)'),
   text('urgence', "Personne à contacter en cas d'urgence"),
+];
+
+/**
+ * Morocco, in French. No private employer's form was found: the names, CIN and situation familiale are those of public
+ * recruitment forms, "Ville" and "Région" of the public job portal, the rest ordinary form French.
+ */
+const MOROCCAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenom', 'Prénom', 'text', true),
+  text('cin', 'N° CIN'),
+  text('cnss', 'N° CNSS'),
+  text('dob', 'Date de naissance', 'date'),
+  text('lieu', 'Lieu de naissance'),
+  text('nationalite', 'Nationalité'),
+  select('familiale', 'Situation familiale', ['Célibataire', 'Marié(e)', 'Divorcé(e)', 'Veuf(ve)']),
+  text('enfants', "Nombre d'enfants"),
+  text('email', 'Adresse e-mail', 'email', true),
+  text('telephone', 'GSM', 'tel'),
+  text('fixe', 'Téléphone fixe', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('codePostal', 'Code postal'),
+  text('ville', 'Ville'),
+  text('province', 'Province / Préfecture'),
+  select('region', 'Région', [
+    'Béni Mellal-Khénifra',
+    'Casablanca-Settat',
+    'Drâa-Tafilalet',
+    'Fès-Meknès',
+    'Marrakech-Safi',
+    'Rabat-Salé-Kénitra',
+    'Tanger-Tétouan-Al Hoceïma',
+  ]),
+  select('autorise', 'Êtes-vous autorisé à travailler au Maroc ?', ['Oui', 'Non']),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales mensuelles (DH)'),
+  text('rib', 'RIB'),
+];
+
+/**
+ * Algeria, in French: the wilaya, commune, NIN and the situation towards the service national are the words of public
+ * recruitment forms. No private employer's form was found.
+ */
+const ALGERIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenom', 'Prénom', 'text', true),
+  text('pere', 'Prénom du père'),
+  text('nin', "Numéro d'identification national (NIN)"),
+  text('securite', 'N° de sécurité sociale'),
+  text('dob', 'Date de naissance', 'date'),
+  text('wilayaNaissance', 'Wilaya de naissance'),
+  text('nationalite', 'Nationalité'),
+  select('familiale', 'Situation familiale', ['Célibataire', 'Marié(e)', 'Divorcé(e)', 'Veuf(ve)']),
+  select('service', 'Situation vis-à-vis du service national', [
+    'Accompli',
+    'Dispensé',
+    'Sursitaire',
+  ]),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone mobile', 'tel'),
+  text('fixe', 'Téléphone fixe', 'tel'),
+  text('adresse', 'Adresse'),
+  text('ville', 'Ville'),
+  text('commune', 'Commune'),
+  text('daira', 'Daïra'),
+  select('wilaya', 'Wilaya de résidence', [
+    '06 - Béjaïa',
+    '15 - Tizi Ouzou',
+    '16 - Alger',
+    '25 - Constantine',
+    '31 - Oran',
+  ]),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales mensuelles (DA)'),
+];
+
+/**
+ * Tunisia, in Arabic and French (right to left): "الإسم واللقب", the CIN and the gouvernorat are the words of public
+ * recruitment forms. No private employer's form was found.
+ */
+const TUNISIAN_FIELDS = [
+  text('nom', 'Nom / اللقب', 'text', true),
+  text('prenom', 'Prénom / الاسم', 'text', true),
+  text('cin', 'رقم بطاقة التعريف الوطنية'),
+  text('dob', 'تاريخ الولادة', 'date'),
+  text('lieu', 'مكان الولادة'),
+  text('nationality', 'الجنسية / Nationalité'),
+  select('marital', 'الحالة المدنية', ['أعزب', 'متزوج', 'مطلق', 'أرمل']),
+  text('service', 'الوضعية تجاه الخدمة الوطنية'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('phone', 'رقم الهاتف', 'tel'),
+  text('address', 'العنوان'),
+  text('postcode', 'الترقيم البريدي'),
+  text('city', 'المدينة'),
+  text('delegation', 'المعتمدية / Délégation'),
+  select('governorate', 'الولاية / Gouvernorat', ['أريانة', 'بن عروس', 'تونس', 'صفاقس', 'منوبة']),
+  text('currentPay', 'الراتب الحالي'),
+  text('pay', 'الراتب الشهري المتوقع بالدينار التونسي'),
 ];
 
 /**
@@ -4583,6 +4798,43 @@ const COUNTRY_FORMS = {
     fields: LEBANESE_FRENCH_FIELDS,
     submit: 'Envoyer ma candidature',
   },
+  ly: {
+    lang: 'en-LY',
+    title: 'Application – Acme Benghazi',
+    heading: 'Senior Engineer',
+    fields: LIBYAN_FIELDS,
+    submit: 'Submit application',
+  },
+  lyar: {
+    lang: 'ar-LY',
+    dir: 'rtl',
+    title: 'التقديم – Acme Tripoli',
+    heading: 'مهندس أول',
+    fields: LIBYAN_ARABIC_FIELDS,
+    submit: 'إرسال الطلب',
+  },
+  mr: {
+    lang: 'fr-MR',
+    title: 'Candidature – Acme Nouakchott',
+    heading: 'Ingénieur principal',
+    fields: MAURITANIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  mrar: {
+    lang: 'ar-MR',
+    dir: 'rtl',
+    title: 'التقديم – Acme Nouakchott',
+    heading: 'مهندس أول',
+    fields: MAURITANIAN_ARABIC_FIELDS,
+    submit: 'تقديم الطلب',
+  },
+  so: {
+    lang: 'en-SO',
+    title: 'Application – Acme Mogadishu',
+    heading: 'Senior Engineer',
+    fields: SOMALI_FIELDS,
+    submit: 'Submit application',
+  },
   gb: {
     lang: 'en-GB',
     title: 'Application – Acme UK',
@@ -4675,6 +4927,28 @@ const COUNTRY_FORMS = {
     heading: 'مهندس أول',
     fields: DJIBOUTIAN_ARABIC_FIELDS,
     submit: 'إرسال الطلب',
+  },
+  ma: {
+    lang: 'fr-MA',
+    title: 'Candidature – Acme Maroc',
+    heading: 'Ingénieur senior',
+    fields: MOROCCAN_FIELDS,
+    submit: 'Postuler',
+  },
+  dz: {
+    lang: 'fr-DZ',
+    title: 'Candidature – Acme Algérie',
+    heading: 'Ingénieur senior',
+    fields: ALGERIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  tn: {
+    lang: 'ar-TN',
+    dir: 'rtl',
+    title: 'التقديم – Acme Tunisie',
+    heading: 'مهندس أول',
+    fields: TUNISIAN_FIELDS,
+    submit: 'إرسال',
   },
   km: {
     lang: 'fr',
@@ -4796,7 +5070,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `sa`, `saar`, `ye`, `year`, `iq`, `iqar`, `sy`, `syar`, `jo`, `ps`, `lb`, `lbfr`, `ae`, `aear`, `qa`, `kw`, `bh`, `om`, `omar`, `dj`, `djar`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cm`, `cmfr`, `ga`, `ml`, `bf`, `bj`, `tg`, `bi`, `rw`, `gn`, `cf`, `ne`, `td`, `tdar`, `ls`, `sz`, `ss`, `sd`, `sdar`, `sa`, `saar`, `ye`, `year`, `iq`, `iqar`, `sy`, `syar`, `jo`, `ps`, `lb`, `lbfr`, `ae`, `aear`, `qa`, `kw`, `bh`, `om`, `omar`, `dj`, `djar`, `ma`, `dz`, `tn`, `km`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`, `ly`, `lyar`, `mr`, `mrar`, `so`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -4892,6 +5166,11 @@ export async function startMockAts(
       ps: {},
       lb: {},
       lbfr: {},
+      ly: {},
+      lyar: {},
+      mr: {},
+      mrar: {},
+      so: {},
       lr: {},
       sl: {},
       gm: {},
@@ -4932,6 +5211,9 @@ export async function startMockAts(
       tdar: {},
       dj: {},
       djar: {},
+      ma: {},
+      dz: {},
+      tn: {},
       km: {},
       cd: {},
       cg: {},
@@ -5162,7 +5444,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|sa|saar|ye|year|jo|ps|lb|lbfr|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw|iq|iqar|sy|syar)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|ma|dz|tn|km|cd|cg|fr|mc|es|mx|ls|sz|ss|sd|sdar|sa|saar|ye|year|jo|ps|lb|lbfr|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw|iq|iqar|sy|syar|ly|lyar|mr|mrar|so)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -5251,6 +5533,11 @@ export async function startMockAts(
             ps: ['Ramallah', 'Ramallah, Palestine'],
             lb: ['Beirut', 'Beirut, Lebanon'],
             lbfr: ['Beyrouth', 'Beyrouth, Liban'],
+            ly: ['Benghazi', 'Benghazi, Libya'],
+            lyar: ['Tripoli', 'طرابلس، ليبيا'],
+            mr: ['Nouakchott', 'Nouakchott, Mauritanie'],
+            mrar: ['Nouadhibou', 'نواذيبو، موريتانيا'],
+            so: ['Mogadishu', 'Mogadishu, Somalia'],
             lr: ['Liberia', 'Monrovia, Liberia'],
             sl: ['Sierra Leone', 'Freetown'],
             gm: ['Gambia', 'Banjul'],
@@ -5291,6 +5578,9 @@ export async function startMockAts(
             tdar: ['Tchad', "N'Djamena"],
             dj: ['Djibouti', 'Djibouti-ville'],
             djar: ['Djibouti', 'Ali Sabieh'],
+            ma: ['Maroc', 'Casablanca, Maroc'],
+            dz: ['Algérie', 'Alger, Algérie'],
+            tn: ['Tunisie', 'Tunis, Tunisie'],
             km: ['Comores', 'Moroni'],
             cd: ['Kinshasa', 'Kinshasa, RDC'],
             cg: ['Brazzaville', 'Brazzaville, Congo'],
@@ -5382,6 +5672,11 @@ export async function startMockAts(
             | 'ps'
             | 'lb'
             | 'lbfr'
+            | 'ly'
+            | 'lyar'
+            | 'mr'
+            | 'mrar'
+            | 'so'
             | 'lr'
             | 'sl'
             | 'gm'
@@ -5422,6 +5717,9 @@ export async function startMockAts(
             | 'tdar'
             | 'dj'
             | 'djar'
+            | 'ma'
+            | 'dz'
+            | 'tn'
             | 'km'
             | 'cd'
             | 'cg'
@@ -5473,7 +5771,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|sa|saar|ye|year|jo|ps|lb|lbfr|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw|iq|iqar|sy|syar)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cm|cmfr|ga|ml|bf|bj|tg|bi|rw|mg|au|nz|za|na|bw|ng|gh|ph|ke|ug|tz|zm|zw|mw|mu|gb|ie|sc|vu|gn|cf|ne|td|tdar|dj|djar|ma|dz|tn|km|cd|cg|fr|mc|es|mx|ru|by|kz|kg|ls|sz|ss|sd|sdar|sa|saar|ye|year|jo|ps|lb|lbfr|ae|aear|qa|kw|bh|om|omar|lr|sl|gm|mt|jm|bs|bz|gy|tt|bb|gd|vc|ag|dm|kn|lc|fj|pg|sb|ws|to|tv|ki|nr|mh|fm|pw|iq|iqar|sy|syar|ly|lyar|mr|mrar|so)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

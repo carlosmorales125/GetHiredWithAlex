@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[マダガスカル](/blog/alex-in-madagascar)、[セーシェル](/blog/alex-in-seychelles)、[バヌアツ](/blog/alex-in-vanuatu)、[ブルンジ](/blog/alex-in-burundi)、[ルワンダ](/blog/alex-in-rwanda)、[コモロ](/blog/alex-in-comoros)にも対応しました。[チャド](/blog/alex-in-chad)と[エジプト](/blog/alex-in-egypt)には、Alex はすでに対応しています。次は、ほかの国々です。
+今回のリリースでは、[マダガスカル](/blog/alex-in-madagascar)、[セーシェル](/blog/alex-in-seychelles)、[バヌアツ](/blog/alex-in-vanuatu)、[ブルンジ](/blog/alex-in-burundi)、[ルワンダ](/blog/alex-in-rwanda)、[コモロ](/blog/alex-in-comoros)にも対応しました。[チャド](/blog/alex-in-chad)と[エジプト](/blog/alex-in-egypt)には、Alex はすでに対応しています。
 
 ## まとめ
 

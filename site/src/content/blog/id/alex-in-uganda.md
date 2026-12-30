@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uganda
 translatedFrom:
   language: en
-  hash: 616d3172e9afbf3d
+  hash: 2d5bb7c87e4323e3
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Karena itulah Data Anda menampilkan catatan jika Uganda adalah negara tempat tin
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi), dan [Inggris Raya](/blog/alex-in-the-uk), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Afrika Selatan](/blog/alex-in-south-africa), [Namibia](/blog/alex-in-namibia), [Botswana](/blog/alex-in-botswana), [Nigeria](/blog/alex-in-nigeria), [Ghana](/blog/alex-in-ghana), [Filipina](/blog/alex-in-the-philippines), [Kenya](/blog/alex-in-kenya), dan [Tanzania](/blog/alex-in-tanzania). Alex sudah berfungsi di [Rwanda](/blog/alex-in-rwanda), [Burundi](/blog/alex-in-burundi), dan [Inggris Raya](/blog/alex-in-the-uk).
 
 ## Singkatnya
 

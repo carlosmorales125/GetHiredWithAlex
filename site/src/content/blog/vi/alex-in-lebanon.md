@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-lebanon
 translatedFrom:
   language: en
-  hash: 639086a35e01a060
+  hash: b0b9a9532311d6d9
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Vì vậy, khi Li-băng là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Jordan](/blog/alex-in-jordan) và [Palestine](/blog/alex-in-palestine). Alex đã hỗ trợ [Pháp](/blog/alex-in-france), [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Ai Cập](/blog/alex-in-egypt), và chúng tôi dự định thêm nhiều nước nữa.
+Bản phát hành này còn bổ sung [Iraq](/blog/alex-in-iraq), [Syria](/blog/alex-in-syria), [Jordan](/blog/alex-in-jordan) và [Palestine](/blog/alex-in-palestine). Alex đã hỗ trợ [Pháp](/blog/alex-in-france), [Ả Rập Xê-út](/blog/alex-in-saudi-arabia), [Các Tiểu Vương quốc Ả Rập Thống nhất](/blog/alex-in-the-uae) và [Ai Cập](/blog/alex-in-egypt).
 
 ## Tóm lại
 

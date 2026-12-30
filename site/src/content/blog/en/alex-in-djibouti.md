@@ -58,7 +58,7 @@ That is why Your details shows a note when Djibouti is your home country, with a
 
 ## What's next
 
-This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) and [the Comoros](/blog/alex-in-comoros). Alex already works in [Chad](/blog/alex-in-chad) and [Egypt](/blog/alex-in-egypt), and other countries come next.
+This release also adds [Madagascar](/blog/alex-in-madagascar), [Seychelles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), [Burundi](/blog/alex-in-burundi), [Rwanda](/blog/alex-in-rwanda) and [the Comoros](/blog/alex-in-comoros). Alex already works in [Chad](/blog/alex-in-chad) and [Egypt](/blog/alex-in-egypt).
 
 ## In short
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: d999d9a43a03b8b7
+  hash: 78d73f336827c309
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं। इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [फ़्रांस](/blog/alex-in-france), [कनाडा](/blog/alex-in-canada), [हैती](/blog/alex-in-haiti), [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) भी जुड़े हैं।
 
 ## संक्षेप में
 

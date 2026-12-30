@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-yemen
 translatedFrom:
   language: en
-  hash: 6e4860e53ea5f05c
+  hash: 50f846e5a81effdf
 draft: false
 ---
 
@@ -69,7 +69,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Саудовская Аравия](/blog/alex-in-saudi-arabia), [Объединённые Арабские Эмираты](/blog/alex-in-the-uae), [Катар](/blog/alex-in-qatar), [Кувейт](/blog/alex-in-kuwait), [Бахрейн](/blog/alex-in-bahrain) и [Оман](/blog/alex-in-oman). Alex уже работает в [Египте](/blog/alex-in-egypt), [Судане](/blog/alex-in-sudan) и [Джибути](/blog/alex-in-djibouti), и в планах — другие страны.
+В этой же версии появились [Саудовская Аравия](/blog/alex-in-saudi-arabia), [Объединённые Арабские Эмираты](/blog/alex-in-the-uae), [Катар](/blog/alex-in-qatar), [Кувейт](/blog/alex-in-kuwait), [Бахрейн](/blog/alex-in-bahrain) и [Оман](/blog/alex-in-oman). Alex уже работает в [Египте](/blog/alex-in-egypt), [Судане](/blog/alex-in-sudan) и [Джибути](/blog/alex-in-djibouti).
 
 ## Коротко
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-antigua-and-barbuda
 translatedFrom:
   language: en
-  hash: 0d5303ccc6eeef66
+  hash: db40b67429d6f697
 draft: false
 ---
 
@@ -61,7 +61,7 @@ C’est pourquoi Vos informations affichent une note quand Antigua-et-Barbuda es
 
 ## La suite
 
-Cette version ajoute aussi la [Dominique](/blog/alex-in-dominica), [Saint-Christophe-et-Niévès](/blog/alex-in-saint-kitts-and-nevis) et [Sainte-Lucie](/blog/alex-in-saint-lucia), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic), et d’autres pays sont prévus.
+Cette version ajoute aussi la [Dominique](/blog/alex-in-dominica), [Saint-Christophe-et-Niévès](/blog/alex-in-saint-kitts-and-nevis) et [Sainte-Lucie](/blog/alex-in-saint-lucia), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et en [République dominicaine](/blog/alex-in-dominican-republic).
 
 ## En bref
 

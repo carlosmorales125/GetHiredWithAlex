@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ O somali e o afar não são línguas que Alex leia em formulários. Alex pergunt
 
 ## O que vem a seguir
 
-Esta versão acrescenta também [Madagáscar](/blog/alex-in-madagascar), as [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), o [Ruanda](/blog/alex-in-rwanda) e as [Comores](/blog/alex-in-comoros). Alex já funciona no [Chade](/blog/alex-in-chad) e no [Egito](/blog/alex-in-egypt), e seguem-se outros países.
+Esta versão acrescenta também [Madagáscar](/blog/alex-in-madagascar), as [Seicheles](/blog/alex-in-seychelles), [Vanuatu](/blog/alex-in-vanuatu), o [Burundi](/blog/alex-in-burundi), o [Ruanda](/blog/alex-in-rwanda) e as [Comores](/blog/alex-in-comoros). Alex já funciona no [Chade](/blog/alex-in-chad) e no [Egito](/blog/alex-in-egypt).
 
 ## Em resumo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 5047cf0bc7cf8f1b
+  hash: d20099ddf7af844b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[ハイチ](/blog/alex-in-haiti)、[コートジボワール](/blog/alex-in-ivory-coast)、[セネガル](/blog/alex-in-senegal)にも対応しました。[スイス](/blog/alex-in-switzerland)、[ベルギー](/blog/alex-in-belgium)、[ルクセンブルク](/blog/alex-in-luxembourg)のフランス語のフォームは、Alex は以前から読むことができます。次は、ほかの国々です。
+今回のリリースでは、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[ハイチ](/blog/alex-in-haiti)、[コートジボワール](/blog/alex-in-ivory-coast)、[セネガル](/blog/alex-in-senegal)にも対応しました。[スイス](/blog/alex-in-switzerland)、[ベルギー](/blog/alex-in-belgium)、[ルクセンブルク](/blog/alex-in-luxembourg)のフランス語のフォームは、Alex は以前から読むことができます。
 
 ## まとめ
 

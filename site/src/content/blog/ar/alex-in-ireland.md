@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ireland
 translatedFrom:
   language: en
-  hash: 7745f4161d821eda
+  hash: 9e997a19d1e9b123
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [المملكة المتحدة](/blog/alex-in-the-uk) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand). ويعمل Alex من قبل في [كندا](/blog/alex-in-canada) و[سنغافورة](/blog/alex-in-singapore)، ومن المخطط إضافة مزيد من البلدان.
+يضيف هذا الإصدار أيضًا [المملكة المتحدة](/blog/alex-in-the-uk) و[أستراليا](/blog/alex-in-australia) و[نيوزيلندا](/blog/alex-in-new-zealand). ويعمل Alex من قبل في [كندا](/blog/alex-in-canada) و[سنغافورة](/blog/alex-in-singapore).
 
 ## باختصار
 

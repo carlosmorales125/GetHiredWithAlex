@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [بینن](/blog/alex-in-benin)، [ٹوگو](/blog/alex-in-togo)، [نائجر](/blog/alex-in-niger)، [گنی](/blog/alex-in-guinea) اور [وسط افریقی جمہوریہ](/blog/alex-in-central-african-republic) بھی شامل ہوئے ہیں۔ [کیمرون](/blog/alex-in-cameroon) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے، اور اس کے بعد دوسرے ممالک کی باری ہے۔
+اس ریلیز میں [بینن](/blog/alex-in-benin)، [ٹوگو](/blog/alex-in-togo)، [نائجر](/blog/alex-in-niger)، [گنی](/blog/alex-in-guinea) اور [وسط افریقی جمہوریہ](/blog/alex-in-central-african-republic) بھی شامل ہوئے ہیں۔ [کیمرون](/blog/alex-in-cameroon) اور [مصر](/blog/alex-in-egypt) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Нигер](/blog/alex-in-niger), [Гвинея](/blog/alex-in-guinea) и [Центрально-Африканская Республика](/blog/alex-in-central-african-republic). В [Камеруне](/blog/alex-in-cameroon) и [Египте](/blog/alex-in-egypt) Alex уже работает, а следующими будут другие страны.
+В этой же версии появились [Бенин](/blog/alex-in-benin), [Того](/blog/alex-in-togo), [Нигер](/blog/alex-in-niger), [Гвинея](/blog/alex-in-guinea) и [Центрально-Африканская Республика](/blog/alex-in-central-african-republic). В [Камеруне](/blog/alex-in-cameroon) и [Египте](/blog/alex-in-egypt) Alex уже работает.
 
 ## Коротко
 

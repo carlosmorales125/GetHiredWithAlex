@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-oman
 translatedFrom:
   language: en
-  hash: 3e15aeee4f6b8571
+  hash: 6d327dab8c346d1d
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex یہ جواب کبھی نہیں بھرتی، کبھی کوئی جواب ت�
 
 ## آگے کیا ہے
 
-اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [قطر](/blog/alex-in-qatar)، [کویت](/blog/alex-in-kuwait)، [بحرین](/blog/alex-in-bahrain) اور [یمن](/blog/alex-in-yemen) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [سوڈان](/blog/alex-in-sudan)، [بھارت](/blog/alex-in-india) اور [فلپائن](/blog/alex-in-the-philippines) میں Alex پہلے سے کام کرتی ہے، اور مزید ممالک کا منصوبہ ہے۔
+اس ریلیز میں [سعودی عرب](/blog/alex-in-saudi-arabia)، [متحدہ عرب امارات](/blog/alex-in-the-uae)، [قطر](/blog/alex-in-qatar)، [کویت](/blog/alex-in-kuwait)، [بحرین](/blog/alex-in-bahrain) اور [یمن](/blog/alex-in-yemen) بھی شامل ہوئے ہیں۔ [مصر](/blog/alex-in-egypt)، [سوڈان](/blog/alex-in-sudan)، [بھارت](/blog/alex-in-india) اور [فلپائن](/blog/alex-in-the-philippines) میں Alex پہلے سے کام کرتی ہے۔
 
 ## مختصراً
 

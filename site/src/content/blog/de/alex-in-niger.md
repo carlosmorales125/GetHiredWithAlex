@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Niger Ihr Wohnland ist, mit dem 
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), der [Tschad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) und die [Zentralafrikanische Republik](/blog/alex-in-central-african-republic) hinzu. In [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) funktioniert Alex bereits, und als Nächstes folgen weitere Länder.
+Mit dieser Version kommen außerdem [Benin](/blog/alex-in-benin), [Togo](/blog/alex-in-togo), der [Tschad](/blog/alex-in-chad), [Guinea](/blog/alex-in-guinea) und die [Zentralafrikanische Republik](/blog/alex-in-central-african-republic) hinzu. In [Mali](/blog/alex-in-mali) und [Burkina Faso](/blog/alex-in-burkina-faso) funktioniert Alex bereits.
 
 ## Kurz gesagt
 

@@ -66,7 +66,7 @@ That is why Your details shows a note when the UAE is your home country, with a 
 
 ## What's next
 
-This release also adds [Saudi Arabia](/blog/alex-in-saudi-arabia), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) and [Yemen](/blog/alex-in-yemen). Alex already works in [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), [the Philippines](/blog/alex-in-the-philippines) and [Egypt](/blog/alex-in-egypt), and more countries are planned.
+This release also adds [Saudi Arabia](/blog/alex-in-saudi-arabia), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman) and [Yemen](/blog/alex-in-yemen). Alex already works in [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), [the Philippines](/blog/alex-in-the-philippines) and [Egypt](/blog/alex-in-egypt).
 
 ## In short
 

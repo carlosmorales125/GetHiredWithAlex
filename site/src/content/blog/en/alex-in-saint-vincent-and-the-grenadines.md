@@ -56,7 +56,7 @@ That is why Your details shows a note when Saint Vincent and the Grenadines is y
 
 ## What's next
 
-This release also adds [Trinidad and Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) and [Grenada](/blog/alex-in-grenada), and eight more English-speaking countries in the Caribbean. Alex already works in [the United Kingdom](/blog/alex-in-the-uk) and [Canada](/blog/alex-in-canada), and more countries are planned.
+This release also adds [Trinidad and Tobago](/blog/alex-in-trinidad-and-tobago), [Barbados](/blog/alex-in-barbados) and [Grenada](/blog/alex-in-grenada), and eight more English-speaking countries in the Caribbean. Alex already works in [the United Kingdom](/blog/alex-in-the-uk) and [Canada](/blog/alex-in-canada).
 
 ## In short
 

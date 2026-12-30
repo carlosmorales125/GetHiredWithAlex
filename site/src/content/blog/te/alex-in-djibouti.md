@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-djibouti
 translatedFrom:
   language: en
-  hash: 13fdc3ac03bb8e89
+  hash: 0911f9b94c652812
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [మడగాస్కర్](/blog/alex-in-madagascar), [సీషెల్స్](/blog/alex-in-seychelles), [వనాటు](/blog/alex-in-vanuatu), [బురుండి](/blog/alex-in-burundi), [రువాండా](/blog/alex-in-rwanda), [కొమొరోస్](/blog/alex-in-comoros) కూడా చేరాయి. Alex ఇప్పటికే [చాద్](/blog/alex-in-chad), [ఈజిప్ట్](/blog/alex-in-egypt) లలో పనిచేస్తుంది, తర్వాత ఇతర దేశాలు వస్తాయి.
+ఈ విడుదలలో [మడగాస్కర్](/blog/alex-in-madagascar), [సీషెల్స్](/blog/alex-in-seychelles), [వనాటు](/blog/alex-in-vanuatu), [బురుండి](/blog/alex-in-burundi), [రువాండా](/blog/alex-in-rwanda), [కొమొరోస్](/blog/alex-in-comoros) కూడా చేరాయి. Alex ఇప్పటికే [చాద్](/blog/alex-in-chad), [ఈజిప్ట్](/blog/alex-in-egypt) లలో పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

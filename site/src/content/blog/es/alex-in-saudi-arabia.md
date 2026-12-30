@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-saudi-arabia
 translatedFrom:
   language: en
-  hash: 1d0ba5fdf3b2ea15
+  hash: c75205b0caab4a58
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Por eso Tus datos muestra una nota cuando Arabia Saudí es tu país de residenci
 
 ## Lo que viene
 
-Esta versión también añade [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Baréin](/blog/alex-in-bahrain), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan), [India](/blog/alex-in-india), [Pakistán](/blog/alex-in-pakistan) y [Filipinas](/blog/alex-in-the-philippines), y hay más países previstos.
+Esta versión también añade [los Emiratos Árabes Unidos](/blog/alex-in-the-uae), [Catar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Baréin](/blog/alex-in-bahrain), [Omán](/blog/alex-in-oman) y [Yemen](/blog/alex-in-yemen). Alex ya funciona en [Egipto](/blog/alex-in-egypt), [Sudán](/blog/alex-in-sudan), [India](/blog/alex-in-india), [Pakistán](/blog/alex-in-pakistan) y [Filipinas](/blog/alex-in-the-philippines).
 
 ## En resumen
 

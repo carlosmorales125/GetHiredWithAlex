@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-central-african-republic
 translatedFrom:
   language: en
-  hash: 4a616a036673e4b6
+  hash: cd7c369f22ae05e9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex 的设计就是绝不保存政府证件号码、支付信息或出生日期
 
 ## 接下来
 
-这次更新还新增了对[贝宁](/blog/alex-in-benin)、[多哥](/blog/alex-in-togo)、[尼日尔](/blog/alex-in-niger)、[乍得](/blog/alex-in-chad)和[几内亚](/blog/alex-in-guinea)的支持。Alex 此前已经支持邻国[喀麦隆](/blog/alex-in-cameroon)、[刚果民主共和国](/blog/alex-in-dr-congo)和[刚果共和国](/blog/alex-in-republic-of-the-congo)，接下来是其他国家。
+这次更新还新增了对[贝宁](/blog/alex-in-benin)、[多哥](/blog/alex-in-togo)、[尼日尔](/blog/alex-in-niger)、[乍得](/blog/alex-in-chad)和[几内亚](/blog/alex-in-guinea)的支持。Alex 此前已经支持邻国[喀麦隆](/blog/alex-in-cameroon)、[刚果民主共和国](/blog/alex-in-dr-congo)和[刚果共和国](/blog/alex-in-republic-of-the-congo)。
 
 ## 简而言之
 

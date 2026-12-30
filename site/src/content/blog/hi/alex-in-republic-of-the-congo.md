@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-republic-of-the-congo
 translatedFrom:
   language: en
-  hash: a7c9f6a3b974e3ad
+  hash: 576f6e498b27d411
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [कैमरून](/blog/alex-in-cameroon), [गैबॉन](/blog/alex-in-gabon), [कांगो लोकतांत्रिक गणराज्य](/blog/alex-in-dr-congo), [माली](/blog/alex-in-mali) और [बुर्किना फ़ासो](/blog/alex-in-burkina-faso) भी जुड़े हैं। Alex [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [कैमरून](/blog/alex-in-cameroon), [गैबॉन](/blog/alex-in-gabon), [कांगो लोकतांत्रिक गणराज्य](/blog/alex-in-dr-congo), [माली](/blog/alex-in-mali) और [बुर्किना फ़ासो](/blog/alex-in-burkina-faso) भी जुड़े हैं। Alex [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) में पहले से काम करता है।
 
 ## संक्षेप में
 

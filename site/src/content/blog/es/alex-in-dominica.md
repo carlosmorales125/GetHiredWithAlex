@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominica
 translatedFrom:
   language: en
-  hash: b4d359366db5ef4e
+  hash: f846e9c6363d9bdb
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Dominica es tu país de residencia, co
 
 ## Lo que viene
 
-Esta versión también añade [Antigua y Barbuda](/blog/alex-in-antigua-and-barbuda), [San Cristóbal y Nieves](/blog/alex-in-saint-kitts-and-nevis) y [Santa Lucía](/blog/alex-in-saint-lucia), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [República Dominicana](/blog/alex-in-dominican-republic), y hay más países previstos.
+Esta versión también añade [Antigua y Barbuda](/blog/alex-in-antigua-and-barbuda), [San Cristóbal y Nieves](/blog/alex-in-saint-kitts-and-nevis) y [Santa Lucía](/blog/alex-in-saint-lucia), y otros ocho países de habla inglesa del Caribe. Alex ya funciona en [Canadá](/blog/alex-in-canada), [el Reino Unido](/blog/alex-in-the-uk) y [República Dominicana](/blog/alex-in-dominican-republic).
 
 ## En resumen
 

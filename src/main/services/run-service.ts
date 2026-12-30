@@ -22,6 +22,8 @@ interface Options {
   database: AlexDatabase | null;
   targets: () => Promise<Targets>;
   call: WorkerHost['call'];
+  /** Resolves once a worker that is still starting runs; null when there is nothing to wait for. */
+  ready?: () => Promise<void> | null;
   onChange: () => void;
   /** A run has read a job posting. */
   onPage?: (runId: string, page: Page) => void;
@@ -62,6 +64,9 @@ export class RunService {
    * Nothing is saved for them, so going on means starting them.
    */
   private readonly untaken = new Map<string, unknown>();
+
+  /** Background runs that wait for a worker that is still starting. */
+  private readonly unsent = new Set<string>();
 
   /** Deleted, but the worker may still be stopping them. */
   private readonly leaving = new Set<string>();
@@ -135,7 +140,10 @@ export class RunService {
 
   /** Stops runs that the interface doesn't show, such as a model test. */
   async cancelBackground(): Promise<void> {
-    for (const runId of this.waiting.keys()) await this.options.call('harness:cancel', { runId });
+    for (const runId of [...this.waiting.keys()]) {
+      if (this.unsent.has(runId)) this.finishWaiting(runId, null);
+      else await this.options.call('harness:cancel', { runId });
+    }
   }
 
   async discard(id: string): Promise<void> {
@@ -157,9 +165,19 @@ export class RunService {
     const runId = randomUUID();
     const { promise, resolve } = Promise.withResolvers<unknown>();
     this.waiting.set(runId, resolve);
-    this.options
-      .call('harness:start', { runId, graph, input, targets })
-      .catch(() => this.finishWaiting(runId, null));
+    const send = () =>
+      void this.options
+        .call('harness:start', { runId, graph, input, targets })
+        .catch(() => this.finishWaiting(runId, null));
+    // Asked for in the moment after the window opens, when the worker may still be starting.
+    const ready = this.options.ready?.() ?? null;
+    if (ready) {
+      this.unsent.add(runId);
+      void ready.then(() => {
+        // Stopped while it waited: it never starts.
+        if (this.unsent.delete(runId)) send();
+      });
+    } else send();
     return promise;
   }
 
@@ -304,6 +322,7 @@ export class RunService {
   private finishWaiting(runId: string, result: unknown): void {
     this.waiting.get(runId)?.(result);
     this.waiting.delete(runId);
+    this.unsent.delete(runId);
     this.options.onChange();
   }
 

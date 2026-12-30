@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-namibia
 translatedFrom:
   language: en
-  hash: 137a519340241e97
+  hash: 053372d80407c5e1
 draft: false
 ---
 
@@ -63,7 +63,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [ЮАР](/blog/alex-in-south-africa), [Ботсвана](/blog/alex-in-botswana), [Нигерия](/blog/alex-in-nigeria), [Гана](/blog/alex-in-ghana), [Филиппины](/blog/alex-in-the-philippines), [Кения](/blog/alex-in-kenya), [Уганда](/blog/alex-in-uganda) и [Танзания](/blog/alex-in-tanzania). Alex уже работает в [Великобритании](/blog/alex-in-the-uk), [Австралии](/blog/alex-in-australia) и [Анголе](/blog/alex-in-angola), и в планах — другие страны.
+В этой же версии появились [ЮАР](/blog/alex-in-south-africa), [Ботсвана](/blog/alex-in-botswana), [Нигерия](/blog/alex-in-nigeria), [Гана](/blog/alex-in-ghana), [Филиппины](/blog/alex-in-the-philippines), [Кения](/blog/alex-in-kenya), [Уганда](/blog/alex-in-uganda) и [Танзания](/blog/alex-in-tanzania). Alex уже работает в [Великобритании](/blog/alex-in-the-uk), [Австралии](/blog/alex-in-australia) и [Анголе](/blog/alex-in-angola).
 
 ## Коротко
 

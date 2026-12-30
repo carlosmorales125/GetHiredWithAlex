@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: 0ec43d321958211c
+  hash: ec1db437956a58f9
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Alex は、公的な ID 番号、支払い情報、生年月日を決して保�
 
 ## 今後の予定
 
-今回のリリースでは、[フランス](/blog/alex-in-france)、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[コートジボワール](/blog/alex-in-ivory-coast)、[セネガル](/blog/alex-in-senegal)にも対応しました。次は、ほかの国々です。
+今回のリリースでは、[フランス](/blog/alex-in-france)、[モナコ](/blog/alex-in-monaco)、[カナダ](/blog/alex-in-canada)、[コートジボワール](/blog/alex-in-ivory-coast)、[セネガル](/blog/alex-in-senegal)にも対応しました。
 
 ## まとめ
 

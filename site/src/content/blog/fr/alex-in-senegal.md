@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0a6ebdc718afb751
+  hash: 5130f4bda47bd3b5
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand le Sénégal est votr
 
 ## La suite
 
-Cette version ajoute aussi la [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti) et la [Côte d’Ivoire](/blog/alex-in-ivory-coast), chaque pays avec son propre article. D’autres pays viendront ensuite.
+Cette version ajoute aussi la [France](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), le [Canada](/blog/alex-in-canada), [Haïti](/blog/alex-in-haiti) et la [Côte d’Ivoire](/blog/alex-in-ivory-coast), chaque pays avec son propre article.
 
 ## En bref
 

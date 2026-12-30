@@ -3,8 +3,8 @@ import { asciiDigits } from './field-labels';
 import { payOption } from './kw-bh-om';
 
 /**
- * The money a pay label or a list's option names, on forms for a job in the Gulf, Yemen, Iraq, Syria, Jordan, Palestine
- * and Lebanon. Many of them share the names of their money (dinar, rial, pound) and write it in short ("S.P.", "TL"),
+ * The money a pay label or a list's option names, on forms for a job in the Gulf, Yemen, Iraq, Syria, Jordan, Palestine,
+ * Lebanon, Libya, Mauritania and Somalia. Many of them share the names of their money (dinar, rial, pound) and write it in short ("S.P.", "TL"),
  * so a name Alex can't tell counts as another country's: the pay is then asked, never filled in the wrong money.
  */
 interface OwnMoney {
@@ -28,6 +28,10 @@ const OWN: Readonly<Record<CountryCode, OwnMoney>> = {
   // Palestine uses Jordan's dinars beside its shekels.
   PS: { code: 'ILS', bare: 'shekel', names: ['ps', 'opt'] },
   LB: { code: 'LBP', bare: 'pound', names: ['lb'] },
+  LY: { code: 'LYD', bare: 'dinar', names: ['ly'] },
+  // Bare ouguiyas may be the old ones, and bare shillings Somaliland's: `HERE_ONLY`.
+  MR: { code: 'MRU', names: ['mr'] },
+  SO: { code: 'SOS', names: ['so', 'fgs', 'fms'] },
 };
 const ownOf = (jobCountry: CountryCode | null | undefined): OwnMoney | null =>
   jobCountry && Object.hasOwn(OWN, jobCountry) ? OWN[jobCountry]! : null;
@@ -45,6 +49,7 @@ const SHORT: Readonly<Record<string, string>> = {
   ...{ usd: 'USD', us$: 'USD', eur: 'EUR', euro: 'EUR', euros: 'EUR', gbp: 'GBP' },
   ...{ tl: 'TRY', try: 'TRY', dt: 'TND', tnd: 'TND', le: 'EGP', egp: 'EGP', da: 'DZD' },
   ...{ dzd: 'DZD', ld: 'LYD', lyd: 'LYD', mad: 'MAD', irr: 'IRR', sdg: 'SDG' },
+  ...{ mru: 'MRU', sos: 'SOS' },
 };
 /** Notes in capitals beside a pay label that are no money. */
 const NO_MONEY = new Set(
@@ -56,7 +61,7 @@ const NO_MONEY = new Set(
 const NATIONS: Readonly<Record<string, Partial<Record<string, string>>>> = {
   dinar: {
     ...{ kuwaiti: 'KWD', kuwait: 'KWD', bahraini: 'BHD', bahrain: 'BHD', iraqi: 'IQD' },
-    ...{ iraq: 'IQD', jordanian: 'JOD', jordan: 'JOD' },
+    ...{ iraq: 'IQD', jordanian: 'JOD', jordan: 'JOD', libyan: 'LYD', libya: 'LYD' },
   },
   riyal: {
     ...{ saudi: 'SAR', arabian: 'SAR', arabia: 'SAR', qatari: 'QAR', qatar: 'QAR' },
@@ -94,6 +99,7 @@ const ARABIC_NOUNS: readonly (readonly [
       [/بحريني/u, 'BHD'],
       [/عراقي/u, 'IQD'],
       [/[أا]ردني/u, 'JOD'],
+      [/ليبي/u, 'LYD'],
     ],
   ],
   [
@@ -130,6 +136,21 @@ const ARABIC_SHORT: Readonly<Record<string, string>> = {
 /** Names of other money, wherever they stand. */
 const FOREIGN =
   /(?<!\p{L})(?:krona|kronor|krone[rn]?|zloty|forint|rupees?|rupiahs?|pesos?|rubles?|roubles?|yen|yuan|renminbi|rmb|francs?|birr|shillings?|tomans?|takas?|afghanis?|ringgit|baht|naira|rand|won|real|reais|manats?|hryvnia)(?!\p{L})|فرنك|روبية|تومان|كرونة/u;
+
+/** Money named in words only on forms for a job in Mauritania or Somalia, before `FOREIGN` reads what is left. */
+const HERE_ONLY: Readonly<Record<string, readonly (readonly [RegExp, string])[]>> = {
+  MRU: [
+    [
+      /nouvelles? ouguiyas?|ouguiyas? nouvelles?|new ouguiyas?|[أا]وقي(?:ة|ات) (?:ال)?جديدة/gu,
+      'MRU',
+    ],
+    [/ou?gu?iyas?|[أا]وقي(?:ة|ات)/gu, OTHER],
+  ],
+  SOS: [
+    [/somali(?:a|an)? shillings?|شلن صومالي/gu, 'SOS'],
+    [/شلن/gu, OTHER],
+  ],
+};
 
 function signs(text: string): string[] {
   const found: string[] = [];
@@ -185,7 +206,12 @@ function words(text: string, own: OwnMoney): string[] {
   ))
     found.push(ARABIC_SHORT[short.replace(/[ .]/gu, '')] ?? OTHER);
   if (/(?<!\p{L})يورو(?!\p{L})/u.test(lower)) found.push('EUR');
-  if (FOREIGN.test(lower)) found.push(OTHER);
+  let rest = lower;
+  for (const [pattern, code] of HERE_ONLY[own.code] ?? []) {
+    if (rest.search(pattern) >= 0) found.push(code);
+    rest = rest.replace(pattern, ' ');
+  }
+  if (FOREIGN.test(rest)) found.push(OTHER);
   return found;
 }
 
@@ -280,11 +306,11 @@ function amountIn(option: string): string | null {
     .replace(/[$€£₪]|\u20C1/gu, ' ')
     .replace(WORD, (one) => (Object.hasOwn(SHORT, plainShort(one)) ? ' ' : one))
     .replace(
-      /(?<!\p{L})(?:(?:saudi(?: arabian)?|qatari?|omani?|yemeni?|kuwaiti?|bahraini?|iraqi?|jordanian|syrian|lebanese|israeli|new|us|american) )*(?:dinars?|ri(?:y|)als?|dirhams?|pounds?|liras?|sh[ea]kels?|dollars?)(?!\p{L})/giu,
+      /(?<!\p{L})(?:(?:saudi(?: arabian)?|qatari?|omani?|yemeni?|kuwaiti?|bahraini?|iraqi?|jordanian|syrian|lebanese|israeli|libyan|somali|new|us|american) )*(?:dinars?|ouguiyas?|shillings?|ri(?:y|)als?|dirhams?|pounds?|liras?|sh[ea]kels?|dollars?)(?!\p{L})/giu,
       ' ',
     )
     .replace(
-      /(?<!\p{L})(?:دينار|ريال|ریال|درهم|ليرة|ليره|شيكل|شيقل|دولار|جنيه)(?: \p{Script=Arabic}+ي[ةه]?)?(?!\p{L})/gu,
+      /(?<!\p{L})(?:دينار|أوقية|اوقية|شلن|ريال|ریال|درهم|ليرة|ليره|شيكل|شيقل|دولار|جنيه)(?: (?:\p{Script=Arabic}+ي[ةه]?|(?:ال)?جديدة))?(?!\p{L})/gu,
       ' ',
     )
     .replace(/(?<!\p{L})\p{Script=Arabic} ?\. ?\p{Script=Arabic}\.?(?!\p{L})/gu, ' ')
@@ -296,8 +322,11 @@ function amountIn(option: string): string | null {
 
 /** Whose lists were read before by `matchingOption`: it still has to find the amount there. */
 const READ_AS_TEXT: ReadonlySet<CountryCode> = new Set(['SA', 'YE', 'AE', 'QA']);
-/** The five, where an amount with no money counts only under a label that names the saved one. */
-const NAMES_MONEY: ReadonlySet<CountryCode> = new Set(['IQ', 'SY', 'JO', 'PS', 'LB']);
+/** Iraq to Lebanon, and Libya to Somalia, where an amount with no money counts only under a label that names the saved one. */
+const NAMES_MONEY: ReadonlySet<CountryCode> = new Set([
+  ...['IQ', 'SY', 'JO', 'PS', 'LB'],
+  ...['LY', 'MR', 'SO'],
+]);
 
 /**
  * How a list for the pay wanted is answered in one of the twelve: only by the option that is that very amount, in the

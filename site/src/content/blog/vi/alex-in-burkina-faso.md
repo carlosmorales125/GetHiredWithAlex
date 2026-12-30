@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-burkina-faso
 translatedFrom:
   language: en
-  hash: 7f1ab89f4a503880
+  hash: 228d2e57fe8a1099
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Burkina Faso là quốc gia bạn sống, Thông tin của bạn 
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo) và [Mali](/blog/alex-in-mali). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal), và tiếp theo sẽ là những nước khác.
+Bản phát hành này còn bổ sung [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [Cộng hòa Dân chủ Congo](/blog/alex-in-dr-congo), [Cộng hòa Congo](/blog/alex-in-republic-of-the-congo) và [Mali](/blog/alex-in-mali). Alex đã hỗ trợ [Bờ Biển Ngà](/blog/alex-in-ivory-coast) và [Senegal](/blog/alex-in-senegal).
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 307216ae8c051f30
+  hash: '41795581312e4200'
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kanada Ihr Wohnland ist, mit dem
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu. Als Nächstes folgen weitere Länder.
+Mit dieser Version kommen außerdem [Frankreich](/blog/alex-in-france), [Monaco](/blog/alex-in-monaco), [Haiti](/blog/alex-in-haiti), die [Elfenbeinküste](/blog/alex-in-ivory-coast) und der [Senegal](/blog/alex-in-senegal) hinzu.
 
 ## Kurz gesagt
 

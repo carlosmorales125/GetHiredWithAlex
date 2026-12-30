@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chad
 translatedFrom:
   language: en
-  hash: 346b6b31f466c39f
+  hash: 12c8c6d51432d8c6
 draft: false
 ---
 
@@ -60,7 +60,7 @@ C’est pourquoi Vos informations affichent une note quand le Tchad est votre pa
 
 ## La suite
 
-Cette version ajoute aussi le [Bénin](/blog/alex-in-benin), le [Togo](/blog/alex-in-togo), le [Niger](/blog/alex-in-niger), la [Guinée](/blog/alex-in-guinea) et la [République centrafricaine](/blog/alex-in-central-african-republic). Alex fonctionne déjà au [Cameroun](/blog/alex-in-cameroon) et en [Égypte](/blog/alex-in-egypt), et d’autres pays viendront ensuite.
+Cette version ajoute aussi le [Bénin](/blog/alex-in-benin), le [Togo](/blog/alex-in-togo), le [Niger](/blog/alex-in-niger), la [Guinée](/blog/alex-in-guinea) et la [République centrafricaine](/blog/alex-in-central-african-republic). Alex fonctionne déjà au [Cameroun](/blog/alex-in-cameroon) et en [Égypte](/blog/alex-in-egypt).
 
 ## En bref
 

@@ -130,6 +130,29 @@ import {
   JORDAN_PALESTINE_LEBANON_WHOLE_ONLY,
   NAMED_AFTER_JORDAN_PALESTINE_LEBANON,
 } from './jo-ps-lb';
+import {
+  CITIES_BESIDE_MOROCCO_ALGERIA_TUNISIA,
+  lastPlaceOfList,
+  listsSeveralInFrench,
+  MOROCCAN_ALGERIAN_TUNISIAN_CITIES,
+  MOROCCAN_ALGERIAN_TUNISIAN_TOWNS,
+  MOROCCO_ALGERIA_TUNISIA,
+  MOROCCO_ALGERIA_TUNISIA_SHARED_NAMES,
+  namesakeOnItsSite,
+  NAMED_AFTER_MOROCCO_ALGERIA_TUNISIA,
+  NAMESAKES_OF_MOROCCO_ALGERIA_TUNISIA,
+  TOWNS_ELSEWHERE_OF_MOROCCO_AND_TUNISIA,
+  tripoliBeside,
+} from './ma-dz-tn';
+import {
+  CITIES_BESIDE_LIBYA_MAURITANIA_SOMALIA,
+  LIBYA_MAURITANIA_SOMALIA,
+  LIBYA_MAURITANIA_SOMALIA_SHARED_NAMES,
+  LIBYAN_MAURITANIAN_SOMALI_CITIES,
+  LIBYAN_MAURITANIAN_SOMALI_TOWNS,
+  LIBYAN_OR_SOMALI_HOST,
+  NAMED_AFTER_LIBYA_MAURITANIA_SOMALIA,
+} from './ly-mr-so';
 import { namesakeOfLevant, NO_LEVANT_PLACE } from './levant-namesakes';
 import {
   CITIES_BESIDE_SAUDI_ARABIA,
@@ -211,6 +234,10 @@ const CITIES: Record<CountryCode, string[]> = {
   ...IRAQI_AND_SYRIAN_CITIES,
   // Jordan's, Palestine's and Lebanon's (`jo-ps-lb.ts`).
   ...JORDAN_PALESTINE_LEBANON_CITIES,
+  // Morocco's, Algeria's and Tunisia's (`ma-dz-tn.ts`).
+  ...MOROCCAN_ALGERIAN_TUNISIAN_CITIES,
+  // Libya's, Mauritania's and Somalia's (`ly-mr-so.ts`).
+  ...LIBYAN_MAURITANIAN_SOMALI_CITIES,
   // Liberia's, Sierra Leone's, The Gambia's and Malta's (`liberia-sierra-leone-gambia-malta.ts`).
   ...LIBERIAN_TO_MALTESE_CITIES,
   ...JAMAICAN_TO_GUYANESE_CITIES,
@@ -2667,6 +2694,9 @@ const WORLD_TLDS = new Set([
   'cf',
   // Djibouti's, sold to disc jockeys; `.gouv.dj` is its government's.
   'dj',
+  // Libya's and Somalia's, sold worldwide ("bit.ly", "notion.so"): `LIBYAN_OR_SOMALI_HOST`.
+  'ly',
+  'so',
   // Belize's and Guyana's, sold for "business" and for words that end so; their own names stand under
   // `.com.bz`, `.gov.gy` and the like.
   'bz',
@@ -2785,6 +2815,8 @@ const PLACES: Record<CountryCode, string[]> = {
   ...SAUDI_AND_YEMENI_TOWNS,
   ...IRAQI_AND_SYRIAN_TOWNS,
   ...JORDAN_PALESTINE_LEBANON_TOWNS,
+  ...MOROCCAN_ALGERIAN_TUNISIAN_TOWNS,
+  ...LIBYAN_MAURITANIAN_SOMALI_TOWNS,
   ...LIBERIAN_TO_MALTESE_TOWNS,
   ...JAMAICAN_TO_GUYANESE_TOWNS,
   ...SOUTHERN_CARIBBEAN_TOWNS,
@@ -3179,6 +3211,10 @@ const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
   ...EMIRATES_AND_QATAR,
   // "JO" is a first name, "PS" a postscript, and "LB" pounds and Liechtenstein's neighbors' plates.
   ...JORDAN_PALESTINE_LEBANON,
+  // Massachusetts and Maranhão, Tennessee, Tamil Nadu and Trento; DZ has no other use known.
+  ...MOROCCO_ALGERIA_TUNISIA,
+  // "LY" is light years, "MR" a title and a merge request, and "SO" a word, Solothurn and Sondrio.
+  ...LIBYA_MAURITANIA_SOMALIA,
   // South Australia, San Antonio and "S.A." companies; YE has no other use known, and is read alike.
   ...SAUDI_ARABIA_AND_YEMEN,
   // "IQ" is intelligence and the end of product names, and "SY" Shrewsbury's postcodes.
@@ -3246,6 +3282,10 @@ const REGIONS_ONLY_WITH_COUNTRY: ReadonlySet<CountryCode> = new Set([
   'OM',
   // Lebanon's "North" and "South", Jordan's "Capital".
   ...JORDAN_PALESTINE_LEBANON,
+  // Morocco's "L'Oriental", Algeria's "Mila" and "Mascara", Tunisia's "Ariana".
+  ...MOROCCO_ALGERIA_TUNISIA,
+  // Somalia's "Bari" and "Bay", Mauritania's "Adrar", also Algeria's, and Libya's "Tripoli".
+  ...LIBYA_MAURITANIA_SOMALIA,
   // Saudi Arabia's "Eastern Province" and "Medina", and Yemen's "Amran" and "Al Bayda".
   ...SAUDI_ARABIA_AND_YEMEN,
   // Iraq's "Babylon", "Nineveh" and "Saladin".
@@ -3401,6 +3441,7 @@ const CARIBBEAN_SHARED_NAMES = joinSharedNames(
  */
 const SHARED_NAMES: Record<string, CountryCode[]> = {
   ...JORDAN_PALESTINE_LEBANON_SHARED_NAMES,
+  ...LIBYA_MAURITANIA_SOMALIA_SHARED_NAMES,
   // Australia's and New Zealand's, with the countries of their namesakes.
   ...AUSTRALASIAN_SHARED_NAMES,
   // South Africa's, Namibia's and Botswana's.
@@ -3525,6 +3566,8 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   'ciudad bolivar': ['VE'],
   miranda: ['VE'],
   lara: ['VE'],
+  // Morocco's, Algeria's and Tunisia's, with the countries of their namesakes.
+  ...MOROCCO_ALGERIA_TUNISIA_SHARED_NAMES,
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -4006,7 +4049,11 @@ function fromLastPart(
   const before = all.slice(0, -1);
   if (/^[A-Z]{2}$/.test(last.text)) {
     // "León, NI", "Colón (PA)"; any other "PA" goes on as Pará's or Pennsylvania's code.
-    if (CODE_NEEDS_PLACE.has(last.text) && before.some(({ text }) => isPlaceOf(text, last.text)))
+    // "Salé or Boston, MA": Massachusetts, since only the last place is the code's.
+    const near = MOROCCO_ALGERIA_TUNISIA.has(last.text)
+      ? parts(lastPlaceOfList(location)).slice(0, -1)
+      : before;
+    if (CODE_NEEDS_PLACE.has(last.text) && near.some(({ text }) => isPlaceOf(text, last.text)))
       return last.text;
     if (last.afterComma) {
       for (const [country, codes] of Object.entries(REGION_CODES)) {
@@ -4099,6 +4146,8 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(NAMED_AFTER_SAUDI_ARABIA_OR_YEMEN, ' ')
     .replace(NAMED_AFTER_IRAQ_OR_SYRIA, ' ')
     .replace(NAMED_AFTER_JORDAN_PALESTINE_LEBANON, ' ')
+    .replace(NAMED_AFTER_MOROCCO_ALGERIA_TUNISIA, ' ')
+    .replace(NAMED_AFTER_LIBYA_MAURITANIA_SOMALIA, ' ')
     .replace(GUINEA_STREET, ' ')
     .replace(SMALL_TOWN, ' ')
     .replace(BENIN_ELSEWHERE, ' ')
@@ -4170,7 +4219,7 @@ const LONGER_BEFORE: Readonly<Record<string, ReadonlySet<string>>> = {
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
 function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
-  const all = parts(location);
+  const all = parts(location.replace(TOWNS_ELSEWHERE_OF_MOROCCO_AND_TUNISIA, ' '));
   // "Nice (06)", "Tours - 37": the number of a French département is no other place.
   const lone = all.filter(({ text }) => !/^\d{1,5}[AB]?$/.test(text)).length === 1;
   for (const { text } of all.toReversed()) {
@@ -4181,7 +4230,9 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
       .replace(NAMED_AFTER_EMIRATES_AND_QATAR, ' ')
       .replace(NAMED_AFTER_SAUDI_ARABIA_OR_YEMEN, ' ')
       .replace(NAMED_AFTER_IRAQ_OR_SYRIA, ' ')
-      .replace(NAMED_AFTER_JORDAN_PALESTINE_LEBANON, ' ');
+      .replace(NAMED_AFTER_JORDAN_PALESTINE_LEBANON, ' ')
+      .replace(NAMED_AFTER_MOROCCO_ALGERIA_TUNISIA, ' ')
+      .replace(NAMED_AFTER_LIBYA_MAURITANIA_SOMALIA, ' ');
     const words = normalize(part).split(' ');
     if (PORTO_RICO.test(normalize(part))) return 'US';
     for (const phrase of phrases(part)) {
@@ -4213,6 +4264,8 @@ function fromHost(url: string): CountryCode | null {
   if (host && /(?:^|\.)gov\.sc$/.test(host)) return 'SC';
   if (host && /(?:^|\.)gov\.vu$/.test(host)) return 'VU';
   if (host && /(?:^|\.)gouv\.dj$/.test(host)) return 'DJ';
+  const libyanOrSomali = host && LIBYAN_OR_SOMALI_HOST.exec(host)?.[1];
+  if (libyanOrSomali) return libyanOrSomali.toUpperCase();
   const belizeOrGuyana = host && BELIZE_OR_GUYANA_HOST.exec(host)?.[1];
   if (belizeOrGuyana) return belizeOrGuyana.toUpperCase();
   if (host && /(?:^|\.)gov\.vc$/.test(host)) return 'VC';
@@ -4626,6 +4679,8 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   const own = normalize(input.location).replace(WORK_MODE, ' ').trim();
   const host = fromHost(input.url);
   const shared = Object.hasOwn(SHARED_NAMES, own) ? SHARED_NAMES[own] : undefined;
+  const namesake = namesakeOnItsSite(own, input.url, input.formLanguage);
+  if (namesake !== undefined) return namesake;
   if (Array.isArray(shared) && host && shared.includes(host)) return host;
   if (host && isTownOnItsOwnSite(host, own)) return host;
   // "Victoria" or "Mahe" on a .sc site, a domain that alone says nothing (`WORLD_TLDS`).
@@ -4635,10 +4690,12 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   if (vanity && shared?.includes(vanity)) return vanity;
   // "Kingston" in a posting tagged `en-JM`, "Georgetown" in one tagged `en-GY`.
   const tag =
-    /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW|KW|BH|OM|JO|PS|LB)$/i.exec(
+    /^en[-_](JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW|KW|BH|OM|JO|PS|LB|LY|SO)$/i.exec(
       input.formLanguage,
     )?.[1];
   if (tag && shared?.includes(tag.toUpperCase())) return tag.toUpperCase();
+  const maghreb = /^(?:ar|fr|en)[-_](MA|DZ|TN)$/i.exec(input.formLanguage)?.[1]?.toUpperCase();
+  if (maghreb && shared?.includes(maghreb)) return maghreb;
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   const caribbean = fromSouthernCaribbean(
     { location: input.location, formLanguage: input.formLanguage, host },
@@ -4825,19 +4882,33 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
     ) === null
   )
     return null;
-  // "Erbil or Amman", "Iraq / Syria", "Amman or Beirut", "Lebanon / Cyprus".
+  if (
+    listsSeveralInFrench(input.location, (location) =>
+      placeOf({ location, url: '', formLanguage: '', home: null }),
+    )
+  )
+    return null;
+  // "Erbil or Amman", "Iraq / Syria", "Amman or Beirut", "Lebanon / Cyprus", "Mogadishu or Nairobi".
   if (
     !inTheUnitedStates(input.location) &&
     besideNeighbors(
       {
-        here: new Set([...IRAQ_AND_SYRIA, ...JORDAN_PALESTINE_LEBANON]),
+        here: new Set([
+          ...IRAQ_AND_SYRIA,
+          ...JORDAN_PALESTINE_LEBANON,
+          ...MOROCCO_ALGERIA_TUNISIA,
+          ...LIBYA_MAURITANIA_SOMALIA,
+        ]),
         cities: {
           ...CITIES_ELSEWHERE,
           ...CITIES_BESIDE_SAUDI_ARABIA,
           ...CITIES_BESIDE_IRAQ_AND_SYRIA,
           ...CITIES_BESIDE_JORDAN_PALESTINE_LEBANON,
+          ...CITIES_BESIDE_MOROCCO_ALGERIA_TUNISIA,
+          ...tripoliBeside(input.location),
+          ...CITIES_BESIDE_LIBYA_MAURITANIA_SOMALIA,
         },
-        namesakes: {},
+        namesakes: NAMESAKES_OF_MOROCCO_ALGERIA_TUNISIA,
       },
       input.location.replace(/رام الله و ?البيرة/gu, 'رام الله').replace(/\sأو\s/gu, ' or '),
       (location) => placeOf({ location, url: '', formLanguage: '', home: null }),
@@ -4944,7 +5015,7 @@ function placeOf(asked: JobCountryInput, readsBritishIsles = true): CountryCode 
   // A posting tagged as English of one of these countries, or as Afrikaans of South Africa or Namibia. Not `ar-SA`,
   // which sites everywhere use for any Arabic.
   const tagged =
-    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW|SA|YE|AE|QA|KW|BH|OM|IQ|SY|JO|PS|LB)|af[-_](ZA|NA)|(?:ar|fr)[-_](LB)|ar[-_](SD|SS|YE|AE|QA|KW|BH|OM|IQ|SY|JO|PS))$/i
+    /^(?:en[-_](AU|NZ|GB|IE|ZA|NA|BW|KE|UG|TZ|NG|GH|PH|ZM|ZW|MW|MU|LS|SZ|SS|SD|LR|SL|GM|MT|JM|BS|BZ|GY|TT|BB|GD|VC|AG|DM|KN|LC|FJ|PG|SB|WS|TO|TV|KI|NR|MH|FM|PW|SA|YE|AE|QA|KW|BH|OM|IQ|SY|JO|PS|LB|LY|SO)|af[-_](ZA|NA)|(?:ar|fr|en)[-_](MA|DZ|TN)|(?:ar|fr)[-_](LB|MR)|ar[-_](SD|SS|YE|AE|QA|KW|BH|OM|IQ|SY|JO|PS|LY|SO))$/i
       .exec(input.formLanguage)
       ?.slice(1)
       .find(Boolean)

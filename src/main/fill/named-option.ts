@@ -25,6 +25,10 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
   ...['IQ', 'SY'],
   // "Palestine, State of", "Palestinian Territories", "لبنان", "Liban".
   ...['JO', 'PS', 'LB'],
+  // "Kingdom of Morocco", "Algérie (République algérienne)", "تونس".
+  ...['MA', 'DZ', 'TN'],
+  // "State of Libya", "Somalia, Federal Republic of"; Mauritania is never Mauritius.
+  ...['LY', 'MR', 'SO', 'MU'],
   ...['JM', 'BS', 'BZ', 'GY', 'TT', 'BB', 'GD', 'VC'],
   // Never the Dominican Republic, whose name holds "Dominica", and with "St.", "Saint" and "&".
   ...['AG', 'DM', 'KN', 'LC'],
@@ -41,6 +45,10 @@ export const FOUND_BY_NAME: ReadonlySet<CountryCode> = new Set([
 /** "عمان" alone, without the vowel mark that says which ("عُمان" is Oman). */
 const OMAN_OR_AMMAN = /^\s*(?:ال)?عمان\s*$/u;
 
+const READ_WHOLE: ReadonlySet<CountryCode> = new Set([
+  ...['SA', 'YE', 'IQ', 'SY', 'JO', 'PS', 'LB', 'LY', 'MR', 'SO', 'MU'],
+  ...['MA', 'DZ', 'TN'],
+]);
 /** The country an option names, by its code or its name, or null when it names none or several. */
 function countryOf(option: string): CountryCode | null {
   const code = option.trim().toUpperCase();
@@ -58,7 +66,7 @@ function countryOf(option: string): CountryCode | null {
   if (/^\s*(?:the )?(?:RMI|FSM|ROP)\s*$/iu.test(option)) option = withNamesWrittenOut(option);
   // "السعودية", "الجمهورية اليمنية": whole names in Arabic, which `namedPlaces` doesn't read.
   const whole = countryCodeOf(option);
-  if (whole !== null && ['SA', 'YE', 'IQ', 'SY', 'JO', 'PS', 'LB'].includes(whole)) return whole;
+  if (whole !== null && READ_WHOLE.has(whole)) return whole;
   // Amman's name too: `omaniOption` decides.
   if (OMAN_OR_AMMAN.test(option)) return null;
   const { countries } = namedPlaces(option);

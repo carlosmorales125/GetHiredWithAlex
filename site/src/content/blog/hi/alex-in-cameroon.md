@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-cameroon
 translatedFrom:
   language: en
-  hash: 14a71ee2cdf3c13e
+  hash: 7922b155c54ff06a
 draft: false
 ---
 
@@ -61,7 +61,7 @@ Alex को ऐसे बनाया गया है कि वह सरक�
 
 ## आगे क्या
 
-इस रिलीज़ में [गैबॉन](/blog/alex-in-gabon), [कांगो लोकतांत्रिक गणराज्य](/blog/alex-in-dr-congo), [कांगो गणराज्य](/blog/alex-in-republic-of-the-congo), [माली](/blog/alex-in-mali) और [बुर्किना फ़ासो](/blog/alex-in-burkina-faso) भी जुड़े हैं। Alex [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [गैबॉन](/blog/alex-in-gabon), [कांगो लोकतांत्रिक गणराज्य](/blog/alex-in-dr-congo), [कांगो गणराज्य](/blog/alex-in-republic-of-the-congo), [माली](/blog/alex-in-mali) और [बुर्किना फ़ासो](/blog/alex-in-burkina-faso) भी जुड़े हैं। Alex [आइवरी कोस्ट](/blog/alex-in-ivory-coast) और [सेनेगल](/blog/alex-in-senegal) में पहले से काम करता है।
 
 ## संक्षेप में
 

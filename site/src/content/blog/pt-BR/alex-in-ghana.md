@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ghana
 translatedFrom:
   language: en
-  hash: d4c2c52995eb01ae
+  hash: dea3c0e020917976
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Por isso, Seus dados mostra um aviso quando Gana é seu país de residência, co
 
 ## O que vem por aí
 
-Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Togo](/blog/alex-in-togo), e outros países estão planejados.
+Esta versão também adiciona a [África do Sul](/blog/alex-in-south-africa), a [Namíbia](/blog/alex-in-namibia), [Botsuana](/blog/alex-in-botswana), a [Nigéria](/blog/alex-in-nigeria), as [Filipinas](/blog/alex-in-the-philippines), o [Quênia](/blog/alex-in-kenya), [Uganda](/blog/alex-in-uganda) e a [Tanzânia](/blog/alex-in-tanzania). Alex já funciona na [Costa do Marfim](/blog/alex-in-ivory-coast) e no [Togo](/blog/alex-in-togo).
 
 ## Resumindo
 

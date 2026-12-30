@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belize
 translatedFrom:
   language: en
-  hash: b11b4ecbc17f2473
+  hash: e773832f30b0d354
 draft: false
 ---
 
@@ -62,7 +62,7 @@ C’est pourquoi Vos informations affichent une note quand le Belize est votre p
 
 ## La suite
 
-Cette version ajoute aussi la [Jamaïque](/blog/alex-in-jamaica), les [Bahamas](/blog/alex-in-the-bahamas) et le [Guyana](/blog/alex-in-guyana), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà aux États-Unis, au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et à [Maurice](/blog/alex-in-mauritius), et d’autres pays sont prévus.
+Cette version ajoute aussi la [Jamaïque](/blog/alex-in-jamaica), les [Bahamas](/blog/alex-in-the-bahamas) et le [Guyana](/blog/alex-in-guyana), ainsi que huit autres pays anglophones des Caraïbes. Alex fonctionne déjà aux États-Unis, au [Canada](/blog/alex-in-canada), au [Royaume-Uni](/blog/alex-in-the-uk) et à [Maurice](/blog/alex-in-mauritius).
 
 ## En bref
 

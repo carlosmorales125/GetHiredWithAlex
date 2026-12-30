@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-niger
 translatedFrom:
   language: en
-  hash: 6b51309745e54167
+  hash: 1ce0b64df19d247a
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-इस रिलीज़ में [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [चाड](/blog/alex-in-chad), [गिनी](/blog/alex-in-guinea) और [मध्य अफ़्रीकी गणराज्य](/blog/alex-in-central-african-republic) भी जुड़े हैं। Alex [माली](/blog/alex-in-mali) और [बुर्किना फ़ासो](/blog/alex-in-burkina-faso) में पहले से काम करता है, और इसके बाद दूसरे देशों की बारी है।
+इस रिलीज़ में [बेनिन](/blog/alex-in-benin), [टोगो](/blog/alex-in-togo), [चाड](/blog/alex-in-chad), [गिनी](/blog/alex-in-guinea) और [मध्य अफ़्रीकी गणराज्य](/blog/alex-in-central-african-republic) भी जुड़े हैं। Alex [माली](/blog/alex-in-mali) और [बुर्किना फ़ासो](/blog/alex-in-burkina-faso) में पहले से काम करता है।
 
 ## संक्षेप में
 

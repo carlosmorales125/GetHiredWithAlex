@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Por isso, Seus dados mostra um aviso quando os Emirados Árabes Unidos são seu 
 
 ## O que vem por aí
 
-Esta versão também adiciona a [Arábia Saudita](/blog/alex-in-saudi-arabia), o [Catar](/blog/alex-in-qatar), o [Kuwait](/blog/alex-in-kuwait), o [Barein](/blog/alex-in-bahrain), [Omã](/blog/alex-in-oman) e o [Iêmen](/blog/alex-in-yemen). Alex já funciona na [Índia](/blog/alex-in-india), no [Paquistão](/blog/alex-in-pakistan), nas [Filipinas](/blog/alex-in-the-philippines) e no [Egito](/blog/alex-in-egypt), e outros países estão planejados.
+Esta versão também adiciona a [Arábia Saudita](/blog/alex-in-saudi-arabia), o [Catar](/blog/alex-in-qatar), o [Kuwait](/blog/alex-in-kuwait), o [Barein](/blog/alex-in-bahrain), [Omã](/blog/alex-in-oman) e o [Iêmen](/blog/alex-in-yemen). Alex já funciona na [Índia](/blog/alex-in-india), no [Paquistão](/blog/alex-in-pakistan), nas [Filipinas](/blog/alex-in-the-philippines) e no [Egito](/blog/alex-in-egypt).
 
 ## Resumindo
 

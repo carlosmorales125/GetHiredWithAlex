@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-the-uae
 translatedFrom:
   language: en
-  hash: b62e86ef36c38f71
+  hash: 15bc8a06ee8f1ba0
 draft: false
 ---
 
@@ -70,7 +70,7 @@ Karena itulah Data Anda menampilkan catatan jika Uni Emirat Arab adalah negara t
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), [Filipina](/blog/alex-in-the-philippines), dan [Mesir](/blog/alex-in-egypt), dan lebih banyak negara sedang direncanakan.
+Rilis ini juga menambahkan [Arab Saudi](/blog/alex-in-saudi-arabia), [Qatar](/blog/alex-in-qatar), [Kuwait](/blog/alex-in-kuwait), [Bahrain](/blog/alex-in-bahrain), [Oman](/blog/alex-in-oman), dan [Yaman](/blog/alex-in-yemen). Alex sudah berfungsi di [India](/blog/alex-in-india), [Pakistan](/blog/alex-in-pakistan), [Filipina](/blog/alex-in-the-philippines), dan [Mesir](/blog/alex-in-egypt).
 
 ## Singkatnya
 

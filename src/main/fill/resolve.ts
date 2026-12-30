@@ -1,3 +1,4 @@
+import { asksOnlyKept } from './yes-no-questions';
 import {
   asksNameOnPaperThere,
   inJordanPalestineLebanon,
@@ -902,12 +903,17 @@ function lookUp(
     case 'fieldOfStudy':
       return text(school?.data.field, school);
     case 'authorized':
+      if (!asksOnlyKept(key, written, language)) return null;
       return yesNo(permit?.data.authorized, permit);
     case 'sponsorship':
+      if (!asksOnlyKept(key, written, language)) return null;
       return yesNo(permit?.data.needsSponsorship, permit);
     case 'atLeast18':
+      // "Are you a US citizen and over 18?" asks more than the age saved can answer.
+      if (!asksOnlyKept(key, written, language)) return null;
       return yesNo(permit?.data.atLeast18, permit);
     case 'relocate':
+      if (!asksOnlyKept(key, written, language)) return null;
       return yesNo(availability?.data.relocate, availability);
     case 'startDate':
       return (

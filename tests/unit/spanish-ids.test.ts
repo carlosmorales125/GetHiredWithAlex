@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 // One rule for the ID names of Spain, Mexico, Argentina, Chile, Colombia and Peru. Every number is
 // made up to fit the shape; none is a real person's.
@@ -247,7 +248,7 @@ describe('long lines', () => {
     ]) {
       const started = performance.now();
       removeForbidden(line);
-      expect(performance.now() - started, `${line.slice(0, 20)}…`).toBeLessThan(1000);
+      expect(performance.now() - started, `${line.slice(0, 20)}…`).toBeLessThan(within(1000));
     }
   });
 });

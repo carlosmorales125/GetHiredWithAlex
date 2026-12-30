@@ -17,6 +17,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['GB', 'IE'] as const;
 type Code = (typeof CODES)[number];
@@ -595,7 +596,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const text of ['London, ', 'Dublin or ', 'and ', 'A1 ', '(UK) ', 'tyne and '])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(8000);
+    expect(performance.now() - start).toBeLessThan(within(8000));
   });
 });
 
@@ -604,7 +605,7 @@ describe('long labels', () => {
     const start = performance.now();
     for (const text of ['Are you a British citizen or ', 'community background ', 'eircode '])
       for (const code of CODES) fill(text.repeat(Math.ceil(30_000 / text.length)), profileOf(code));
-    expect(performance.now() - start).toBeLessThan(8000);
+    expect(performance.now() - start).toBeLessThan(within(8000));
   });
 });
 

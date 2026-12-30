@@ -23,6 +23,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['LS', 'SZ', 'SS', 'SD'] as const;
 type Code = (typeof CODES)[number];
@@ -874,7 +875,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const text of ['Maseru, ', 'Juba or ', 'and ', 'port ', '(Sudan) ', 'south sudan '])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(5000);
+    expect(performance.now() - start).toBeLessThan(within(5000));
   });
 });
 

@@ -21,6 +21,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['ZM', 'ZW', 'MW', 'MU'] as const;
 type Code = (typeof CODES)[number];
@@ -759,7 +760,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const text of ['Lusaka, ', 'Harare or ', 'port louis ', '(Malawi) ', 'port-louis ('])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(3000);
+    expect(performance.now() - start).toBeLessThan(within(3000));
   });
 });
 
@@ -773,7 +774,7 @@ describe('long labels', () => {
       'zambian kwacha ',
     ])
       for (const code of CODES) fill(text.repeat(Math.ceil(30_000 / text.length)), profileOf(code));
-    expect(performance.now() - start).toBeLessThan(12_000);
+    expect(performance.now() - start).toBeLessThan(within(12_000));
   });
 });
 

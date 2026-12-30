@@ -545,30 +545,34 @@ describe('Japan, fix round 5: one label rule for redaction', () => {
   ];
   const COLONS = [': ', '：', ':', ' : '];
 
-  it('takes out every pack label after any list mark, with any colon', () => {
-    // Removal reads no country, so each label is tried once, whichever packs share it.
-    const every = new Set<string>();
-    for (const code of Object.keys(COUNTRY_PACKS))
-      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
-      for (const { labels, exact } of [
-        ...COUNTRY_PACKS[code]!.idFields,
-        ...COUNTRY_PACKS[code]!.sensitiveQuestions,
-      ].filter(({ formOnly }) => !formOnly))
-        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
-          for (const label of (list ?? []).filter(
-            (one) =>
-              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
-                one,
-              ),
-          ))
-            every.add(label);
-    for (const label of every)
-      for (const prefix of PREFIXES)
-        for (const colon of COLONS) {
-          const line = `${prefix}${label}${colon}secret`;
-          expect(removed(line), line).toBe(true);
-        }
-  }, 240_000); // Every label of every pack, each way: seconds here, several times that on CI.
+  it.each([0, 1, 2, 3])(
+    'takes out every pack label after any list mark, with any colon (%i)',
+    (part) => {
+      // Removal reads no country, so each label is tried once, whichever packs share it.
+      const every = new Set<string>();
+      for (const code of Object.keys(COUNTRY_PACKS))
+        // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+        for (const { labels, exact } of [
+          ...COUNTRY_PACKS[code]!.idFields,
+          ...COUNTRY_PACKS[code]!.sensitiveQuestions,
+        ].filter(({ formOnly }) => !formOnly))
+          for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+            for (const label of (list ?? []).filter(
+              (one) =>
+                !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                  one,
+                ),
+            ))
+              every.add(label);
+      for (const label of [...every].filter((_, index) => index % 4 === part))
+        for (const prefix of PREFIXES)
+          for (const colon of COLONS) {
+            const line = `${prefix}${label}${colon}secret`;
+            expect(removed(line), line).toBe(true);
+          }
+    },
+    240_000,
+  ); // Every label of every pack, each way: seconds here, several times that on CI.
 
   it('takes out the hand-written labels after any list mark, with any colon', () => {
     const labels = [

@@ -12,6 +12,7 @@ import { mayPlace, resolveField, type FormField } from '../../src/main/fill/reso
 import { isNeverDrafted, isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { mayKeep } from '../../src/main/personal/draft';
 import { item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 /** What the forms in English of these countries share, before any of them has words of its own. */
 const COUNTRIES = ['GB', 'IE', 'AU', 'NZ'] as const;
@@ -394,7 +395,7 @@ describe('what forms in English ask about the person', () => {
       const label = part.repeat(30_000 / part.length);
       const start = performance.now();
       yourselfReason(label, 'en', 'GB', { packs });
-      expect(performance.now() - start, part).toBeLessThan(1_000);
+      expect(performance.now() - start, part).toBeLessThan(within(1_000));
     }
   });
 });
@@ -493,7 +494,7 @@ describe('names, contact details and places on forms in English', () => {
         englishKey('sponsorship', short, 'GB');
         asksUnkeptInEnglish(short, 'GB');
       }
-      expect(performance.now() - start, part).toBeLessThan(1_000);
+      expect(performance.now() - start, part).toBeLessThan(within(1_000));
     }
   });
 });

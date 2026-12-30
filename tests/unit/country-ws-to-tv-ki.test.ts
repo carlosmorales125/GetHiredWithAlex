@@ -27,6 +27,7 @@ import {
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['WS', 'TO', 'TV', 'KI'] as const;
 type Code = (typeof CODES)[number];
@@ -1267,7 +1268,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const text of ['Samoa, ', 'Tonga and ', "Nuku'alofa or ", '(Kiribati) ', 'Pago Pago '])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(5000);
+    expect(performance.now() - start).toBeLessThan(within(5000));
   });
 });
 
@@ -1285,7 +1286,7 @@ describe('long labels', () => {
           fill(label, profileOf(code));
           return performance.now() - start;
         });
-        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(1000);
+        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(within(1000));
       }
   }, 60_000);
 });

@@ -20,6 +20,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['BI', 'RW'] as const;
 type Code = (typeof CODES)[number];
@@ -584,7 +585,7 @@ describe('the address', () => {
       run(words);
       const start = performance.now();
       run(long(words));
-      expect(performance.now() - start, words).toBeLessThan(1000);
+      expect(performance.now() - start, words).toBeLessThan(within(1000));
     };
     for (const code of CODES)
       for (const words of [

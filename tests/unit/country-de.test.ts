@@ -13,6 +13,7 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
 import { mayKeep } from '../../src/main/personal/draft';
 import type { PageField } from '../../src/main/mcp/snapshot';
 import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const reason = (label: string, language: LanguageCode = 'de') =>
   yourselfReason(label, language, 'DE');
@@ -727,7 +728,7 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     never(answer);
     const start = performance.now();
     for (let round = 0; round < 5; round++) never(answer);
-    expect((performance.now() - start) / 5).toBeLessThan(50);
+    expect((performance.now() - start) / 5).toBeLessThan(within(50));
   });
 
   it('never refuses lower-case codes and words shaped like an IBAN that fail its check', () => {

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 /** People's own ways of writing each number; every number is made up. */
 const LINES = readFileSync(join(import.meta.dirname, '../fixtures/levant-id-lines.txt'), 'utf8')
@@ -54,7 +55,7 @@ describe('long lines', () => {
       const start = performance.now();
       isNeverKept('Anything', text, { countries: ['LB'] });
       removeForbidden(text);
-      expect(performance.now() - start, piece).toBeLessThan(5000);
+      expect(performance.now() - start, piece).toBeLessThan(within(5000));
     }
   }, 60_000);
 });

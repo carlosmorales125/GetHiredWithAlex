@@ -23,6 +23,7 @@ import { fromSouthernAfrica } from '../../src/main/jobs/southern-africa';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['ZA', 'NA', 'BW'] as const;
 type Code = (typeof CODES)[number];
@@ -319,7 +320,7 @@ describe('the job’s country', () => {
         () => null,
         () => false,
       );
-      expect(performance.now() - start, part).toBeLessThan(4000);
+      expect(performance.now() - start, part).toBeLessThan(within(4000));
     }
   });
 });
@@ -1159,12 +1160,12 @@ describe('long labels', () => {
         const start = performance.now();
         fill(label, profileOf(code));
         southernKey(label);
-        expect(performance.now() - start, `${code} ${part}`).toBeLessThan(4000);
+        expect(performance.now() - start, `${code} ${part}`).toBeLessThan(within(4000));
       }
       const start = performance.now();
       const options = list('Province', [label, 'KZN']);
       fill(options, za);
-      expect(performance.now() - start, `options ${part}`).toBeLessThan(4000);
+      expect(performance.now() - start, `options ${part}`).toBeLessThan(within(4000));
     }
   });
 });

@@ -23,6 +23,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['JO', 'PS', 'LB'] as const;
 type Code = (typeof CODES)[number];
@@ -686,11 +687,11 @@ describe('long labels', () => {
         tellsOfOnesLife(label);
         lebaneseHalves(label, 'LB');
         lebanesePayInEnglish(label, 'LB');
-        expect(performance.now() - start, `${words} ${code}`).toBeLessThan(1_000);
+        expect(performance.now() - start, `${words} ${code}`).toBeLessThan(within(1_000));
       }
       const start = performance.now();
       at(label);
-      expect(performance.now() - start, words).toBeLessThan(1_000);
+      expect(performance.now() - start, words).toBeLessThan(within(1_000));
     }
   });
 });

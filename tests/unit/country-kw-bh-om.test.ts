@@ -26,6 +26,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['KW', 'BH', 'OM'] as const;
 type Code = (typeof CODES)[number];
@@ -1759,7 +1760,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const piece of ['عمان، ', 'الكويت والبحرين ', 'Muscat, ', 'سلطنة عُمان '])
       at(piece.repeat(3_000));
-    expect(performance.now() - start).toBeLessThan(2_000);
+    expect(performance.now() - start).toBeLessThan(within(2_000));
   });
 });
 
@@ -1776,7 +1777,7 @@ describe('long labels', () => {
         const label = piece.repeat(Math.ceil(30_000 / piece.length));
         const start = performance.now();
         fill(label, profileOf(code));
-        expect(performance.now() - start, `${code} ${piece}`).toBeLessThan(1_000);
+        expect(performance.now() - start, `${code} ${piece}`).toBeLessThan(within(1_000));
       }
   });
 });

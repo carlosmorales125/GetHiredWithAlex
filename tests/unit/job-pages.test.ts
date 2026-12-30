@@ -3,6 +3,7 @@ import { cleanJobUrl, jobKey } from '@shared/job';
 import { boardFor } from '../../src/main/jobs/boards';
 import { htmlToText } from '../../src/main/jobs/html-text';
 import { isPrivateAddress } from '../../src/main/jobs/private-address';
+import { within } from '../speed';
 
 describe('cleanJobUrl', () => {
   it.each([
@@ -86,7 +87,7 @@ describe('htmlToText', () => {
     htmlToText('<p>'.repeat(100_000));
     htmlToText('<script></script>'.repeat(50_000));
     htmlToText('\n-'.repeat(200_000));
-    expect(performance.now() - begin).toBeLessThan(1_000);
+    expect(performance.now() - begin).toBeLessThan(within(1_000));
   });
 });
 

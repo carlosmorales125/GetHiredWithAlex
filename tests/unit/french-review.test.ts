@@ -5,6 +5,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { isPrivateTopic } from '../../src/main/personal/private-topics';
 import { item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 /** What a fresh review of the first six French-speaking countries found. */
 const base = [
@@ -292,5 +293,5 @@ describe('postings in two countries', () => {
 it('reads a label of nothing but brackets fast', () => {
   const started = Date.now();
   isNeverKept('('.repeat(30_000), 'yes');
-  expect(Date.now() - started).toBeLessThan(5_000);
+  expect(Date.now() - started).toBeLessThan(within(5_000));
 }, 120_000);

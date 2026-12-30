@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { CountryCode } from '../../src/shared/countries';
 import { labelLanguage, isNeverDrafted, yourselfReason } from '../../src/main/fill/yourself';
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
+import { within } from '../speed';
 
 /**
  * The words Iraq's to Lebanon's forms brought, on both sides: asked of the person, no model drafts them on any form;
@@ -311,5 +312,5 @@ it('a long saved answer is read to its end before it may help with a draft', () 
   expect(isPrivateTopic(work.repeat(400))).toBe(false);
   const started = performance.now();
   isPrivateTopic(work.repeat(1_000));
-  expect(performance.now() - started).toBeLessThan(2_000);
+  expect(performance.now() - started).toBeLessThan(within(2_000));
 });

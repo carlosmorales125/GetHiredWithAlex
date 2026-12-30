@@ -17,6 +17,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['AU', 'NZ'] as const;
 type Code = (typeof CODES)[number];
@@ -681,7 +682,7 @@ describe('long labels', () => {
         const start = performance.now();
         fill(label, profileOf(code));
         withoutMaori(label);
-        expect(performance.now() - start, `${code} ${part}`).toBeLessThan(4000);
+        expect(performance.now() - start, `${code} ${part}`).toBeLessThan(within(4000));
       }
     }
   });

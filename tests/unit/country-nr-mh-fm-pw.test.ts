@@ -29,6 +29,7 @@ import { isPrivateTopic } from '../../src/main/personal/private-topics';
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['NR', 'MH', 'FM', 'PW'] as const;
 type Code = (typeof CODES)[number];
@@ -955,7 +956,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const text of ['Palau, ', 'Majuro and ', 'Micronesia or ', '(Nauru) ', 'MH 96960 '])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(5000);
+    expect(performance.now() - start).toBeLessThan(within(5000));
   });
 });
 
@@ -972,7 +973,7 @@ describe('long labels', () => {
           fill(label, profileOf(code));
           return performance.now() - start;
         });
-        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(2000);
+        expect(Math.min(...times), `${code} ${text}`).toBeLessThan(within(2000));
       }
   }, 60_000);
 });
@@ -1342,12 +1343,12 @@ describe('the mock forms', () => {
         const label = text.repeat(Math.ceil(30_000 / text.length));
         const start = performance.now();
         expect(questionsIn(label)).toBeNull();
-        expect(performance.now() - start, text).toBeLessThan(1000);
+        expect(performance.now() - start, text).toBeLessThan(within(1000));
       }
       const near = 'if yes - '.repeat(222);
       const start = performance.now();
       questionsIn(near);
-      expect(performance.now() - start).toBeLessThan(1000);
+      expect(performance.now() - start).toBeLessThan(within(1000));
     });
 
     it('is kept from every model on any form where the shared list knows it', () => {

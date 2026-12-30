@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CountryCode } from '../../src/shared/countries';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 /**
  * Lines people write in the United Kingdom, Ireland, Australia and New Zealand ("## gb-catch",
@@ -519,6 +520,6 @@ describe('the scan', () => {
       '1 ',
     ])
       removeForbidden(piece.repeat(Math.ceil(30_000 / piece.length)));
-    expect(performance.now() - started).toBeLessThan(15_000);
+    expect(performance.now() - started).toBeLessThan(within(15_000));
   });
 });

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 /** People's own ways of writing each number; every number is made up. */
 const SECTIONS = new Map(
@@ -163,7 +164,7 @@ describe('long lines with a Pacific ID name', () => {
       const line = part.repeat(Math.ceil(20_000 / part.length));
       const start = performance.now();
       removeForbidden(line);
-      expect(performance.now() - start).toBeLessThan(2_000);
+      expect(performance.now() - start).toBeLessThan(within(2_000));
     },
   );
 });

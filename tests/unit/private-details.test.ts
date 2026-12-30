@@ -6,6 +6,7 @@ import {
   isNeverKept,
   removeForbidden,
 } from '../../src/main/harness/guards/private-details';
+import { within } from '../speed';
 
 const spanish = readFileSync('tests/fixtures/resumes/teacher-es.txt', 'utf8');
 const nurse = `Maya Okafor
@@ -104,7 +105,7 @@ describe('hideDetails', () => {
   it('stays fast on long runs of digits', () => {
     const begin = performance.now();
     hideDetails(`Jane Doe\n${'1 '.repeat(3_000)}x\n${'2019-12-'.repeat(3_000)}x`);
-    expect(performance.now() - begin).toBeLessThan(500);
+    expect(performance.now() - begin).toBeLessThan(within(500));
   });
 
   it('hides the name when the email address names something else', () => {
@@ -512,7 +513,7 @@ describe('removeForbidden, long lines and missing labels', () => {
     const line = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');
     const started = performance.now();
     removeForbidden(Array.from({ length: 20 }, () => line).join('\n'));
-    expect(performance.now() - started).toBeLessThan(5000);
+    expect(performance.now() - started).toBeLessThan(within(5000));
   });
 
   it('takes out a birthday, blood group, height and weight', () => {
@@ -558,7 +559,7 @@ describe('removeForbidden, long labels and long lines', () => {
     const started = performance.now();
     expect(removeForbidden(`Jane\n${line}\nNurse`)).toBe(`Jane\n${line}\nNurse`);
     expect(removeForbidden(`Jane\n${line} Religion: Hindu\nNurse`)).toBe('Jane\nNurse');
-    expect(performance.now() - started).toBeLessThan(5000);
+    expect(performance.now() - started).toBeLessThan(within(5000));
   });
 
   it('drops a line too costly to read rather than sending it', () => {

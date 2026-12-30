@@ -8,6 +8,7 @@ import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { commonFields, fullProfile } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const reason = (label: string, language: LanguageCode = 'pt-BR') =>
   yourselfReason(label, language, 'BR');
@@ -481,7 +482,7 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
     const plain = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');
     const started = performance.now();
     removeForbidden(Array.from({ length: 20 }, (_, i) => (i % 2 ? line : plain)).join('\n'));
-    expect(performance.now() - started).toBeLessThan(5000);
+    expect(performance.now() - started).toBeLessThan(within(5000));
   });
 });
 
@@ -584,6 +585,6 @@ describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon l
     const marked = Array.from({ length: 200 }, (_, i) => `Ⓟart\u200B${i}™º: value ${i}`).join(' ');
     const started = performance.now();
     removeForbidden(Array.from({ length: 20 }, (_, i) => (i % 2 ? marked : plain)).join('\n'));
-    expect(performance.now() - started).toBeLessThan(5000);
+    expect(performance.now() - started).toBeLessThan(within(5000));
   });
 });

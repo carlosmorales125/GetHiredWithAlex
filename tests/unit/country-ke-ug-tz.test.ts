@@ -22,6 +22,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['KE', 'UG', 'TZ'] as const;
 type Code = (typeof CODES)[number];
@@ -655,7 +656,7 @@ describe('the country of a job', () => {
     const start = performance.now();
     for (const text of ['Nairobi, ', 'Kampala or ', 'and ', 'dar es ', '(Kenya) ', 'home '])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(3000);
+    expect(performance.now() - start).toBeLessThan(within(3000));
   });
 });
 
@@ -665,7 +666,7 @@ describe('long labels', () => {
     for (const text of ['Are you a Kenyan citizen or ', 'home county ', 'p.o. box ', 'postal '])
       for (const code of CODES) fill(text.repeat(Math.ceil(30_000 / text.length)), profileOf(code));
     // Twelve labels, on a computer that may be busy.
-    expect(performance.now() - start).toBeLessThan(15_000);
+    expect(performance.now() - start).toBeLessThan(within(15_000));
   });
 });
 

@@ -13,6 +13,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 // Every number here is made up to fit the shape; none is a real person's.
 
@@ -850,7 +851,7 @@ Inglês avançado, espanhol básico`,
     const started = performance.now();
     never('DNI '.repeat(8000));
     never('DNI 1 '.repeat(5000));
-    expect(performance.now() - started).toBeLessThan(3000);
+    expect(performance.now() - started).toBeLessThan(within(3000));
   });
 });
 

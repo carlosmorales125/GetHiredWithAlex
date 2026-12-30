@@ -33,6 +33,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const CODES = ['DJ', 'KM'] as const;
 type Code = (typeof CODES)[number];
@@ -876,7 +877,7 @@ describe('long texts', () => {
       const text = words.repeat(Math.ceil(30_000 / words.length));
       const start = performance.now();
       run(text);
-      expect(performance.now() - start, words).toBeLessThan(1000);
+      expect(performance.now() - start, words).toBeLessThan(within(1000));
     };
     for (const code of CODES)
       for (const words of [

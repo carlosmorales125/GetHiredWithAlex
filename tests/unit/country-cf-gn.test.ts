@@ -18,6 +18,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const CODES = ['CF', 'GN'] as const;
 type Code = (typeof CODES)[number];
@@ -808,7 +809,7 @@ describe('long text', () => {
     const timed = (words: string, run: (text: string) => unknown) => {
       const start = performance.now();
       run(long(words));
-      expect(performance.now() - start, words).toBeLessThan(1000);
+      expect(performance.now() - start, words).toBeLessThan(within(1000));
     };
     for (const words of [
       ...[

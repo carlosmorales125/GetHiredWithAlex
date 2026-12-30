@@ -21,6 +21,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['CD', 'CG'] as const;
 type Code = (typeof CODES)[number];
@@ -1012,7 +1013,7 @@ describe('long labels', () => {
       ] as const) {
         const start = performance.now();
         run();
-        expect(performance.now() - start, `${name}: ${part}`).toBeLessThan(1000);
+        expect(performance.now() - start, `${name}: ${part}`).toBeLessThan(within(1000));
       }
     }
   });

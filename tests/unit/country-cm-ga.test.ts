@@ -25,6 +25,7 @@ import { clickKind } from '../../src/main/harness/guards/submit';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { within } from '../speed';
 
 const CODES = ['CM', 'GA'] as const;
 type Code = (typeof CODES)[number];
@@ -777,7 +778,7 @@ describe('long labels', () => {
         regionOption(code, long, [long, 'Nord']);
         regionIn(code, long, 'en');
       }
-      expect(performance.now() - start, text).toBeLessThan(1_000);
+      expect(performance.now() - start, text).toBeLessThan(within(1_000));
     }
   });
 });

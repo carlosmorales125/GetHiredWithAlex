@@ -22,6 +22,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { startMockAts } from '../fixtures/mock-ats';
+import { within } from '../speed';
 
 const CODES = ['TT', 'BB', 'GD', 'VC'] as const;
 type Code = (typeof CODES)[number];
@@ -989,7 +990,7 @@ describe('the country of a job', () => {
       '(Grenada) ',
     ])
       at(text.repeat(Math.ceil(30_000 / text.length)));
-    expect(performance.now() - start).toBeLessThan(4000);
+    expect(performance.now() - start).toBeLessThan(within(4000));
   });
 });
 
@@ -1003,7 +1004,7 @@ describe('long labels', () => {
         const label = text.repeat(Math.ceil(30_000 / text.length));
         const start = performance.now();
         fill(label, profileOf(code));
-        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(3000);
+        expect(performance.now() - start, `${code} ${text}`).toBeLessThan(within(3000));
       }
   });
 });
